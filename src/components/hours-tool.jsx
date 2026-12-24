@@ -8580,6 +8580,20 @@ function OrdinaryBeginning({ liturgicalData, open, setOpen, readerMode, collapsi
 
 const RELEASE_NOTES = [
   {
+    version: "v0.60.6",
+    date: "December 2026",
+    summary: "The Menaion for 19 and 31 December: the Martyr Boniface, and the Apodosis of the Nativity",
+    items: [
+      "Two more days of the Menaion: the Martyr Boniface (19 December) and the Apodosis of the Nativity " +
+      "(31 December).",
+      "For the Apodosis the Menaion prints only the Liturgy and a note that everything else is sung as " +
+      "on the feast itself. The Hours, the Typica and the Liturgy of 31 December are given; its Vespers " +
+      "waits on the Nativity, which is not yet in the tool.",
+      "Not yet in the tool: 20 to 30 December (the forefeast, the Nativity and its afterfeast), and the " +
+      "three Sundays the Menaion prints for this season.",
+    ],
+  },
+  {
     version: "v0.60.5",
     date: "December 2026",
     summary: "The Menaion for 16 to 18 December, and the OCA service texts through 17 January",

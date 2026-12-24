@@ -5,6 +5,9 @@
 // sic still byte-matches the stored text at its locus, so silently correcting one
 // is a hard failure rather than an invisible improvement.
 export default [
+  // ── DECEMBER 19 (24 Dec 2026). Confirmed against a second extraction.
+  { path: '12-19.c0.matins.canons[0].odes.5.items[3]', file: '12-19.pdf', locus: 'p5 Ode 5 Theotokion',
+    verbatim: 'Wash my clean of', note: '"my" for "me".' },
   // ── DECEMBER 16-18 (24 Dec 2026). Confirmed against a second extraction
   // (pdftotext -layout) before being registered. ───────────────────────────────
   { path: '12-18.c0.matins.canons[0].odes.5.irmos', file: '12-18.pdf', locus: 'p5 Ode 5 irmos',

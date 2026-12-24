@@ -391,7 +391,8 @@ so: sentence case, beginning "the ..." or "our ...", no closing stop
 Innocent, Bishop of Irkutsk"). Take it from the title line; where the OCA
 publishes a text for the day, follow its title. Two saints in one service are
 joined with "and". On a feast itself (of the Lord, of the Theotokos, of an icon)
-it is `None`. The validator fails a service without it.
+it is `None`; so too on an apodosis whose page keeps no saint (12-31, the saint
+transferred). The validator fails a service without it.
 
 ### 1.6 THE OCA'S DAY, AND THE NORTH AMERICAN SAINT FIRST (ruled by Bill, 16 Nov 2026)
 

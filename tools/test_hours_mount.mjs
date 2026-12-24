@@ -111,6 +111,15 @@ const CASES = [
   ['2026-12-02', 'typica', ['Bless the Lord, O my soul'], ['not yet encoded']],   // Wednesday, two services printed (Habbakuk, the four fathers of Egypt)
   ['2026-12-03', '3rd_hour', ['O come, let us worship', 'Celebrating the memory of Thy prophet Zephaniah'], ['not yet encoded']],   // Thursday
   ['2026-12-03', 'vespers', ['Now lettest Thou Thy servant depart in peace', 'When at the dreadful tribunal', 'O all-wise father John'], ['not yet encoded']],   // Thursday evening opens 4 December: 3 of St. Barbara, 3 of St. John
+  // ── December 19 and 31 (encoded 24 Dec 2026). 20 to 30 December are not encoded yet.
+  ['2026-12-19', '3rd_hour', ['O come, let us worship', 'In his sufferings, Thy martyr'], ['not yet encoded'], { prefer_oca: '0' }],   // Saturday, the Martyr Boniface: no troparion printed, General Menaion
+  ['2026-12-19', 'liturgy', ['Blessed is the Kingdom'], ['not yet encoded']],   // Saturday, simple
+  ['2026-12-19', 'typica', ['Bless the Lord, O my soul'], ['not yet encoded']],   // Saturday, simple
+  ['2026-12-18', 'vespers', ['Now lettest Thou Thy servant depart in peace', 'Thou didst desire the goodly name'], ['not yet encoded'], { prefer_oca: '0' }],   // Friday evening opens 19 December
+  ['2026-12-31', '3rd_hour', ['O come, let us worship', 'Thy Nativity, O Christ our God'], ['not yet encoded'], { prefer_oca: '0' }],   // Thursday, the Apodosis of the Nativity
+  ['2026-12-31', 'liturgy', ['Blessed is the Kingdom', 'Thy Nativity, O Christ our God', 'Entrance verse clause'], []],   // Thursday, the Apodosis. KNOWN GAP, shown on the page as unresolved: the entrance verse clause of a feast of the Lord (the refrain of its second antiphon, ODS App. VI-VII) waits on 12-25
+  ['2026-12-31', 'typica', ['Bless the Lord, O my soul'], ['not yet encoded']],   // Thursday, the Apodosis
+  ['2026-12-30', 'vespers', ['Now lettest Thou Thy servant depart in peace'], [], { prefer_oca: '0' }],   // Wednesday evening opens the Apodosis: the file prints no Vespers; the page must still stand
   // ── December 16-18 (encoded 24 Dec 2026).
   ['2026-12-16', '3rd_hour', ['O come, let us worship', 'Celebrating the memory of Thy Prophet Haggai'], ['not yet encoded'], { prefer_oca: '0' }],   // Wednesday, the Prophet Haggai: no troparion printed, General Menaion
   ['2026-12-16', 'liturgy', ['Blessed is the Kingdom'], ['not yet encoded']],   // Wednesday, simple

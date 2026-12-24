@@ -310,7 +310,9 @@ function checkEntry(entry, path, claimed, ctx) {
   // "and of <name>, whose memory we celebrate", so it is in sentence case with no
   // closing stop. Null only on a feast itself (of the Theotokos, of an icon).
   if (!('name' in entry)) err(path, `needs a hand-entered 'name' for the dismissal (null on a feast)`);
-  else if (entry.name === null) { if (entry.kind !== 'feast') err(path, `'name' is null but the service is not a feast`); }
+  // ... and on an apodosis whose page keeps no saint (12-31: the saint of the day is
+  // transferred "because of the Apodosis").
+  else if (entry.name === null) { if (!['feast', 'apodosis'].includes(entry.kind)) err(path, `'name' is null but the service is neither a feast nor an apodosis`); }
   else if (typeof entry.name !== 'string' || !/^(the|our) /.test(entry.name) || /[.;:]$/.test(entry.name) || entry.name === entry.name.toUpperCase())
     err(path, `'name' must read after "and of": begin "the ..." or "our ...", sentence case, no closing stop`);
   if (entry.general_fallback) {

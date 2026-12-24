@@ -1,5 +1,5 @@
 # Orthodox Hours Tool — Project Notes
-**Tool version: v0.60.5** | **Tone Trainer: v0.26.0** | Last synced: December 24, 2026
+**Tool version: v0.60.6** | **Tone Trainer: v0.26.0** | Last synced: December 24, 2026
 
 **`bulletin_layout_spec.md` (repo root) is the reference for the layout engine.**
 How line counts are computed, how columns and pages are packed, how the budget
@@ -41,6 +41,53 @@ branches in `hours-tool.jsx`). In short: add the recaptured Pentecostarion to th
 matcher's pool; capture the Paschal-season OCA texts (none on hand); put its services
 through the SAME Prefer-OCA overlay; key the by-day comparison from Pascha; give its
 viewer the toggle and badge.
+
+### v0.60.6 — 12-19 and 12-31 encoded; WHAT 20-30 DECEMBER NEED (24 Dec 2026)
+
+- **12-19** the Martyr Boniface: `simple`, 2A. No troparion printed: `ABS`,
+  `general_fallback: { type: 'Martyr' }`.
+- **12-31** the Apodosis of the Nativity: `kind: 'apodosis'`, `feast_ref:
+  'nativity_christ'`, `doxology`, 2G3 (as 11-25), `name: None` (the validator now allows a
+  nameless apodosis; rule 1.5 says so). The file prints ONLY a rubric and the Liturgy.
+  The troparion and kontakion of the feast are entry-level and tagged `saint='feast'`
+  (that tag is how the adapter knows a feast's hymn; untagged they were read as a
+  saint's and the Hours came up empty). **VESPERS OF THE APODOSIS HAS NOTHING TO SHOW**:
+  "everything as set forth on the Feast" needs 12-25 and a rule that draws from it;
+  neither exists. The mount test only checks that the page stands.
+- **THE REST OF DECEMBER (12-20 to 12-30, 17 files, about 11,500 lines) IS NOT ROUTINE.**
+  Read before starting it:
+  - *Compline in the forefeast and afterfeast* (12-20, 12-21A, 12-22, 12-23, 12-24, 12-26,
+    12-30): a Triodion, sometimes with a Diodion, with refrains, a kontakion after Ode I and
+    prostration rubrics. The `compline` service exists (08-05, 08-07, 11-27) but holds one
+    canon; it needs rows for these.
+  - *12-24A*: the Royal Hours of the Eve (27 pages). *12-25A*: Great Compline "shortened
+    for parish usage", the invariable order written out (10 pages). *12-25*: the Nativity
+    itself, with eight lessons, Great Compline, antiphons. NO SHAPE EXISTS for the Royal
+    Hours or for a written-out order. **SHAPE QUESTIONS FOR BILL before any data.**
+  - *12-26A*: the Sunday after the Nativity, a movable Sunday (ruled; see below).
+  - Vigil files with nothing new: 12-20A (John of Kronstadt, also headed 19 October),
+    12-21 (Peter of Kiev), 12-23A (Nahum of Ohrid). Afterfeast files: 12-27, 12-28, 12-29.
+- **KNOWN GAP ON THE PAGE, 31 Dec Liturgy:** the entrance verse clause shows "Unresolved": for a
+  feast of the Lord it is the refrain of the feast's second antiphon (ODS App. VI-VII), which
+  waits on 12-25. The mount case expects the line; it is not hidden.
+- OCA intake run; recurrence rows by sweep; one sic row.
+- **NOT DONE, known.** Nothing looked at on the live site.
+
+### RULED 24 Dec 2026 — THE MOVABLE SUNDAYS (Q-0019), all three as recommended
+
+Bill: "agree take the recommended option on all three, finish the fixed dates of 19-31
+then build the movable Sundays."
+
+1. **Where.** A movable Sunday is stored under the date the book prints it (12-11B under
+   11 Dec, 12-18B under 18 Dec, 12-26A under 26 Dec) with a field giving its window and
+   weekday; hidden on other days, first on its Sunday. No new file or loader.
+2. **Rank.** NONE. It is driven by its ODS vol. III order, entered as structure only
+   (encoding rule 1.1: vol. III's blank is deliberate; do not infer).
+3. **A shared Sunday.** The Sunday is first and the saint a choice: a STOPGAP until the
+   combined order of vol. III is built (which is what gives both, and honors "favor the
+   North American saint").
+4. **Order of work.** Fixed dates of 19 to 31 December, then the movable Sundays (12-26A
+   first, 27 Dec 2026), then the combined order.
 
 ### v0.60.5 — OCA INTAKE OF 26 NEW TEXTS; 12-16, 12-17, 12-18, 12-18A encoded (24 Dec 2026)
 

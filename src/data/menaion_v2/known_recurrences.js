@@ -21,6 +21,19 @@
 // positions store their own copy (§2.3, no dereferencing); these rows are what
 // make the duplication a checked fact rather than an invitation to collapse it.
 export default [
+  // ── DECEMBER 19 and 31 (24 Dec 2026): the Martyr Boniface; the Apodosis of the Nativity.
+  // Identical rows by sweep. ─────────────────────────────────────────────────────
+  { a: '09-06.c0.matins.canons[0].odes.6.irmos', b: '12-19.c0.matins.canons[0].odes.6.irmos', relation: 'identical', note: 'Printed twice in the daily book; each position stores its own copy (2.3).' },
+  { a: '09-06.c0.matins.canons[0].odes.8.irmos', b: '12-19.c0.matins.canons[0].odes.8.irmos', relation: 'identical', note: 'Printed twice in the daily book; each position stores its own copy (2.3).' },
+  { a: '09-06.c0.matins.canons[0].odes.9.irmos', b: '12-19.c0.matins.canons[0].odes.9.irmos', relation: 'identical', note: 'Printed twice in the daily book; each position stores its own copy (2.3).' },
+  { a: '09-07.c0.matins.canons[0].odes.3.irmos', b: '12-19.c0.matins.canons[0].odes.3.irmos', relation: 'identical', note: 'Printed twice in the daily book; each position stores its own copy (2.3).' },
+  { a: '11-14.c0.liturgy.prokeimenon_verse', b: '12-31.c0.liturgy.alleluias[0]', relation: 'identical', note: 'Printed twice in the daily book; each position stores its own copy (2.3).' },
+  { a: '11-18.c0.matins.sessional_ode3[3]', b: '12-19.c0.matins.sessional_ode3[2]', relation: 'identical', note: 'Printed twice in the daily book; each position stores its own copy (2.3).' },
+  { a: '11-21.c0.matins.canons[1].odes.9.katavasia', b: '12-31.c0.liturgy.megalynarion', relation: 'identical', note: 'Printed twice in the daily book; each position stores its own copy (2.3).' },
+  { a: '12-02.c0.matins.canons[0].odes.7.irmos', b: '12-19.c0.matins.canons[0].odes.7.irmos', relation: 'identical', note: 'Printed twice in the daily book; each position stores its own copy (2.3).' },
+  { a: '12-07.c0.matins.canons[0].odes.4.irmos', b: '12-19.c0.matins.canons[0].odes.4.irmos', relation: 'identical', note: 'Printed twice in the daily book; each position stores its own copy (2.3).' },
+  { a: '12-10.c1.matins.canons[0].odes.1.irmos', b: '12-19.c0.matins.canons[0].odes.1.irmos', relation: 'identical', note: 'Printed twice in the daily book; each position stores its own copy (2.3).' },
+  { a: '12-14.c0.vespers.lic_closer', b: '12-19.c0.vespers.lic_closer', relation: 'identical', note: 'Printed twice in the daily book; each position stores its own copy (2.3).' },
   // ── DECEMBER 16-18 (24 Dec 2026): Haggai; Daniel and the Three Youths; Sebastian and
   // those with him; Modestus of Jerusalem. Identical rows by sweep (the first other
   // daily site with the same text). ───────────────────────────────────────────────
