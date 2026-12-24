@@ -111,6 +111,19 @@ const CASES = [
   ['2026-12-02', 'typica', ['Bless the Lord, O my soul'], ['not yet encoded']],   // Wednesday, two services printed (Habbakuk, the four fathers of Egypt)
   ['2026-12-03', '3rd_hour', ['O come, let us worship', 'Celebrating the memory of Thy prophet Zephaniah'], ['not yet encoded']],   // Thursday
   ['2026-12-03', 'vespers', ['Now lettest Thou Thy servant depart in peace', 'When at the dreadful tribunal', 'O all-wise father John'], ['not yet encoded']],   // Thursday evening opens 4 December: 3 of St. Barbara, 3 of St. John
+  // ── December 16-18 (encoded 24 Dec 2026).
+  ['2026-12-16', '3rd_hour', ['O come, let us worship', 'Celebrating the memory of Thy Prophet Haggai'], ['not yet encoded'], { prefer_oca: '0' }],   // Wednesday, the Prophet Haggai: no troparion printed, General Menaion
+  ['2026-12-16', 'liturgy', ['Blessed is the Kingdom'], ['not yet encoded']],   // Wednesday, simple
+  ['2026-12-16', 'typica', ['Bless the Lord, O my soul'], ['not yet encoded']],   // Wednesday, simple
+  ['2026-12-17', '3rd_hour', ['O come, let us worship', 'Great are the accomplishments of faith'], ['not yet encoded'], { prefer_oca: '0' }],   // Thursday, Daniel and the Three Youths, double
+  ['2026-12-17', 'liturgy', ['Blessed is the Kingdom'], ['not yet encoded']],   // Thursday, double
+  ['2026-12-17', 'typica', ['Bless the Lord, O my soul'], ['not yet encoded']],   // Thursday, double
+  ['2026-12-18', '3rd_hour', ['O come, let us worship', 'In their sufferings, Thy martyrs'], ['not yet encoded'], { prefer_oca: '0' }],   // Friday, Sebastian and those with him, simple
+  ['2026-12-18', 'liturgy', ['Blessed is the Kingdom'], ['not yet encoded']],   // Friday, simple
+  ['2026-12-18', 'typica', ['Bless the Lord, O my soul'], ['not yet encoded']],   // Friday, simple
+  ['2026-12-15', 'vespers', ['Now lettest Thou Thy servant depart in peace', 'Having become a dwelling-place'], ['not yet encoded'], { prefer_oca: '0' }],   // Tuesday evening opens 16 December
+  ['2026-12-16', 'vespers', ['Now lettest Thou Thy servant depart in peace', 'The wondrous Daniel'], ['not yet encoded'], { prefer_oca: '0' }],   // Wednesday evening opens 17 December
+  ['2026-12-17', 'vespers', ['Now lettest Thou Thy servant depart in peace', 'With the dye of thy precious blood'], ['not yet encoded'], { prefer_oca: '0' }],   // Thursday evening opens 18 December
   // ── December 13-15 (encoded 16 Nov 2026). St. Herman (printed under 12 December) is the
   // first service of the 13th, where the OCA keeps him (Q-0018, ruled). 13 December 2026 is
   // a Sunday: the Sunday of the Forefathers is NOT encoded yet (12-11B, Q-0019).
