@@ -212,6 +212,7 @@ export const DAILY_PAGE_COUNTS = {
   '12-07.pdf': 7, '12-08.pdf': 7, '12-09.pdf': 13, '12-09A.pdf': 17,
   '12-10.pdf': 9, '12-10A.pdf': 19, '12-11.pdf': 8, '12-11A.pdf': 7, '12-12.pdf': 10, '12-12C.pdf': 17,
   '12-13.pdf': 17, '12-14.pdf': 6, '12-15.pdf': 12,
+  '12-16.pdf': 5, '12-17.pdf': 12, '12-18.pdf': 7, '12-18A.pdf': 11,
 };
 // ── The General Menaion (§6.2) — enumerated FROM THE FOLDER ─────────────────
 // Never from encoding_rule_v2.md §2.1's prose, which is wrong in three ways:
@@ -660,6 +661,7 @@ export const FIELD_MANIFEST = [
   { path: '<c>.liturgy.beatitudes',           kind: 'beatitudes',  service: 'liturgy', required: false, tag: 'unattested',     label: 'Beatitude troparia' },
   { path: '<c>.liturgy.troparia_rubric',      kind: 'rubric',      service: 'liturgy', required: false, tag: 'A-attested',     label: 'Troparia rubric' },
   { path: '<c>.liturgy.kontakion_rubric',     kind: 'rubric',      service: 'liturgy', required: false, tag: 'A-attested',     label: 'Kontakion rubric' },
+  { path: '<c>.matins.kontakion_rubric',     kind: 'rubric',      service: 'matins', required: false, tag: 'A-attested',     label: 'Kontakion rubric after Ode VI (12-18: "There is no Kontakion for this service")' },
   { path: '<c>.liturgy.trisagion_replacement',kind: 'text',        service: 'liturgy', required: false, tag: 'unattested',     label: '"As many as have been baptized"' },
   { path: '<c>.liturgy.prokeimenon',          kind: 'prokeimenon', service: 'liturgy', required: false, tag: 'unattested',     label: 'Liturgy prokeimenon' },
   { path: '<c>.liturgy.epistle',              kind: 'reading',     service: 'liturgy', required: false, tag: 'A-attested',     label: 'Epistle — citation + link only (R-4)' },

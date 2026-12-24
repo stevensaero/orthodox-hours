@@ -60,6 +60,8 @@ DATES = {
         # OCA keeps him (Bill, 16 Nov 2026, Q-0018): built into 12-13, first, with
         # printed_under '12-12'.
         '12-13': ['d_12_12C', 'd_12_13'], '12-14': ['d_12_14'], '12-15': ['d_12_15'],
+        # 12-18B (the Sunday before the Nativity, a movable Sunday) is HELD: Q-0019.
+        '12-16': ['d_12_16'], '12-17': ['d_12_17'], '12-18': ['d_12_18', 'd_12_18A'],
     },
 }
 
