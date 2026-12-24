@@ -110,7 +110,7 @@ export default {
     {"k": "heading", "p": [334, 334], "text": "Gospel"},
     {"k": "text", "p": [335, 336], "text": "(30) Luke 7:11-16 | (56) John 17:1-13 (Fathers)", "n": 2, "head": "Gospel", "id": "o59d5168ea0"},
     {"k": "heading", "p": [338, 338], "text": "Communion Hymn"},
-    {"k": "text", "p": [340, 342], "text": "Praise the Lord from the heavens, praise Him in the highest! (Ps. 148:1) | Rejoice in the Lord, O you righteous; praise befits the just! (Ps. 32:1) | Alleluia, Alleluia, Alleluia!", "n": 3, "head": "Communion Hymn", "id": "od8a26fcc98"},
+    {"k": "text", "p": [340, 342], "n": 3, "head": "Communion Hymn", "id": "od8a26fcc98"},
     {"k": "note", "p": [345, 345], "text": "Prepared by the Department of Liturgical Music and Translations, Orthodox Church in America."},
   ],
 };

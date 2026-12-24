@@ -420,4 +420,18 @@ export default [
     provisional: 'Ranked six-stichera (2C), as the Slavonic Menaion has it. The Praises stichera of the Greek usage are captured and shown in the Menaion viewer; no service places them.',
     impact: 'Matins of 12 December (Great Doxology sung or read, stichera on the Praises or at the aposticha). Vespers, the Hours and the Liturgy are the same either way.',
   },
+  {
+    id: 'Q-0021', source: 'oca_hymns', subject: 'hymn_selection',
+    title: 'St. Herman of Alaska: the OCA sings another service than the St. Sergius Menaion prints',
+    path: '12-13.c0.troparion', status: 'open', opened: '2026-12-24',
+    question: 'The OCA service text for 13 December 2026 gives St. Herman hymns that are not those of the St. Sergius Menaion (file 12-12C): the troparion is in Tone 7 and the kontakion in Tone 3 (the Menaion: Tone 4 and Tone 8), the stichera at Lord I have cried are in Tone 2 (the Menaion: Tones 3 and 6), and the Glory there is in Tone 5 (the Menaion: Tone 6). Since St. Herman is the OCA\'s own saint, should the tool give the OCA\'s service to him, and if so from what source, the OCA texts being held hymn by hymn and as the record of one year\'s combination?',
+    printed: '12-12C.pdf: troparion Tone 4, kontakion Tone 8, eight stichera in Tones 3 and 6, Glory Tone 6. OCA 2026-1213-texts-tt: troparion Tone 7, kontakion Tone 3, three stichera in Tone 2, Glory Tone 5, Litiya stichera in Tones 1 and 5, aposticha Glory Tone 1. The three lessons agree (Wisdom 3:1-9, 5:15-6:3, 4:7-15).',
+    consulted: {
+      fekula: 'ODS vol. III has no entry for St. Herman. This is a question of which text, not of order.',
+      oca: 'The OCA service text for Sunday 13 December 2026 (captured 24 Dec 2026). It is the record of that Sunday, combined with the Sunday of the Forefathers; it is not a complete service of St. Herman.',
+      web: 'Not searched. A complete OCA service to St. Herman was not looked for.',
+    },
+    provisional: 'The tool gives the St. Sergius Menaion\'s service, the only complete one it holds. With Prefer OCA on, an OCA hymn is shown only where the match register pairs it with one of ours; none of St. Herman\'s pairs, the hymns being different. Each place is a known difference in the Vespers comparison.',
+    impact: 'Every hymn of St. Herman on 13 December (and 9 August when it is encoded): troparion, kontakion, stichera. A parish following the OCA sings none of what the tool prints for him.',
+  },
 ];

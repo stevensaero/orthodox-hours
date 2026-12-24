@@ -27,6 +27,7 @@ const known = [];
 
 // key|what -> reason. Each was checked against the page or the OCA text.
 const KNOWN = {
+  '12-13|order': "Q-0019 and Q-0021 (open). Sunday 13 Dec 2026: the OCA sings the troparia of the Resurrection, the Forefathers and St. Herman, then the kontakia of St. Herman and the Forefathers. The tool has no service of the Forefathers yet (12-11B) and gives one service of a day: Resurrection and St. Herman.",
   '10-04|kontakion tone': 'Q-0011 (open). The OCA prints at the Liturgy its Tone 8 kontakion, which is the Menaion\'s kontakion after Ode III; the tool takes the Tone 4 kontakion after Ode VI (ODS Appendix A-V note, by the same reasoning). The two witnesses differ on which kontakion the Liturgy takes.',
   '09-27|troparion tone': 'Different hymns: the Menaion prints the general troparion of martyrs (Tone 4, "In their sufferings"); the OCA prints a troparion of St. Callistratus (Tone 3).',
   '10-04|troparion tone': 'Different hymns: the Menaion prints "Having learned goodness" (Tone 4); the OCA prints "We the faithful all praise Hierotheus" (Tone 1).',

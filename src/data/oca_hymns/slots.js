@@ -66,6 +66,13 @@ export const OCA_SLOTS = {
   // The OCA text is of the Conception alone; it has nothing of the icon "Unexpected Joy"
   // (12-09.c1), the Menaion's second service of the date.
   '12-09': at('2026-1209-texts-tt', { troparion: 'Tone 4 Troparion', kontakion: 'Tone 4 Kontakion' }),
+  // Sunday 13 December 2026: the Sunday of the Forefathers with St. Herman. The slots are
+  // St. Herman's (12-13.c0). The OCA's troparion is Tone 7 and its kontakion Tone 3; the St.
+  // Sergius Menaion's are Tone 4 and Tone 8: different hymns. The Forefathers' troparion
+  // (Tone 2) and kontakion (Tone 6) have nothing of ours to stand beside until 12-11B is
+  // encoded (Q-0019).
+  '12-13': at('2026-1213-texts-tt', {
+    troparion: 'Tone 7 Troparion (St. Herman)', kontakion: 'Tone 3 Kontakion (St. Herman)' }),
 };
 
 // A date the Menaion holds, with an OCA service text, that has nothing to place: the
