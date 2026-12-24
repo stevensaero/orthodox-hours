@@ -8580,6 +8580,25 @@ function OrdinaryBeginning({ liturgicalData, open, setOpen, readerMode, collapsi
 
 const RELEASE_NOTES = [
   {
+    version: "v0.60.5",
+    date: "December 2026",
+    summary: "The Menaion for 16 to 18 December, and the OCA service texts through 17 January",
+    items: [
+      "Three more days of the Menaion: the Prophet Haggai (16 December), the Prophet Daniel and the " +
+      "Three Holy Youths (17 December), and the Martyr Sebastian and those with him (18 December), with " +
+      "St. Modestus of Jerusalem offered as a choice on the 18th.",
+      "The Menaion prints no troparion or kontakion for the Prophet Haggai, and says there is no " +
+      "kontakion for the Martyr Sebastian; where a service calls for one, the tool takes it from the " +
+      "General Menaion and says so.",
+      "Twenty-six more OCA service texts are in the library, from 13 December through 17 January, the " +
+      "Nativity and Theophany among them. They are used hymn by hymn, where a hymn of theirs is the " +
+      "same as one of ours.",
+      "A finding from them: for St. Herman of Alaska the OCA sings a different service than the one " +
+      "this Menaion prints. The tool still gives the Menaion's; the question is open.",
+      "Still to come: the Sunday of the Holy Forefathers and the Sunday before the Nativity.",
+    ],
+  },
+  {
     version: "v0.60.4",
     date: "November 2026",
     summary: "St. Herman of Alaska is kept on 13 December, as the OCA keeps him",

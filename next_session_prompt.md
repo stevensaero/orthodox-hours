@@ -1,6 +1,6 @@
-# Next-session kickoff — encoding the Menaion (v0.60.4 and after)
+# Next-session kickoff — encoding the Menaion (v0.60.5 and after)
 
-State at handoff: **v0.60.4**. December is begun: 12-01 to 12-15 are encoded (twenty-one files); 12-11B (the movable Sunday of the Forefathers, 13 December in 2026) is HELD for Bill's ruling on Q-0019, RULED YES and not yet built; St. Herman is served on 13 December (Q-0018 answered, encoding rule §1.6); 12-16 onward are not. Bill's cadence: three calendar days at a time, pausing between. `v2-wirein` is merged; the summarized Menaion is
+State at handoff: **v0.60.5**. December is begun: 12-01 to 12-18 are encoded (twenty-five files); 12-18B (the Sunday before the Nativity) is HELD like 12-11B; the OCA library holds 71 texts (give `oca:intake` the WHOLE folder); Q-0021 (the OCA's own service to St. Herman) is open; 12-11B (the movable Sunday of the Forefathers, 13 December in 2026) is HELD for Bill's ruling on Q-0019, RULED YES and not yet built; St. Herman is served on 13 December (Q-0018 answered, encoding rule §1.6); 12-19 onward are not. Bill's cadence: three calendar days at a time, pausing between. `v2-wirein` is merged; the summarized Menaion is
 deleted; the full capture in `src/data/menaion_v2/` drives the Hours, Vespers,
 the Typica and the Divine Liturgy. The consolidated state, rulings and the owed
 list are the FIRST blocks of `project_notes.md` (start with "v0.53.0 — THE

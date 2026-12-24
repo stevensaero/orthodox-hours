@@ -1,5 +1,5 @@
 # Orthodox Hours Tool — Project Notes
-**Tool version: v0.60.4** | **Tone Trainer: v0.26.0** | Last synced: November 16, 2026
+**Tool version: v0.60.5** | **Tone Trainer: v0.26.0** | Last synced: December 24, 2026
 
 **`bulletin_layout_spec.md` (repo root) is the reference for the layout engine.**
 How line counts are computed, how columns and pages are packed, how the budget
@@ -41,6 +41,44 @@ branches in `hours-tool.jsx`). In short: add the recaptured Pentecostarion to th
 matcher's pool; capture the Paschal-season OCA texts (none on hand); put its services
 through the SAME Prefer-OCA overlay; key the by-day comparison from Pascha; give its
 viewer the toggle and badge.
+
+### v0.60.5 — OCA INTAKE OF 26 NEW TEXTS; 12-16, 12-17, 12-18, 12-18A encoded (24 Dec 2026)
+
+**OCA intake (Bill added a batch on 24 Dec).** 71 documents now, 26 new: 13 Dec, 20 to 27
+Dec (24 and 25 Dec in parts: Royal Hours, Vesperal Liturgy, Great Compline, Matins, Divine
+Liturgy), and 1 to 17 Jan 2027 (Theophany in parts). All captured whole. THE INTAKE COMMAND
+REBUILDS THE LIBRARY FROM THE FOLDER IT IS GIVEN: give it the WHOLE folder, never only the
+new files (a run on the 26 alone dropped the other 45 and failed the gate).
+
+- **13 Dec 2026 (the only new text on an encoded date).** Slots added for St. Herman. The
+  day differs from our render at nine places, all listed as KNOWN in the Vespers and
+  Liturgy comparisons, for two reasons: the Sunday of the Forefathers is not encoded and
+  the tool gives one service of a day (Q-0019); and **the OCA sings another service to
+  St. Herman than the St. Sergius Menaion prints** (troparion Tone 7 against Tone 4,
+  kontakion Tone 3 against Tone 8, stichera Tone 2 against Tones 3 and 6). **Q-0021
+  OPENED.** The OCA's order that Sunday: 3 of the Resurrection, 4 of the Forefathers, 3 of
+  St. Herman; a record of that date, not a rule.
+- 43 OCA texts are still for dates the Menaion does not hold (20 to 27 Dec among them).
+
+**Encoded.**
+- **12-16** the Prophet Haggai: `simple`, 2A. NO troparion and NO kontakion printed:
+  `ABS` with `general_fallback: { type: 'Prophet' }`.
+- **12-17** the Prophet Daniel and the Three Youths: one entry with `saint` tags, `simple`,
+  2B. The title reads "Forefeast of the Nativity" but the page still appoints the
+  Oktoechos, so it is NOT encoded as a forefeast day. Vol. III has an order for 17 December
+  only as a Sunday (`ods3-1217-sun`), not entered.
+- **12-18** the Martyr Sebastian and those with him: `simple`, 2A. The page says twice
+  "There is no Kontakion": stored as rubrics (new row `matins.kontakion_rubric`),
+  `kontakion: ABS`, `general_fallback: { type: 'Martyrs' }`. WHETHER NONE IS TO BE SUNG AT
+  ALL IS NOT SETTLED: the tool supplies the General Menaion's where the order calls for one.
+- **12-18A** St. Modestus of Jerusalem: second file, `doxology`, 2D, under Q-0002.
+- **12-18B HELD:** the Sunday before the Nativity ("on or after the 18th"), a movable
+  Sunday with a Little Vespers, 23 pages. Same question as 12-11B (Q-0019).
+- 61 recurrence rows by sweep (the generator was rebuilt: it now skips rubrics and pairs a
+  new node with the first other daily site). One sic row.
+- **NOT DONE, known.** Nothing looked at on the live site. The OCA calendar pages for 16
+  to 18 December were not read. Bill has not yet answered the three Forefathers questions
+  (where it lives, no rank, which is first on a shared Sunday).
 
 ### v0.60.4 — ST. HERMAN ON 13 DECEMBER; Q-0018 ANSWERED, Q-0019 RULED (16 Nov 2026)
 
