@@ -112,13 +112,13 @@ const CASES = [
   ['2026-12-03', '3rd_hour', ['O come, let us worship', 'Celebrating the memory of Thy prophet Zephaniah'], ['not yet encoded']],   // Thursday
   ['2026-12-03', 'vespers', ['Now lettest Thou Thy servant depart in peace', 'When at the dreadful tribunal', 'O all-wise father John'], ['not yet encoded']],   // Thursday evening opens 4 December: 3 of St. Barbara, 3 of St. John
   // ── December 19 and 31 (encoded 24 Dec 2026). 20 to 30 December are not encoded yet.
-  // THE EVE OF THE NATIVITY, Thursday 24 Dec 2026. KNOWN GAP, not hidden: on a weekday the Royal
-  // Hours are served (the tool has none; ruled 24 Dec 2026) and the Liturgy is St. Basil's joined
-  // to the Vespers of the feast (file 12-25, not encoded). The tool shows the ordinary Hours and
-  // an ordinary Liturgy by the general rule. These cases only check that the pages stand.
-  ['2026-12-24', '3rd_hour', ['O come, let us worship', 'Once Mary, pregnant'], ['not yet encoded'], { prefer_oca: '0' }],
-  ['2026-12-24', 'liturgy', ['Blessed is the Kingdom'], ['not yet encoded'], { prefer_oca: '0' }],
-  ['2026-12-24', 'typica', ['Bless the Lord, O my soul'], ['not yet encoded']],
+  // THE EVE OF THE NATIVITY, Thursday 24 Dec 2026 (Q-0023, ruled by Bill 25 Dec 2026): on a weekday
+  // the Hours, the Typica and the Liturgy are NOT assembled; a notice names the Royal Hours and
+  // the Vesperal Liturgy of St. Basil (orders.js `notServed`, ods3-1224-mon-fri).
+  ['2026-12-24', '3rd_hour', ['Royal Hours are served', 'does not hold the Royal Hours'], ['O come, let us worship', 'not yet encoded'], { prefer_oca: '0' }],
+  ['2026-12-24', '1st_hour', ['Royal Hours are served'], ['O come, let us worship'], { prefer_oca: '0' }],
+  ['2026-12-24', 'liturgy', ['Liturgy of St. Basil the Great is joined to the Great Vespers'], ['Blessed is the Kingdom', 'not yet encoded'], { prefer_oca: '0' }],
+  ['2026-12-24', 'typica', ['Royal Hours are served'], ['Bless the Lord, O my soul']],
   ['2026-12-23', 'vespers', ['Now lettest Thou Thy servant depart in peace', 'Forsaking the beauty of the world', 'Once Mary, pregnant'], ['not yet encoded'], { prefer_oca: '0' }],   // Wednesday evening opens the Eve: as ODS vol. III ods3-1224-mon-fri (3 + 3, the troparion of the forefeast alone)
   ['2026-12-22', '3rd_hour', ['O come, let us worship', 'Thy ewe-lamb Anastasia', 'Make ready, O Bethlehem'], ['not yet encoded'], { prefer_oca: '0' }],   // Tuesday, forefeast and the Great-martyr Anastasia
   ['2026-12-22', 'liturgy', ['Blessed is the Kingdom'], ['not yet encoded'], { prefer_oca: '0' }],

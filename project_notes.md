@@ -1,5 +1,5 @@
 # Orthodox Hours Tool — Project Notes
-**Tool version: v0.60.9** | **Tone Trainer: v0.26.0** | Last synced: December 25, 2026
+**Tool version: v0.60.10** | **Tone Trainer: v0.26.0** | Last synced: December 25, 2026
 
 **`bulletin_layout_spec.md` (repo root) is the reference for the layout engine.**
 How line counts are computed, how columns and pages are packed, how the budget
@@ -42,7 +42,36 @@ matcher's pool; capture the Paschal-season OCA texts (none on hand); put its ser
 through the SAME Prefer-OCA overlay; key the by-day comparison from Pascha; give its
 viewer the toggle and badge.
 
-### v0.60.9 — 12-24 (the Eve) captured; Q-0023 OPEN: WHAT THE EVE SHOWS (25 Dec 2026)
+### v0.60.10 — Q-0023 RULED AND BUILT: the weekday Eve shows notices; orders gain `saturday` and `notServed` (25 Dec 2026)
+
+- **RULED BY BILL, 25 Dec 2026** (the three recommendations, approved): on a weekday Eve the
+  Hours, the Typica and the Liturgy are NOT assembled; a notice names the Royal Hours and the
+  Vesperal Liturgy of St. Basil. The orders may carry a Saturday order and an order with no Hours.
+- **`src/data/ods_v3/orders.js`:** `day: 'saturday'` (used only where the book prints Saturday
+  apart; otherwise a Saturday follows `weekday`); `notServed: { hours | typica | liturgy:
+  'royal_hours' | 'vesperal_liturgy' }`; `rank: null` where the book prints none. Entered:
+  `ods3-1224-mon-fri` (Vespers + notServed) and `ods3-1224-sat` (Vespers + Hours).
+- **`hours-tool.jsx`:** the element chooser returns one `informational` notice when the day's
+  order marks the chosen service not served (`NOT_SERVED_NOTICE`, cited to vol. III).
+- **Gate** `test_ods_v3_orders.mjs`: runs a Saturday order on a Saturday (Friday evening
+  Vespers), accepts `rank: null`, checks `notServed` against its vocabulary and that the
+  tool's look-up returns the order. 8 orders, 0 errors.
+- **OWED on the Eve (not open questions):** the Liturgy of a Saturday Eve (Beatitudes from
+  Odes III and VI of the forefeast canon, which the page does not print as Beatitudes; a
+  special entrance verse; Gal 3:15-22 and Matt 13:32-36 before the day's); `ods3-1224-sun`
+  entire (it is the service of the Fathers, 12-18B); the Vesperal Liturgy itself.
+- **12-25 IS NEXT AND IS A SESSION OF ITS OWN** (959 lines). Read off this session: Vespers
+  with a Friday great prokeimenon, eight lessons with a troparion and verses after the third
+  and the sixth, then prokeimenon, Epistle, Alleluia, Gospel and communion verse (the
+  Vesperal Liturgy), and the troparion and kontakion after the dismissal; Great Compline with
+  a Litiya and aposticha; Matins with two canons, katavasia rubrics, and an Ode IX of
+  refrains for two choirs; the Liturgy with three antiphons, an entrance verse and "As many as
+  have been baptized". The two troparion sites at Vespers and Compline differ in wording
+  ("Son of righteousness" / "Sun of Righteousness"). vol. III entry `ods3-1225-any` (pp.
+  95-98) is staged and read; `ods3-1226-mon` and `-tue-sat` are staged, not read.
+- **NOT DONE, known.** Nothing looked at on the live site.
+
+### v0.60.9 — 12-24 (the Eve) captured; Q-0023 opened (ruled in v0.60.10) (25 Dec 2026)
 
 - **12-24** forefeast + the Venerable-martyr Eugenia: `six_stichera`, 2G1 (vol. III states no
   rank). Vespers, Compline (full canon, Tone VI, kontakion after Ode VI) and Matins; **no

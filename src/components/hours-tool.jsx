@@ -14,7 +14,7 @@ import { resolveHoursPropers } from '../lib/hours-propers.js';
 import { resolveLicClosers, resolveLicStichera, resolveAposticha, resolveLitiya, resolveVespersTroparia, resolveVespersReadings } from '../lib/vespers-propers.js';
 import { stripCaret, ocaMatesFor, ocaMate, textsUnder, textKey } from '../data/oca_hymns/index.js';
 import { loadMenaionV2Month, loadMenaionV2General } from '../data/menaion_v2/index.js';
-import { ods3OrderFor } from '../data/ods_v3/orders.js';
+import { ods3OrderFor, ods3Cite } from '../data/ods_v3/orders.js';
 import { buildBulletinDay } from '../lib/bulletin-day.js';
 import { servicesOf as v2ServicesOf, hoursPlan as v2HoursPlan, ocaFor as v2OcaFor, liturgyPlan as v2LiturgyPlan, entrancePlan as v2EntrancePlan, shown as v2Shown, dismissalOf as v2DismissalOf, hymnsOf as v2HymnsOf } from '../data/menaion_v2/adapter.js';
 import { TEMPLE_INDEX } from '../data/temple_index.js';
@@ -6202,6 +6202,20 @@ function assemblePostCommunion(liturgicalData, menaionEntry, pentEntry, readerMo
   return elements;
 }
 
+// A service ODS vol. III replaces with another (orders.js `notServed`): the notice shown in
+// its place. The wording is the tool's own.
+const HOUR_KEYS_NOT_SERVED = ['1st_hour', '3rd_hour', '6th_hour', '9th_hour'];
+const NOT_SERVED_NOTICE = {
+  royal_hours: (label) => `${label} is not served in its ordinary form today. On the Eve of the Nativity, Monday through Friday, ` +
+    'the Royal Hours are served: the First, Third, Sixth and Ninth Hours and the Typica together, each Hour with its own ' +
+    'psalms, stichera, prophecy, Epistle and Gospel. This tool does not hold the Royal Hours; follow the Menaion or the ' +
+    'service text of your diocese.',
+  vesperal_liturgy: () => 'No Liturgy is served in the morning today. On the Eve of the Nativity, Monday through Friday, the ' +
+    'Liturgy of St. Basil the Great is joined to the Great Vespers of the feast, served after the Royal Hours: Vespers with ' +
+    'its Old Testament readings, then the Epistle, the Gospel and the rest of the Liturgy. This tool does not yet assemble ' +
+    'that service.',
+};
+
 const SERVICE_REGISTRY = [
   // FW-26: dropdown follows the daily cycle by clock. Vespers and Compline open
   // the NEXT liturgical day, so they sit after the selected-day services. The
@@ -8579,6 +8593,19 @@ function OrdinaryBeginning({ liturgicalData, open, setOpen, readerMode, collapsi
 // Clickable version badge in the header. Expands inline to show release notes.
 
 const RELEASE_NOTES = [
+  {
+    version: "v0.60.10",
+    date: "December 2026",
+    summary: "The Eve of the Nativity on a weekday: the tool now says what is served",
+    items: [
+      "On 24 December, Monday through Friday, the tool no longer shows the ordinary Hours, Typica and " +
+      "Liturgy. In their place it says what the Church serves: the Royal Hours, and the Liturgy of " +
+      "St. Basil joined to the Great Vespers of the feast. The tool does not hold those two services.",
+      "When the Eve falls on a Saturday the ordinary Hours are given, as appointed. The Liturgy of a " +
+      "Saturday Eve and the whole of a Sunday Eve are not yet arranged as the rubrics direct.",
+      "Not yet in the tool: 25 to 30 December, and the three Sundays the Menaion prints for this season.",
+    ],
+  },
   {
     version: "v0.60.9",
     date: "December 2026",
@@ -16606,6 +16633,15 @@ export default function App() {
     if (!inScope) return [];
     if (currentService.key === 'ordinary_beginning') return [];
     if (currentService.key === 'psalter_service') return [];
+    // ODS vol. III appoints another service in the place of this one (the Eve of the
+    // Nativity on a weekday): say so instead of assembling a service that is not served.
+    const nsPart = HOUR_KEYS_NOT_SERVED.includes(currentService.key) ? 'hours' : currentService.key;
+    const nsOrder = v2DaySvc ? ods3OrderFor(v2DaySvc.path, date.getDay()) : null;
+    const nsWhat = nsOrder && nsOrder.notServed ? nsOrder.notServed[nsPart] : null;
+    if (nsWhat && NOT_SERVED_NOTICE[nsWhat]) {
+      return [{ id: 'not-served-notice', type: 'informational', text: NOT_SERVED_NOTICE[nsWhat](currentService.label),
+        fekula: { section: 'ODS vol. III', note: ods3Cite(nsOrder) } }];
+    }
     let els;
     if (currentService.key === 'vespers') {
       // FW-26: Vespers opens the next liturgical day; see vespersNext (component scope).
