@@ -42,7 +42,10 @@ export function parseHead(head) {
   if (!head) return { tone: null, label: null, subject: null };
   const m = head.replace(/[[\]]/g, '').match(/^Tone (\d)(\*?)\s*(.*?)\s*(?:\(([^)]*)\))?\s*$/);
   if (!m) return { tone: null, label: head, subject: null };
-  return { tone: Number(m[1]), tone_star: m[2] === '*', label: m[3] || null, subject: m[4] || null };
+  // The star is printed after the tone ('Tone 4* Troparion') or after the word
+  // ('Tone 4 Troparion* (Ten Martyrs)', 23 December 2026): the same mark either way.
+  const label = (m[3] || '').replace(/\*$/, '');
+  return { tone: Number(m[1]), tone_star: m[2] === '*' || /\*$/.test(m[3] || ''), label: label || null, subject: m[4] || null };
 }
 
 // Every text block of a document, each with the heading it stands under and the

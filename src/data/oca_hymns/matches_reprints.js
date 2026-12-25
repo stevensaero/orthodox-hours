@@ -22,4 +22,5 @@ export const OCA_MATE_REPRINTS = {
   m1aee44a5f89bb0: ["m0df3549479031a"],
   m1b28c8c6be9493: ["m11db9bf04eeed8"],
   m1d3633cc053c61: ["m0e80a8cb163bcc"],
+  m1fedb7744c4c1e: ["m14fabb89a7227c"],
 };

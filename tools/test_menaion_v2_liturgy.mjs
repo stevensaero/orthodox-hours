@@ -27,6 +27,7 @@ const known = [];
 
 // key|what -> reason. Each was checked against the page or the OCA text.
 const KNOWN = {
+  '12-23|kontakion tone': "The tones differ: 12-23.pdf prints the kontakion of the ten martyrs in Tone 4 (Spec. Mel. \"Thou hast appeared today\"); the OCA prints its kontakion of them in Tone 3. Both open on the image of a morning star; whether they are one hymn is a match decision, which is Bill's alone and waits on the review page.",
   '12-21|kontakion tone': "Two differences, both real. (1) St. Juliana: different hymns; the Menaion prints a kontakion in Tone 3 (\"Rendered wholly pure\"), the OCA one in Tone 1. (2) Q-0022 (open). The forefeast: 12-21A.pdf prints at the Liturgy the Tone 3 kontakion \"Today the Virgin cometh to the cave\"; the OCA sings there the Tone 2 kontakion, which the Menaion prints on this day after Ode VI and at Compline. Given as the page prints the Liturgy.",
   '12-13|order': "Q-0019 and Q-0021 (open). Sunday 13 Dec 2026: the OCA sings the troparia of the Resurrection, the Forefathers and St. Herman, then the kontakia of St. Herman and the Forefathers. The tool has no service of the Forefathers yet (12-11B) and gives one service of a day: Resurrection and St. Herman.",
   '10-04|kontakion tone': 'Q-0011 (open). The OCA prints at the Liturgy its Tone 8 kontakion, which is the Menaion\'s kontakion after Ode III; the tool takes the Tone 4 kontakion after Ode VI (ODS Appendix A-V note, by the same reasoning). The two witnesses differ on which kontakion the Liturgy takes.',

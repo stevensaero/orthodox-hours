@@ -446,6 +446,6 @@ export default [
       web: 'Not searched.',
     },
     provisional: 'The tool gives the Liturgy as 12-21A.pdf prints it: the Tone 3 kontakion. The difference from the OCA text is listed as known in tools/test_menaion_v2_liturgy.mjs.',
-    impact: 'The kontakion of the forefeast at the Liturgy and at the Hours on 21 December; the same choice may arise on 22 and 23 December when those days are encoded.',
+    impact: 'The kontakion of the forefeast at the Liturgy and at the Hours on 21 December; on 22 and 23 December the Menaion prints the one Tone 3 kontakion throughout and the OCA sings it, so the question is of 21 December alone.',
   },
 ];

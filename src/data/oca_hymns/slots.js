@@ -81,6 +81,17 @@ export const OCA_SLOTS = {
   '12-21': at('2026-1221-texts-tt', {
     troparion: 'Tone 4 Troparion (St. Juliana)', kontakion: 'Tone 1 Kontakion (St. Juliana)',
     feast_kontakion: 'Tone 2 Kontakion (Forefeast)' }),
+  // 22 and 23 December 2026: the forefeast with the day's saint, as the Menaion (c0). No slot
+  // for the troparion of the forefeast (its heading names two texts, as on 12-21).
+  '12-22': at('2026-1222-texts-tt', {
+    troparion: 'Tone 4 Troparion (St. Anastasia)', kontakion: 'Tone 2 Kontakion (St. Anastasia)',
+    feast_kontakion: 'Tone 3 Kontakion (Forefeast)' }),
+  // The OCA prints the general troparion of martyrs (starred) and a troparion of the Ten
+  // Martyrs of Crete in Tone 3 beside it; its kontakion of the martyrs is Tone 3, the
+  // Menaion's Tone 4: different hymns. Nothing of St. Nahum (12-23.c1).
+  '12-23': at('2026-1223-texts-tt', {
+    troparion: 'Tone 4 Troparion* (Ten Martyrs)', troparion_alt: 'Tone 3 Troparion (Ten Martyrs of Crete)',
+    kontakion: 'Tone 3 Kontakion (Ten Martyrs)', feast_kontakion: 'Tone 3 Kontakion (Forefeast)' }),
 };
 
 // A date the Menaion holds, with an OCA service text, that has nothing to place: the
