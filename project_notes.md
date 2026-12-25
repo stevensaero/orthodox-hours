@@ -1,5 +1,5 @@
 # Orthodox Hours Tool — Project Notes
-**Tool version: v0.60.7** | **Tone Trainer: v0.26.0** | Last synced: December 24, 2026
+**Tool version: v0.60.8** | **Tone Trainer: v0.26.0** | Last synced: December 24, 2026
 
 **`bulletin_layout_spec.md` (repo root) is the reference for the layout engine.**
 How line counts are computed, how columns and pages are packed, how the budget
@@ -41,6 +41,27 @@ branches in `hours-tool.jsx`). In short: add the recaptured Pentecostarion to th
 matcher's pool; capture the Paschal-season OCA texts (none on hand); put its services
 through the SAME Prefer-OCA overlay; key the by-day comparison from Pascha; give its
 viewer the toggle and badge.
+
+### v0.60.8 — 12-22, 12-23, 12-23A encoded (24 Dec 2026)
+
+- **12-22** forefeast + the Great-martyr Anastasia: `six_stichera`, 2G1. Compline: a FULL canon
+  of the forefeast (Tone VI, Odes I, III-IX) in `compline.canon`, its rubrics as ode items;
+  the title and "The Irmos is chanted twice" share lines 91-92 and are cut at the semicolon.
+  No "God is the Lord" rubric or troparia are printed at Matins.
+- **12-23** forefeast + the ten Martyrs of Crete: `six_stichera`, 2G1, c0, `oca_primary` (the
+  OCA's 2026 text is theirs). Compline: a Triodion (V, VIII, IX) with the kontakion.
+- **12-23A** St. Nahum of Okhrid: vigil, 2G2, c1. The title names no forefeast; the service
+  has it throughout, so `kind: 'forefeast'`. Three canons; `matins.closing_rubric` holds
+  "Litanies. Dismissal. First Hour"; a misprinted Spec. Mel. line is read by hand.
+- **OCA:** slots for 12-22 and 12-23. `parseHead` (src/data/oca_hymns/index.js) now reads a
+  star printed after the word ("Tone 4 Troparion* (Ten Martyrs)"); before, that heading was
+  not seen as a troparion. KNOWN `12-23|kontakion tone`: Menaion Tone 4, OCA Tone 3; whether
+  they are one hymn is Bill's match decision. Q-0022 narrowed: it is of 21 December alone
+  (on 22 and 23 both books have the Tone 3 kontakion throughout).
+- 156 recurrence rows by sweep; eight sic rows, each confirmed with `pdftotext -layout`.
+- **NOT DONE, known.** 12-24 to 12-30. Nothing looked at on the live site. The vol. III
+  index was not re-staged this session: "no fixed entry for 20 to 23 December" rests on the
+  entry list read earlier on 24 Dec. One-off-word scan only for misprints.
 
 ### v0.60.7 — 12-20, 12-20A, 12-21A, 12-21 encoded; THREE RULINGS ON THE NATIVITY FILES (24 Dec 2026)
 

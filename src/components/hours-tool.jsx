@@ -8580,6 +8580,20 @@ function OrdinaryBeginning({ liturgicalData, open, setOpen, readerMode, collapsi
 
 const RELEASE_NOTES = [
   {
+    version: "v0.60.8",
+    date: "December 2026",
+    summary: "The Menaion for 22 and 23 December: the forefeast of the Nativity continues",
+    items: [
+      "Three more services of the Menaion: the forefeast with the Great-martyr Anastasia (22 December), " +
+      "and with the ten Martyrs of Crete and St. Nahum of Okhrid (23 December). The Martyrs of Crete are " +
+      "first, as the OCA keeps them; St. Nahum's vigil is the choice.",
+      "The Compline canons of both days are captured and can be read in the Menaion viewer.",
+      "A heading in the OCA texts that carries its star after the word (\"Troparion*\") is now read " +
+      "the same as one that carries it after the tone.",
+      "Not yet in the tool: 24 to 30 December, and the three Sundays the Menaion prints for this season.",
+    ],
+  },
+  {
     version: "v0.60.7",
     date: "December 2026",
     summary: "The Menaion for 20 and 21 December: the forefeast of the Nativity begins",

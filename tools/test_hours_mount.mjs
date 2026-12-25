@@ -112,6 +112,14 @@ const CASES = [
   ['2026-12-03', '3rd_hour', ['O come, let us worship', 'Celebrating the memory of Thy prophet Zephaniah'], ['not yet encoded']],   // Thursday
   ['2026-12-03', 'vespers', ['Now lettest Thou Thy servant depart in peace', 'When at the dreadful tribunal', 'O all-wise father John'], ['not yet encoded']],   // Thursday evening opens 4 December: 3 of St. Barbara, 3 of St. John
   // ── December 19 and 31 (encoded 24 Dec 2026). 20 to 30 December are not encoded yet.
+  ['2026-12-22', '3rd_hour', ['O come, let us worship', 'Thy ewe-lamb Anastasia', 'Make ready, O Bethlehem'], ['not yet encoded'], { prefer_oca: '0' }],   // Tuesday, forefeast and the Great-martyr Anastasia
+  ['2026-12-22', 'liturgy', ['Blessed is the Kingdom'], ['not yet encoded'], { prefer_oca: '0' }],
+  ['2026-12-22', 'typica', ['Bless the Lord, O my soul'], ['not yet encoded']],
+  ['2026-12-21', 'vespers', ['Now lettest Thou Thy servant depart in peace', 'Thy ewe-lamb Anastasia', 'Beholding the condescension of God'], ['not yet encoded'], { prefer_oca: '0' }],   // Monday evening opens 22 December
+  ['2026-12-23', '3rd_hour', ['O come, let us worship', 'In their sufferings, Thy martyrs', 'Make ready, O Bethlehem'], ['not yet encoded'], { prefer_oca: '0' }],   // Wednesday, forefeast and the ten Martyrs of Crete (first; St. Nahum the choice)
+  ['2026-12-23', 'liturgy', ['Blessed is the Kingdom'], ['not yet encoded'], { prefer_oca: '0' }],
+  ['2026-12-23', 'typica', ['Bless the Lord, O my soul'], ['not yet encoded']],
+  ['2026-12-22', 'vespers', ['Now lettest Thou Thy servant depart in peace', 'With sacred laudations'], ['not yet encoded'], { prefer_oca: '0' }],   // Tuesday evening opens 23 December
   ['2026-12-20', '3rd_hour', ['O come, let us worship', 'Having learned the joyful', 'As thou didst share in the ways'], ['not yet encoded'], { prefer_oca: '0' }],   // Sunday, forefeast of the Nativity and St. Ignatius: the resurrection, then the saint (ODS 1F1). The Sunday before the Nativity (12-18B) is not built yet (Q-0019)
   ['2026-12-20', 'liturgy', ['Blessed is the Kingdom', 'Troparion 8 of 12', 'born in the flesh in Bethlehem'], ['not yet encoded'], { prefer_oca: '0' }],   // Sunday in the forefeast: Beatitudes with Ode III of the forefeast canon; the troparia wait on the temple dedication, as on every day
   ['2026-12-20', 'typica', ['Bless the Lord, O my soul'], ['not yet encoded']],
