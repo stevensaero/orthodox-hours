@@ -190,6 +190,9 @@ const OCTOBER_DATES = [
 ];
 // December — the 46 files in the folder on Bill's computer, enumerated FROM THE
 // FOLDER listing of 15 Nov 2026. There is no 12-12A or 12-12B: the folder has 12-12 and 12-12C.
+// RULED 24 Dec 2026 (Bill): 12-24A (the Royal Hours) and 12-25A (Great Compline shortened for
+// parish usage) are LEFT OUT of the capture; the tool has neither service. They stay listed
+// here because they are files of the source.
 const DECEMBER_DATES = [
   '12-01','12-01A','12-02','12-02A','12-03','12-04','12-05','12-06','12-07','12-08',
   '12-09','12-09A','12-10','12-10A','12-11','12-11A','12-11B','12-12','12-12C','12-13',
@@ -213,7 +216,7 @@ export const DAILY_PAGE_COUNTS = {
   '12-10.pdf': 9, '12-10A.pdf': 19, '12-11.pdf': 8, '12-11A.pdf': 7, '12-12.pdf': 10, '12-12C.pdf': 17,
   '12-13.pdf': 17, '12-14.pdf': 6, '12-15.pdf': 12,
   '12-16.pdf': 5, '12-17.pdf': 12, '12-18.pdf': 7, '12-18A.pdf': 11,
-  '12-19.pdf': 6, '12-31.pdf': 3,
+  '12-19.pdf': 6, '12-20.pdf': 20, '12-20A.pdf': 21, '12-21.pdf': 27, '12-21A.pdf': 14, '12-31.pdf': 3,
 };
 // ── The General Menaion (§6.2) — enumerated FROM THE FOLDER ─────────────────
 // Never from encoding_rule_v2.md §2.1's prose, which is wrong in three ways:
@@ -735,6 +738,11 @@ export const DAILY_KEYS = {
   ],
   compline: [   // 11-27: a second saint's canon appointed at Compline, with stichera after it
     ['after_ode6_rubric', 'rubric', 'After Ode VI: "Lord, have mercy. (Thrice)"'],
+    // 12-20 to 12-24: the Triodia of the forefeast of the Nativity. `canon` is the Triodion
+    // (the odes it has); `canon_2` a Diodion or second canon printed with it.
+    ['canon_2', 'canon', 'A second canon at Compline, interleaved in print (the Diodion of 12-20)'],
+    ['kontakion_rubric', 'rubric', 'Rubric before the kontakion at Compline ("Lord, have mercy! (Thrice). Glory, Both now")'],
+    ['kontakion', 'text', 'Kontakion printed within the Compline canon'],
     ['sessional_ode6', 'sessional_slot', 'Sessional hymn after Ode VI of the Compline canon'],
     ['stichera_rubric', 'rubric', 'Rubric for the stichera printed after the Compline canon'],
     ['stichera', 'labeled_items', 'Stichera after the Compline canon, with their verses'],
@@ -745,6 +753,7 @@ export const DAILY_KEYS = {
     ['troparion_closer', 'closer', 'Theotokion after the troparion at God is the Lord'],
     ['troparia', 'labeled_items', 'Troparia at God is the Lord, where the service has more than one'],
     ['troparia_closing_rubric', 'rubric', 'Rubric closing the troparia ("Both now ..., of the forefeast")'],
+    ['dismissal_troparia', 'labeled_items', 'Troparia printed after the Great Doxology, for the end of Matins (12-21)'],
     ['kontakia_ode3', 'labeled_items', 'Kontakia printed after Ode III'],
     ['kontakia_ode6', 'labeled_items', 'Kontakion and Ikos printed after Ode VI, where the entry holds no single canonical kontakion'],
     ['sessional_1', 'sessional_slot', 'After the 1st chanting of the Psalter: sessional hymns'],

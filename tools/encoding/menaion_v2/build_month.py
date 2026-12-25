@@ -63,6 +63,10 @@ DATES = {
         # 12-18B (the Sunday before the Nativity, a movable Sunday) is HELD: Q-0019.
         '12-16': ['d_12_16'], '12-17': ['d_12_17'], '12-18': ['d_12_18', 'd_12_18A'],
         '12-19': ['d_12_19'],
+        '12-20': ['d_12_20', 'd_12_20A'],
+        # The OCA keeps St. Juliana on 21 December (its 2026 service text); her service is
+        # first, St. Peter of Kiev's vigil the choice (encoding_rule_v2.md 1.6).
+        '12-21': ['d_12_21A', 'd_12_21'],
         # 12-20 to 12-30 are not encoded yet.
         '12-31': ['d_12_31'],
     },

@@ -5,6 +5,28 @@
 // sic still byte-matches the stored text at its locus, so silently correcting one
 // is a hard failure rather than an invisible improvement.
 export default [
+  // ── DECEMBER 20-21 (24 Dec 2026). Each confirmed against a second extraction
+  // (pdftotext -layout) before being registered.
+  { path: '12-20.c0.compline.canon_2.odes.8.items[2]', file: '12-20.pdf', locus: 'p5 Diodion Ode 8 troparion 3',
+    verbatim: 'our talant to increase', note: '"talant" for "talent".' },
+  { path: '12-20.c0.matins.canons[0].odes.6.items[0]', file: '12-20.pdf', locus: 'p11 Ode 6 troparion 1',
+    verbatim: 'in the city Of David', note: 'Capital "Of".' },
+  { path: '12-20.c0.matins.canons[0].odes.7.irmos', file: '12-20.pdf', locus: 'p12 Ode 7 irmos',
+    verbatim: "by The fire. * Whereupon", note: 'Capital "The"; the irmos also closes with a quotation mark that was never opened.' },
+  { path: '12-20.c1.matins.canons[0].odes.7.irmos', file: '12-20A.pdf', locus: 'p15 Ode 7 irmos',
+    verbatim: "by The fire. * Whereupon", note: 'Capital "The", as in 12-20.' },
+  { path: '12-21.c1.matins.canons[1].odes.9.items[0]', file: '12-21.pdf', locus: 'p21 Ode 9 troparion 1',
+    verbatim: 'through the prayrs of', note: '"prayrs" for "prayers".' },
+  { path: '12-21.c1.matins.canons[0].odes.4.items[1]', file: '12-21.pdf', locus: 'p14 Ode 4 troparion 2',
+    verbatim: 'thine honored prophesies', note: 'The verb form "prophesies" for the noun "prophecies".' },
+  { path: '12-21.c0.matins.canons[0].odes.4.items[1]', file: '12-21A.pdf', locus: 'p8 Ode 4 troparion 2',
+    verbatim: 'thine honored prophesies', note: 'As in 12-21.' },
+  { path: '12-21.c0.compline.canon.odes.8.items[2]', file: '12-21A.pdf', locus: 'p3 Triodion Ode 8 troparion 3',
+    verbatim: 'and· having washed', note: 'A stray raised dot after "and".' },
+  { path: '12-21.c0.compline.canon.odes.9.irmos', file: '12-21A.pdf', locus: 'p4 Triodion Ode 9 irmos',
+    verbatim: 'Mother of Emanuel', note: '"Emanuel" with one m; "Emmanuel" elsewhere in the file.' },
+  { path: '12-21.c0.matins.aposticha[2]', file: '12-21A.pdf', locus: 'p14 Matins Aposticha 2',
+    verbatim: 'the descendents of Adam', note: '"descendents" for "descendants".' },
   // ── DECEMBER 19 (24 Dec 2026). Confirmed against a second extraction.
   { path: '12-19.c0.matins.canons[0].odes.5.items[3]', file: '12-19.pdf', locus: 'p5 Ode 5 Theotokion',
     verbatim: 'Wash my clean of', note: '"my" for "me".' },

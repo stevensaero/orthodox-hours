@@ -69,3 +69,15 @@ reading a tone number out of a printed label.
   `sed | cut` of the extract: a cut line hid a word and produced a false variant row.
 - A movable Sunday printed in the Menaion (12-11B) is not encoded under a fixed date.
   See Q-0019.
+
+## December: files left out, and Compline (24 Dec 2026)
+
+- `12-24A` (Royal Hours) and `12-25A` (Great Compline shortened) get NO line map: ruled by
+  Bill, the tool has neither service.
+- Compline of the forefeast and afterfeast goes in the existing `compline` service: `canon`
+  (a Triodion holds only the odes it has), `canon_2` (a Diodion or second canon),
+  `kontakion_rubric`, `kontakion`; refrains, repeated irmoi and prostration rubrics are items
+  of their ode. See `d_12_20.py` and `d_12_21A.py`.
+- Where the OCA keeps the saint of a lettered file, that file is listed FIRST in `DATES`
+  (c0) and is `oca_primary` (`12-21`: `['d_12_21A', 'd_12_21']`).
+
