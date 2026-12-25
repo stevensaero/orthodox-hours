@@ -5,6 +5,11 @@
 // sic still byte-matches the stored text at its locus, so silently correcting one
 // is a hard failure rather than an invisible improvement.
 export default [
+  // ── DECEMBER 24 (25 Dec 2026). Confirmed against a second extraction (pdftotext -layout).
+  { path: '12-24.c0.matins.canons[0].odes.1.items[2]', file: '12-24.pdf', locus: 'p7 Ode 1 troparion 3',
+    verbatim: 'the descendents', note: '"descendents" for "descendants".' },
+  { path: '12-24.c0.matins.canons[0].odes.9.items[2]', file: '12-24.pdf', locus: 'p14 Ode 9 troparion 3',
+    verbatim: 'the whole word in', note: '"word" for "world".' },
   // ── DECEMBER 22-23 (24 Dec 2026). Each confirmed against a second extraction
   // (pdftotext -layout) before being registered.
   { path: '12-22.c0.matins.canons[0].odes.4.items[0]', file: '12-22.pdf', locus: 'p11 Ode 4 troparion 1',

@@ -216,7 +216,7 @@ export const DAILY_PAGE_COUNTS = {
   '12-10.pdf': 9, '12-10A.pdf': 19, '12-11.pdf': 8, '12-11A.pdf': 7, '12-12.pdf': 10, '12-12C.pdf': 17,
   '12-13.pdf': 17, '12-14.pdf': 6, '12-15.pdf': 12,
   '12-16.pdf': 5, '12-17.pdf': 12, '12-18.pdf': 7, '12-18A.pdf': 11,
-  '12-19.pdf': 6, '12-20.pdf': 20, '12-20A.pdf': 21, '12-21.pdf': 27, '12-21A.pdf': 14, '12-22.pdf': 20, '12-23.pdf': 18, '12-23A.pdf': 26, '12-31.pdf': 3,
+  '12-19.pdf': 6, '12-20.pdf': 20, '12-20A.pdf': 21, '12-21.pdf': 27, '12-21A.pdf': 14, '12-22.pdf': 20, '12-23.pdf': 18, '12-23A.pdf': 26, '12-24.pdf': 16, '12-31.pdf': 3,
 };
 // ── The General Menaion (§6.2) — enumerated FROM THE FOLDER ─────────────────
 // Never from encoding_rule_v2.md §2.1's prose, which is wrong in three ways:
