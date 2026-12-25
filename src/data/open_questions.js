@@ -448,4 +448,18 @@ export default [
     provisional: 'The tool gives the Liturgy as 12-21A.pdf prints it: the Tone 3 kontakion. The difference from the OCA text is listed as known in tools/test_menaion_v2_liturgy.mjs.',
     impact: 'The kontakion of the forefeast at the Liturgy and at the Hours on 21 December; on 22 and 23 December the Menaion prints the one Tone 3 kontakion throughout and the OCA sings it, so the question is of 21 December alone.',
   },
+  {
+    id: 'Q-0023', source: 'menaion', subject: 'combination',
+    title: 'The Eve of the Nativity (24 December): what the tool shows for the Hours and the Liturgy',
+    path: '12-24.c0', status: 'open', opened: '2026-12-25',
+    question: 'ODS vol. III gives 24 December three different orders: Monday to Friday (the Royal Hours, then Great Vespers joined to the Liturgy of St. Basil), Saturday, and Sunday (the ordinary Hours and a morning Liturgy of St. John Chrysostom, with Great Vespers served separately). The tool has no Royal Hours, and its vol. III orders know only "Sunday" and "weekday". What should the tool show on a weekday Eve for the Hours, the Typica and the Liturgy, and may the orders be extended to carry a Saturday order of their own and an order with no Hours?',
+    printed: '12-24.pdf prints Vespers, Compline and Matins and no Liturgy. 12-24A.pdf is the Royal Hours (left out by ruling, 24 Dec 2026). 12-25.pdf opens with the Vespers of the feast, its eight lessons, Epistle and Gospel.',
+    consulted: {
+      fekula: 'ODS vol. III ods3-1224-mon-fri (pp. 83-85), ods3-1224-sat (pp. 85-87), ods3-1224-sun (pp. 81-83, not read in full), ods3-1225-any (pp. 95-98). No rank is stated in any of them.',
+      oca: 'The OCA texts for Thursday 24 December 2026 are the Royal Hours and the Vesperal Liturgy; not compared.',
+      web: 'Not searched.',
+    },
+    provisional: 'File 12-24 is captured whole. Vespers on the evening of the 23rd is right as it stands (3 + 3 stichera, the troparion of the forefeast alone, as vol. III). On a weekday Eve the tool wrongly shows the ordinary Hours and an ordinary morning Liturgy by the general rule (2G1). No vol. III order for 24 December is entered yet.',
+    impact: 'The Hours, the Typica and the Liturgy of 24 December in every year; the three vol. III orders of the day; and how the Vespers of 12-25 is wired in, since on a weekday it is the Liturgy of the Eve.',
+  },
 ];

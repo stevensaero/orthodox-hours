@@ -103,4 +103,8 @@ export const OCA_NO_SLOTS = {
   // (12-20.c0) or St. John of Kronstadt (12-20.c1). The Sunday's own service is file 12-18B,
   // movable and not yet built (Q-0019).
   '12-20': 'The OCA text of 2026 is the Sunday before the Nativity; it has no hymn of St. Ignatius or St. John of Kronstadt.',
+  // Thursday 24 December 2026: the OCA's two texts are the Royal Hours and the Vesperal
+  // Liturgy of the feast. File 12-24 prints Vespers (of the evening before), Compline and
+  // Matins; nothing of them is in those texts. The tool has no Royal Hours (ruled 24 Dec 2026).
+  '12-24': 'The OCA texts of 2026 are the Royal Hours and the Vesperal Liturgy of the Nativity; file 12-24 holds Vespers, Compline and Matins only.',
 };
