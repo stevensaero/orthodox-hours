@@ -73,9 +73,23 @@ export const OCA_SLOTS = {
   // encoded (Q-0019).
   '12-13': at('2026-1213-texts-tt', {
     troparion: 'Tone 7 Troparion (St. Herman)', kontakion: 'Tone 3 Kontakion (St. Herman)' }),
+  // Monday 21 December 2026: the forefeast with the Virgin-martyr Juliana (12-21.c0); nothing
+  // of St. Peter of Kiev (12-21.c1). The OCA's kontakion of St. Juliana is Tone 1; the
+  // Menaion's is Tone 3: different hymns. The troparion of the forefeast is printed twice in
+  // the document with one letter's difference ("it" / "It"), so its heading names two texts
+  // and has no slot; the kontakion of the forefeast is the Tone 2 one of Matins and Compline.
+  '12-21': at('2026-1221-texts-tt', {
+    troparion: 'Tone 4 Troparion (St. Juliana)', kontakion: 'Tone 1 Kontakion (St. Juliana)',
+    feast_kontakion: 'Tone 2 Kontakion (Forefeast)' }),
 };
 
 // A date the Menaion holds, with an OCA service text, that has nothing to place: the
 // date and WHY. tools/validate_oca_hymns.mjs fails on an encoded date with an OCA text
 // that is in neither list (encoding_rule_v2.md 3.7).
-export const OCA_NO_SLOTS = {};
+export const OCA_NO_SLOTS = {
+  // Sunday 20 December 2026: the OCA text is the Sunday before the Nativity (the Holy
+  // Fathers) with the resurrection and the forefeast. It has nothing of St. Ignatius
+  // (12-20.c0) or St. John of Kronstadt (12-20.c1). The Sunday's own service is file 12-18B,
+  // movable and not yet built (Q-0019).
+  '12-20': 'The OCA text of 2026 is the Sunday before the Nativity; it has no hymn of St. Ignatius or St. John of Kronstadt.',
+};

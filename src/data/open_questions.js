@@ -434,4 +434,18 @@ export default [
     provisional: 'The tool gives the St. Sergius Menaion\'s service, the only complete one it holds. With Prefer OCA on, an OCA hymn is shown only where the match register pairs it with one of ours; none of St. Herman\'s pairs, the hymns being different. Each place is a known difference in the Vespers comparison.',
     impact: 'Every hymn of St. Herman on 13 December (and 9 August when it is encoded): troparion, kontakion, stichera. A parish following the OCA sings none of what the tool prints for him.',
   },
+  {
+    id: 'Q-0022', source: 'oca_hymns', subject: 'hymn_selection',
+    title: 'Forefeast of the Nativity, 21 December: which kontakion of the forefeast is sung at the Liturgy',
+    path: '12-21.c0.liturgy.kontakia[1]', status: 'open', opened: '2026-12-24',
+    question: 'On 21 December the St. Sergius Menaion (the service of the Martyr Juliana) prints two kontakia of the forefeast: one in Tone 2 after Ode VI of the canon and at Compline, and at the Liturgy the Tone 3 kontakion "Today the Virgin cometh to the cave". The OCA service text for 21 December 2026 sings the Tone 2 kontakion at the Liturgy. Which does an OCA parish sing at the Liturgy and read at the Hours?',
+    printed: '12-21A.pdf: p3 (Compline) and p10 (after Ode VI) "Kontakion of the forefeast, in Tone II"; p14 (At Liturgy) "Kontakion of the forefeast, in Tone III". OCA 2026-1221-texts-tt: "Tone 2 Kontakion (Forefeast)" after the kontakion of St. Juliana.',
+    consulted: {
+      fekula: 'ODS 2nd ed. ch. 2, section 2G1 (pp. 58-59): at the Liturgy "kontakion of the forefeast or feast" after that of the saint. It does not say which is meant when the Menaion prints one at Matins and another at the Liturgy. ODS vol. III has no fixed entry for 21 December.',
+      oca: 'The OCA service text for Monday 21 December 2026 (captured 24 Dec 2026): the Tone 2 kontakion of the forefeast at the Liturgy. It is the record of that day in that year.',
+      web: 'Not searched.',
+    },
+    provisional: 'The tool gives the Liturgy as 12-21A.pdf prints it: the Tone 3 kontakion. The difference from the OCA text is listed as known in tools/test_menaion_v2_liturgy.mjs.',
+    impact: 'The kontakion of the forefeast at the Liturgy and at the Hours on 21 December; the same choice may arise on 22 and 23 December when those days are encoded.',
+  },
 ];
