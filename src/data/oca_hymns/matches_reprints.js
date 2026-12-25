@@ -5,6 +5,7 @@ export const OCA_MATE_REPRINTS = {
   m0237970d397c66: ["m04f42b67a53721"],
   m02f486327a2699: ["m05cbd25117de7d"],
   m051bdd0323dde2: ["m178b3ee84adeea"],
+  m0a0d8e2866686b: ["m19af3d0362278e"],
   m0a660de5d33bdc: ["m0f723dd4f62ff3"],
   m0aeef38f8265fe: ["m010e9e4fff9a7a"],
   m0e81f9a749505c: ["m0cb4644e8b377a"],

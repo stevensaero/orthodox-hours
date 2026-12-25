@@ -92,6 +92,9 @@ export const OCA_SLOTS = {
   '12-23': at('2026-1223-texts-tt', {
     troparion: 'Tone 4 Troparion* (Ten Martyrs)', troparion_alt: 'Tone 3 Troparion (Ten Martyrs of Crete)',
     kontakion: 'Tone 3 Kontakion (Ten Martyrs)', feast_kontakion: 'Tone 3 Kontakion (Forefeast)' }),
+  // 25 December 2026: the OCA has three texts (Great Compline, Matins, the Liturgy). The slots
+  // are read from the Liturgy text; the feast's own troparion and kontakion.
+  '12-25': at('2026-1225-texts-divlit-tt', { troparion: 'Tone 4 Troparion', kontakion: 'Tone 3 Kontakion' }),
 };
 
 // A date the Menaion holds, with an OCA service text, that has nothing to place: the

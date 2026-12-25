@@ -173,11 +173,16 @@ const KNOWN = {
   '11-30 aposticha Both now': 'follows from the Glory above: the OCA\'s Both now is in Tone 3, the Menaion\'s in Tone 2; both are of the forefeast.',
 };
 const rows = []; let checked = 0;
+const skipped = [];
 for (const key of Object.keys(OCA_SLOTS).sort()) {
   const doc = await loadOcaDoc(Object.values(OCA_SLOTS[key])[0].doc);
   const M = await loadMenaionV2Month(key.slice(0, 2));
   const svc = servicesOf(M[key], key)[0];
   const ms = Date.parse(doc.date + 'T00:00:00Z'); const dow = new Date(ms).getUTCDay();
+  // A day whose Vespers ODS vol. III gives an order of its own that the tool does not assemble
+  // (orders.js `notServed.vespers`: the Nativity): there is nothing of ours to compare.
+  const nsOrder = ods3OrderFor(svc.path, dow);
+  if (nsOrder && nsOrder.notServed && nsOrder.notServed.vespers) { skipped.push(`${key}: Vespers not assembled (${nsOrder.id}: ${nsOrder.notServed.vespers})`); continue; }
   const eveDow = (dow + 6) % 7; const tone = toneOf(ms);
   const got = resolveLicClosers({ c: svc.c, base: svc.path, eveDow, tone, octo });
   const want = ocaLic(doc);
@@ -305,5 +310,6 @@ for (const key of Object.keys(OCA_SLOTS).sort()) {
 }
 for (const id of Object.keys(KNOWN)) console.log(`  known difference — ${id}: ${KNOWN[id]}`);
 if (table) { console.log('| Date | Day | Tone | Rank | Place | Tool | OCA | |\n|---|---|---|---|---|---|---|---|'); rows.forEach((r) => console.log(r)); }
-console.log(`Menaion V2 Vespers vs OCA: ${checked} places on ${Object.keys(OCA_SLOTS).length} dates, ${bad} error(s)`);
+for (const s of skipped) console.log('  NOT COMPARED  ' + s);
+console.log(`Menaion V2 Vespers vs OCA: ${checked} places on ${Object.keys(OCA_SLOTS).length - skipped.length} dates, ${bad} error(s)`);
 process.exit(bad ? 1 : 0);

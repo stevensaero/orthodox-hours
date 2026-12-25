@@ -463,4 +463,18 @@ export default [
     impact: 'The Hours, the Typica and the Liturgy of 24 December in every year; the three vol. III orders of the day; and how the Vespers of 12-25 is wired in, since on a weekday it is the Liturgy of the Eve.',
     resolution: 'RULED BY BILL, 25 Dec 2026 (he approved the three recommendations put to him): (1) on a weekday Eve the Hours and the Typica are not assembled; a notice says the Royal Hours are served and the tool does not hold them. (2) The Liturgy is not assembled either; a notice says the Liturgy of St. Basil is joined to the Great Vespers of the feast. (3) The vol. III orders may carry a Saturday order of their own and an order with no Hours. Built in v0.60.10: orders.js `notServed` and `day: saturday`; ods3-1224-mon-fri and ods3-1224-sat entered. STILL OWED, not open: the Liturgy of a Saturday Eve (its Beatitudes are drawn from the canon odes), ods3-1224-sun (waits on 12-18B, Q-0019), and the Vesperal Liturgy itself.',
   },
+  {
+    id: 'Q-0024', source: 'menaion', subject: 'hymn_selection',
+    title: 'The Nativity (25 December): which irmos is sung in place of "It is truly meet"',
+    path: '12-25.c0.liturgy.megalynarion', status: 'open', opened: '2026-12-25',
+    question: 'In place of "It is truly meet" at the Liturgy of the Nativity, ODS vol. III appoints the first refrain of Ode IX of Canon I with the irmos of Ode IX of CANON II. The St. Sergius Menaion prints the refrain with the irmos of CANON I ("Katavasia I: A strange and most wondrous mystery"). The OCA text gives the irmos of Canon I, "or, the ninth heirmos of the second canon". Which does the tool give, on the feast and through the afterfeast?',
+    printed: '12-25.pdf p27: "In place of Meet it is we chant the following", the refrain "Magnify, O my soul, the most pure Virgin Theotokos", then "Katavasia I: A strange and most wondrous mystery do I see".',
+    consulted: {
+      fekula: 'ODS vol. III ods3-1225-any, p. 98: "first refrain of Ode IX of Canon I of the Nativity and irmos of Ode IX of Canon II of the Nativity".',
+      oca: 'The OCA Liturgy text for 25 December 2026 (captured 24 Dec 2026): the refrain, the irmos of the first canon, and a note "(or, the ninth heirmos of the second canon)" with that irmos after it. It is the record of that day in that year.',
+      web: 'Not searched.',
+    },
+    provisional: 'The tool gives what the Menaion prints at the Liturgy: the refrain and the irmos of Canon I. Both irmoi are captured (12-25.c0.matins.canons[0].odes.9.irmos and canons[1].odes.9.irmos).',
+    impact: 'The hymn to the Theotokos at the Liturgy on 25 December and on every day to the leave-taking (31 December), where the same hymn is sung.',
+  },
 ];
