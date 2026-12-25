@@ -1,5 +1,5 @@
 # Orthodox Hours Tool — Project Notes
-**Tool version: v0.60.6** | **Tone Trainer: v0.26.0** | Last synced: December 24, 2026
+**Tool version: v0.60.7** | **Tone Trainer: v0.26.0** | Last synced: December 24, 2026
 
 **`bulletin_layout_spec.md` (repo root) is the reference for the layout engine.**
 How line counts are computed, how columns and pages are packed, how the budget
@@ -41,6 +41,43 @@ branches in `hours-tool.jsx`). In short: add the recaptured Pentecostarion to th
 matcher's pool; capture the Paschal-season OCA texts (none on hand); put its services
 through the SAME Prefer-OCA overlay; key the by-day comparison from Pascha; give its
 viewer the toggle and badge.
+
+### v0.60.7 — 12-20, 12-20A, 12-21A, 12-21 encoded; THREE RULINGS ON THE NATIVITY FILES (24 Dec 2026)
+
+- **RULED BY BILL, 24 Dec 2026 (late):** (1) **12-24A, the Royal Hours, is LEFT OUT**: "the
+  tool has no royal hours". (2) **12-25A, Great Compline shortened for parish usage, is LEFT
+  OUT.** (3) **12-25, the Nativity: capture it, and wire in only what the existing services
+  use** (Hours, Vespers, Typica, Liturgy). The two files stay in `SOURCE_FILES` (they are in
+  the folder) and get no line map; do not encode them without a new ruling.
+- **12-20** forefeast + the Hieromartyr Ignatius: `kind: 'forefeast'`, `six_stichera`, 2G1,
+  c0, `oca_primary`. **12-20A** St. John of Kronstadt in the forefeast: vigil, 2G2, c1.
+- **12-21A** forefeast + the Martyr Juliana: `six_stichera`, 2G1. **12-21** forefeast + St.
+  Peter of Kiev: vigil, 2G2; new matins row `dismissal_troparia`. **ORDER: 12-21A IS c0 AND
+  `oca_primary`**, 12-21 is c1: the OCA's 2026 text for 21 December is of St. Juliana alone
+  (rule 1.6: OCA's day first, the other a choice). `DATES['12-21'] = ['d_12_21A', 'd_12_21']`.
+- **COMPLINE IN THE FOREFEAST: the existing `compline` service was extended, no new shape.**
+  New rows: `canon_2` (the Diodion of 12-20, a second canon interleaved in print),
+  `kontakion_rubric`, `kontakion`. A Triodion is a `canon` with only the odes it has; a
+  refrain, a repeated irmos and a prostration rubric stand in an ode's `items` with labels
+  `refrain` / `rubric` (as 11-21 Ode IX). No service of the tool reads Compline. 12-22
+  (full canon), 12-23, 12-24, 12-26 and 12-30 are to use the same rows.
+- **Q-0022 OPEN (new):** 12-21A prints the Tone 2 kontakion of the forefeast after Ode VI and
+  at Compline, and the Tone 3 "Today the Virgin cometh to the cave" at the Liturgy; the OCA
+  sings Tone 2 at the Liturgy. Tool: as the page prints the Liturgy. KNOWN row
+  `12-21|kontakion tone` (it also covers St. Juliana's kontakion: Menaion Tone 3, OCA Tone
+  1, different hymns). ODS 2G1 does not settle it.
+- **OCA:** 12-21 slots (St. Juliana; the forefeast kontakion; no slot for the forefeast
+  troparion, whose heading names two texts differing by one letter). **12-20 is in
+  `OCA_NO_SLOTS`**: the OCA text of Sunday 20 Dec 2026 is the Sunday before the Nativity and
+  has nothing of St. Ignatius or St. John. `test_menaion_v2_liturgy.mjs` now reads an OCA
+  heading "(Forefeast)" / "(Afterfeast)" as of the feast (it read only "(Feast)").
+- **KNOWN GAP ON THE PAGE:** Sunday 20 Dec 2026 shows the resurrection, the forefeast and St.
+  Ignatius; the Sunday before the Nativity (12-18B) is not built (Q-0019, ruled, owed).
+- 180 recurrence rows by sweep; ten sic rows, each confirmed with `pdftotext -layout`.
+- **NOT DONE, known.** 12-22 to 12-30. Nothing looked at on the live site. The OCA calendar
+  page for 20 and 21 December was not read; the primary on 21 December rests on the OCA
+  service text alone. One-off-word scan only for misprints. In 12-20 Ode V of the
+  forefeast canon two troparia are run together in print and stored as one item.
 
 ### v0.60.6 — 12-19 and 12-31 encoded; WHAT 20-30 DECEMBER NEED (24 Dec 2026)
 

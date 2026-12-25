@@ -8580,6 +8580,29 @@ function OrdinaryBeginning({ liturgicalData, open, setOpen, readerMode, collapsi
 
 const RELEASE_NOTES = [
   {
+    version: "v0.60.7",
+    date: "December 2026",
+    summary: "The Menaion for 20 and 21 December: the forefeast of the Nativity begins",
+    items: [
+      "Four more services of the Menaion: the forefeast of the Nativity with the Hieromartyr Ignatius " +
+      "the God-bearer and St. John of Kronstadt (20 December), and with the Martyr Juliana of Nicomedia " +
+      "and St. Peter of Kiev (21 December).",
+      "On 21 December the OCA keeps St. Juliana, so her service is the first offered and St. Peter's is " +
+      "the choice.",
+      "The Menaion appoints a short canon at Compline on each day of the forefeast. These are captured " +
+      "and can be read in the Menaion viewer; the tool does not assemble Compline.",
+      "A new open question: on 21 December the Menaion prints one kontakion of the forefeast at Matins " +
+      "and another at the Liturgy, and the OCA sings the first at the Liturgy. The tool gives the " +
+      "Liturgy as the Menaion prints it.",
+      "Decided: the Royal Hours of the Eve of the Nativity and the written-out Great Compline are left " +
+      "out, since the tool has neither service. The Nativity itself will be captured, and the Hours, " +
+      "Vespers, Typica and Liturgy will use what they need of it.",
+      "Not yet in the tool: 22 to 30 December, and the three Sundays the Menaion prints for this " +
+      "season. On Sunday 20 December 2026 the tool therefore shows the forefeast and St. Ignatius " +
+      "without the Sunday before the Nativity.",
+    ],
+  },
+  {
     version: "v0.60.6",
     date: "December 2026",
     summary: "The Menaion for 19 and 31 December: the Martyr Boniface, and the Apodosis of the Nativity",
