@@ -16,7 +16,7 @@ import { stripCaret, ocaMatesFor, ocaMate, textsUnder, textKey } from '../data/o
 import { loadMenaionV2Month, loadMenaionV2General } from '../data/menaion_v2/index.js';
 import { ods3OrderFor, ods3Cite } from '../data/ods_v3/orders.js';
 import { buildBulletinDay } from '../lib/bulletin-day.js';
-import { servicesOf as v2ServicesOf, hoursPlan as v2HoursPlan, ocaFor as v2OcaFor, liturgyPlan as v2LiturgyPlan, entrancePlan as v2EntrancePlan, shown as v2Shown, dismissalOf as v2DismissalOf, hymnsOf as v2HymnsOf } from '../data/menaion_v2/adapter.js';
+import { servicesOf as v2ServicesOf, hoursPlan as v2HoursPlan, ocaFor as v2OcaFor, liturgyPlan as v2LiturgyPlan, entrancePlan as v2EntrancePlan, shown as v2Shown, dismissalOf as v2DismissalOf, hymnsOf as v2HymnsOf, feastSecondAntiphonClause as v2FeastSecondAntiphonClause } from '../data/menaion_v2/adapter.js';
 import { TEMPLE_INDEX } from '../data/temple_index.js';
 import Bulletin from './bulletin.jsx';
 
@@ -5764,7 +5764,18 @@ function assembleTypica(liturgicalData, menaionEntry, pentEntry, dailyReading, f
     pentEntry.typica_kontakia
   );
 
-  if (isSunday && hasFeastKontakia) {
+  // A great feast of the Lord from the Menaion (the Nativity, 12-25), on any day of the
+  // week: "If it is a Feast of the Lord, the Kontakion is sung here" (OCA Typica rubric).
+  // The feast's kontakion alone; no kontakia of the day, the temple or the departed.
+  const lordsFeastKontakia = menaionEntrance && menaionEntrance.lordsFeast && menaionEntrance.kind === 'feast'
+    ? menaionEntrance.saints.kontakia.filter(k => k.node) : [];
+  if (lordsFeastKontakia.length) {
+    lordsFeastKontakia.forEach((k, i) => {
+      movable("typica-kont-lords-feast-" + i, "Kontakion of the Feast" + (k.node.tone ? " · Tone " + k.node.tone : ""),
+        v2Shown(k.node),
+        "A feast of the Lord: the kontakion of the feast alone is sung here (OCA Typica rubric)." + (k.source === 'oca' ? " OCA text." : ""));
+    });
+  } else if (isSunday && hasFeastKontakia) {
     // Sunday with a Feast: Kontakia section per OCA Typica rubric
     // "If it is a Feast of the Lord, the Kontakion is sung here.
     //  But if there is also a saint celebrated on this day, the Kontakion of the
@@ -6210,6 +6221,11 @@ const NOT_SERVED_NOTICE = {
     'the Royal Hours are served: the First, Third, Sixth and Ninth Hours and the Typica together, each Hour with its own ' +
     'psalms, stichera, prophecy, Epistle and Gospel. This tool does not hold the Royal Hours; follow the Menaion or the ' +
     'service text of your diocese.',
+  festal_vespers: () => 'The Vespers of the Nativity of Christ has an order of its own, which this tool does not yet assemble: ' +
+    'eight stichera of the feast, the Entrance with the Gospel, eight Old Testament readings with a troparion and verses ' +
+    'after the third and the sixth, then the Epistle and the Gospel. Monday through Friday it is joined to the Liturgy of ' +
+    'St. Basil the Great; on Saturday and Sunday evening it ends after the Gospel with the litanies and the dismissal. ' +
+    'There are no Aposticha. All its texts are in the Menaion viewer under 25 December.',
   vesperal_liturgy: () => 'No Liturgy is served in the morning today. On the Eve of the Nativity, Monday through Friday, the ' +
     'Liturgy of St. Basil the Great is joined to the Great Vespers of the feast, served after the Royal Hours: Vespers with ' +
     'its Old Testament readings, then the Epistle, the Gospel and the rest of the Liturgy. This tool does not yet assemble ' +
@@ -8593,6 +8609,29 @@ function OrdinaryBeginning({ liturgicalData, open, setOpen, readerMode, collapsi
 // Clickable version badge in the header. Expands inline to show release notes.
 
 const RELEASE_NOTES = [
+  {
+    version: "v0.61.0",
+    date: "December 2026",
+    summary: "The Nativity of Christ is in the tool",
+    items: [
+      "The whole service of the Nativity is captured from the Menaion: the Vespers of the feast with its " +
+      "eight lessons, Great Compline with the Litiya, Matins with both canons, and the Liturgy with its " +
+      "antiphons. All of it can be read in the Menaion viewer under 25 December.",
+      "The Hours on 25 December give the troparion and kontakion of the feast.",
+      "The Liturgy on 25 December gives the feast's own entry verse (\"From the womb before the morning " +
+      "star\"), \"As many as have been baptized\" in place of the Trisagion, the feast's prokeimenon and " +
+      "readings, and the hymn sung in place of \"It is truly meet\".",
+      "The Typica on a feast of the Lord now gives the kontakion of the feast alone.",
+      "Through the afterfeast (to 31 December) the Entrance verse at the Liturgy now reads \"O Son of God, " +
+      "Who wast born of the Virgin\", taken from the feast's second antiphon. This was shown as unresolved.",
+      "Not assembled yet, and the pages say so: the three festal antiphons at the Liturgy (the ordinary " +
+      "antiphons are shown), and the Vespers of the feast on the evening of 24 December, which has an " +
+      "order of its own.",
+      "An open question for the editor: the rubric book and the Menaion name different irmoi for the hymn " +
+      "in place of \"It is truly meet\". The tool gives the one the Menaion prints.",
+      "Not yet in the tool: 26 to 30 December, and the three Sundays the Menaion prints for this season.",
+    ],
+  },
   {
     version: "v0.60.10",
     date: "December 2026",
@@ -16636,7 +16675,10 @@ export default function App() {
     // ODS vol. III appoints another service in the place of this one (the Eve of the
     // Nativity on a weekday): say so instead of assembling a service that is not served.
     const nsPart = HOUR_KEYS_NOT_SERVED.includes(currentService.key) ? 'hours' : currentService.key;
-    const nsOrder = v2DaySvc ? ods3OrderFor(v2DaySvc.path, date.getDay()) : null;
+    // Vespers opens the NEXT liturgical day: its order is that day's.
+    const nsDate = currentService.key === 'vespers' ? parseCalendarDate(vespersNext.vDateStr) : date;
+    const nsSvc = currentService.key === 'vespers' ? getMenaionV2Service(nsDate, selectedServiceIndex, preferOca) : v2DaySvc;
+    const nsOrder = nsSvc ? ods3OrderFor(nsSvc.path, nsDate.getDay()) : null;
     const nsWhat = nsOrder && nsOrder.notServed ? nsOrder.notServed[nsPart] : null;
     if (nsWhat && NOT_SERVED_NOTICE[nsWhat]) {
       return [{ id: 'not-served-notice', type: 'informational', text: NOT_SERVED_NOTICE[nsWhat](currentService.label),
@@ -16674,6 +16716,10 @@ export default function App() {
       // the Beatitude troparia are Phase 3.
       const liturgyCtx = {
         liturgicalData, menaionEntry, menaionPlan: v2Liturgy, menaionEntrance: v2Entrance, menaionRank: v2Rank, pentEntry, dailyReading, feastReading,
+        // A feast of the Lord and its afterfeast: the Entrance verse's clause is the refrain of
+        // the feast's second antiphon, read from the feast's own entry in the loaded month.
+        feastClause: v2DaySvc && v2DaySvc.c.feast_ref
+          ? v2FeastSecondAntiphonClause(_menaionV2Cache[String(date.getMonth() + 1).padStart(2, '0')], v2DaySvc.c.feast_ref) : null,
         sources: {
           sunProkeimenon: srcSunProkeimenon,
           sunAlleluia: srcSunAlleluia,

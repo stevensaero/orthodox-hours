@@ -112,6 +112,14 @@ const CASES = [
   ['2026-12-03', '3rd_hour', ['O come, let us worship', 'Celebrating the memory of Thy prophet Zephaniah'], ['not yet encoded']],   // Thursday
   ['2026-12-03', 'vespers', ['Now lettest Thou Thy servant depart in peace', 'When at the dreadful tribunal', 'O all-wise father John'], ['not yet encoded']],   // Thursday evening opens 4 December: 3 of St. Barbara, 3 of St. John
   // ── December 19 and 31 (encoded 24 Dec 2026). 20 to 30 December are not encoded yet.
+  // THE NATIVITY OF CHRIST, Friday 25 Dec 2026 (12-25). The Hours and the Liturgy read the feast's own
+  // hymns, entry verse, "As many as have been baptized" and the hymn in place of "It is truly meet".
+  // The festal antiphons are captured but NOT assembled yet: the page says so openly ('Festal Antiphons').
+  ['2026-12-25', '3rd_hour', ['O come, let us worship', 'Thy Nativity, O Christ our God', 'Today the Virgin giveth birth'], ['not yet encoded'], { prefer_oca: '0' }],
+  ['2026-12-25', 'liturgy', ['Blessed is the Kingdom', 'From the womb before the morning star have I begotten Thee', 'As many as have been baptized into Christ', 'Magnify, O my soul, the most pure Virgin Theotokos', 'Festal Antiphons'], ['Entrance verse clause'], { prefer_oca: '0' }],
+  ['2026-12-25', 'typica', ['Kontakion of the Feast', 'Today the Virgin'], ['Kontakion of the Transfiguration', 'Kontakion for the Departed', 'not yet encoded']],   // a feast of the Lord: its kontakion alone
+  // Vespers on the evening of the 24th is the Vespers of the feast: not assembled; a notice (orders.js ods3-1225-any).
+  ['2026-12-24', 'vespers', ['The Vespers of the Nativity of Christ has an order of its own'], ['Now lettest Thou Thy servant', 'not yet encoded'], { prefer_oca: '0' }],
   // THE EVE OF THE NATIVITY, Thursday 24 Dec 2026 (Q-0023, ruled by Bill 25 Dec 2026): on a weekday
   // the Hours, the Typica and the Liturgy are NOT assembled; a notice names the Royal Hours and
   // the Vesperal Liturgy of St. Basil (orders.js `notServed`, ods3-1224-mon-fri).
@@ -141,7 +149,7 @@ const CASES = [
   ['2026-12-19', 'typica', ['Bless the Lord, O my soul'], ['not yet encoded']],   // Saturday, simple
   ['2026-12-18', 'vespers', ['Now lettest Thou Thy servant depart in peace', 'Thou didst desire the goodly name'], ['not yet encoded'], { prefer_oca: '0' }],   // Friday evening opens 19 December
   ['2026-12-31', '3rd_hour', ['O come, let us worship', 'Thy Nativity, O Christ our God'], ['not yet encoded'], { prefer_oca: '0' }],   // Thursday, the Apodosis of the Nativity
-  ['2026-12-31', 'liturgy', ['Blessed is the Kingdom', 'Thy Nativity, O Christ our God', 'Entrance verse clause'], []],   // Thursday, the Apodosis. KNOWN GAP, shown on the page as unresolved: the entrance verse clause of a feast of the Lord (the refrain of its second antiphon, ODS App. VI-VII) waits on 12-25
+  ['2026-12-31', 'liturgy', ['Blessed is the Kingdom', 'Thy Nativity, O Christ our God', 'O Son of God, Who wast born of the Virgin, save us'], ['Entrance verse clause']],   // Thursday, the Apodosis: the entrance verse's clause is the refrain of the feast's second antiphon, read from 12-25
   ['2026-12-31', 'typica', ['Bless the Lord, O my soul'], ['not yet encoded']],   // Thursday, the Apodosis
   ['2026-12-30', 'vespers', ['Now lettest Thou Thy servant depart in peace'], [], { prefer_oca: '0' }],   // Wednesday evening opens the Apodosis: the file prints no Vespers; the page must still stand
   // ── December 16-18 (encoded 24 Dec 2026).

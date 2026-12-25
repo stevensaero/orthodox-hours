@@ -1,5 +1,5 @@
 # Orthodox Hours Tool — Project Notes
-**Tool version: v0.60.10** | **Tone Trainer: v0.26.0** | Last synced: December 25, 2026
+**Tool version: v0.61.0** | **Tone Trainer: v0.26.0** | Last synced: December 25, 2026
 
 **`bulletin_layout_spec.md` (repo root) is the reference for the layout engine.**
 How line counts are computed, how columns and pages are packed, how the budget
@@ -41,6 +41,41 @@ branches in `hours-tool.jsx`). In short: add the recaptured Pentecostarion to th
 matcher's pool; capture the Paschal-season OCA texts (none on hand); put its services
 through the SAME Prefer-OCA overlay; key the by-day comparison from Pascha; give its
 viewer the toggle and badge.
+
+### v0.61.0 — 12-25 (THE NATIVITY) captured and wired; Q-0024 OPEN (25 Dec 2026)
+
+- **12-25** `kind: 'feast'`, `feast_ref: 'nativity_christ'`, `great_feast`, 2F, order
+  `ods3-1225-any`. Stored in the existing services with new rows, no new service (plan approved
+  by Bill, 25 Dec 2026): `great_vespers` = the Vespers of the Eve (lessons in `readings`,
+  `readings_2`, `readings_3` with `readings_troparia_1/2` between; the Vesperal Liturgy's
+  prokeimenon, `epistle`, `alleluia`, `gospel`, `communion_verse`; `after_dismissal`);
+  `compline` = GREAT COMPLINE (troparion, kontakion, `litiya`, `aposticha`,
+  `dismissal_troparion`); `matins` (Ode IX refrains as `preface` / `items` / `closing`, as
+  11-21); `liturgy` (`antiphons: {first, second, third}`, `entrance_verse`,
+  `trisagion_replacement`, megalynarion). NO Little Vespers in the file.
+- **Two wordings in one file:** the troparion and kontakion printed after the dismissal of the
+  Vesperal Liturgy (p9) differ from all other sites; stored there as printed, sic row for "Son".
+  The eight lessons print no references: the ones vol. III appoints, `identified`, not collated.
+  p22 Praises 2: the text layer joins "testingbut"; stored as extracted with a provenance note.
+- **WIRED (only what existing services use):**
+  - Hours: the feast's troparion and kontakion (general rule, no change needed).
+  - Liturgy: `entrancePlan.entranceVerse` -> the feast's entry verse replaces le-10;
+    `feastSecondAntiphonClause()` (adapter) reads the clause of the Entrance verse from the
+    feast's second antiphon by `feast_ref`, for the afterfeast too (12-31 no longer unresolved).
+  - Typica: on a great feast of the Lord from the Menaion, the kontakion of the feast alone.
+  - Vespers of 24 Dec evening: NOT assembled; `notServed: { vespers: 'festal_vespers' }` on
+    `ods3-1225-any` (`day: 'any'`, new) shows a notice. The Vespers comparison skips such a day.
+- **NOT WIRED, said on the page:** the three festal antiphons (the assembler still flags
+  "Festal Antiphons ... not yet assembled" and shows the ordinary ones). **OWED:** assemble
+  them; the Vespers of the feast (Sat/Sun form and the Vesperal Liturgy); the Hours and Liturgy
+  parts of `ods3-1225-any` as an order (Basil on Sunday and Monday is not driven).
+- **Q-0024 OPEN:** in place of "It is truly meet", vol. III names the irmos of Canon II; the
+  Menaion prints Canon I; the OCA gives Canon I "or" Canon II. Tool: as the Menaion prints.
+- OCA: slots for 12-25 from the Liturgy text. The Liturgy test reads the section "Entrance
+  Verse" and leaves "As many as have been baptized" out of the entrance hymns.
+- 61 recurrence rows; two sic rows.
+- **NOT DONE, known.** 12-26 to 12-30. The OCA's Great Compline and Matins texts for 25 Dec
+  were not compared with ours. Nothing looked at on the live site.
 
 ### v0.60.10 — Q-0023 RULED AND BUILT: the weekday Eve shows notices; orders gain `saturday` and `notServed` (25 Dec 2026)
 
