@@ -67,6 +67,8 @@ DATES = {
         # The OCA keeps St. Juliana on 21 December (its 2026 service text); her service is
         # first, St. Peter of Kiev's vigil the choice (encoding_rule_v2.md 1.6).
         '12-21': ['d_12_21A', 'd_12_21'],
+        '12-22': ['d_12_22'],
+        '12-23': ['d_12_23', 'd_12_23A'],
         # 12-20 to 12-30 are not encoded yet.
         '12-31': ['d_12_31'],
     },

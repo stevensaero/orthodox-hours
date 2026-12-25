@@ -5,6 +5,24 @@
 // sic still byte-matches the stored text at its locus, so silently correcting one
 // is a hard failure rather than an invisible improvement.
 export default [
+  // ── DECEMBER 22-23 (24 Dec 2026). Each confirmed against a second extraction
+  // (pdftotext -layout) before being registered.
+  { path: '12-22.c0.matins.canons[0].odes.4.items[0]', file: '12-22.pdf', locus: 'p11 Ode 4 troparion 1',
+    verbatim: 'the star which wast proclaimed', note: '"wast" for "was".' },
+  { path: '12-22.c0.matins.canons[0].odes.9.items[1]', file: '12-22.pdf', locus: 'p15 Ode 9 troparion 2',
+    verbatim: 'goodness! .', note: 'A stray full stop after the exclamation mark.' },
+  { path: '12-22.c0.matins.canons[1].odes.5.items[3]', file: '12-22.pdf', locus: 'p12 Ode 5 Theotokion',
+    verbatim: 'maybe glad', note: '"maybe" for "may be".' },
+  { path: '12-22.c0.matins.canons[1].odes.8.items[0]', file: '12-22.pdf', locus: 'p14 Ode 8 troparion 1',
+    verbatim: 'O ye works Hymn Him', note: 'Capital "Hymn" with no punctuation before it.' },
+  { path: '12-23.c0.vespers.aposticha[1]', file: '12-23.pdf', locus: 'p2 Aposticha verse 1',
+    verbatim: 'wooded .', note: 'A space before the full stop.' },
+  { path: '12-23.c1.little_vespers.lic_glory', file: '12-23A.pdf', locus: 'p1 Little Vespers LIC Glory',
+    verbatim: 'tidings of Orthodox.', note: '"Orthodox" where "Orthodoxy" is meant.' },
+  { path: '12-23.c1.matins.canons[1].odes.7.irmos', file: '12-23A.pdf', locus: 'p17 Ode 7 irmos',
+    verbatim: 'by The fire. * Whereupon', note: 'Capital "The", as in 12-20 and 12-20A.' },
+  { path: '12-23.c1.matins.great_doxology_rubric', file: '12-23A.pdf', locus: 'p23 Great Doxology. Troparia',
+    verbatim: 'Greed Doxology', note: '"Greed" for "Great".' },
   // ── DECEMBER 20-21 (24 Dec 2026). Each confirmed against a second extraction
   // (pdftotext -layout) before being registered.
   { path: '12-20.c0.compline.canon_2.odes.8.items[2]', file: '12-20.pdf', locus: 'p5 Diodion Ode 8 troparion 3',
