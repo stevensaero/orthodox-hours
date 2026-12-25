@@ -163,8 +163,15 @@ function planHooks(ctx, variant) {
 
   // ── Little Entrance: the entrance verse's day-type clause (le-10) ────────
   {
-    const c = entranceClause({ liturgicalData: ld, menaionEntry });
-    if (c.resolved) {
+    const c = entranceClause({ liturgicalData: ld, menaionEntry, feastClause: ctx.feastClause || null });
+    const ev = menaionEntrance && menaionEntrance.entranceVerse;
+    if (ev) {
+      // The feast prints its own entry verse in place of "O come, let us worship" (the
+      // Nativity, 12-25): the verse stands alone, and the troparion follows at once.
+      h.replace["le-10"] = [mov("lit-entrance-verse", "Entry verse of the feast", ev.text, { source: "Menaion · " + menaionEntrance.saintName, srcPath: ev.path,
+        fekula: { section: "Entrance verse", note: ev.rubric || "The feast's own entry verse replaces \"O come, let us worship\"." } })];
+      h.replace["le-11"] = null;
+    } else if (c.resolved) {
       h.replace["le-10"] = {
         id: "lit-le-10", unitId: "le-10", type: "liturgy_unit", kind: "line", movement: "little_entrance",
         speaker: "choir", mode: null, cue: null, variantTag: null, markDiff: false, resolvedBlank: true,

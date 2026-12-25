@@ -123,7 +123,7 @@ for (const [id, o] of Object.entries(ODS3_ORDERS)) {
   // look-up the tool uses must return this order on its day.
   if (o.notServed) {
     for (const [k, v] of Object.entries(o.notServed)) {
-      if (!['hours', 'typica', 'liturgy'].includes(k) || !['royal_hours', 'vesperal_liturgy'].includes(v)) fail(`${id}: notServed.${k} = ${v} is not in the vocabulary`);
+      if (!['hours', 'typica', 'liturgy', 'vespers'].includes(k) || !['royal_hours', 'vesperal_liturgy', 'festal_vespers'].includes(v)) fail(`${id}: notServed.${k} = ${v} is not in the vocabulary`);
       if (o[k]) fail(`${id}: ${k} is both entered and marked not served`);
     }
     if (ods3OrderFor(o.service, dow)?.id !== id) fail(`${id}: the tool's look-up does not return this order on its day`);

@@ -24,6 +24,28 @@ const FEAST_KINDS = ['forefeast', 'afterfeast', 'apodosis'];
 export const dismissalOf = (c) => ({ name: c.name ?? null, rank: c.rank, kind: c.kind });
 
 // The services of a day, default first (ruling 8: the one marked oca_primary).
+/**
+ * The middle clause of the Entrance verse on a feast of the Lord and in its afterfeast:
+ * it is the refrain of the feast's SECOND ANTIPHON (ODS 2nd ed. ch. 2, p. 58), which the
+ * Menaion prints at the feast's Liturgy ("O Son of God Who wast born of the Virgin, save
+ * us who sing to Thee: Alleluia"). Read from the feast's own entry in the loaded month,
+ * found by `feast_ref`; null when that feast is not captured or prints no antiphons.
+ */
+export function feastSecondAntiphonClause(month, feastRef) {
+  if (!month || !feastRef) return null;
+  for (const [key, day] of Object.entries(month)) {
+    for (const c of (day && day.commemorations) || []) {
+      const second = c.kind === 'feast' && c.feast_ref === feastRef && c.liturgy && c.liturgy.antiphons && c.liturgy.antiphons.second;
+      if (!second) continue;
+      for (const item of second) {
+        const m = /^O Son of God,? (.+?),? save us/.exec((item && item.text) || '');
+        if (m) return { text: m[1], dateKey: key, refrain: item.text };
+      }
+    }
+  }
+  return null;
+}
+
 export function servicesOf(day, key) {
   const list = (day?.commemorations ?? []).map((c, index) => ({ c, index, path: `${key}.c${index}` }));
   return list.sort((a, b) => (b.c.oca_primary ? 1 : 0) - (a.c.oca_primary ? 1 : 0) || a.index - b.index);
@@ -377,6 +399,8 @@ export function entrancePlan(c, base, opts = {}) {
     rubrics: { troparia: l.troparia_rubric?.text ?? null, kontakion: l.kontakion_rubric?.text ?? null },
     order: opts.order ?? null,   // ODS vol. III's order for this service on this day, when it prints one
     beatitudes, trisagion: isText(l.trisagion_replacement) ? { text: l.trisagion_replacement.text, path: `${base}.liturgy.trisagion_replacement` } : null,
+    // The feast's own entry verse, printed "Instead of O come let us worship" (12-25).
+    entranceVerse: isText(l.entrance_verse) ? { text: l.entrance_verse.text, rubric: l.entrance_verse_rubric?.text ?? null, path: `${base}.liturgy.entrance_verse` } : null,
     notes: [...new Set(notes)] };
 }
 

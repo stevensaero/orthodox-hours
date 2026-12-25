@@ -54,8 +54,9 @@
 //             one, a Saturday follows the 'weekday' order (ruled by Bill, 25 Dec 2026).
 //   notServed where the book appoints ANOTHER service in the place of one the tool assembles,
 //             the order names it and the tool shows a notice instead of assembling:
-//             { hours | typica | liturgy: 'royal_hours' | 'vesperal_liturgy' }. Such an
-//             order has no `hours` / `liturgy` part of its own.
+//             { hours | typica | liturgy | vespers: 'royal_hours' | 'vesperal_liturgy' |
+//             'festal_vespers' }. Such an order has no part of its own for that service.
+//             `day: 'any'` is an order the book gives for every day of the week alike.
 const HOURS = ['1st_hour', '3rd_hour', '6th_hour', '9th_hour'];
 const each = (v) => Object.fromEntries(HOURS.map((h) => [h, v]));
 const pairs = (a, b) => ({ '1st_hour': a, '3rd_hour': b, '6th_hour': a, '9th_hour': b });
@@ -197,6 +198,15 @@ export const ODS3_ORDERS = {
       troparia: ['feast'] },
     notServed: { hours: 'royal_hours', typica: 'royal_hours', liturgy: 'vesperal_liturgy' },
   },
+  // 25 December, the Nativity of Christ (12-25.pdf), any day. ONLY its Vespers is marked here: the
+  // Vespers of the feast (eight lessons with their troparia, Epistle, Gospel, no Aposticha;
+  // joined to the Liturgy of St. Basil on a weekday) is not assembled, and the tool says so. The
+  // Hours and the Liturgy of the feast are given by the general rule from the service's own
+  // hymns, antiphons and entry verse; their parts are NOT entered as an order yet (owed).
+  'ods3-1225-any': {
+    service: '12-25.c0', day: 'any', pages: [95, 98], rank: null,
+    notServed: { vespers: 'festal_vespers' },
+  },
   // Saturday: the ordinary Hours and a morning Liturgy of St. John Chrysostom. The Liturgy is
   // NOT entered: its Beatitudes are drawn from Odes III and VI of the canon of the forefeast,
   // which the page does not print as Beatitudes, and the tool does not yet draw them (owed;
@@ -216,8 +226,8 @@ export const ODS3_ORDERS = {
 // The order for one Menaion V2 service on one day, or null. `dow`: 0 = Sunday.
 export function ods3OrderFor(servicePath, dow) {
   const find = (day) => { for (const [id, o] of Object.entries(ODS3_ORDERS)) if (o.service === servicePath && o.day === day) return { id, ...o }; return null; };
-  if (dow === 0) return find('sunday');
-  return (dow === 6 ? find('saturday') : null) ?? find('weekday');
+  if (dow === 0) return find('sunday') ?? find('any');
+  return (dow === 6 ? find('saturday') : null) ?? find('weekday') ?? find('any');
 }
 
 // "ODS vol. III, p. 58 (ods3-1125-wkd)": how an order is cited wherever it is applied.

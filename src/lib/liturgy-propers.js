@@ -263,7 +263,7 @@ export function zadostoinikFor({ menaionEntry, menaionPlan = null, pentEntry }) 
  * The Entrance verse's middle clause (le-10 / le-11 in the encoding):
  * "O Son of God, ___, save us…". From the book's own table (le-11).
  */
-export function entranceClause({ liturgicalData, menaionEntry }) {
+export function entranceClause({ liturgicalData, menaionEntry, feastClause = null }) {
   const ld = liturgicalData || {};
   const isSunday = ld.dow === 0 || ld.isSunday === true;
   const feast = ld.feastPeriod && ld.feastPeriod.feast;
@@ -276,6 +276,9 @@ export function entranceClause({ liturgicalData, menaionEntry }) {
   if (inFeast && feast) {
     const isTheotokos = /theotokos|dormition|nativity of the theotokos|entry|annunciation|protection/i.test(feast.name || "");
     if (isTheotokos) return { text: "Through the prayers of the Theotokos", basis: "FEASTS OF THE THEOTOKOS (le-11)", resolved: true };
+    // A feast of the Lord: the refrain of the feast's second antiphon, read from the
+    // feast's own Liturgy in the Menaion (adapter feastSecondAntiphonClause).
+    if (feastClause && feastClause.text) return { text: feastClause.text, basis: "(OTHER FEASTS): the refrain of the feast's second antiphon, as the Menaion prints it at the feast (" + feastClause.dateKey + ")", resolved: true };
     // A feast of the Lord: the refrain of the feast's second antiphon — no V1 field.
     return { text: null, basis: "(OTHER FEASTS): See Appendices VI and VII — the refrain of the feast's second antiphon; not encoded in V1", resolved: false };
   }
