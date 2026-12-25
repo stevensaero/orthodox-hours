@@ -5,6 +5,11 @@
 // sic still byte-matches the stored text at its locus, so silently correcting one
 // is a hard failure rather than an invisible improvement.
 export default [
+  // ── DECEMBER 25 (25 Dec 2026). Confirmed against a second extraction (pdftotext -layout).
+  { path: '12-25.c0.great_vespers.after_dismissal[0]', file: '12-25.pdf', locus: 'p9 Troparion after the dismissal',
+    verbatim: 'the Son of righteousness', note: '"Son" where every other site of the troparion in the file reads "the Sun of Righteousness". The whole hymn at this site is in another wording.' },
+  { path: '12-25.c0.great_vespers.closing_rubric', file: '12-25.pdf', locus: 'p9 The Many Years; the meal',
+    verbatim: 'then procede to', note: '"procede" for "proceed".' },
   // ── DECEMBER 24 (25 Dec 2026). Confirmed against a second extraction (pdftotext -layout).
   { path: '12-24.c0.matins.canons[0].odes.1.items[2]', file: '12-24.pdf', locus: 'p7 Ode 1 troparion 3',
     verbatim: 'the descendents', note: '"descendents" for "descendants".' },

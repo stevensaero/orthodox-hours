@@ -216,7 +216,7 @@ export const DAILY_PAGE_COUNTS = {
   '12-10.pdf': 9, '12-10A.pdf': 19, '12-11.pdf': 8, '12-11A.pdf': 7, '12-12.pdf': 10, '12-12C.pdf': 17,
   '12-13.pdf': 17, '12-14.pdf': 6, '12-15.pdf': 12,
   '12-16.pdf': 5, '12-17.pdf': 12, '12-18.pdf': 7, '12-18A.pdf': 11,
-  '12-19.pdf': 6, '12-20.pdf': 20, '12-20A.pdf': 21, '12-21.pdf': 27, '12-21A.pdf': 14, '12-22.pdf': 20, '12-23.pdf': 18, '12-23A.pdf': 26, '12-24.pdf': 16, '12-31.pdf': 3,
+  '12-19.pdf': 6, '12-20.pdf': 20, '12-20A.pdf': 21, '12-21.pdf': 27, '12-21A.pdf': 14, '12-22.pdf': 20, '12-23.pdf': 18, '12-23A.pdf': 26, '12-24.pdf': 16, '12-25.pdf': 27, '12-31.pdf': 3,
 };
 // ── The General Menaion (§6.2) — enumerated FROM THE FOLDER ─────────────────
 // Never from encoding_rule_v2.md §2.1's prose, which is wrong in three ways:
@@ -712,6 +712,25 @@ export const FIELD_MANIFEST = [
 // after Ode III). general.js is not migrated; its single node is the one-item case.
 export const DAILY_KEYS = {
   vespers_like: [   // applies to `vespers`, `great_vespers` and `little_vespers`
+    // 12-25: the Vespers of the Nativity, to which the Liturgy of St. Basil is joined on a weekday.
+    ['great_prokeimenon_rubric', 'rubric', 'Note appointing a Great Prokeimenon in place of the day\'s (12-25, on a Friday)'],
+    ['great_prokeimenon', 'labeled_items', 'Great Prokeimenon and its verses (12-25)'],
+    ['readings_rubric', 'rubric', 'Rubric before the lessons ("the following readings, in order, with their Troparia and verses")'],
+    ['readings_troparia_1', 'labeled_items', 'Troparion with its verses and refrains chanted after the third lesson, with its rubrics (12-25)'],
+    ['readings_resume_rubric', 'rubric', '"And we resume the readings" (12-25)'],
+    ['readings_2', 'readings', 'The lessons after the first troparion (12-25: the fourth to the sixth)'],
+    ['readings_troparia_2', 'labeled_items', 'Troparion with its verses and refrains chanted after the sixth lesson, with its rubrics (12-25)'],
+    ['readings_3', 'readings', 'The lessons after the second troparion (12-25: the seventh and eighth)'],
+    ['liturgy_rubric', 'rubric', 'Rubric passing from the lessons to the Liturgy ("Then, the Little Litany ... the Trisagion", 12-25)'],
+    ['prokeimenon_verse', 'text', 'Prokeimenon verse (12-25, of the Liturgy joined to Vespers)'],
+    ['epistle', 'reading', 'Epistle of the Liturgy joined to Vespers (12-25)'],
+    ['alleluia', 'text', 'Alleluia of the Liturgy joined to Vespers (12-25)'],
+    ['alleluia_verses', 'labeled_items', 'Alleluia verses (12-25)'],
+    ['gospel', 'reading', 'Gospel of the Liturgy joined to Vespers (12-25)'],
+    ['liturgy_closing_rubric', 'rubric', '"Then, the rest of the Liturgy of Saint Basil" (12-25)'],
+    ['communion_verse', 'text', 'Communion verse of the Liturgy joined to Vespers (12-25)'],
+    ['after_dismissal_rubric', 'rubric', 'Rubric after the dismissal: the candle, the Troparion and Kontakion of the feast (12-25)'],
+    ['after_dismissal', 'labeled_items', 'Troparion and Kontakion chanted after the dismissal, as printed at that place (12-25)'],
     ['litiya_rubric', 'rubric', 'Litiya rubric, where it stands on a line of its own (09-08A)'],
     ['litiya_glory', 'text', 'Litiya Glory, where Both now is printed apart'],
     ['litiya_closer', 'closer', 'Litiya Glory / Both now'],
@@ -737,6 +756,18 @@ export const DAILY_KEYS = {
     ['troparia', 'labeled_items', 'Troparia printed at the end of Vespers, where the service has more than one'],
   ],
   compline: [   // 11-27: a second saint's canon appointed at Compline, with stichera after it
+    // 12-25: GREAT COMPLINE of the Nativity (the vigil): troparion, kontakion, Litiya, Aposticha.
+    ['troparion', 'text', 'Troparion of the feast as printed at Great Compline (12-25)'],
+    ['litiya_rubric', 'rubric', 'Litiya rubric at Great Compline (12-25)'],
+    ['litiya', 'labeled_items', 'Litiya stichera at Great Compline (12-25)'],
+    ['litiya_glory', 'text', 'Litiya Glory at Great Compline'],
+    ['litiya_closer', 'closer', 'Litiya Both now at Great Compline'],
+    ['aposticha_rubric', 'rubric', 'Aposticha rubric at Great Compline'],
+    ['aposticha', 'labeled_items', 'Aposticha at Great Compline, with their verses'],
+    ['aposticha_glory', 'text', 'Aposticha Glory at Great Compline'],
+    ['aposticha_closer', 'closer', 'Aposticha Both now at Great Compline'],
+    ['troparion_rubric', 'rubric', 'Rubric before the troparion that ends Great Compline'],
+    ['dismissal_troparion', 'text', 'Troparion of the feast at the end of Great Compline, with its repeat'],
     ['after_ode6_rubric', 'rubric', 'After Ode VI: "Lord, have mercy. (Thrice)"'],
     // 12-20 to 12-24: the Triodia of the forefeast of the Nativity. `canon` is the Triodion
     // (the odes it has); `canon_2` a Diodion or second canon printed with it.
@@ -751,6 +782,7 @@ export const DAILY_KEYS = {
   ],
   matins: [
     ['troparion_closer', 'closer', 'Theotokion after the troparion at God is the Lord'],
+    ['psalm50_both_now', 'text', 'After Psalm 50, the Both now, where its text is printed (12-25)'],
     ['troparia', 'labeled_items', 'Troparia at God is the Lord, where the service has more than one'],
     ['troparia_closing_rubric', 'rubric', 'Rubric closing the troparia ("Both now ..., of the forefeast")'],
     ['dismissal_troparia', 'labeled_items', 'Troparia printed after the Great Doxology, for the end of Matins (12-21)'],
@@ -788,6 +820,9 @@ export const DAILY_KEYS = {
   ],
   liturgy: [
     ['beatitudes_rubric', 'rubric', 'Beatitudes rubric'],
+    ['entrance_verse_rubric', 'rubric', 'Rubric for the entry verse ("Instead of O come let us worship", 12-25)'],
+    ['trisagion_replacement_closing', 'labeled_items', 'The Glory and the last chanting of "As many as have been baptized" (12-25)'],
+    ['closing_rubric', 'rubric', 'Rubric printed after the Communion Verse (12-25: the fast-free days)'],
     ['troparia', 'labeled_items', 'Troparia at Liturgy, where the service has more than one'],
     ['kontakia', 'labeled_items', 'Kontakia at Liturgy, where the service has more than one'],
     ['prokeimena', 'labeled_items', 'Prokeimena and their verses, where the Liturgy prints more than one (11-22)'],

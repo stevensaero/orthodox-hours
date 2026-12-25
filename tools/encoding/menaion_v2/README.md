@@ -80,4 +80,6 @@ reading a tone number out of a printed label.
   of their ode. See `d_12_20.py` and `d_12_21A.py`.
 - Where the OCA keeps the saint of a lettered file, that file is listed FIRST in `DATES`
   (c0) and is `oca_primary` (`12-21`: `['d_12_21A', 'd_12_21']`).
+- A great feast with its own Vespers order, Great Compline and festal antiphons: see
+  `d_12_25.py` (rows added to `great_vespers`, `compline` and `liturgy`; no new service).
 
