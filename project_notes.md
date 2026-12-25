@@ -1,5 +1,5 @@
 # Orthodox Hours Tool — Project Notes
-**Tool version: v0.60.8** | **Tone Trainer: v0.26.0** | Last synced: December 24, 2026
+**Tool version: v0.60.9** | **Tone Trainer: v0.26.0** | Last synced: December 25, 2026
 
 **`bulletin_layout_spec.md` (repo root) is the reference for the layout engine.**
 How line counts are computed, how columns and pages are packed, how the budget
@@ -41,6 +41,26 @@ branches in `hours-tool.jsx`). In short: add the recaptured Pentecostarion to th
 matcher's pool; capture the Paschal-season OCA texts (none on hand); put its services
 through the SAME Prefer-OCA overlay; key the by-day comparison from Pascha; give its
 viewer the toggle and badge.
+
+### v0.60.9 — 12-24 (the Eve) captured; Q-0023 OPEN: WHAT THE EVE SHOWS (25 Dec 2026)
+
+- **12-24** forefeast + the Venerable-martyr Eugenia: `six_stichera`, 2G1 (vol. III states no
+  rank). Vespers, Compline (full canon, Tone VI, kontakion after Ode VI) and Matins; **no
+  Liturgy is printed**. Only the troparion of the forefeast ("Once Mary") is printed; nothing
+  of the martyr for troparion or kontakion.
+- **VOL. III HAS THREE ORDERS FOR 24 DECEMBER AND NONE IS ENTERED.** `ods3-1224-mon-fri`,
+  `-sat`, `-sun`. `orders.js` knows `sunday` and `weekday` only; the Eve needs a Saturday
+  order of its own and a weekday order with no Hours and no Liturgy of its own. That is a
+  change of the orders' shape: **Q-0023, to Bill before anything is written.** The entries
+  for 24, 25 and 26 December are staged this session from `Fekula_ODS_SOM_V3/intake/entries/`.
+- **WRONG ON THE PAGE UNTIL Q-0023 IS RULED:** on a weekday Eve (Thursday 24 Dec 2026) the tool
+  shows the ordinary Hours and an ordinary morning Liturgy by 2G1. The Church serves the Royal
+  Hours (not in the tool, by ruling) and St. Basil's Liturgy joined to the Vespers of the feast
+  (12-25, not encoded). The release note says so. Vespers of the 23rd evening is right.
+- OCA: `12-24` in `OCA_NO_SLOTS` (the two OCA texts are the Royal Hours and the Vesperal
+  Liturgy). 28 recurrence rows; two sic rows.
+- **NOT DONE, known.** 12-25 to 12-30. `ods3-1224-sun` not read in full. Nothing looked at on
+  the live site.
 
 ### v0.60.8 — 12-22, 12-23, 12-23A encoded (24 Dec 2026)
 

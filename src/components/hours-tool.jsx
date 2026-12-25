@@ -8580,6 +8580,21 @@ function OrdinaryBeginning({ liturgicalData, open, setOpen, readerMode, collapsi
 
 const RELEASE_NOTES = [
   {
+    version: "v0.60.9",
+    date: "December 2026",
+    summary: "The Menaion for 24 December: the Eve of the Nativity",
+    items: [
+      "The service of the Eve of the Nativity with the Venerable-martyr Eugenia is captured: Vespers, " +
+      "the Compline canon and Matins, as the Menaion prints them.",
+      "Vespers on the evening of 23 December is given as appointed for the Eve.",
+      "Known gap: on a weekday Eve the Church serves the Royal Hours and joins the Liturgy of St. Basil " +
+      "to the Vespers of the feast. The tool has no Royal Hours and does not yet hold the Nativity, so " +
+      "on 24 December it still shows the ordinary Hours and an ordinary Liturgy. Do not follow those " +
+      "two pages for the Eve; an open question on what to show is with the editor.",
+      "Not yet in the tool: 25 to 30 December, and the three Sundays the Menaion prints for this season.",
+    ],
+  },
+  {
     version: "v0.60.8",
     date: "December 2026",
     summary: "The Menaion for 22 and 23 December: the forefeast of the Nativity continues",
