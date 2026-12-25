@@ -437,6 +437,14 @@ one, enter its order in `src/data/ods_v3/orders.js` in the same session.**
    that saint; `feast` is the feast's hymn as this day's page prints it. If a
    name binds to nothing the gate fails: fix the capture's tags or the order,
    never the binding.
+3a. **Three kinds of day, and a service the book replaces (ruled by Bill, 25 Dec
+   2026).** `day` is `sunday`, `weekday` or `saturday`; give a `saturday` order
+   only where the book prints Saturday apart (the Eve of the Nativity), otherwise
+   Saturday follows `weekday`. Where the book appoints another service in the
+   place of one the tool assembles, the order carries `notServed` (`hours`,
+   `typica`, `liturgy`: `royal_hours` or `vesperal_liturgy`) and no part for it;
+   the tool shows a notice and assembles nothing. `rank: null` where the book
+   prints no rank.
 4. **Run `node tools/test_ods_v3_orders.mjs`.** It applies each order through
    the tool's own code, checks the result IS the order, and reports each place
    where the order changes what the general rule gives. A change is not an

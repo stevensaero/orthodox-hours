@@ -16,7 +16,7 @@ import { resolveEntrance, resolveBeatitudes } from '../src/lib/liturgy-entrance.
 import { resolveLiturgyPropers } from '../src/lib/liturgy-propers.js';
 import { readingsForDay } from '../src/lib/readings.js';
 import { resolveLicClosers, resolveLicStichera, resolveAposticha, resolveLitiya, resolveVespersTroparia, resolveVespersReadings } from '../src/lib/vespers-propers.js';
-import { ODS3_ORDERS } from '../src/data/ods_v3/orders.js';
+import { ODS3_ORDERS, ods3OrderFor } from '../src/data/ods_v3/orders.js';
 import * as OctoV2 from '../src/data/octoechos_v2/adapter.js';
 
 for (let t = 1; t <= 8; t++) await OctoV2.loadV2Tone(t);
@@ -100,8 +100,9 @@ for (const [id, o] of Object.entries(ODS3_ORDERS)) {
   orders++; const order = { id, ...o }; const key = o.service.slice(0, 5);
   const svc = servicesOf((await loadMenaionV2Month(key.slice(0, 2)))?.[key], key).find((x) => x.path === o.service);
   if (!svc) { fail(`${id}: ${o.service} is not in Menaion V2`); continue; }
-  const c = svc.c; const sunday = o.day === 'sunday'; const dow = sunday ? 0 : 3;
-  if (o.rank !== c.rank) fail(`${id}: vol. III prints ${o.rank}; Menaion V2 stores ${c.rank}`);
+  const c = svc.c; const sunday = o.day === 'sunday'; const saturday = o.day === 'saturday'; const dow = sunday ? 0 : saturday ? 6 : 3;
+  // rank null: the book prints no rank for the entry (the Eve of the Nativity).
+  if (o.rank != null && o.rank !== c.rank) fail(`${id}: vol. III prints ${o.rank}; Menaion V2 stores ${c.rank}`);
   const period = ['forefeast', 'afterfeast', 'apodosis'].includes(c.kind) ? c.kind : null;
   const ld = { dow, isSunday: sunday, tone: 3, season: period ?? (sunday ? 'sunday' : 'ordinary'), feastPeriod: period ? { periodType: period, feast: { name: 'the feast', forLord: false } } : null };
   const report = []; report.add = (m) => { changes++; report.push(m); };
@@ -111,10 +112,24 @@ for (const [id, o] of Object.entries(ODS3_ORDERS)) {
   if (o.vespers) {
     const before = bad;
     if (sunday) checkVespers(id, o, c, svc.path, 6, 'Saturday evening', report);
-    else { checkVespers(id, o, c, svc.path, 2, 'Tuesday evening', report); checkVespers(id, o, c, svc.path, 5, 'Friday evening', report); }
+    else if (saturday) checkVespers(id, o, c, svc.path, 5, 'Friday evening', report);
+    // A weekday order that has a Saturday order beside it is not run on a Friday evening.
+    else { checkVespers(id, o, c, svc.path, 2, 'Tuesday evening', report); if (!Object.values(ODS3_ORDERS).some((p) => p.service === o.service && p.day === 'saturday')) checkVespers(id, o, c, svc.path, 5, 'Friday evening', report); }
     if (bad === before && !report.some((r) => /^Vespers/.test(r))) report.push('Vespers: the tool already gives the order (stichera, Glory and Both now, entrance, readings, Litiya, Aposticha, troparia)');
     else if (bad === before) report.push('Vespers: otherwise the tool already gives the order');
   }
+
+  // A service the book replaces: the order must not also carry a part for it, and the
+  // look-up the tool uses must return this order on its day.
+  if (o.notServed) {
+    for (const [k, v] of Object.entries(o.notServed)) {
+      if (!['hours', 'typica', 'liturgy'].includes(k) || !['royal_hours', 'vesperal_liturgy'].includes(v)) fail(`${id}: notServed.${k} = ${v} is not in the vocabulary`);
+      if (o[k]) fail(`${id}: ${k} is both entered and marked not served`);
+    }
+    if (ods3OrderFor(o.service, dow)?.id !== id) fail(`${id}: the tool's look-up does not return this order on its day`);
+    report.push(`Not served: ${Object.entries(o.notServed).map(([k, v]) => `${k} -> ${v}`).join(', ')} (the tool shows a notice)`);
+  }
+  if (saturday && ods3OrderFor(o.service, 6)?.id !== id) fail(`${id}: the tool's look-up does not return the Saturday order on a Saturday`);
 
   // Hours
   if (o.hours) {

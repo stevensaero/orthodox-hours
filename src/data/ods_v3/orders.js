@@ -49,6 +49,13 @@
 //             Vigil the book appoints "Theotokos Virgin, rejoice", thrice.
 //             Little Compline and Matins are not entered: the tool does not yet
 //             assemble their propers.
+//   Days      `day` is 'sunday', 'weekday' or 'saturday'. A 'saturday' order is given only
+//             where the book prints the Saturday apart (the Eve of the Nativity); without
+//             one, a Saturday follows the 'weekday' order (ruled by Bill, 25 Dec 2026).
+//   notServed where the book appoints ANOTHER service in the place of one the tool assembles,
+//             the order names it and the tool shows a notice instead of assembling:
+//             { hours | typica | liturgy: 'royal_hours' | 'vesperal_liturgy' }. Such an
+//             order has no `hours` / `liturgy` part of its own.
 const HOURS = ['1st_hour', '3rd_hour', '6th_hour', '9th_hour'];
 const each = (v) => Object.fromEntries(HOURS.map((h) => [h, v]));
 const pairs = (a, b) => ({ '1st_hour': a, '3rd_hour': b, '6th_hour': a, '9th_hour': b });
@@ -177,13 +184,40 @@ export const ODS3_ORDERS = {
       epistle: ['day', 'feast'], gospel: ['day', 'feast'],
       saturday: { epistle: ['feast', 'day'], gospel: ['feast', 'day'] } },
   },
+  // 24 December, the Eve of the Nativity with the Venerable-martyr Eugenia (12-24.pdf). The book
+  // prints no rank. Monday to Friday the Royal Hours are served and the Liturgy of St. Basil is
+  // joined to the Great Vespers of the feast: the order has Vespers alone, and names what stands
+  // in the place of the Hours, the Typica and the Liturgy.
+  'ods3-1224-mon-fri': {
+    service: '12-24.c0', day: 'weekday', pages: [83, 85], rank: null,
+    vespers: { page: 83,
+      lic: [['feast', 3], ['saint', 3]], licGlory: null, licBothNow: 'feast',
+      entrance: false, readings: [],
+      aposticha: { from: 'menaion', count: 3, glory: null, bothNow: 'feast' },
+      troparia: ['feast'] },
+    notServed: { hours: 'royal_hours', typica: 'royal_hours', liturgy: 'vesperal_liturgy' },
+  },
+  // Saturday: the ordinary Hours and a morning Liturgy of St. John Chrysostom. The Liturgy is
+  // NOT entered: its Beatitudes are drawn from Odes III and VI of the canon of the forefeast,
+  // which the page does not print as Beatitudes, and the tool does not yet draw them (owed;
+  // project_notes.md, v0.60.10). `ods3-1224-sun` is not entered either: it is the service of the
+  // Sunday before the Nativity (12-18B), which is not built yet (Q-0019).
+  'ods3-1224-sat': {
+    service: '12-24.c0', day: 'saturday', pages: [85, 87], rank: null,
+    vespers: { page: 85,
+      lic: [['feast', 3], ['saint', 3]], licGlory: null, licBothNow: 'feast',
+      entrance: false, readings: [],
+      aposticha: { from: 'menaion', count: 3, glory: null, bothNow: 'feast' },
+      troparia: ['feast'] },
+    hours: { page: 87, troparia: each(['feast']), kontakion: each('feast') },
+  },
 };
 
 // The order for one Menaion V2 service on one day, or null. `dow`: 0 = Sunday.
 export function ods3OrderFor(servicePath, dow) {
-  const day = dow === 0 ? 'sunday' : 'weekday';
-  for (const [id, o] of Object.entries(ODS3_ORDERS)) if (o.service === servicePath && o.day === day) return { id, ...o };
-  return null;
+  const find = (day) => { for (const [id, o] of Object.entries(ODS3_ORDERS)) if (o.service === servicePath && o.day === day) return { id, ...o }; return null; };
+  if (dow === 0) return find('sunday');
+  return (dow === 6 ? find('saturday') : null) ?? find('weekday');
 }
 
 // "ODS vol. III, p. 58 (ods3-1125-wkd)": how an order is cited wherever it is applied.
