@@ -1,5 +1,5 @@
 # Orthodox Hours Tool — Project Notes
-**Tool version: v0.62.1** | **Tone Trainer: v0.26.0** | Last synced: December 25, 2026
+**Tool version: v0.63.0** | **Tone Trainer: v0.26.0** | Last synced: December 25, 2026
 
 **`bulletin_layout_spec.md` (repo root) is the reference for the layout engine.**
 How line counts are computed, how columns and pages are packed, how the budget
@@ -41,6 +41,37 @@ branches in `hours-tool.jsx`). In short: add the recaptured Pentecostarion to th
 matcher's pool; capture the Paschal-season OCA texts (none on hand); put its services
 through the SAME Prefer-OCA overlay; key the by-day comparison from Pascha; give its
 viewer the toggle and badge.
+
+### v0.63.0 — 12-18B, the Sunday before the Nativity: ONE service the page divides by date (25 Dec 2026)
+
+- **Shape approved by Bill, 25 Dec ("Proceed"): one captured service, an order per span.**
+  12-18B is `12-18.c2`, `movable: 12-18..12-24`, no rank, `kind: 'saint'` with
+  `kind_when` (forefeast from 20 Dec). 23 pages, `unaccounted: []`; 33 recurrence rows; 6 sic
+  rows. The rule is `encoding_rule_v2.md` 1.7 (the last two bullets).
+- **`when: [from, to]` on a hymn of some dates only**, read off the page's own notes (spans
+  used: 18-19, 20-23, 24, 20-24); `repeat_when`; `<key>_alternate` for a second Both now.
+  `datedService(c, 'MM-DD')` (adapter) is the service as it stands on one day; `servicesOn`
+  applies it, so NO resolver knows about dates. Lists keep a GAP where a hymn is not of the
+  day, so paths hold; three resolvers that indexed after filtering now keep the stored index.
+- **`companion`:** `servicesOn` puts the day's first fixed service beside a movable Sunday;
+  `companionFeast` reads from it what vol. III takes "from the service of the day on which
+  the Sunday falls" (kontakion of the forefeast; Aposticha stichera for the Litiya; canon
+  troparia: `feastOdesOfDay`). The canon of the forefeast prints THREE troparia in Ode VI for
+  the "4" appointed: given as printed, 11 Beatitude troparia, with a note.
+- **Orders:** `ods3-1218x1219-sun` and `ods3-1220x1223-sun` (structure only). The gate runs a
+  movable Sunday on the first date of each order with its companion. 14 orders, 0 errors.
+- **Two more page-first rules for a movable Sunday** (gated on `c.movable`): a Both now of the
+  forefeast printed at Lord I have cried is sung on Saturday evening, not the dogmatikon; a
+  Beatitudes rubric that only says "Consult the Typicon" makes the printed troparia one part.
+- **OCA, Sunday 20 Dec 2026:** slots are the Fathers' (and the forefeast kontakion). Vespers
+  and Liturgy agree with the OCA text except ONE finding: the three forefeast stichera at the
+  Litiya are Tone 2 in the OCA and Tone III in 12-20.pdf (Tone II in 12-20A.pdf): **Q-0025,
+  OPEN**, a KNOWN row; stored as printed. Intake on the whole folder: exit 0, 0 errors.
+- **OWED:** `ods3-1224-sun` (a Sunday 24 Dec shows 12-18.c2 by the general rule, with the
+  hymns of the 24th, and the Eve as a choice); `ods3-1220x1223-sun-combined`;
+  `ods3-1231-sun`; `ods3-1226-mon`; the combined orders of the Forefathers. The dated
+  alternates of Matins (sessionals, exapostilaria, Praises of the 24th) are captured and wait
+  for Matins.
 
 ### v0.62.1 — 12-11B, the Sunday of the Holy Forefathers (25 Dec 2026)
 

@@ -16,7 +16,7 @@ import { stripCaret, ocaMatesFor, ocaMate, textsUnder, textKey } from '../data/o
 import { loadMenaionV2Month, loadMenaionV2General } from '../data/menaion_v2/index.js';
 import { ods3OrderFor, ods3Cite } from '../data/ods_v3/orders.js';
 import { buildBulletinDay } from '../lib/bulletin-day.js';
-import { servicesOf as v2ServicesOf, servicesOn as v2ServicesOn, feastCanonBeatitudes as v2FeastCanonBeatitudes, hoursPlan as v2HoursPlan, ocaFor as v2OcaFor, liturgyPlan as v2LiturgyPlan, entrancePlan as v2EntrancePlan, shown as v2Shown, dismissalOf as v2DismissalOf, hymnsOf as v2HymnsOf, feastSecondAntiphonClause as v2FeastSecondAntiphonClause } from '../data/menaion_v2/adapter.js';
+import { servicesOf as v2ServicesOf, servicesOn as v2ServicesOn, feastCanonBeatitudes as v2FeastCanonBeatitudes, companionFeast as v2CompanionFeast, hoursPlan as v2HoursPlan, ocaFor as v2OcaFor, liturgyPlan as v2LiturgyPlan, entrancePlan as v2EntrancePlan, shown as v2Shown, dismissalOf as v2DismissalOf, hymnsOf as v2HymnsOf, feastSecondAntiphonClause as v2FeastSecondAntiphonClause } from '../data/menaion_v2/adapter.js';
 import { TEMPLE_INDEX } from '../data/temple_index.js';
 import Bulletin from './bulletin.jsx';
 
@@ -1075,8 +1075,8 @@ function getMenaionHoursPlans(date, serviceIndex, isOrdinarySunday, preferOca = 
   const general = _menaionV2General;
   // ODS vol. III's order for this service on this day overrides the general rule.
   const order = ods3OrderFor(svc.path, date.getDay(), key);
-  return { plan: v2HoursPlan(svc.c, svc.path, { oca, general, sunday: isOrdinarySunday, order }),
-           weekdayPlan: v2HoursPlan(svc.c, svc.path, { oca, general, sunday: false }) };
+  return { plan: v2HoursPlan(svc.c, svc.path, { oca, general, sunday: isOrdinarySunday, order, companion: svc.companion }),
+           weekdayPlan: v2HoursPlan(svc.c, svc.path, { oca, general, sunday: false, companion: svc.companion }) };
 }
 
 // renderPointed (the forward-facing choir renderer for pointed hymnography,
@@ -4248,7 +4248,7 @@ function assembleVespers(liturgicalData, menaionEntry, pentEntry, paroemias, rea
   //  P+56 All Saints) carry has_litya: true on the pentEntry, not the menaionEntry.
   // The Menaion's Litiya is whatever the V2 page prints, and no more (printed only:
   // src/lib/vespers-propers.js resolveLitiya; ruled 14 Nov 2026).
-  const v2Litiya = menaionV2 ? resolveLitiya({ c: menaionV2.c, base: menaionV2.path, eveDow: dow, order: ods3OrderFor(menaionV2.path, (dow + 1) % 7, selectedDate ? selectedDate.slice(5) : null), oca: vOca }) : null;
+  const v2Litiya = menaionV2 ? resolveLitiya({ c: menaionV2.c, base: menaionV2.path, eveDow: dow, companion: v2CompanionFeast(menaionV2.companion), order: ods3OrderFor(menaionV2.path, (dow + 1) % 7, selectedDate ? selectedDate.slice(5) : null), oca: vOca }) : null;
   const menaionHasLitya = !!v2Litiya;
   const pentHasLitya = pentEntry && pentEntry.has_litya === true;
   const hasLitya = menaionHasLitya || pentHasLitya;
@@ -8641,6 +8641,25 @@ function OrdinaryBeginning({ liturgicalData, open, setOpen, readerMode, collapsi
 // Clickable version badge in the header. Expands inline to show release notes.
 
 const RELEASE_NOTES = [
+  {
+    version: "v0.63.0",
+    date: "December 2026",
+    summary: "The Sunday before the Nativity, the Holy Fathers",
+    items: [
+      "The Sunday before the Nativity is in the tool: the third movable Sunday of the Menaion, served on " +
+        "whichever Sunday falls from 18 to 24 December. In 2026 it is Sunday 20 December, where it now " +
+        "comes first; St. Ignatius and St. John of Kronstadt are the other choices.",
+      "The book gives this Sunday in three forms, by the date it falls on: before the forefeast (18 or " +
+        "19 December), in the forefeast (20 to 23), and on the Eve (24). The whole page is captured " +
+        "once, and the tool shows only what belongs to the day: the kontakion \"Be glad, O Bethlehem\" " +
+        "from the 20th, for instance, and the Tone 6 kontakion before it.",
+      "In the forefeast the order of The Order of Divine Services, vol. III, takes a few hymns from the " +
+        "service of the day itself: the kontakion of the forefeast, three stichera for the Litiya, and " +
+        "the Beatitude troparia from the canon of the forefeast. The tool now reads them from there.",
+      "Still owed: this Sunday when it is the Eve of the Nativity (24 December), and the year a " +
+        "polyeleos saint shares the Sunday.",
+    ],
+  },
   {
     version: "v0.62.1",
     date: "December 2026",
@@ -16563,10 +16582,14 @@ export default function App() {
   const v2DayOrder = v2DaySvc ? ods3OrderFor(v2DaySvc.path, date.getDay(), v2DateKey) : null;
   const v2Entrance = v2DaySvc ? v2EntrancePlan(v2DaySvc.c, v2DaySvc.path, {
     oca: preferOca ? (_ocaHymnCache[v2DaySvc.path.slice(0, 5)] || null) : null,
-    general: _menaionV2General, order: v2DayOrder,
-    // A Sunday in an afterfeast whose order takes Beatitude troparia from the feast's own canons.
+    general: _menaionV2General, order: v2DayOrder, companion: v2DaySvc.companion,
+    // A Sunday in an afterfeast whose order takes Beatitude troparia from the feast's own canons;
+    // a Sunday in a forefeast whose order takes them from the canon of the forefeast in the
+    // service of the day (`feastOdesOfDay`: [ode, how many]).
     feastBeatitudes: v2DayOrder && v2DayOrder.liturgy && v2DayOrder.liturgy.feastOdes
-      ? v2FeastCanonBeatitudes(_menaionV2Cache[v2DateKey.slice(0, 2)], v2DaySvc.c.feast_ref, v2DayOrder.liturgy.feastOdes[v2DateKey]) : null }) : null;
+      ? v2FeastCanonBeatitudes(_menaionV2Cache[v2DateKey.slice(0, 2)], v2DaySvc.c.feast_ref, v2DayOrder.liturgy.feastOdes[v2DateKey])
+      : v2DayOrder && v2DayOrder.liturgy && v2DayOrder.liturgy.feastOdesOfDay && v2DaySvc.companion
+        ? v2DayOrder.liturgy.feastOdesOfDay.flatMap(([ode, n]) => v2CompanionFeast(v2DaySvc.companion).ode(ode, n)) : null }) : null;
   const feastReading = namedDayIsSunday ? null
     : v2Liturgy
       ? ((v2Liturgy.epistles.length || v2Liturgy.gospels.length)
