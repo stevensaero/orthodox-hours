@@ -5,7 +5,7 @@
 // reason. Built so far: Lord I call — Glory and Both now.
 //   node tools/test_menaion_v2_vespers.mjs [--table]
 import { loadMenaionV2Month } from '../src/data/menaion_v2/index.js';
-import { servicesOf, allServicesOf, servicesOn } from '../src/data/menaion_v2/adapter.js';
+import { servicesOf, allServicesOf, servicesOn, companionFeast } from '../src/data/menaion_v2/adapter.js';
 import { resolveLicClosers, resolveLicStichera, resolveAposticha, resolveLitiya, resolveVespersTroparia, resolveVespersReadings } from '../src/lib/vespers-propers.js';
 import { hoursPlan, ocaFor } from '../src/data/menaion_v2/adapter.js';
 import { loadMenaionV2General } from '../src/data/menaion_v2/index.js';
@@ -145,6 +145,7 @@ function ocaLitya(doc) {
 // Disagreements that are understood and accepted. Each needs a reason.
 const KNOWN = {
   // 13 December 2026, first compared 24 Dec 2026 when the OCA text arrived.
+  "12-20 litiya stichera": "Q-0025 (open). OCA: the three stichera of the forefeast in Tone 2, then the sticheron of the Fathers in Tone 1. Tool: the same three stichera from the Vespers Aposticha of 20 December (ODS vol. III p. 75), which 12-20.pdf heads \"in Tone III\" (12-20A.pdf prints the same stichera, in another translation, \"in Tone II\", to \"O house of Ephratha\"), then the sticheron of the Fathers in Tone 1. The hymns agree; the tone of the first three does not.",
   "12-13 lic stichera": "OCA: 3 of the Resurrection, 4 of the Forefathers (Tone 8), 3 of St. Herman (Tone 2); tool: 6 of the Resurrection and the 4 of the Forefathers. Q-0019 and Q-0021 (open). Sunday 13 Dec 2026 is the Sunday of the Forefathers with St. Herman: the OCA sings both in ONE service. Since v0.62.1 the tool gives the Sunday of the Forefathers alone (12-11B, a movable Sunday, first on its Sunday; order ods3-1211x1217-sun) with St. Herman as a choice; the combined order of ODS vol. III (ods3-1211x1217-sun-combined) is not built. The OCA's hymns of St. Herman are also another service than the one the St. Sergius Menaion prints.",
   "12-13 lic Glory": "OCA: St. Herman, Tone 5; tool: the Glory of the Forefathers, Tone 6. Q-0019 and Q-0021 (open). Sunday 13 Dec 2026 is the Sunday of the Forefathers with St. Herman: the OCA sings both in ONE service. Since v0.62.1 the tool gives the Sunday of the Forefathers alone (12-11B, a movable Sunday, first on its Sunday; order ods3-1211x1217-sun) with St. Herman as a choice; the combined order of ODS vol. III (ods3-1211x1217-sun-combined) is not built. The OCA's hymns of St. Herman are also another service than the one the St. Sergius Menaion prints.",
   "12-13 readings": "OCA: the three lessons of St. Herman (Wisdom of Solomon); tool: none, for the Sunday of the Forefathers prints none. Q-0019 and Q-0021 (open). Sunday 13 Dec 2026 is the Sunday of the Forefathers with St. Herman: the OCA sings both in ONE service. Since v0.62.1 the tool gives the Sunday of the Forefathers alone (12-11B, a movable Sunday, first on its Sunday; order ods3-1211x1217-sun) with St. Herman as a choice; the combined order of ODS vol. III (ods3-1211x1217-sun-combined) is not built. The OCA's hymns of St. Herman are also another service than the one the St. Sergius Menaion prints.",
@@ -222,7 +223,8 @@ for (const key of Object.keys(OCA_SLOTS).sort()) {
       rows.push(`| ${key} | ${['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][dow]} | ${tone} | ${svc.c.rank} | Readings | ${rd.readings.map((x) => x.ref).join(' ; ') || 'none'} | ${wr.join(' ; ') || 'none'} | ${mineR === theirsR ? 'agree' : KNOWN[id] ? 'KNOWN' : 'DIFFER'} |`); }
     if (rd.readings.length && !rd.entrance) fail(`${key}: readings without an entrance`); }
   // The Litiya: printed only.
-  { const li = resolveLitiya({ c: svc.c, base: svc.path, eveDow }); const wl = ocaLitya(doc); const D = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][dow];
+  // As the tool calls it: with the vol. III order of the day and, for a movable Sunday, the day's own service beside it.
+  { const li = resolveLitiya({ c: svc.c, base: svc.path, eveDow, order: ods3OrderFor(svc.path, dow, key), companion: companionFeast(svc.companion) }); const wl = ocaLitya(doc); const D = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][dow];
     if (!!li !== !!wl) { checked++; const id = `${key} litiya`; if (!KNOWN[id]) fail(`${id}: tool ${li ? 'has one' : 'none'}, OCA ${wl ? 'has one' : 'none'}`); rows.push(`| ${key} | ${D} | ${tone} | ${svc.c.rank} | Litiya | ${li ? 'printed' : 'none'} | ${wl ? 'has one' : 'none'} | ${KNOWN[id] ? 'KNOWN' : 'DIFFER'} |`); }
     else if (li) {
       checked++; const mineL = [...new Set(li.stichera.map((x) => x.tone))].join(','); const theirsL = [...new Set(wl.stichera)].join(',');

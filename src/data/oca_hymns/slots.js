@@ -99,6 +99,13 @@ export const OCA_SLOTS = {
   // Saturday 26 December 2026: the Synaxis. The troparion is the feast's, the kontakion the Synaxis's.
   '12-26': at('2026-1226-texts-tt', {
     feast_troparion: 'Tone 4 Troparion (Feast)', kontakion: 'Tone 6 Kontakion (Synaxis of the Theotokos)' }),
+  // Sunday 20 December 2026: the Sunday before the Nativity, the Holy Fathers, in the forefeast
+  // (file 12-18B, a movable Sunday stored as 12-18.c2 and served on this day; Q-0019). The
+  // troparion of the forefeast is printed more than once in the document with a difference
+  // between the printings, so its heading names two texts and is not slotted (as on 12-21).
+  '12-20': at('2026-1220-texts-tt', {
+    troparion: 'Tone 2 Troparion (Holy Fathers)', kontakion: 'Tone 1 Kontakion (Fathers)',
+    feast_kontakion: 'Tone 3 Kontakion (Forefeast)' }),
   // Sunday 27 December 2026: the Sunday after the Nativity, the Righteous Ones (file 12-26A, a
   // movable Sunday stored as 12-26.c1 and served on this day; Q-0019).
   '12-27': at('2026-1227-texts-tt', {
@@ -110,11 +117,6 @@ export const OCA_SLOTS = {
 // date and WHY. tools/validate_oca_hymns.mjs fails on an encoded date with an OCA text
 // that is in neither list (encoding_rule_v2.md 3.7).
 export const OCA_NO_SLOTS = {
-  // Sunday 20 December 2026: the OCA text is the Sunday before the Nativity (the Holy
-  // Fathers) with the resurrection and the forefeast. It has nothing of St. Ignatius
-  // (12-20.c0) or St. John of Kronstadt (12-20.c1). The Sunday's own service is file 12-18B,
-  // movable and not yet built (Q-0019).
-  '12-20': 'The OCA text of 2026 is the Sunday before the Nativity; it has no hymn of St. Ignatius or St. John of Kronstadt.',
   // Thursday 24 December 2026: the OCA's two texts are the Royal Hours and the Vesperal
   // Liturgy of the feast. File 12-24 prints Vespers (of the evening before), Compline and
   // Matins; nothing of them is in those texts. The tool has no Royal Hours (ruled 24 Dec 2026).

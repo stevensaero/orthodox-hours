@@ -81,7 +81,7 @@ for (const [key, slots] of Object.entries(OCA_SLOTS)) {
   const ld = ldFor(key, c);
   for (const preferOca of [true, false]) {
     // The vol. III order of the date is given as the tool gives it (hours-tool.jsx, v2Entrance).
-    const plan = entrancePlan(c, svc.path, { oca: preferOca ? await ocaFor(data[svc.path.slice(0, 2)][svc.path.slice(0, 5)]) : null, general, order: ods3OrderFor(svc.path, ld.dow, key) });
+    const plan = entrancePlan(c, svc.path, { oca: preferOca ? await ocaFor(data[svc.path.slice(0, 2)][svc.path.slice(0, 5)]) : null, general, order: ods3OrderFor(svc.path, ld.dow, key), companion: svc.companion });
     const r = resolveEntrance({ liturgicalData: ld, menaion: plan, sources });
     const ours = seq(r.elements).map((x) => ({ kind: kindOf(x.slot, own), tone: Number((x.e.toneNote ?? '').replace('Tone ', '')) || null, unresolved: !!x.e.unresolved, source: x.e.source }));
     const a = ours.map((x) => x.kind).join(' '); const b = oca.map((x) => x.kind).join(' ');
