@@ -385,6 +385,8 @@ export function RCommemoration({ entry, path }) {
         <div style={{ fontFamily: SERIF, fontSize: "0.78rem", color: C.inkLight, marginBottom: "8px" }}>
           {entry.kind ?? ''}{entry.rank ? ` · ${String(entry.rank).replace(/_/g, ' ')}` : ''}
           {entry.fekula_section ? ` · Fekula §${entry.fekula_section}` : ''}
+          {/* A movable Sunday printed in the Menaion (Q-0019): stored under the date the book prints it. */}
+          {entry.movable ? ` · a movable service: served on the ${['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][entry.movable.weekday]} that falls from ${entry.movable.from} to ${entry.movable.to}, and on no other day` : ''}
           {/* Questions about the service as a whole, or about a field with no line of its
               own on the page (its rank, its section, how the dismissal names the saint). */}
           <ReviewMark path={path} extraPaths={['rank', 'fekula_section', 'name', 'title', 'kind'].map((k) => `${path}.${k}`)} />

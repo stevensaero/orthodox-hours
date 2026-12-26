@@ -208,6 +208,10 @@ function _resolveLicStichera({ c, base, eveDow, tone, octo }) {
     // gives up one: three, three of the feast, four of the saint (§1F1 six-stichera, §1F2).
     const total = sums.reduce((a, b) => a + b, 0);
     if (total <= 6) { plan = groups.map((g, i) => fit(g.items, sums[i])); rule = `§${feastDay ? '1F1' : '1B'}: four of the resurrection, then ${sums.join(' and ')} as the page prints them.`; }
+    // In a feast period the page that prints exactly seven leaves three for the resurrection:
+    // they are sung as printed (12-26A: four of the feast and three of the righteous ones; ODS
+    // vol. III p. 104 gives the same 3, 4 and 3).
+    else if (feastDay && total === 7) { plan = groups.map((g, i) => fit(g.items, sums[i])); rule = `§1F2: three of the resurrection, then ${sums.join(' and ')} as the page prints them.`; }
     else if (!feastDay) {
       // Two saints outside a feast period: four of the resurrection and six from the
       // Menaion (§1B "three of the first saint and three of the second"; §1D "four from

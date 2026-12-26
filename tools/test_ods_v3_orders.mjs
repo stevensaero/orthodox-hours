@@ -11,7 +11,7 @@
 // is neither driven nor listed there.
 //   node tools/test_ods_v3_orders.mjs
 import { loadMenaionV2Month, loadMenaionV2General } from '../src/data/menaion_v2/index.js';
-import { servicesOf, hoursPlan, entrancePlan, liturgyPlan, HOURS } from '../src/data/menaion_v2/adapter.js';
+import { servicesOf, allServicesOf, hoursPlan, entrancePlan, liturgyPlan, feastCanonBeatitudes, HOURS } from '../src/data/menaion_v2/adapter.js';
 import { resolveEntrance, resolveBeatitudes } from '../src/lib/liturgy-entrance.js';
 import { resolveLiturgyPropers } from '../src/lib/liturgy-propers.js';
 import { readingsForDay } from '../src/lib/readings.js';
@@ -24,7 +24,7 @@ const general = await loadMenaionV2General();
 let bad = 0; const fail = (m) => { bad++; console.log('  ERROR', m); };
 // Parts of an order recorded here but not yet driving the tool.
 const OWED = {};
-const DRIVEN = new Set(['page', 'beatitudes', 'entrance', 'prokeimenon', 'alleluia', 'communion', 'epistle', 'gospel', 'saturday']);
+const DRIVEN = new Set(['page', 'beatitudes', 'feastOdes', 'entrance', 'prokeimenon', 'alleluia', 'communion', 'epistle', 'gospel', 'saturday']);
 
 const TEMPLES = Object.fromEntries(['lord', 'theotokos', 'saint'].map((type) => [type, { type, label: type, troparion: { tone: 4, text: 'T' }, kontakion: { tone: 3, text: 'K' } }]));
 const src = (temple) => ({ temple,
@@ -98,7 +98,7 @@ function checkVespers(id, o, c, base, eveDow, label, report) {
 let orders = 0; let changes = 0;
 for (const [id, o] of Object.entries(ODS3_ORDERS)) {
   orders++; const order = { id, ...o }; const key = o.service.slice(0, 5);
-  const svc = servicesOf((await loadMenaionV2Month(key.slice(0, 2)))?.[key], key).find((x) => x.path === o.service);
+  const svc = allServicesOf((await loadMenaionV2Month(key.slice(0, 2)))?.[key], key).find((x) => x.path === o.service);
   if (!svc) { fail(`${id}: ${o.service} is not in Menaion V2`); continue; }
   const c = svc.c; const sunday = o.day === 'sunday'; const saturday = o.day === 'saturday'; const dow = sunday ? 0 : saturday ? 6 : 3;
   // rank null: the book prints no rank for the entry (the Eve of the Nativity).
@@ -151,7 +151,16 @@ for (const [id, o] of Object.entries(ODS3_ORDERS)) {
   // Liturgy
   if (o.liturgy) {
     for (const part of Object.keys(o.liturgy)) if (!DRIVEN.has(part) && !OWED[part]) fail(`${id}: liturgy.${part} is neither driven nor listed as owed`);
-    const plan = entrancePlan(c, svc.path, { general, order }); const bare = { ...plan, order: null };
+    // An order that takes troparia of the feast's own canons by date (a movable Sunday): every
+    // date it lists must find its four on the feast's page; the first date is run below.
+    const month = await loadMenaionV2Month(key.slice(0, 2)); const fo = o.liturgy.feastOdes; let feastBeatitudes = null;
+    if (fo) for (const [dk, picks] of Object.entries(fo)) {
+      const got = feastCanonBeatitudes(month, c.feast_ref, picks); const want = o.liturgy.beatitudes.find((p) => p[0] === 'feast_canons')?.[1];
+      if (!got || got.length !== want) fail(`${id}: ${dk}: the feast's canons give ${got ? got.length : 'no'} Beatitude troparia; the order appoints ${want}`);
+      feastBeatitudes ??= got;
+      if (o.dates && (dk < o.dates[0] || dk > o.dates[1])) fail(`${id}: feastOdes lists ${dk}, outside the order's dates`);
+    }
+    const plan = entrancePlan(c, svc.path, { general, order, feastBeatitudes }); const bare = { ...plan, order: null };
     for (const [type, temple] of Object.entries(TEMPLES)) {
       const want = Array.isArray(o.liturgy.entrance) ? o.liturgy.entrance : o.liturgy.entrance[type];
       const w = resolveEntrance({ liturgicalData: ld, menaion: plan, sources: src(temple) }); const g = resolveEntrance({ liturgicalData: ld, menaion: bare, sources: src(temple) });

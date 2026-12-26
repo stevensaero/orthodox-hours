@@ -4,7 +4,7 @@
 //   node tools/test_menaion_v2_hours.mjs            gate
 //   node tools/test_menaion_v2_hours.mjs --table    per-date table (Markdown)
 import { MONTH_LOADERS, loadMenaionV2Month, loadMenaionV2General } from '../src/data/menaion_v2/index.js';
-import { servicesOf, hoursPlan, ocaFor, HOURS } from '../src/data/menaion_v2/adapter.js';
+import { allServicesOf, hoursPlan, ocaFor, HOURS } from '../src/data/menaion_v2/adapter.js';
 import { resolveHoursPropers } from '../src/lib/hours-propers.js';
 import * as OctoV2 from '../src/data/octoechos_v2/adapter.js';
 const table = process.argv.includes('--table');
@@ -22,11 +22,12 @@ for (const mo of Object.keys(MONTH_LOADERS).sort()) {
   const M = await loadMenaionV2Month(mo);
   for (const key of Object.keys(M).filter((k) => /^\d\d-\d\d$/.test(k)).sort()) {
     const oca = await ocaFor(M[key]);   // the matched OCA texts of the day's own hymns (hymn by hymn, no date)
-    for (const { c, index, path } of servicesOf(M[key], key)) {
+    for (const { c, index, path } of allServicesOf(M[key], key)) {
       services++;
       for (const sunday of [false, true]) for (const useOca of [false, true]) {
         const o = useOca ? oca : null;
         if (useOca && !o) continue;
+        if (c.movable && !sunday) continue;   // a movable Sunday (Q-0019) is served on its Sunday only
         plans++;
         const plan = hoursPlan(c, path, { oca: o, general, sunday }); const weekdayPlan = hoursPlan(c, path, { oca: o, general, sunday: false });
         const at = `${path} ${sunday ? 'Sunday' : 'weekday'}${o ? ' OCA' : ''}`;

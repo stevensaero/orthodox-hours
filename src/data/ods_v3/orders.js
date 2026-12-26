@@ -23,7 +23,9 @@
 //             'saint'  = of the day's saint or saints (the first the page prints)
 //             'saint:Name' = the hymn the page tags for that saint
 //   Liturgy   beatitudes: parts in order. ['resurrection', n] from the Octoechos;
-//             ['octoechos', n]; ['menaion', from, to] = the page's printed Beatitude
+//             ['octoechos', n]; ['feast_canons', n] = n troparia of the feast's own canons, read
+//             from the feast's page by `feastOdes` (date -> [ode, how many from each
+//             canon]); ['menaion', from, to] = the page's printed Beatitude
 //             troparia from..to (a troparion marked "Twice" counted twice).
 //             entrance: the slot words of src/lib/liturgy-entrance.js, either one
 //             list or one per temple { lord, theotokos, saint }. A saint slot holds
@@ -49,6 +51,8 @@
 //             Vigil the book appoints "Theotokos Virgin, rejoice", thrice.
 //             Little Compline and Matins are not entered: the tool does not yet
 //             assemble their propers.
+//   dates     [from, to] 'MM-DD': an order the book gives for a Sunday falling in a span of
+//             dates (a movable Sunday, stored under the date the Menaion prints it).
 //   Days      `day` is 'sunday', 'weekday' or 'saturday'. A 'saturday' order is given only
 //             where the book prints the Saturday apart (the Eve of the Nativity); without
 //             one, a Saturday follows the 'weekday' order (ruled by Bill, 25 Dec 2026).
@@ -202,7 +206,8 @@ export const ODS3_ORDERS = {
   // doxology-rank service". The service is the feast's; the kontakion at every Hour and after
   // the Entrance is the Synaxis's ('saint:Synaxis of the Theotokos', as the page tags it).
   // NOT ENTERED: `ods3-1226-mon` (pp. 98-101), which adds the Saints of the Sunday after the
-  // Nativity (file 12-26A, movable, not built: Q-0019); until then a Monday follows this order.
+  // Nativity (file 12-26A, stored as 12-26.c1) when the Nativity falls on a Sunday; until then a
+  // Monday follows this order.
   // The Great Prokeimenon at Vespers has no word in this vocabulary; the page prints it.
   'ods3-1226-tue-sat': {
     service: '12-26.c0', day: 'weekday', pages: [101, 104], rank: 'doxology',
@@ -217,6 +222,29 @@ export const ODS3_ORDERS = {
       entrance: ['feast_troparion', 'GN:saint_kontakion'],
       prokeimenon: ['saint'], alleluia: ['saint'], communion: ['feast'],
       epistle: ['day', 'saint'], gospel: ['day', 'saint'] },
+  },
+  // The Sunday after the Nativity (12-26A.pdf, a MOVABLE Sunday stored as 12-26.c1; Q-0019),
+  // falling on 26 to 30 December. No rank is stated ("not stated by the editor"). The saints
+  // of the fixed date are transferred to Little Compline. At the Beatitudes the four of the
+  // feast are from "the appointed ode of both canons of the Nativity", which the book lists
+  // by date (`feastOdes`: [ode, how many from EACH canon]); they are read from the feast's
+  // own page (12-25). NOT ENTERED: `ods3-1231-sun` (pp. 108-110), the Sunday that is the
+  // Apodosis; `ods3-1226-mon`, which joins these Saints to the Synaxis on a Monday.
+  'ods3-1226x1230-sun': {
+    service: '12-26.c1', day: 'sunday', dates: ['12-26', '12-30'], pages: [104, 107], rank: null,
+    vespers: { page: 104,
+      lic: [['resurrection', 3], ['feast', 4], ['saint', 3]], licGlory: 'saint', licBothNow: 'dogmatikon:week',
+      entrance: true, readings: [],
+      litiya: { stichera: [['feast', 4]], glory: null, bothNow: 'feast' },
+      aposticha: { from: 'octoechos', count: 4, glory: 'saint', bothNow: 'feast' },
+      troparia: ['sunday', 'G:saint', 'N:feast'] },
+    hours: { page: 107, troparia: pairs(['sunday', 'feast'], ['sunday', 'saint']), kontakion: pairs('feast', 'saint') },
+    liturgy: { page: 107,
+      beatitudes: [['resurrection', 4], ['feast_canons', 4], ['menaion', 0, 4]],
+      feastOdes: { '12-26': [[3, 1], [6, 1]], '12-27': [[1, 2]], '12-28': [[4, 1], [5, 1]], '12-29': [[7, 2]], '12-30': [[8, 2]] },
+      entrance: ['sunday_troparion', 'feast_troparion', 'saint_troparion', 'G:saint_kontakion', 'N:feast_kontakion'],
+      prokeimenon: ['day', 'saint'], alleluia: ['day', 'saint'], communion: ['day', 'saint'],
+      epistle: ['saint', 'day'], gospel: ['saint', 'day'] },
   },
   // 25 December, the Nativity of Christ (12-25.pdf), any day. ONLY its Vespers is marked here: the
   // Vespers of the feast (eight lessons with their troparia, Epistle, Gospel, no Aposticha;
@@ -244,8 +272,11 @@ export const ODS3_ORDERS = {
 };
 
 // The order for one Menaion V2 service on one day, or null. `dow`: 0 = Sunday.
-export function ods3OrderFor(servicePath, dow) {
-  const find = (day) => { for (const [id, o] of Object.entries(ODS3_ORDERS)) if (o.service === servicePath && o.day === day) return { id, ...o }; return null; };
+// `dateKey` ('MM-DD'): the day served, for an order the book gives for a span of dates
+// (`dates: [from, to]`, a movable Sunday). Without it such an order is returned as found.
+export function ods3OrderFor(servicePath, dow, dateKey = null) {
+  const inDates = (o) => !o.dates || !dateKey || (dateKey >= o.dates[0] && dateKey <= o.dates[1]);
+  const find = (day) => { for (const [id, o] of Object.entries(ODS3_ORDERS)) if (o.service === servicePath && o.day === day && inDates(o)) return { id, ...o }; return null; };
   if (dow === 0) return find('sunday') ?? find('any');
   return (dow === 6 ? find('saturday') : null) ?? find('weekday') ?? find('any');
 }

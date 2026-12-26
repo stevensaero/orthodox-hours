@@ -498,9 +498,12 @@ export function resolveBeatitudes({ liturgicalData: ld = {}, menaion = null, pen
   const ordB = menaion && menaion.order && menaion.order.liturgy && menaion.order.liturgy.beatitudes;
   if (ordB) {
     const wk = () => { const w = sources.weekdayBeatitudes ? sources.weekdayBeatitudes(tone, ["", "mon", "tue", "wed", "thu", "fri", "sat"][dow]) : null; return w && w.items ? w.items.map((it, i) => ({ text: it.text, label: "Octoechos " + (i + 1), source: "Octoechos · Tone " + tone })) : []; };
-    const out = ordB.flatMap(([from, a, b]) => from === "resurrection" ? (a === 8 ? sunday().eight : sunday().six.slice(0, a)) : from === "octoechos" ? wk().slice(-a) : menaionAll.slice(a, b));
+    // 'feast_canons': the feast's own canon troparia, read from the feast's page by the adapter.
+    const ofFeast = (n) => (menaion.feastBeatitudes || []).slice(0, n).map(f => ({ text: f.text, label: "Feast · Canon " + (f.canon === 1 ? "I" : "II") + ", Ode " + f.ode, source: "Menaion · the feast", path: f.path }));
+    if (ordB.some(([from]) => from === "feast_canons") && !menaion.feastBeatitudes) notes.push("The troparia of the feast's canons that ODS vol. III appoints here are read from the feast's own service, which is not at hand.");
+    const out = ordB.flatMap(([from, a, b]) => from === "resurrection" ? (a === 8 ? sunday().eight : sunday().six.slice(0, a)) : from === "octoechos" ? wk().slice(-a) : from === "feast_canons" ? ofFeast(a) : menaionAll.slice(a, b));
     const want = ordB.reduce((n, [from, a, b]) => n + (from === "menaion" ? b - a : a), 0);
-    return R(out, want, ods3Cite(menaion.order, "liturgy"), "The Beatitude troparia ODS vol. III appoints for this date: " + ordB.map(([from, a, b]) => from === "menaion" ? (b - a) + " from the Menaion" : a + (from === "resurrection" ? " of the resurrection" : " from the Octoechos")).join(", ") + ".");
+    return R(out, want, ods3Cite(menaion.order, "liturgy"), "The Beatitude troparia ODS vol. III appoints for this date: " + ordB.map(([from, a, b]) => from === "menaion" ? (b - a) + " from the Menaion" : a + (from === "resurrection" ? " of the resurrection" : from === "feast_canons" ? " from the canons of the feast" : " from the Octoechos")).join(", ") + ".");
   }
 
   // ── a Great Feast ──

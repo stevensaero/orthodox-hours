@@ -46,9 +46,51 @@ export function feastSecondAntiphonClause(month, feastRef) {
   return null;
 }
 
-export function servicesOf(day, key) {
+/**
+ * The troparia of the FEAST'S OWN canons that a vol. III order appoints at the Beatitudes of a
+ * Sunday in the afterfeast ("4 from the appointed ode of both canons of the Nativity"). `picks`
+ * is the order's list for the date: [ode, how many from EACH canon], in the order read. Read
+ * from the feast's own entry in the loaded month, found by `feast_ref`: the first troparia of
+ * the ode after its irmos. Null when the feast is not captured.
+ */
+export function feastCanonBeatitudes(month, feastRef, picks) {
+  if (!month || !feastRef || !picks) return null;
+  for (const [key, day] of Object.entries(month)) {
+    const i = ((day && day.commemorations) || []).findIndex((c) => c.kind === 'feast' && c.feast_ref === feastRef && c.matins && Array.isArray(c.matins.canons));
+    if (i < 0) continue;
+    const canons = day.commemorations[i].matins.canons.slice(0, 2); const out = [];
+    for (const [ode, n] of picks) canons.forEach((canon, ci) => {
+      const items = ((canon.odes && canon.odes[ode] && canon.odes[ode].items) || [])
+        .map((it, ii) => ({ it, ii })).filter(({ it }) => isText(it) && !([].concat(it.label || []).some((l) => l === 'refrain' || l === 'rubric')));
+      for (const { it, ii } of items.slice(0, n)) out.push({ text: it.text, ode, canon: ci + 1, path: `${key}.c${i}.matins.canons[${ci}].odes.${ode}.items[${ii}]` });
+    });
+    return out;
+  }
+  return null;
+}
+
+// A MOVABLE SUNDAY (Q-0019, ruled by Bill 24 Dec 2026) is stored under the date the
+// book prints it and carries `movable: { from, to, weekday }`. It is served only on
+// the day of its weekday inside its window, and comes first there; on every other
+// day, its own printed date included, it is hidden.
+//   servicesOf(day, key)          the FIXED services of a date (no movable one)
+//   allServicesOf(day, key)       everything stored under a date (the reading view, the gates)
+//   servicesOn(month, key, dow)   what is served on a date: its movable Sunday first,
+//                                 then the fixed services. A movable service keeps the
+//                                 path it is stored at ('12-26.c1' on 27 December).
+export function allServicesOf(day, key) {
   const list = (day?.commemorations ?? []).map((c, index) => ({ c, index, path: `${key}.c${index}` }));
   return list.sort((a, b) => (b.c.oca_primary ? 1 : 0) - (a.c.oca_primary ? 1 : 0) || a.index - b.index);
+}
+export function servicesOf(day, key) {
+  return allServicesOf(day, key).filter((s) => !s.c.movable);
+}
+export const movableServes = (m, key, dow) => !!m && dow === m.weekday && key >= m.from && key <= m.to;
+export function servicesOn(month, key, dow) {
+  const movable = [];
+  for (const k of Object.keys(month ?? {}).sort())
+    for (const s of allServicesOf(month[k], k)) if (movableServes(s.c.movable, key, dow)) movable.push(s);
+  return [...movable, ...servicesOf(month?.[key], key)];
 }
 
 const vespersOf = (c) => (c.great_vespers ? ['great_vespers', c.great_vespers] : ['vespers', c.vespers ?? {}]);
@@ -268,7 +310,9 @@ export function liturgyPlan(c, base) {
     const out = [];
     const push = (n, path) => out.push({ tone: n.tone ?? null, text: n.text, stichoi: [], feast: ofFeast(n) || c.kind === 'feast', who: n.saint ?? null, path: `${base}.liturgy.${path}` });
     if (isText(l[single])) { push(l[single], single); if (isText(l[verse])) out[0].stichoi.push(l[verse].text); }
-    (l[list] ?? []).forEach((n, i) => { if (!isText(n)) return; if (isVerse(n) && out.length) out[out.length - 1].stichoi.push(n.text); else push(n, `${list}[${i}]`); });
+    // A hymn tagged `resurrection` is the Sunday's own, printed on a movable Sunday's page as a
+    // reminder (12-26A, Communion Verse I): the Octoechos gives it, so it is not the service's.
+    (l[list] ?? []).forEach((n, i) => { if (!isText(n) || n.saint === 'resurrection') return; if (isVerse(n) && out.length) out[out.length - 1].stichoi.push(n.text); else push(n, `${list}[${i}]`); });
     return out;
   };
   const refs = (single, list) => [].concat(l[single] ?? [], l[list] ?? []).filter((r) => r && r.citation).map((r) => {
@@ -398,6 +442,7 @@ export function entrancePlan(c, base, opts = {}) {
     saints: { troparia, kontakia }, alternates,
     rubrics: { troparia: l.troparia_rubric?.text ?? null, kontakion: l.kontakion_rubric?.text ?? null },
     order: opts.order ?? null,   // ODS vol. III's order for this service on this day, when it prints one
+    feastBeatitudes: opts.feastBeatitudes ?? null,   // the feast's own canon troparia an order appoints (feastCanonBeatitudes)
     beatitudes, trisagion: isText(l.trisagion_replacement) ? { text: l.trisagion_replacement.text, path: `${base}.liturgy.trisagion_replacement` } : null,
     // The feast's own entry verse, printed "Instead of O come let us worship" (12-25).
     entranceVerse: isText(l.entrance_verse) ? { text: l.entrance_verse.text, rubric: l.entrance_verse_rubric?.text ?? null, path: `${base}.liturgy.entrance_verse` } : null,

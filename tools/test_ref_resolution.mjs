@@ -102,14 +102,14 @@ for (const ref of feastRefs) {
 // ─── 2b. The Menaion: every Epistle, Gospel and Vespers reading it prints ────
 {
   const { MONTHS, loadMenaionV2Month } = await import("../src/data/menaion_v2/index.js");
-  const { servicesOf, liturgyPlan } = await import("../src/data/menaion_v2/adapter.js");
+  const { allServicesOf, liturgyPlan } = await import("../src/data/menaion_v2/adapter.js");
   const { resolveVespersReadings } = await import("../src/lib/vespers-propers.js");
   let n = 0;
   for (const mm of MONTHS) {
     const data = await loadMenaionV2Month(mm);
     if (!data) continue;
     for (const key of Object.keys(data).sort()) {
-      for (const svc of servicesOf(data[key], key)) {
+      for (const svc of allServicesOf(data[key], key)) {
         const lit = liturgyPlan(svc.c, svc.path);
         const vesp = resolveVespersReadings({ c: svc.c, base: svc.path, eveDow: 0 }).readings;
         for (const r of [...lit.epistles, ...lit.gospels]) {
