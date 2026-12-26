@@ -1,5 +1,5 @@
 # Orthodox Hours Tool — Project Notes
-**Tool version: v0.61.1** | **Tone Trainer: v0.26.0** | Last synced: December 25, 2026
+**Tool version: v0.62.0** | **Tone Trainer: v0.26.0** | Last synced: December 25, 2026
 
 **`bulletin_layout_spec.md` (repo root) is the reference for the layout engine.**
 How line counts are computed, how columns and pages are packed, how the budget
@@ -41,6 +41,41 @@ branches in `hours-tool.jsx`). In short: add the recaptured Pentecostarion to th
 matcher's pool; capture the Paschal-season OCA texts (none on hand); put its services
 through the SAME Prefer-OCA overlay; key the by-day comparison from Pascha; give its
 viewer the toggle and badge.
+
+### v0.62.0 — THE FIRST MOVABLE SUNDAY: 12-26A, the Sunday after the Nativity; the Great Prokeimenon on the evening of the feast (25 Dec 2026)
+
+- **The mechanism (Q-0019 as ruled; the rule is `encoding_rule_v2.md` 1.7).** 12-26A is
+  `12-26.c1` with `movable: { from: '12-26', to: '12-31', weekday: 0 }`, `rank: None`,
+  `fekula_section: None`. Adapter: `servicesOf` = the FIXED services of a date;
+  `servicesOn(month, key, dow)` = what is served (movable first); `allServicesOf` = all stored
+  (gates, reading view). The tool's three date look-ups use `servicesOn`; the OCA mates of a
+  movable service are read under its storing date. Chooser label "Movable Sunday" (not a rank).
+- **Order `ods3-1226x1230-sun`** (structure only), with `dates: ['12-26','12-30']`;
+  `ods3OrderFor(path, dow, 'MM-DD')`. New vocabulary: `['feast_canons', n]` + `feastOdes`
+  (date -> [ode, how many from each canon]); read from 12-25's canons by
+  `feastCanonBeatitudes`. The gate checks every listed date finds its four.
+- **One resolver change:** in a feast period a page that prints exactly SEVEN stichera at
+  Lord I have cried is sung as printed with three of the resurrection (was 3 + 3 + 4 by the
+  1F2 fit). The page and vol. III p. 104 both give 3, 4, 3. No other encoded date changed
+  (Vespers gate: 0 errors).
+- **Captured:** 15 pages, `unaccounted: []`; 67 recurrence rows; 3 sic rows. Canon I on the
+  page is the FEAST'S first canon in the troparia this Sunday takes; Canon II is of the
+  Righteous Ones. "Communion Verse I" is the Sunday's own: tagged `saint='resurrection'` and
+  left out of the service's plan. New rows: `psalter_rubric`, `exapostilarion_rubric`
+  (matins); `entrance_rubric`, `alleluia_rubric` (liturgy).
+- **OCA:** 12-27 has slots (the 2026 text IS this Sunday). The Vespers and Liturgy
+  comparisons now look up what is served on the document's day. Intake on the whole folder:
+  exit 0; Vespers 195 places on 23 dates, Liturgy 142 hymns on 24 dates, 0 errors, no new
+  known difference.
+- **FIXED (Bill's "Go", 25 Dec): the Great Prokeimenon of a fixed feast of the Lord** is
+  given on the evening OF the feast (`eveningOf` in `assembleVespers`: the day before the
+  day Vespers opens). Mount cases for both evenings of the Transfiguration and Theophany.
+- **Not changed, seen:** the Typica on this Sunday keeps its Sunday rule (the Hypakoe in the
+  place of the kontakia), as on every Menaion Sunday. The Hours header still reads "Assembled
+  per Fekula §1F1" though the vol. III order drives it.
+- **OWED:** 12-11B and 12-18B (same pattern; 12-18B's kind changes at 20 Dec, the forefeast);
+  `ods3-1231-sun` (a Sunday 31 Dec shows 12-26.c1 by the general rule, no order);
+  `ods3-1226-mon` (the Nativity on a Sunday); `ods3-1224-sun`; the combined orders.
 
 ### v0.61.1 — 12-26 to 12-30 (the afterfeast of the Nativity); the page's Great Prokeimenon at Vespers (25 Dec 2026)
 

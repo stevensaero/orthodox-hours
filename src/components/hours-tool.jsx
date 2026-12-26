@@ -16,7 +16,7 @@ import { stripCaret, ocaMatesFor, ocaMate, textsUnder, textKey } from '../data/o
 import { loadMenaionV2Month, loadMenaionV2General } from '../data/menaion_v2/index.js';
 import { ods3OrderFor, ods3Cite } from '../data/ods_v3/orders.js';
 import { buildBulletinDay } from '../lib/bulletin-day.js';
-import { servicesOf as v2ServicesOf, hoursPlan as v2HoursPlan, ocaFor as v2OcaFor, liturgyPlan as v2LiturgyPlan, entrancePlan as v2EntrancePlan, shown as v2Shown, dismissalOf as v2DismissalOf, hymnsOf as v2HymnsOf, feastSecondAntiphonClause as v2FeastSecondAntiphonClause } from '../data/menaion_v2/adapter.js';
+import { servicesOf as v2ServicesOf, servicesOn as v2ServicesOn, feastCanonBeatitudes as v2FeastCanonBeatitudes, hoursPlan as v2HoursPlan, ocaFor as v2OcaFor, liturgyPlan as v2LiturgyPlan, entrancePlan as v2EntrancePlan, shown as v2Shown, dismissalOf as v2DismissalOf, hymnsOf as v2HymnsOf, feastSecondAntiphonClause as v2FeastSecondAntiphonClause } from '../data/menaion_v2/adapter.js';
 import { TEMPLE_INDEX } from '../data/temple_index.js';
 import Bulletin from './bulletin.jsx';
 
@@ -1030,7 +1030,7 @@ const VESPERS_OCTO = {
 function getMenaionV2Service(date, serviceIndex, preferOca = PREFER_OCA_DEFAULT) {
   const mo = String(date.getMonth() + 1).padStart(2, "0");
   const key = `${mo}-${String(date.getDate()).padStart(2, "0")}`;
-  const list = v2ServicesOf((_menaionV2Cache[mo] || {})[key], key);
+  const list = v2ServicesOn(_menaionV2Cache[mo], key, date.getDay());
   return list.length ? { ...list[Math.min(serviceIndex, list.length - 1)], preferOca } : null;
 }
 // date key -> the OCA mates of that day's own hymns, from the match register (Map<text
@@ -1042,6 +1042,10 @@ const PREFER_OCA_DEFAULT = true; // ruling 11: on by default; the reader's toggl
 async function _loadMenaionV2(month, key) {
   if (!_menaionV2Cache[month]) _menaionV2Cache[month] = (await loadMenaionV2Month(month)) || {};
   if (key && !(key in _ocaHymnCache)) _ocaHymnCache[key] = _menaionV2Cache[month][key] ? await v2OcaFor(_menaionV2Cache[month][key]) : null;
+  // A movable Sunday is stored under the date the book prints it: its OCA mates are
+  // keyed by that date, so they are read with the month.
+  for (const k of Object.keys(_menaionV2Cache[month]))
+    if (!(k in _ocaHymnCache) && _menaionV2Cache[month][k].commemorations.some(c => c.movable)) _ocaHymnCache[k] = await v2OcaFor(_menaionV2Cache[month][k]);
   const day = key && _menaionV2Cache[month][key];
   if (!_menaionV2General && day && day.commemorations.some(c => c.general_fallback)) _menaionV2General = await loadMenaionV2General();
 }
@@ -1051,12 +1055,12 @@ function v2ServicesFor(date) {
   if (!date) return [];
   const mo = String(date.getMonth() + 1).padStart(2, "0");
   const key = `${mo}-${String(date.getDate()).padStart(2, "0")}`;
-  return v2ServicesOf((_menaionV2Cache[mo] || {})[key], key);
+  return v2ServicesOn(_menaionV2Cache[mo], key, date.getDay());
 }
 function v2CardService(svc) {
   const c = svc.c; const title = [].concat(c.title || []).map(t => t.text || t).join(" ");
   const name = c.name ? c.name.charAt(0).toUpperCase() + c.name.slice(1) : title.charAt(0) + title.slice(1).toLowerCase();
-  return { saint: name, rank: c.rank, oca_primary: c.oca_primary === true, fekula_section: c.fekula_section,
+  return { saint: name, rank: c.rank || (c.movable ? 'movable_sunday' : c.rank), oca_primary: c.oca_primary === true, fekula_section: c.fekula_section,
     note: typeof c.note === "string" ? c.note : null, source_file: c.source_file || null, path: svc.path };
 }
 // The Hours plans for a date's chosen service: by the day's own rule, and by the
@@ -1064,13 +1068,13 @@ function v2CardService(svc) {
 function getMenaionHoursPlans(date, serviceIndex, isOrdinarySunday, preferOca = PREFER_OCA_DEFAULT) {
   const mo = String(date.getMonth() + 1).padStart(2, "0");
   const key = `${mo}-${String(date.getDate()).padStart(2, "0")}`;
-  const list = v2ServicesOf((_menaionV2Cache[mo] || {})[key], key);
+  const list = v2ServicesOn(_menaionV2Cache[mo], key, date.getDay());
   if (!list.length) return { plan: null, weekdayPlan: null };
   const svc = list[Math.min(serviceIndex, list.length - 1)];
-  const oca = preferOca ? (_ocaHymnCache[key] || null) : null;
+  const oca = preferOca ? (_ocaHymnCache[svc.path.slice(0, 5)] || null) : null;   // a movable Sunday is stored under another date
   const general = _menaionV2General;
   // ODS vol. III's order for this service on this day overrides the general rule.
-  const order = ods3OrderFor(svc.path, date.getDay());
+  const order = ods3OrderFor(svc.path, date.getDay(), key);
   return { plan: v2HoursPlan(svc.c, svc.path, { oca, general, sunday: isOrdinarySunday, order }),
            weekdayPlan: v2HoursPlan(svc.c, svc.path, { oca, general, sunday: false }) };
 }
@@ -3281,10 +3285,19 @@ function assembleVespers(liturgicalData, menaionEntry, pentEntry, paroemias, rea
   // feast object during those periods).
   // Source: OCA Liturgics, "Prokeimenon of the Day"; MCI, "The Entrance and
   // Readings of Vespers."
-  const feastPeriod = liturgicalData.feastPeriod;
-  const greatFeastProk = (dow !== 6 && season === "great_feast" &&
-      feastPeriod && feastPeriod.feast && feastPeriod.feast.greatProkeimenon)
-    ? feastPeriod.feast.greatProkeimenon
+  // The Great Prokeimenon is sung on the evening OF the feast. Vespers is given the
+  // NEXT day's data (liturgicalData), so the feast is looked for on the day this
+  // Vespers is served: the day before selectedDate. (Until v0.61.2 the next day's
+  // season was read, which gave it on the eve: 5 August, not 6 August.)
+  const eveningOf = (() => {
+    if (!selectedDate) return null;
+    const d = parseCalendarDate(selectedDate); d.setDate(d.getDate() - 1);
+    return getLiturgicalData(d);
+  })();
+  const eveningFeast = eveningOf && eveningOf.season === "great_feast" && eveningOf.feastPeriod
+    ? eveningOf.feastPeriod.feast : null;
+  const greatFeastProk = (dow !== 6 && eveningFeast && eveningFeast.greatProkeimenon)
+    ? eveningFeast.greatProkeimenon
     : null;
   // The Menaion's own page prints a Great Prokeimenon for this Vespers (26 December, the
   // evening of the Nativity: "Entrance, and Great Prokeimenon", ODS vol. III p. 102): it is
@@ -3651,7 +3664,7 @@ function assembleVespers(liturgicalData, menaionEntry, pentEntry, paroemias, rea
     // (gated against the OCA texts by tools/test_menaion_v2_vespers.mjs); a date the
     // Menaion does not hold still gets its Octoechos Both now.
     const emitLicClosers = () => {
-      const r = resolveLicClosers({ c: menaionV2 ? menaionV2.c : {}, base: menaionV2 ? menaionV2.path : "", eveDow: dow, tone, octo: VESPERS_OCTO, oca: vOca, order: menaionV2 ? ods3OrderFor(menaionV2.path, (dow + 1) % 7) : null });
+      const r = resolveLicClosers({ c: menaionV2 ? menaionV2.c : {}, base: menaionV2 ? menaionV2.path : "", eveDow: dow, tone, octo: VESPERS_OCTO, oca: vOca, order: menaionV2 ? ods3OrderFor(menaionV2.path, (dow + 1) % 7, selectedDate ? selectedDate.slice(5) : null) : null });
       const v2Saint = menaionV2 ? [].concat(menaionV2.c.title || []).map((t) => t.text || t).join(" ") : effSaint;
       const LABEL = { doxasticon: "Doxasticon", feast: "Sticheron of the feast", theotokion: "Theotokion", dogmatikon: "Dogmatikon", stavrotheotokion: "Stavrotheotokion" };
       const hymn = (slot, id) => ({
@@ -4130,7 +4143,7 @@ function assembleVespers(liturgicalData, menaionEntry, pentEntry, paroemias, rea
     prokRank: rank,
     source:(isPentecostarion && pentEntry && pentEntry.vespers_prokeimenon) ? "Pentecostarion"
       : pageGreatProk ? "Menaion · the Great Prokeimenon printed for this Vespers"
-      : greatFeastProk ? "Feast of the Lord · " + ((feastPeriod && feastPeriod.feast && feastPeriod.feast.name) || "feast")
+      : greatFeastProk ? "Feast of the Lord · " + ((eveningFeast && eveningFeast.name) || "feast")
       : "Octoechos — daily prokeimena (shared table)",
     ...(vespProk && vespProk.path ? { srcPath: vespProk.path } : {}),
     fekula:{section:fekulaSection, note:prokNote}});
@@ -4235,7 +4248,7 @@ function assembleVespers(liturgicalData, menaionEntry, pentEntry, paroemias, rea
   //  P+56 All Saints) carry has_litya: true on the pentEntry, not the menaionEntry.
   // The Menaion's Litiya is whatever the V2 page prints, and no more (printed only:
   // src/lib/vespers-propers.js resolveLitiya; ruled 14 Nov 2026).
-  const v2Litiya = menaionV2 ? resolveLitiya({ c: menaionV2.c, base: menaionV2.path, eveDow: dow, order: ods3OrderFor(menaionV2.path, (dow + 1) % 7), oca: vOca }) : null;
+  const v2Litiya = menaionV2 ? resolveLitiya({ c: menaionV2.c, base: menaionV2.path, eveDow: dow, order: ods3OrderFor(menaionV2.path, (dow + 1) % 7, selectedDate ? selectedDate.slice(5) : null), oca: vOca }) : null;
   const menaionHasLitya = !!v2Litiya;
   const pentHasLitya = pentEntry && pentEntry.has_litya === true;
   const hasLitya = menaionHasLitya || pentHasLitya;
@@ -4723,7 +4736,7 @@ function assembleVespers(liturgicalData, menaionEntry, pentEntry, paroemias, rea
       const isFeast = menaionV2.c.kind === "feast";
       return { saint: h.troparia.find((x) => x.role !== "feast" || isFeast), feast: isFeast ? null : h.troparia.find((x) => x.role === "feast") };
     })();
-    const tr = resolveVespersTroparia({ c: menaionV2 ? menaionV2.c : {}, base: menaionV2 ? menaionV2.path : "", eveDow: dow, tone, octo: VESPERS_OCTO, own: vOwn, oca: vOca, order: menaionV2 ? ods3OrderFor(menaionV2.path, (dow + 1) % 7) : null });
+    const tr = resolveVespersTroparia({ c: menaionV2 ? menaionV2.c : {}, base: menaionV2 ? menaionV2.path : "", eveDow: dow, tone, octo: VESPERS_OCTO, own: vOwn, oca: vOca, order: menaionV2 ? ods3OrderFor(menaionV2.path, (dow + 1) % 7, selectedDate ? selectedDate.slice(5) : null) : null });
     const trNote = tr.rule + (tr.notes.length ? " " + tr.notes.join(" ") : "") + " No kontakion is sung at Vespers.";
     const trSaint = menaionV2 ? [].concat(menaionV2.c.title || []).map((t) => t.text || t).join(" ") : "saint of the day";
     const TR_LEAD = { glory: "Glory to the Father, and to the Son, and to the Holy Spirit.", bothNow: "Both now and ever, and unto the ages of ages. Amen.",
@@ -8113,6 +8126,16 @@ const SUNDAY_HOURS_THEOTOKIA = {
 // `fekula` here is only the fallback when a service carries none.
 const RANK_DETECTION = 'Rank is read from the printed service in a fixed order, stopping at the first that applies: a Great Feast; a Small Vespers printed for the saint (Vigil); the Polyeleos at Matins; the Great Doxology sung at Matins; six stichera for one saint. A service with none of these is Simple. Where Fekula’s volume III prints the rank for the date, that is decisive. The number of stichera alone does not decide the rank.';
 const RANK_EXPLANATIONS = {
+  // Not a rank: a MOVABLE SUNDAY printed in the Menaion (Q-0019). It carries no rank; ODS vol.
+  // III states none, and its printed order drives the service.
+  movable_sunday: {
+    label: 'Movable Sunday',
+    fekula: 'ODS vol. III',
+    evidence: 'A Sunday service printed in the Menaion for the Sunday that falls in a span of dates. The Order of Divine Services, vol. III, states no rank for it, and none is inferred.',
+    assembly: 'At the Hours and the Liturgy: the order vol. III prints for this Sunday (the Resurrection, the feast and the Sunday’s own saints together).',
+    vespers: 'Great Vespers on Saturday evening: the stichera of the Resurrection, of the feast and of the Sunday’s saints, as the page and vol. III appoint.',
+    source: 'Fekula & Williams, The Order of Divine Services, 3rd ed., vol. III',
+  },
   simple: {
     label: 'Simple',
     fekula: '§2A',
@@ -8618,6 +8641,32 @@ function OrdinaryBeginning({ liturgicalData, open, setOpen, readerMode, collapsi
 // Clickable version badge in the header. Expands inline to show release notes.
 
 const RELEASE_NOTES = [
+  {
+    version: "v0.62.0",
+    date: "December 2026",
+    summary: "The Sunday after the Nativity, and the first movable Sunday of the Menaion",
+    items: [
+      "The Sunday after the Nativity is in the tool, with its commemoration of the Righteous Ones: " +
+        "Joseph the Betrothed, David the King and James the Brother of the Lord. The Menaion prints " +
+        "this service for whichever Sunday falls from 26 to 31 December; the tool now finds that " +
+        "Sunday each year, shows the service first on it, and hides it on every other day. In 2026 " +
+        "it is Sunday 27 December, with St. Stephen as the second choice.",
+      "Its order is that of The Order of Divine Services, vol. III: on Saturday evening three stichera of " +
+        "the Resurrection, four of the feast and three of the Righteous Ones; at the Hours the " +
+        "troparion and kontakion of the feast and of the Righteous Ones by turns; at the Liturgy " +
+        "twelve Beatitude troparia, four of them from the canons of the Nativity, taken from the ode " +
+        "the book appoints for the date.",
+      "A movable Sunday carries no rank. The book states none, so the chooser calls it a Movable " +
+        "Sunday and none is inferred.",
+      "Fixed: the Great Prokeimenon of a feast of the Lord was given at Vespers on the eve of the feast. " +
+        "It is now given on the evening of the feast itself (Transfiguration, 6 August; Theophany, " +
+        "6 January; and the other fixed feasts of the Lord).",
+      "Still owed: the Sunday of the Forefathers and the Sunday before the Nativity (the other two " +
+        "movable Sundays of December); the Sunday after the Nativity when it is 31 December, the " +
+        "Apodosis; and the year the Nativity itself is a Sunday, when these hymns join the Synaxis " +
+        "on Monday.",
+    ],
+  },
   {
     version: "v0.61.1",
     date: "December 2026",
@@ -16494,9 +16543,14 @@ export default function App() {
   const v2Rank = v2DaySvc ? v2DaySvc.c.rank : null;
   // What the service gives the Little Entrance and the Beatitudes (entrancePlan),
   // with the OCA hymn in the place of its own counterpart when Prefer OCA is on.
+  const v2DateKey = `${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+  const v2DayOrder = v2DaySvc ? ods3OrderFor(v2DaySvc.path, date.getDay(), v2DateKey) : null;
   const v2Entrance = v2DaySvc ? v2EntrancePlan(v2DaySvc.c, v2DaySvc.path, {
     oca: preferOca ? (_ocaHymnCache[v2DaySvc.path.slice(0, 5)] || null) : null,
-    general: _menaionV2General, order: ods3OrderFor(v2DaySvc.path, date.getDay()) }) : null;
+    general: _menaionV2General, order: v2DayOrder,
+    // A Sunday in an afterfeast whose order takes Beatitude troparia from the feast's own canons.
+    feastBeatitudes: v2DayOrder && v2DayOrder.liturgy && v2DayOrder.liturgy.feastOdes
+      ? v2FeastCanonBeatitudes(_menaionV2Cache[v2DateKey.slice(0, 2)], v2DaySvc.c.feast_ref, v2DayOrder.liturgy.feastOdes[v2DateKey]) : null }) : null;
   const feastReading = namedDayIsSunday ? null
     : v2Liturgy
       ? ((v2Liturgy.epistles.length || v2Liturgy.gospels.length)
@@ -16665,7 +16719,7 @@ export default function App() {
   // and resolves nothing on its own.
   const bulletinDay = (() => {
     // src/lib/bulletin-day.js: the Menaion V2 service through the Liturgy's own plans.
-    const other = v2DaySvc ? v2ServicesOf((_menaionV2Cache[v2DaySvc.path.slice(0, 2)] || {})[v2DaySvc.path.slice(0, 5)], v2DaySvc.path.slice(0, 5)).find(x => x.path !== v2DaySvc.path) : null;
+    const other = v2DaySvc ? v2ServicesFor(date).find(x => x.path !== v2DaySvc.path) : null;
     const day = buildBulletinDay({
       liturgicalData, service: v2DaySvc, entrance: v2Entrance, liturgy: v2Liturgy,
       otherName: other ? (other.c.name || null) : ((!v2DaySvc && services.length > 1 && services[1] && services[1].saint) || null),
@@ -16705,7 +16759,7 @@ export default function App() {
     // Vespers opens the NEXT liturgical day: its order is that day's.
     const nsDate = currentService.key === 'vespers' ? parseCalendarDate(vespersNext.vDateStr) : date;
     const nsSvc = currentService.key === 'vespers' ? getMenaionV2Service(nsDate, selectedServiceIndex, preferOca) : v2DaySvc;
-    const nsOrder = nsSvc ? ods3OrderFor(nsSvc.path, nsDate.getDay()) : null;
+    const nsOrder = nsSvc ? ods3OrderFor(nsSvc.path, nsDate.getDay(), `${String(nsDate.getMonth() + 1).padStart(2, "0")}-${String(nsDate.getDate()).padStart(2, "0")}`) : null;
     const nsWhat = nsOrder && nsOrder.notServed ? nsOrder.notServed[nsPart] : null;
     if (nsWhat && NOT_SERVED_NOTICE[nsWhat]) {
       return [{ id: 'not-served-notice', type: 'informational', text: NOT_SERVED_NOTICE[nsWhat](currentService.label),

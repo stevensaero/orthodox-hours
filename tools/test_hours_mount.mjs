@@ -117,10 +117,20 @@ const CASES = [
   ['2026-12-26', '1st_hour', ['O come, let us worship', 'Thy Nativity, O Christ our God', 'He Who was born of the Father without mother'], ['not yet encoded'], { prefer_oca: '0' }],   // Saturday, the Synaxis: its kontakion at every Hour (ods3-1226-tue-sat)
   ['2026-12-26', '3rd_hour', ['Thy Nativity, O Christ our God', 'He Who was born of the Father without mother'], ['not yet encoded'], { prefer_oca: '0' }],
   ['2026-12-26', 'liturgy', ['Blessed is the Kingdom', 'Troparion 8 of 8', 'O Son of God, Who wast born of the Virgin, save us'], ['Entrance verse clause', 'not yet encoded'], { prefer_oca: '0' }],
+  // The Great Prokeimenon of a fixed feast of the Lord is sung on the evening OF the feast, not on its eve (v0.61.2).
+  ['2026-08-05', 'vespers', ['Prokeimenon'], ['But our God is in the heavens'], {}],
+  ['2026-08-06', 'vespers', ['The Great Prokeimenon in Tone 7', 'But our God is in the heavens'], [], {}],
+  ['2027-01-05', 'vespers', ['Prokeimenon'], ['But our God is in the heavens'], {}],
+  ['2027-01-06', 'vespers', ['The Great Prokeimenon in Tone 7', 'But our God is in the heavens'], [], {}],
   ['2026-12-25', 'vespers', ['Now lettest Thou Thy servant depart in peace', 'Come, let us rejoice in the Lord', 'A most glorious mystery is wrought today', 'What God is as great as our God'], ['O God, my helper art Thou', 'not yet encoded'], { prefer_oca: '0' }],   // Friday evening opens the Synaxis: 6 stichera of the feast and the Great Prokeimenon the page prints
-  ['2026-12-27', '3rd_hour', ['O come, let us worship', 'Thou didst fight the good fight'], ['not yet encoded'], { prefer_oca: '0' }],   // Sunday, the afterfeast and St. Stephen
-  ['2026-12-27', 'liturgy', ['Blessed is the Kingdom'], ['not yet encoded'], { prefer_oca: '0' }],
-  ['2026-12-26', 'vespers', ['Now lettest Thou Thy servant depart in peace'], ['not yet encoded'], { prefer_oca: '0' }],   // Saturday evening opens Sunday 27 December
+  // Sunday 27 December 2026 is the SUNDAY AFTER THE NATIVITY (12-26A, a movable Sunday stored as 12-26.c1; Q-0019): first on its Sunday, St. Stephen the second choice; its order is ods3-1226x1230-sun.
+  ['2026-12-27', '1st_hour', ['Multiple services available', 'Joseph the Betrothed', 'Thy Nativity, O Christ our God', 'Today the Virgin giveth birth'], ['not yet encoded', 'O Joseph, proclaim the glad tidings'], { prefer_oca: '0' }],
+  ['2026-12-27', '3rd_hour', ['O come, let us worship', 'O Joseph, proclaim the glad tidings', 'Today the divine David is filled with gladness'], ['not yet encoded', 'Thou didst fight the good fight'], { prefer_oca: '0' }],
+  ['2026-12-27', '3rd_hour', ['Thou didst fight the good fight'], ['not yet encoded', 'O Joseph, proclaim the glad tidings'], { prefer_oca: '0' }, 1],   // the second choice: the afterfeast and St. Stephen
+  ['2026-12-27', 'typica', ['Bless the Lord, O my soul', 'Hypakoë — Tone 5'], ['not yet encoded'], { prefer_oca: '0' }],   // the Typica keeps its Sunday rule: the Hypakoe in the place of the kontakia
+  ['2026-12-26', '3rd_hour', ['He Who was born of the Father without mother'], ['Multiple services available', 'O Joseph, proclaim the glad tidings'], { prefer_oca: '0' }],   // the movable Sunday is hidden on its printed date when that is not a Sunday
+  ['2026-12-27', 'liturgy', ['Blessed is the Kingdom', 'Troparion 12 of 12', 'Feast · Canon I, Ode 1', 'Feast · Canon II, Ode 1', 'O Joseph, proclaim the glad tidings', 'Today the divine David is filled with gladness', 'Wondrous is God in His saints', 'Rejoice in the Lord, O ye righteous', 'ods3-1226x1230-sun'], ['not yet encoded', 'Thou didst fight the good fight'], { prefer_oca: '0' }],
+  ['2026-12-26', 'vespers', ['Now lettest Thou Thy servant depart in peace', 'Come, let us rejoice in the Lord', 'Let us all praise King David', 'Let us celebrate the memory of the pious David', 'Thy birth giving hath become the memorial of priests', 'O Joseph, proclaim the glad tidings'], ['not yet encoded', 'What God is as great as our God'], { prefer_oca: '0' }],   // Saturday evening opens the Sunday after the Nativity: 3 of the resurrection, 4 of the feast, 3 of the righteous ones
   ['2026-12-28', '3rd_hour', ['O come, let us worship', 'Thy Nativity, O Christ our God', 'O spiritual athletes of the Lord'], ['not yet encoded'], { prefer_oca: '0' }],   // Monday, the afterfeast and the Martyrs of Nicomedia
   ['2026-12-28', 'liturgy', ['Blessed is the Kingdom', 'O Son of God, Who wast born of the Virgin, save us'], ['Entrance verse clause', 'not yet encoded'], { prefer_oca: '0' }],
   ['2026-12-27', 'vespers', ['Now lettest Thou Thy servant depart in peace', 'Enlivened by strength'], ['not yet encoded'], { prefer_oca: '0' }],   // Sunday evening opens 28 December
