@@ -85,11 +85,44 @@ export function allServicesOf(day, key) {
 export function servicesOf(day, key) {
   return allServicesOf(day, key).filter((s) => !s.c.movable);
 }
+// A MOVABLE SUNDAY THE PAGE DIVIDES BY DATE (12-18B: the Sunday before the Nativity is one
+// thing on 18 or 19 December, another from the 20th to the 23rd, another on the 24th). The
+// capture holds every line; a hymn of some dates only carries `when: [from, to]`. The DATED
+// VIEW is the service as it stands on one day: a hymn not of the day is left out (a list
+// keeps a gap in its place, so every other hymn keeps the index, and so the path, it is
+// stored at); a rubric printed among the hymns of a list is left out too; a dated repeat
+// and the dated kind (`repeat_when`, `kind_when`) are applied. The resolvers read the view
+// and need know nothing of dates. A service with no `movable` is returned as it is.
+const _dated = new WeakMap();
+const inWhen = (w, key) => !w || (key >= w[0] && key <= w[1]);
+const GAP = Object.freeze({ not_of_this_date: true });
+export function datedService(c, key) {
+  if (!c || !c.movable || !key) return c;
+  let byKey = _dated.get(c); if (!byKey) _dated.set(c, (byKey = new Map()));
+  if (byKey.has(key)) return byKey.get(key);
+  const out_ = (x) => x && typeof x === 'object' && !Array.isArray(x) && x.when && !inWhen(x.when, key);
+  const walk = (v) => {
+    if (Array.isArray(v)) return v.map((x) => (out_(x) || (isText(x) && [].concat(x.label ?? []).includes('rubric')) ? GAP : walk(x)));
+    if (v && typeof v === 'object') {
+      const o = {};
+      for (const [k, x] of Object.entries(v)) if (!out_(x)) o[k] = walk(x);
+      if (o.repeat_when && inWhen(o.repeat_when.when, key)) o.repeat = o.repeat_when.times;
+      return o;
+    }
+    return v;
+  };
+  const view = walk(c);
+  for (const kw of c.kind_when ?? []) if (inWhen(kw.when, key)) { view.kind = kw.kind; if (kw.feast_ref) view.feast_ref = kw.feast_ref; }
+  byKey.set(key, view); return view;
+}
 export const movableServes = (m, key, dow) => !!m && dow === m.weekday && key >= m.from && key <= m.to;
 export function servicesOn(month, key, dow) {
   const movable = [];
   for (const k of Object.keys(month ?? {}).sort())
-    for (const s of allServicesOf(month[k], k)) if (movableServes(s.c.movable, key, dow)) movable.push(s);
+    for (const s of allServicesOf(month[k], k)) if (movableServes(s.c.movable, key, dow)) movable.push({ ...s, c: datedService(s.c, key) });
+  // The day's own first service stands beside a movable Sunday: `companion` (companionFeast).
+  const fixed = servicesOf(month?.[key], key);
+  if (movable.length) return [...movable.map((s) => ({ ...s, companion: fixed[0] ? { c: fixed[0].c, path: fixed[0].path } : null })), ...fixed];
   return [...movable, ...servicesOf(month?.[key], key)];
 }
 
@@ -115,7 +148,33 @@ export function hymnsOf(c, base) {
       if (!isText(n)) return;
       (isIkos(n) ? out.ikoi : list).push(tag(n, `matins.${key}[${i}]`));
     });
+  // A movable Sunday in a forefeast prints the troparion of the forefeast at Matins and at
+  // the Liturgy, not at Vespers (12-18B): it is read from Matins.
+  if (c.movable && !out.troparia.some(ofFeast))
+    (m.troparia ?? []).forEach((n, i) => isText(n) && ofFeast(n) && !out.troparia.some(ofFeast) && out.troparia.push(tag(n, `matins.troparia[${i}]`)));
   return out;
+}
+
+// WHAT A MOVABLE SUNDAY TAKES "FROM THE SERVICE OF THE DAY ON WHICH THE SUNDAY FALLS" (ODS vol.
+// III, the Sunday before the Nativity from 20 to 23 December): the kontakion of the forefeast,
+// the forefeast's stichera of the Vespers Aposticha (for the Litiya), and troparia of the canon
+// of the forefeast. `companion` is that day's first fixed service ({ c, path }), which
+// servicesOn puts beside a movable Sunday. Nothing is taken that the Sunday's own page prints.
+export function companionFeast(companion) {
+  if (!companion || !companion.c) return null;
+  const { c, path } = companion; const h = hymnsOf(c, path);
+  const [vname, v] = vespersOf(c);
+  let t = null;
+  const aposticha = (Array.isArray(v.aposticha) ? v.aposticha : []).map((n, i) => ({ n, i }))
+    .filter(({ n }) => isText(n) && !labels(n).includes('refrain') && ofFeast(n))
+    .map(({ n, i }) => { if (n.tone != null) t = n.tone; return { text: n.text, tone: t, spec_mel: n.spec_mel ?? null, path: `${path}.${vname}.aposticha[${i}]` }; });
+  // The canon of the forefeast: the one the page titles so, else the first.
+  const canons = (c.matins && c.matins.canons) || [];
+  let ci = canons.findIndex((k) => /forefeast/i.test(String(k.title ?? ''))); if (ci < 0) ci = 0;
+  const ode = (n, count) => (((canons[ci] || {}).odes || {})[n]?.items ?? []).map((it, ii) => ({ it, ii }))
+    .filter(({ it }) => isText(it) && !labels(it).some((l) => l === 'refrain' || l === 'rubric')).slice(0, count)
+    .map(({ it, ii }) => ({ text: it.text, ode: n, canon: 'forefeast', path: `${path}.matins.canons[${ci}].odes.${n}.items[${ii}]` }));
+  return { kontakion: [...h.ode6, ...h.ode3].find(ofFeast) ?? null, troparion: h.troparia.find(ofFeast) ?? null, aposticha, ode, path };
 }
 
 // What each of the four Hours reads from the Menaion, by Fekula's rule for the
@@ -164,7 +223,7 @@ export function hoursPlan(c, base, opts = {}) {
   const feastTrop = h.troparia.find(ofFeast) ?? null;
   const saintTrops = h.troparia.filter((n) => !ofFeast(n));
   const pick = (list, feast) => list.find((n) => ofFeast(n) === feast) ?? null;
-  const feastKont = pick(h.ode6, true) ?? pick(h.ode3, true);
+  const feastKont = pick(h.ode6, true) ?? pick(h.ode3, true) ?? (c.movable ? companionFeast(opts.companion)?.kontakion ?? null : null);
   const saintOde3 = pick(h.ode3, false); const saintOde6 = pick(h.ode6, false);
   const own = c.kind === 'feast' ? 'feast' : 'saint';
 
@@ -268,7 +327,8 @@ export function hoursPlan(c, base, opts = {}) {
     const bind = (who, what) => {
       if (who === 'sunday') return SUNDAY;
       const list = what === 'troparion' ? h.troparia : [...h.ode6, ...h.ode3];
-      if (who === 'feast') return slot(c.kind === 'feast' ? list[0] : list.find(ofFeast), 'feast');
+      // A movable Sunday in a forefeast takes the kontakion of the forefeast from the service of the day (companionFeast).
+      if (who === 'feast') return slot(c.kind === 'feast' ? list[0] : list.find(ofFeast) ?? (c.movable && what === 'kontakion' ? companionFeast(opts.companion)?.kontakion ?? null : null), 'feast');
       if (who === 'saint') return slot(list.find((n) => !ofFeast(n)), 'saint') ?? generalHymn(c, h, general, what, 'saint', notes);
       const tagged = list.find((n) => (n.saint ?? '').includes(who.replace(/^saint:/, '')));
       return tagged ? { role: 'saint', source: 'menaion', node: tagged } : null;
@@ -365,6 +425,9 @@ export function beatitudesOf(c, base) {
     for (let r = 0; r < (n.repeat ?? 1); r++) items.push({ text: n.text, labels: labels(n), repeat: r > 0, path: `${base}.liturgy.beatitudes[${i}]` });
   });
   const parts = parseBeatitudesRubric(rubric); let k = 0;
+  // "10 or 12 Troparia: Consult the Typicon for details" (12-18B): the rubric names no parts
+  // and the page prints its own troparia under it. They are one part, as printed.
+  if (!parts.length && items.length && /Consult the Typicon/i.test(rubric ?? '')) parts.push({ n: items.length, from: 'menaion', ode: null, of: null, feast: false });
   for (const g of parts) if (g.from === 'menaion') { g.items = items.slice(k, k + g.n); k += g.n; if (c.kind === 'feast') g.feast = true; }
   const appointed = parts.filter((g) => g.from === 'menaion').reduce((a, g) => a + g.n, 0);
   const complete = !!rubric && parts.length > 0 && appointed === items.length;
@@ -407,7 +470,7 @@ export function entrancePlan(c, base, opts = {}) {
   let konts = texts('kontakia').map((n) => ({ ...n, ode: odeOf(n) }));
   if (!konts.length) konts = isText(l.liturgy_kontakion) ? [{ ...l.liturgy_kontakion, path: `${base}.liturgy.liturgy_kontakion`, ode: null }]
     : [...h.ode3.map((n) => ({ ...n, ode: 3 })), ...h.ode6.map((n) => ({ ...n, ode: 6 }))];
-  const feastKont = feastDay ? konts.find(ofFeast) ?? null : null;
+  const feastKont = feastDay ? konts.find(ofFeast) ?? (c.movable ? companionFeast(opts.companion)?.kontakion ?? null : null) : null;
   const pool = feastDay ? konts.filter((n) => !ofFeast(n)) : konts;
   // One saint with a kontakion after Ode III and another after Ode VI: the one
   // after Ode VI is the kontakion of the Liturgy (ODS Appendix A-V, note: "we use

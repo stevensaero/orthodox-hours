@@ -25,7 +25,8 @@
 //   Liturgy   beatitudes: parts in order. ['resurrection', n] from the Octoechos;
 //             ['octoechos', n]; ['feast_canons', n] = n troparia of the feast's own canons, read
 //             from the feast's page by `feastOdes` (date -> [ode, how many from each
-//             canon]); ['menaion', from, to] = the page's printed Beatitude
+//             canon]), or from the canon of the forefeast in the service of the day the
+//             Sunday falls on by `feastOdesOfDay` ([ode, how many]); ['menaion', from, to] = the page's printed Beatitude
 //             troparia from..to (a troparion marked "Twice" counted twice).
 //             entrance: the slot words of src/lib/liturgy-entrance.js, either one
 //             list or one per temple { lord, theotokos, saint }. A saint slot holds
@@ -241,6 +242,45 @@ export const ODS3_ORDERS = {
     liturgy: { page: 66,
       beatitudes: [['resurrection', 6], ['menaion', 0, 4]],
       entrance: ['sunday_troparion', 'saint_troparion', 'GN:saint_kontakion'],
+      prokeimenon: ['saint'], alleluia: ['saint'], communion: ['day', 'saint'],
+      epistle: ['saint'], gospel: ['saint'] },
+  },
+  // The Sunday before the Nativity, the Holy Fathers (12-18B.pdf, a MOVABLE Sunday stored as
+  // 12-18.c2, which its own page divides by date; Q-0019). No rank is stated. Three orders:
+  //   18 or 19 December, outside the forefeast (pp. 72-74);
+  //   20 to 23 December, in the forefeast (pp. 74-77), which takes from "the service of the
+  //     day on which the Sunday falls" the kontakion of the forefeast, three stichera for the
+  //     Litiya and the troparia of Ode VI of the canon of the forefeast (`feastOdesOfDay`);
+  //   24 December, the Eve (`ods3-1224-sun`): NOT ENTERED.
+  // NOT ENTERED either: `ods3-1220x1223-sun-combined` (with a polyeleos-rank commemoration).
+  'ods3-1218x1219-sun': {
+    service: '12-18.c2', day: 'sunday', dates: ['12-18', '12-19'], pages: [72, 74], rank: null,
+    vespers: { page: 72,
+      lic: [['resurrection', 6], ['saint', 4]], licGlory: 'saint', licBothNow: 'dogmatikon:week',
+      entrance: true, readings: ['Genesis 14:14-20', 'Deuteronomy 1:8-11, 15-17', 'Deuteronomy 10:14-21'],
+      litiya: { stichera: [['temple', 1], ['saint', 1]], glory: 'doxasticon:3', bothNow: 'theotokion:3' },
+      aposticha: { from: 'octoechos', count: 4, glory: 'saint', bothNow: 'theotokion:2' },
+      troparia: ['sunday', 'G:saint', 'N:theotokion:2'] },
+    hours: { page: 74, troparia: each(['sunday', 'saint']), kontakion: each('saint') },
+    liturgy: { page: 74,
+      beatitudes: [['resurrection', 6], ['menaion', 0, 4]],
+      entrance: ['sunday_troparion', 'saint_troparion', 'GN:saint_kontakion'],
+      prokeimenon: ['saint'], alleluia: ['saint'], communion: ['day', 'saint'],
+      epistle: ['saint'], gospel: ['saint'] },
+  },
+  'ods3-1220x1223-sun': {
+    service: '12-18.c2', day: 'sunday', dates: ['12-20', '12-23'], pages: [74, 77], rank: null,
+    vespers: { page: 74,
+      lic: [['resurrection', 4], ['feast', 3], ['saint', 3]], licGlory: 'saint', licBothNow: 'feast',
+      entrance: true, readings: ['Genesis 14:14-20', 'Deuteronomy 1:8-11, 15-17', 'Deuteronomy 10:14-21'],
+      litiya: { stichera: [['feast', 3], ['saint', 1]], glory: 'doxasticon:3', bothNow: 'feast' },
+      aposticha: { from: 'octoechos', count: 4, glory: 'saint', bothNow: 'feast' },
+      troparia: ['sunday', 'G:saint', 'N:feast'] },
+    hours: { page: 76, troparia: pairs(['sunday', 'feast'], ['sunday', 'saint']), kontakion: pairs('feast', 'saint') },
+    liturgy: { page: 77,
+      beatitudes: [['resurrection', 4], ['menaion', 0, 4], ['feast_canons', 4]],
+      feastOdesOfDay: [[6, 4]],
+      entrance: ['sunday_troparion', 'saint_troparion', 'feast_troparion', 'G:saint_kontakion', 'N:feast_kontakion'],
       prokeimenon: ['saint'], alleluia: ['saint'], communion: ['day', 'saint'],
       epistle: ['saint'], gospel: ['saint'] },
   },

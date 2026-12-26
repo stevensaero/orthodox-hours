@@ -87,6 +87,9 @@ function _resolveLicClosers({ c, base, eveDow, tone, octo, order = null }) {
   // A great feast: Glory, Both now, the doxasticon of the feast, on any evening (ch. 1 §1E for Sunday).
   if (theotokosFeast && feast) return out(null, feast, 'Glory, Both now: the doxasticon of the feast, as the page prints it (Sunday: §1E, a feast of the Theotokos).', true);
 
+  // A movable Sunday's page is Saturday evening's own: where it prints a Both now of the
+  // forefeast, that is sung and not the dogmatikon (12-18B from 20 December; ODS vol. III p. 75).
+  if (saturday && c.movable && feast) return out(dox, feast, 'Saturday evening: Glory, the doxasticon; Both now, of the forefeast, as the Sunday\'s own page prints it.', !dox);
   if (saturday) {
     // ch. 1, every section: "Now and ever ... the dogmaticon in the tone of the week."
     // §1F1: Glory is the saint's doxasticon, "otherwise the doxasticon of the feast (written at Now and ever)".
@@ -174,7 +177,9 @@ function _resolveLicStichera({ c, base, eveDow, tone, octo }) {
   const notes = []; const saturday = eveDow === 6; const eve = EVES[eveDow];
   // The printed stichera, each with the tone it stands under (printed once per group).
   let lastTone = null; let lastMel = null;
-  const printed = (v.lic ?? []).filter(isText).map((n, i) => {
+  // Each keeps the index it is stored at (a movable Sunday's dated view leaves a gap where a
+  // hymn is not of the date: adapter.js datedService).
+  const printed = (v.lic ?? []).map((n, i) => ({ n, i })).filter(({ n }) => isText(n)).map(({ n, i }) => {
     if (n.tone != null) { lastTone = n.tone; lastMel = n.spec_mel ?? null; }
     return { text: n.text, tone: lastTone, spec_mel: n.spec_mel ?? lastMel, source: 'Menaion', path: `${base}.${vname}.lic[${i}]`,
       group: feastTag(n) || c.kind === 'feast' ? 'feast' : 'saint', who: n.saint ?? null, times: n.repeat ?? 1 };
@@ -261,7 +266,10 @@ function _resolveAposticha({ c, base, eveDow, tone, octo }) {
   const fromOcto = (kind, t, node, basis) => (node ? { kind, source: 'octoechos', tone: node.tone ?? t, node, basis } : null);
   const dox = printed('aposticha_glory', 'doxasticon');
   const doxIsBoth = dox && [].concat(v.aposticha_glory.label ?? []).includes('both_now');
-  const closer = printed('aposticha_closer', v.aposticha_closer?.type === 'of_the_feast' ? 'feast' : 'theotokion');
+  // A movable Sunday the page divides by date keeps the Both now of its other dates under
+  // `aposticha_closer_alternate`; the dated view holds only the one of the day.
+  const closer = printed('aposticha_closer', v.aposticha_closer?.type === 'of_the_feast' ? 'feast' : 'theotokion')
+    ?? printed('aposticha_closer_alternate', v.aposticha_closer_alternate?.type === 'of_the_feast' ? 'feast' : 'theotokion');
   const feast = closer?.kind === 'feast' ? closer : null;
   const theot = closer?.kind === 'theotokion' ? closer : null;
   const stavro = printed('aposticha_stavrotheotokion', 'stavrotheotokion');
@@ -269,7 +277,7 @@ function _resolveAposticha({ c, base, eveDow, tone, octo }) {
   const theotokosFeast = c.kind === 'feast' && c.rank === 'great_feast';
   // The page's own stichera with their verses, each under the tone it is printed in.
   let lastTone = null;
-  const own = Array.isArray(v.aposticha) ? v.aposticha.filter(isText).map((n, i) => {
+  const own = Array.isArray(v.aposticha) ? v.aposticha.map((n, i) => ({ n, i })).filter(({ n }) => isText(n)).map(({ n, i }) => {
     const verse = [].concat(n.label ?? []).includes('refrain');
     if (!verse && n.tone != null) lastTone = n.tone;
     return { kind: verse ? 'verse' : 'sticheron', text: n.text, tone: verse ? null : lastTone, spec_mel: n.spec_mel ?? null, path: `${base}.${vname}.aposticha[${i}]` };
@@ -309,7 +317,7 @@ function _resolveAposticha({ c, base, eveDow, tone, octo }) {
 // the Matins Aposticha." NOT BUILT: the other Saturday-evening Litiyas of ch. 1,
 // which begin with the temple's sticheron and draw on the Octoechos.
 // Returns null, or { rubric, stichera: [{ text, tone, path }], glory, bothNow, combined, composed }.
-function _resolveLitiya({ c, base, eveDow = null, order = null }) {
+function _resolveLitiya({ c, base, eveDow = null, order = null, companion = null }) {
   const vname = c.great_vespers ? 'great_vespers' : 'vespers'; const v = c[vname] ?? {};
   // ODS 3rd ed. vol. III composes the Litiya for this date from hymns the page prints
   // elsewhere (src/data/ods_v3/orders.js: `compose`): the feast's stichera of the
@@ -350,14 +358,22 @@ function _resolveLitiya({ c, base, eveDow = null, order = null }) {
   const list = nested ? v.litiya.stichera : [].concat(v.litiya ?? []);
   const rubric = nested ? v.litiya.rubric : v.litiya_rubric;
   let lastTone = rubricTone(rubric);
-  const stichera = list.filter(isText).map((n, i) => {
+  const stichera = list.map((n, i) => ({ n, i })).filter(({ n }) => isText(n)).map(({ n, i }) => {
     if (n.tone != null) lastTone = n.tone;
     return { text: n.text, tone: lastTone, spec_mel: n.spec_mel ?? null, path: `${base}.${vname}.litiya${nested ? '.stichera' : ''}[${i}]` };
   });
+  // A movable Sunday in a forefeast: ODS vol. III puts before the page's own sticheron the
+  // stichera of the forefeast "from the Aposticha of Vespers of the day on which the Sunday
+  // falls, without their psalm verses" (`companion`: adapter.js companionFeast).
+  const ofDay = order?.vespers?.litiya?.stichera?.find(([who]) => who === 'feast');
+  let composed = null;
+  if (c.movable && ofDay && companion && companion.aposticha.length && !list.some((n) => isText(n) && feastTag(n))) { stichera.unshift(...companion.aposticha.slice(0, ofDay[1])); composed = `ODS 3rd ed. vol. III, p. ${order.vespers.page} (${order.id})`; }
   const slot = (key, kind) => (isText(v[key]) ? { kind, source: 'menaion', tone: v[key].tone ?? null, node: { ...v[key], path: `${base}.${vname}.${key}` }, basis: 'printed' } : null);
   const glory = slot('litiya_glory', 'doxasticon');
-  const bothNow = slot('litiya_closer', v.litiya_closer?.type === 'of_the_feast' ? 'feast' : 'theotokion');
-  return { rubric: isText(rubric) ? rubric.text : null, stichera, glory, bothNow, combined: !glory && !!bothNow };
+  const bothNow = slot('litiya_closer', v.litiya_closer?.type === 'of_the_feast' ? 'feast' : 'theotokion')
+    ?? slot('litiya_closer_alternate', v.litiya_closer_alternate?.type === 'of_the_feast' ? 'feast' : 'theotokion');
+  return { rubric: isText(rubric) ? rubric.text : null, stichera, glory, bothNow, combined: !glory && !!bothNow,
+    ...(composed ? { composed, how: 'the stichera of the forefeast from the Vespers Aposticha of the day on which the Sunday falls, without their verses; then the sticheron, the Glory and the Both now the Sunday\'s page prints' } : {}) };
 }
 
 // ── The troparia at the end of Vespers ──────────────────────────────────────
@@ -402,6 +418,10 @@ function _resolveVespersTroparia({ c, base, eveDow, tone, octo, own = {}, order 
     const entry = { node: slot.node, feast: isFeast, labels: i >= 0 ? list[i].labels : [], source: slot.source };
     if (i >= 0) list[i] = entry; else if (!isFeast) list.unshift(entry);
   };
+  // A movable Sunday in a forefeast prints the troparion of the forefeast at Matins, not at
+  // Vespers (12-18B, 20 to 23 December): it is read from there.
+  if (c.movable && !list.some((x) => x.feast))
+    (c.matins?.troparia ?? []).forEach((n, i) => { if (isText(n) && !list.some((x) => x.feast) && (['feast', 'forefeast'].includes(n.saint) || [].concat(n.label ?? []).includes('of_the_feast'))) list.push({ node: { ...n, path: `${base}.matins.troparia[${i}]` }, labels: [], feast: true }); });
   swap(own.saint, false); swap(own.feast, true);
   let lastTone = null;
   const item = (x, lead, kind) => { if (x.node.tone != null) lastTone = x.node.tone;

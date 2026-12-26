@@ -11,7 +11,7 @@
 // is neither driven nor listed there.
 //   node tools/test_ods_v3_orders.mjs
 import { loadMenaionV2Month, loadMenaionV2General } from '../src/data/menaion_v2/index.js';
-import { servicesOf, allServicesOf, hoursPlan, entrancePlan, liturgyPlan, feastCanonBeatitudes, HOURS } from '../src/data/menaion_v2/adapter.js';
+import { servicesOf, allServicesOf, hoursPlan, entrancePlan, liturgyPlan, feastCanonBeatitudes, datedService, companionFeast, HOURS } from '../src/data/menaion_v2/adapter.js';
 import { resolveEntrance, resolveBeatitudes } from '../src/lib/liturgy-entrance.js';
 import { resolveLiturgyPropers } from '../src/lib/liturgy-propers.js';
 import { readingsForDay } from '../src/lib/readings.js';
@@ -24,7 +24,7 @@ const general = await loadMenaionV2General();
 let bad = 0; const fail = (m) => { bad++; console.log('  ERROR', m); };
 // Parts of an order recorded here but not yet driving the tool.
 const OWED = {};
-const DRIVEN = new Set(['page', 'beatitudes', 'feastOdes', 'entrance', 'prokeimenon', 'alleluia', 'communion', 'epistle', 'gospel', 'saturday']);
+const DRIVEN = new Set(['page', 'beatitudes', 'feastOdes', 'feastOdesOfDay', 'entrance', 'prokeimenon', 'alleluia', 'communion', 'epistle', 'gospel', 'saturday']);
 
 const TEMPLES = Object.fromEntries(['lord', 'theotokos', 'saint'].map((type) => [type, { type, label: type, troparion: { tone: 4, text: 'T' }, kontakion: { tone: 3, text: 'K' } }]));
 const src = (temple) => ({ temple,
@@ -49,6 +49,7 @@ const octo = {
 // Vespers of an order, checked against the tool's own resolvers on one evening.
 // WEEK is a tone of the week no hymn of these services is in, so "tone of the week" is unambiguous.
 const WEEK = 5;
+let COMPANION = null;   // the day's own service beside a movable Sunday (set per order)
 function checkVespers(id, o, c, base, eveDow, label, report) {
   const V = { ...o.vespers, ...(eveDow === 5 ? o.vespers.friday ?? {} : {}) }; const order = { id, ...o }; const a = { c, base, eveDow, tone: WEEK, octo, order };
   const bad = (what, got, want) => fail(`${id} Vespers (${label}) ${what}: tool ${got}; the order ${want}`);
@@ -72,7 +73,7 @@ function checkVespers(id, o, c, base, eveDow, label, report) {
   const refs = rd.readings.map((r) => r.display ?? r.ref ?? '');
   if (refs.length !== V.readings.length || V.readings.some((r, i) => !refs[i].includes(r))) bad('readings', refs.join(' ; ') || 'none', V.readings.join(' ; ') || 'none');
   // Litiya (the temple's sticheron is the parish's own and is not counted)
-  const li = resolveLitiya({ c, base, eveDow, order }); const liBare = resolveLitiya({ c, base, eveDow });
+  const li = resolveLitiya({ c, base, eveDow, order, companion: companionFeast(COMPANION) }); const liBare = resolveLitiya({ c, base, eveDow });
   if (V.litiya) {
     const n = V.litiya.stichera.filter(([w]) => w !== 'temple').reduce((x, [, k]) => x + k, 0);
     if (!li) bad('Litiya', 'none', `${n} stichera`);
@@ -100,7 +101,13 @@ for (const [id, o] of Object.entries(ODS3_ORDERS)) {
   orders++; const order = { id, ...o }; const key = o.service.slice(0, 5);
   const svc = allServicesOf((await loadMenaionV2Month(key.slice(0, 2)))?.[key], key).find((x) => x.path === o.service);
   if (!svc) { fail(`${id}: ${o.service} is not in Menaion V2`); continue; }
-  const c = svc.c; const sunday = o.day === 'sunday'; const saturday = o.day === 'saturday'; const dow = sunday ? 0 : saturday ? 6 : 3;
+  // A movable Sunday is run as it stands on the first date of the order (its dated view), with
+  // the first fixed service of that date beside it, as the tool gives it (servicesOn).
+  const onDate = svc.c.movable && o.dates ? o.dates[0] : null;
+  const c = onDate ? datedService(svc.c, onDate) : svc.c;
+  const fixedOfDay = onDate ? servicesOf((await loadMenaionV2Month(onDate.slice(0, 2)))?.[onDate], onDate)[0] : null;
+  COMPANION = fixedOfDay ? { c: fixedOfDay.c, path: fixedOfDay.path } : null;
+  const sunday = o.day === 'sunday'; const saturday = o.day === 'saturday'; const dow = sunday ? 0 : saturday ? 6 : 3;
   // rank null: the book prints no rank for the entry (the Eve of the Nativity).
   if (o.rank != null && o.rank !== c.rank) fail(`${id}: vol. III prints ${o.rank}; Menaion V2 stores ${c.rank}`);
   const period = ['forefeast', 'afterfeast', 'apodosis'].includes(c.kind) ? c.kind : null;
@@ -133,7 +140,7 @@ for (const [id, o] of Object.entries(ODS3_ORDERS)) {
 
   // Hours
   if (o.hours) {
-    const g = hoursPlan(c, svc.path, { general, sunday }); const w = hoursPlan(c, svc.path, { general, sunday, order });
+    const g = hoursPlan(c, svc.path, { general, sunday, companion: COMPANION }); const w = hoursPlan(c, svc.path, { general, sunday, order, companion: COMPANION });
     if (!w.ods3) fail(`${id}: Hours order did not bind: ${w.notes.filter((n) => /ODS/.test(n)).join(' ')}`);
     else {
       if (!w.rule.startsWith('ODS 3rd ed. vol. III, p. ' + o.hours.page)) fail(`${id}: the Hours rule does not cite vol. III: ${w.rule}`);
@@ -160,7 +167,11 @@ for (const [id, o] of Object.entries(ODS3_ORDERS)) {
       feastBeatitudes ??= got;
       if (o.dates && (dk < o.dates[0] || dk > o.dates[1])) fail(`${id}: feastOdes lists ${dk}, outside the order's dates`);
     }
-    const plan = entrancePlan(c, svc.path, { general, order, feastBeatitudes }); const bare = { ...plan, order: null };
+    if (o.liturgy.feastOdesOfDay) {
+      feastBeatitudes = COMPANION ? o.liturgy.feastOdesOfDay.flatMap(([ode, n]) => companionFeast(COMPANION).ode(ode, n)) : null;
+      if (!feastBeatitudes || !feastBeatitudes.length) fail(`${id}: the service of ${onDate} gives no troparia of the canon of the forefeast`);
+    }
+    const plan = entrancePlan(c, svc.path, { general, order, feastBeatitudes, companion: COMPANION }); const bare = { ...plan, order: null };
     for (const [type, temple] of Object.entries(TEMPLES)) {
       const want = Array.isArray(o.liturgy.entrance) ? o.liturgy.entrance : o.liturgy.entrance[type];
       const w = resolveEntrance({ liturgicalData: ld, menaion: plan, sources: src(temple) }); const g = resolveEntrance({ liturgicalData: ld, menaion: bare, sources: src(temple) });
