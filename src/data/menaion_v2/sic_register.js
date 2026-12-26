@@ -5,6 +5,19 @@
 // sic still byte-matches the stored text at its locus, so silently correcting one
 // is a hard failure rather than an invisible improvement.
 export default [
+  // ── 12-18B, the Sunday before the Nativity (25 Dec 2026). Each confirmed with pdftotext -layout.
+  { path: '12-18.c2.matins.canons[0].odes.3.irmos', file: '12-18B.pdf', locus: 'p9 Ode 3 irmos',
+    verbatim: 'O Lord!!', note: 'A doubled exclamation mark.' },
+  { path: '12-18.c2.matins.canons[0].odes.4.items[0]', file: '12-18B.pdf', locus: 'p10 Ode 4 troparion of the Resurrection 1',
+    verbatim: 'was been revealed', note: '"was been" for "hath been" or "was".' },
+  { path: '12-18.c2.matins.canons[1].odes.4.items[2]', file: '12-18B.pdf', locus: 'p11 Ode 4 Theotokion',
+    verbatim: 'Habbakuk', note: '"Habbakuk" for "Habakkuk" (as in 12-11B).' },
+  { path: '12-18.c2.matins.canons[1].odes.5.items[2]', file: '12-18B.pdf', locus: 'p12 Ode 5 Theotokion',
+    verbatim: 'newborn\u00b7 Shepherd', note: 'A raised dot after "newborn".' },
+  { path: '12-18.c2.matins.canons[1].odes.8.items[2]', file: '12-18B.pdf', locus: 'p16 Ode 8 Theotokion',
+    verbatim: 'father?. Wherefore', note: 'A full stop after the question mark.' },
+  { path: '12-18.c2.matins.praises[0]', file: '12-18B.pdf', locus: 'p18 Praises 1',
+    verbatim: 'O Zion, Thou truly divine city', note: 'Capital "Thou" addressed to Zion.' },
   // ── 12-11B, the Sunday of the Holy Forefathers (25 Dec 2026). Each confirmed with pdftotext -layout.
   { path: '12-11.c2.matins.canons[1].odes.8.items[2]', file: '12-11B.pdf', locus: 'p11 Ode 8 troparion 3',
     verbatim: 'Habbakuk', note: '"Habbakuk" for "Habakkuk".' },

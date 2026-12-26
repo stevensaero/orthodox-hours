@@ -46,4 +46,5 @@ export const TEMPLE_INDEX = [
   {"id":"m-12-17","label":"The holy Prophet Daniel and the three holy Youths Ananias, Azarias…","fullLabel":"The holy Prophet Daniel and the three holy Youths Ananias, Azarias and Misael","category":"Encoded commemorations · December","source":"menaion","dataKey":"12-17","arrayIndex":0,"type":"lord","hasKontakion":true},
   {"id":"m-12-18","label":"The holy Martyr Sebastian and those with him","fullLabel":"The holy Martyr Sebastian and those with him","category":"Encoded commemorations · December","source":"menaion","dataKey":"12-18","arrayIndex":0,"type":"saint","hasKontakion":false},
   {"id":"m-12-18-1","label":"Our father among the saints Modestus, Patriarch of Jerusalem","fullLabel":"Our father among the saints Modestus, Patriarch of Jerusalem","category":"Encoded commemorations · December","source":"menaion","dataKey":"12-18","arrayIndex":1,"type":"saint","hasKontakion":true},
+  {"id":"m-12-18-2","label":"The holy Fathers","fullLabel":"The holy Fathers","category":"Encoded commemorations · December","source":"menaion","dataKey":"12-18","arrayIndex":2,"type":"lord","hasKontakion":true},
 ];

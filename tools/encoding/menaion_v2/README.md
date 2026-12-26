@@ -68,8 +68,9 @@ reading a tone number out of a printed label.
 - Check a suspected variant with an assertion that names the difference, not with a
   `sed | cut` of the extract: a cut line hid a word and produced a false variant row.
 - A movable Sunday printed in the Menaion (12-11B, 12-18B, 12-26A) is a service of the date
-  the book prints it under, with `movable` and `rank: None`: encoding_rule_v2.md 1.7. Built
-  for 12-26A and 12-11B (`d_12_26A.py`, `d_12_11B.py`: the pattern to follow); 12-18B is owed.
+  the book prints it under, with `movable` and `rank: None`: encoding_rule_v2.md 1.7. All
+  three are built (`d_12_26A.py`, `d_12_11B.py`; `d_12_18B.py` is the pattern for a Sunday the
+  page divides by date: `when`, `repeat_when`, `kind_when`, `_alternate`).
 
 ## December: files left out, and Compline (24 Dec 2026)
 

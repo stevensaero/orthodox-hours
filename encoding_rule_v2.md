@@ -420,7 +420,7 @@ saint making all other services secondary selections." (Q-0018.)
 Some Menaion files are services of a SUNDAY THAT FALLS IN A SPAN OF DATES, printed among the
 files of the first date of the span: 12-11B (the Forefathers, 11 to 17 December), 12-18B (the
 Sunday before the Nativity, 18 to 24 December), 12-26A (the Sunday after the Nativity, 26 to
-31 December). First built for 12-26A in v0.62.0.
+31 December). Built for 12-26A in v0.62.0, 12-11B in v0.62.1, 12-18B in v0.63.0.
 
 - **Stored under the date the book prints it**, as one more service of that date (12-26A is
   `12-26.c1`), with `movable: { from, to, weekday }` ('MM-DD', inclusive; 0 = Sunday). No new
@@ -443,6 +443,20 @@ Sunday before the Nativity, 18 to 24 December), 12-26A (the Sunday after the Nat
   the feast's page (`feastCanonBeatitudes`).
 - The OCA text of such a Sunday is slotted under the date it was served in its year (12-27 in
   2026); the comparisons look up what is served on that day.
+- **A movable Sunday THE PAGE DIVIDES BY DATE** (12-18B; approved by Bill, 25 Dec 2026) is
+  still ONE captured service. Every line is captured. A hymn the page appoints for some dates
+  only carries `when: [from, to]`, read off the page's own "Note: If this Sunday falls ..."
+  rubric, which is itself stored; a repeat of some dates only is `repeat_when`; the kind the
+  service has on some dates is `kind_when` on the entry (the forefeast from 20 December). A
+  second Both now of other dates is stored under `<key>_alternate`. The resolvers never see
+  dates: `datedService(c, 'MM-DD')` gives the service as it stands on one day (a hymn not of
+  the day leaves a GAP in its list, so every other hymn keeps its index and its path), and
+  `servicesOn` applies it. One vol. III order is entered for each span of dates.
+- **What vol. III takes "from the service of the day on which the Sunday falls"** (the
+  kontakion of the forefeast, the forefeast's Aposticha stichera for the Litiya, troparia of
+  the canon of the forefeast) is read from the first fixed service of the date, which
+  `servicesOn` puts beside the Sunday as `companion` (`companionFeast`; in an order,
+  `feastOdesOfDay`). Nothing is taken from it that the Sunday's own page prints.
 
 ### 1.4 ODS vol. III ORDERS OVERRIDE THE GENERAL RULE (ruled by Bill, 14 Nov 2026)
 

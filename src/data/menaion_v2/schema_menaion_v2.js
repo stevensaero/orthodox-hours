@@ -215,7 +215,7 @@ export const DAILY_PAGE_COUNTS = {
   '12-07.pdf': 7, '12-08.pdf': 7, '12-09.pdf': 13, '12-09A.pdf': 17,
   '12-10.pdf': 9, '12-10A.pdf': 19, '12-11.pdf': 8, '12-11A.pdf': 7, '12-11B.pdf': 15, '12-12.pdf': 10, '12-12C.pdf': 17,
   '12-13.pdf': 17, '12-14.pdf': 6, '12-15.pdf': 12,
-  '12-16.pdf': 5, '12-17.pdf': 12, '12-18.pdf': 7, '12-18A.pdf': 11,
+  '12-16.pdf': 5, '12-17.pdf': 12, '12-18.pdf': 7, '12-18A.pdf': 11, '12-18B.pdf': 23,
   '12-19.pdf': 6, '12-20.pdf': 20, '12-20A.pdf': 21, '12-21.pdf': 27, '12-21A.pdf': 14, '12-22.pdf': 20, '12-23.pdf': 18, '12-23A.pdf': 26, '12-24.pdf': 16, '12-25.pdf': 27, '12-26.pdf': 21, '12-26A.pdf': 15, '12-27.pdf': 21, '12-28.pdf': 15, '12-29.pdf': 18, '12-30.pdf': 20, '12-31.pdf': 3,
 };
 // ── The General Menaion (§6.2) — enumerated FROM THE FOLDER ─────────────────
@@ -299,6 +299,8 @@ export const TEXT_NODE = {
     'tone',
     'dialect',           // from DIALECTS; default 'sergius'
     'provenance_note',
+    'when',              // a movable Sunday the page divides by date (12-18B): [from, to] 'MM-DD', the dates this hymn is appointed for, read off the page's own "If this Sunday falls ..." note (encoding_rule_v2.md 1.7)
+    'repeat_when',       // { times, when: [from, to], printed }: a repeat the page appoints on some dates only ("Twice, if the Sunday falleth before December 20th")
     'homoglyph_log',     // [{from, to, count}] — August is clean (§1.3)
     'composer',          // [A-attested] "The composition of Joseph|Cosmas of Maiuma"
     'acrostic',
@@ -455,6 +457,7 @@ export const ENTRY_TOP = {
     'kind', 'title', 'feast_ref', 'day_of', 'rank', 'fekula_section',
     'oca_primary', 'source_file', 'note',
     'movable',                   // HAND-ENTERED (Q-0019, ruled 24 Dec 2026): a MOVABLE SUNDAY printed in the Menaion. { from, to: 'MM-DD' (the window, inclusive), weekday: 0 }. Stored under the date the book prints it; served only on the day of its weekday inside the window, and first there. Such a service has rank null.
+    'kind_when',                 // HAND-ENTERED, a movable Sunday the page divides by date (12-18B): [{ when: [from, to], kind, feast_ref }], the kind the service has on those dates (the forefeast from 20 December).
     'printed_under',             // HAND-ENTERED: the MM-DD the book prints the service under, where the OCA keeps it on another day and it is built into that day (12-12C St. Herman, served 12-13; Q-0018)
     'name',                      // HAND-ENTERED (ruling 12): how the dismissal names the day's saints; null on a feast of the Theotokos or of an icon
     'preface_rubric',            // printed between the title and the first service heading (11-15)
@@ -737,6 +740,11 @@ export const DAILY_KEYS = {
     ['litiya_rubric', 'rubric', 'Litiya rubric, where it stands on a line of its own (09-08A)'],
     ['litiya_glory', 'text', 'Litiya Glory, where Both now is printed apart'],
     ['litiya_closer', 'closer', 'Litiya Glory / Both now'],
+    ['litiya_closer_alternate_rubric', 'rubric', 'A movable Sunday divided by date: the note before the other Both now of the Litiya (12-18B)'],
+    ['litiya_closer_alternate', 'closer', 'A movable Sunday divided by date: the Both now of the Litiya on the other dates (12-18B: a Theotokion before the 20th)'],
+    ['aposticha_dated_rubric', 'rubric', 'A movable Sunday divided by date: the note before Aposticha stichera sung on some dates only (12-18B: the 24th)'],
+    ['aposticha_closer_alternate_rubric', 'rubric', 'A movable Sunday divided by date: the note before the other Both now of the Aposticha (12-18B)'],
+    ['aposticha_closer_alternate', 'closer', 'A movable Sunday divided by date: the Both now of the Aposticha on the other dates (12-18B)'],
     ['lic_rubric', 'rubric', '"On Lord, I have cried" rubric'],
     ['dogmatikon', 'closer', 'Both now: Dogmatic Theotokion'],
     ['lic_stavrotheotokion', 'closer', 'Stavrotheotokion at Lord I have cried'],
@@ -798,6 +806,10 @@ export const DAILY_KEYS = {
     ['sessional_1', 'sessional_slot', 'After the 1st chanting of the Psalter: sessional hymns'],
     ['sessional_2', 'sessional_slot', 'After the 2nd chanting of the Psalter: sessional hymns'],
     ['sessional_polyeleos', 'sessional_slot', 'After the Polyeleos: sessional hymns'],
+    ['sessional_dated_rubric', 'rubric', 'A movable Sunday divided by date: the note before sessional hymns sung on some dates only (12-18B: the 24th)'],
+    ['hypakoe', 'text', 'Hypakoe printed after Ode III (12-18B)'],
+    ['exapostilarion_dated', 'labeled_items', 'A movable Sunday divided by date: the exapostilaria of some dates only, with their notes (12-18B: the 24th)'],
+    ['praises_dated', 'labeled_items', 'A movable Sunday divided by date: the Praises stichera of some dates only, with their note (12-18B: the 24th)'],
     ['sessional_ode3', 'sessional_slot', 'After Ode III: sessional hymns'],
     ['megalynarion_rubric', 'rubric', 'Magnification rubric'],
     ['megalynarion', 'text', 'Magnification (the book prints "magnification"; key per R-9)'],
