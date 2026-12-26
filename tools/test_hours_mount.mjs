@@ -196,16 +196,21 @@ const CASES = [
   // ── December 13-15 (encoded 16 Nov 2026). St. Herman (printed under 12 December) is the
   // first service of the 13th, where the OCA keeps him (Q-0018, ruled). 13 December 2026 is
   // a Sunday: the Sunday of the Forefathers is NOT encoded yet (12-11B, Q-0019).
-  ['2026-12-13', '3rd_hour', ['O come, let us worship', 'O venerable Herman'], ['not yet encoded'], { prefer_oca: '0' }],   // Sunday, St. Herman of Alaska, vigil
-  ['2026-12-13', 'liturgy', ['Blessed is the Kingdom'], ['not yet encoded']],   // Sunday, St. Herman
-  ['2026-12-13', 'typica', ['Bless the Lord, O my soul'], ['not yet encoded']],   // Sunday, St. Herman
+  // Sunday 13 December 2026 is the SUNDAY OF THE HOLY FOREFATHERS (12-11B, a movable Sunday stored as 12-11.c2; order ods3-1211x1217-sun): first on its Sunday; St. Herman (vigil) and the Martyr Eustratius are the other choices.
+  ['2026-12-13', '3rd_hour', ['Multiple services available', 'The holy Forefathers', 'Movable Sunday', 'By faith didst Thou justify the forefathers', 'O thrice-blessed ones, who did not honor an image'], ['not yet encoded', 'O venerable Herman'], { prefer_oca: '0' }],
+  ['2026-12-13', '3rd_hour', ['O come, let us worship', 'O venerable Herman'], ['not yet encoded', 'By faith didst Thou justify the forefathers'], { prefer_oca: '0' }, 1],   // the second choice: St. Herman of Alaska, vigil
+  ['2026-12-11', '3rd_hour', ['O come, let us worship'], ['By faith didst Thou justify the forefathers', 'The holy Forefathers'], { prefer_oca: '0' }],   // hidden on its printed date, a Friday
+  ['2026-12-13', 'liturgy', ['Blessed is the Kingdom', 'Troparion 10 of 10', 'By faith didst Thou justify the forefathers', 'O thrice-blessed ones, who did not honor an image', 'Blessed art Thou, O Lord', 'Colossians 3:4-11', 'Luke 14:16-24', 'Rejoice in the Lord, O ye righteous', 'ods3-1211x1217-sun'], ['not yet encoded'], { prefer_oca: '0' }],   // the Sunday of the Forefathers
+  ['2026-12-13', 'liturgy', ['Blessed is the Kingdom', 'As fruitful branches of the vine of Christ'], ['not yet encoded', 'O thrice-blessed ones'], { prefer_oca: '0' }, 1],   // St. Herman, the second choice: the Liturgy re-assembles for him (his entrance hymns wait on the temple being set)
+  ['2026-12-13', 'typica', ['Bless the Lord, O my soul'], ['not yet encoded']],   // Sunday of the Forefathers
   ['2026-12-14', '3rd_hour', ['O come, let us worship', 'We beseech Thee'], ['not yet encoded'], { prefer_oca: '0' }],   // Monday, Thyrsus and those with him: no troparion printed, General Menaion
   ['2026-12-14', 'liturgy', ['Blessed is the Kingdom'], ['not yet encoded']],   // Monday, simple
   ['2026-12-14', 'typica', ['Bless the Lord, O my soul'], ['not yet encoded']],   // Monday, simple
   ['2026-12-15', '3rd_hour', ['O come, let us worship', 'As thou didst share in the ways of the apostles'], ['not yet encoded'], { prefer_oca: '0' }],   // Tuesday, Eleutherius and Paul of Latros, double
   ['2026-12-15', 'liturgy', ['Blessed is the Kingdom'], ['not yet encoded']],   // Tuesday, double
   ['2026-12-15', 'typica', ['Bless the Lord, O my soul'], ['not yet encoded']],   // Tuesday, double
-  ['2026-12-12', 'vespers', ['Now lettest Thou Thy servant depart in peace', 'Leap up, ye waters of Valaam'], ['not yet encoded'], { prefer_oca: '0' }],   // Saturday evening opens Sunday 13 December
+  ['2026-12-12', 'vespers', ['Now lettest Thou Thy servant depart in peace', 'Celebrating the memory of the forefathers today', 'O ye faithful, let us praise today all the fathers', 'The prophets of great renown', 'Come, ye lovers of the feasts of the Church', 'By faith didst Thou justify the forefathers'], ['not yet encoded', 'Leap up, ye waters of Valaam'], { prefer_oca: '0' }],   // Saturday evening opens the Sunday of the Forefathers: 6 of the resurrection, 4 of the forefathers
+  ['2026-12-12', 'vespers', ['Now lettest Thou Thy servant depart in peace', 'Leap up, ye waters of Valaam'], ['not yet encoded'], { prefer_oca: '0' }, 1],   // St. Herman, the second choice
   ['2026-12-13', 'vespers', ['Now lettest Thou Thy servant depart in peace', 'The wondrous Thyrsus'], ['not yet encoded'], { prefer_oca: '0' }],   // Sunday evening opens 14 December
   ['2026-12-14', 'vespers', ['Now lettest Thou Thy servant depart in peace', 'Thou didst become a most sacred vessel'], ['not yet encoded'], { prefer_oca: '0' }],   // Monday evening opens 15 December
   // ── December 10-12 (encoded 16 Nov 2026).

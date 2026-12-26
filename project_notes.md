@@ -1,5 +1,5 @@
 # Orthodox Hours Tool — Project Notes
-**Tool version: v0.62.0** | **Tone Trainer: v0.26.0** | Last synced: December 25, 2026
+**Tool version: v0.62.1** | **Tone Trainer: v0.26.0** | Last synced: December 25, 2026
 
 **`bulletin_layout_spec.md` (repo root) is the reference for the layout engine.**
 How line counts are computed, how columns and pages are packed, how the budget
@@ -41,6 +41,29 @@ branches in `hours-tool.jsx`). In short: add the recaptured Pentecostarion to th
 matcher's pool; capture the Paschal-season OCA texts (none on hand); put its services
 through the SAME Prefer-OCA overlay; key the by-day comparison from Pascha; give its
 viewer the toggle and badge.
+
+### v0.62.1 — 12-11B, the Sunday of the Holy Forefathers (25 Dec 2026)
+
+- **12-11B is `12-11.c2`**: `kind: 'saint'`, `movable: { from: '12-11', to: '12-17', weekday: 0 }`,
+  no rank, order `ods3-1211x1217-sun` (pp. 64-66). 15 pages, `unaccounted: []`; 25 recurrence
+  rows; 3 sic rows. The printed SYNAXARION (two verses and a reading in modern English) is
+  stored in `matins.synaxarion` as a list. New row: `polyeleos_rubric`.
+- **Three Vespers rules for a movable Sunday's own page** (all gated on `c.movable`, so no
+  fixed date changes): one group of stichera is sung as printed (4 here, 6 of the resurrection);
+  a troparion headed "Glory ..., Both now ..." is sung so, with no theotokion after it; a page
+  that prints only the Litiya's Glory and Both now gives them with no stichera (the temple's
+  sticheron is the parish's).
+- **SUNDAY 13 DEC 2026: THE FOREFATHERS ARE NOW FIRST, ST. HERMAN THE SECOND CHOICE.** This
+  follows the 24 Dec ruling (the Sunday first, the saint a choice). It sets aside, on this one
+  Sunday, the 16 Nov rule that the North American saint comes first. PUT TO BILL in the
+  session report; one sort rule either way.
+- **OCA:** 12-13 slots are now the Forefathers' (troparion, kontakion) with St. Herman's as
+  `_2`. The OCA sings both in ONE service; the nine KNOWN reasons for 12-13 (Vespers) and the
+  one for the Liturgy are rewritten to say what the tool now gives. Intake: exit 0, 0 errors.
+- **Not verified:** at the Liturgy with St. Herman chosen and no temple set, his entrance
+  hymns do not show (the vigil order waits on the temple); not looked into, and not new.
+- **OWED:** `ods3-1211x1217-sun-combined` and `ods3-1217-sun` (they JOIN two printed services:
+  the combined order); 12-18B.
 
 ### v0.62.0 — THE FIRST MOVABLE SUNDAY: 12-26A, the Sunday after the Nativity; the Great Prokeimenon on the evening of the feast (25 Dec 2026)
 

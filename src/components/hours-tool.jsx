@@ -8642,6 +8642,22 @@ function OrdinaryBeginning({ liturgicalData, open, setOpen, readerMode, collapsi
 
 const RELEASE_NOTES = [
   {
+    version: "v0.62.1",
+    date: "December 2026",
+    summary: "The Sunday of the Holy Forefathers",
+    items: [
+      "The Sunday of the Holy Forefathers is in the tool: the second movable Sunday of the Menaion, " +
+        "served on whichever Sunday falls from 11 to 17 December. In 2026 it is Sunday 13 December, " +
+        "where it now comes first; St. Herman of Alaska and the Martyr Eustratius are the other choices.",
+      "Its order is that of The Order of Divine Services, vol. III: on Saturday evening six stichera of " +
+        "the Resurrection and four of the Forefathers; at every Hour the troparion and kontakion of " +
+        "the Forefathers after the Sunday troparion; at the Liturgy ten Beatitude troparia, with the " +
+        "prokeimenon, Epistle, Alleluia and Gospel of the Forefathers.",
+      "Still owed: the OCA sings the Forefathers and St. Herman together in one service on 13 December. " +
+        "The tool gives each alone until the combined order of vol. III is built.",
+    ],
+  },
+  {
     version: "v0.62.0",
     date: "December 2026",
     summary: "The Sunday after the Nativity, and the first movable Sunday of the Menaion",
