@@ -21,6 +21,32 @@
 // positions store their own copy (§2.3, no dereferencing); these rows are what
 // make the duplication a checked fact rather than an invitation to collapse it.
 export default [
+  // ── 12-11B, the Sunday of the Holy Forefathers (25 Dec 2026)
+  { a: '09-05.c0.liturgy.communion_verse', b: '12-11.c2.liturgy.communion_verses[1]', relation: 'identical', note: 'Printed twice in the daily book; each position stores its own copy (2.3).' },
+  { a: '09-05.c0.matins.canons[0].odes.1.irmos', b: '12-11.c2.matins.canons[0].odes.1.irmos', relation: 'identical', note: 'Printed twice in the daily book; each position stores its own copy (2.3).' },
+  { a: '09-05.c0.matins.canons[0].odes.3.irmos', b: '12-11.c2.matins.canons[0].odes.3.irmos', relation: 'identical', note: 'Printed twice in the daily book; each position stores its own copy (2.3).' },
+  { a: '09-05.c0.matins.canons[0].odes.4.irmos', b: '12-11.c2.matins.canons[0].odes.4.irmos', relation: 'identical', note: 'Printed twice in the daily book; each position stores its own copy (2.3).' },
+  { a: '09-05.c0.matins.canons[0].odes.9.irmos', b: '12-11.c2.matins.canons[0].odes.9.irmos', relation: 'identical', note: 'Printed twice in the daily book; each position stores its own copy (2.3).' },
+  { a: '09-06.c0.compline.canon.odes.8.irmos', b: '12-11.c2.matins.canons[0].odes.8.irmos', relation: 'identical', note: 'Printed twice in the daily book; each position stores its own copy (2.3).' },
+  { a: '10-04.c0.matins.canons[0].odes.5.irmos', b: '12-11.c2.matins.canons[0].odes.5.irmos', relation: 'identical', note: 'Printed twice in the daily book; each position stores its own copy (2.3).' },
+  { a: '11-14.c1.matins.canons[0].odes.6.irmos', b: '12-11.c2.matins.canons[1].odes.6.irmos', relation: 'identical', note: 'Printed twice in the daily book; each position stores its own copy (2.3).' },
+  { a: '11-21.c0.matins.canons[1].odes.1.katavasia', b: '12-11.c2.matins.canons[1].odes.1.irmos', relation: 'identical', note: 'Printed twice in the daily book; each position stores its own copy (2.3).' },
+  { a: '11-21.c0.matins.canons[1].odes.3.katavasia', b: '12-11.c2.matins.canons[1].odes.3.irmos', relation: 'identical', note: 'Printed twice in the daily book; each position stores its own copy (2.3).' },
+  { a: '11-21.c0.matins.canons[1].odes.4.katavasia', b: '12-11.c2.matins.canons[1].odes.4.irmos', relation: 'identical', note: 'Printed twice in the daily book; each position stores its own copy (2.3).' },
+  { a: '11-21.c0.matins.canons[1].odes.5.katavasia', b: '12-11.c2.matins.canons[1].odes.5.irmos', relation: 'identical', note: 'Printed twice in the daily book; each position stores its own copy (2.3).' },
+  { a: '11-21.c0.matins.canons[1].odes.7.katavasia', b: '12-11.c2.matins.canons[1].odes.7.irmos', relation: 'identical', note: 'Printed twice in the daily book; each position stores its own copy (2.3).' },
+  { a: '11-21.c0.matins.canons[1].odes.9.katavasia', b: '12-11.c2.matins.canons[1].odes.9.irmos', relation: 'identical', note: 'Printed twice in the daily book; each position stores its own copy (2.3).' },
+  { a: '11-24.c0.matins.canons[1].odes.6.irmos', b: '12-11.c2.matins.canons[0].odes.6.irmos', relation: 'identical', note: 'Printed twice in the daily book; each position stores its own copy (2.3).' },
+  { a: '11-25.c0.matins.canons[1].odes.7.irmos', b: '12-11.c2.matins.canons[0].odes.7.irmos', relation: 'identical', note: 'Printed twice in the daily book; each position stores its own copy (2.3).' },
+  { a: '12-06.c0.matins.canons[2].odes.8.irmos', b: '12-11.c2.matins.canons[1].odes.8.irmos', relation: 'identical', note: 'Printed twice in the daily book; each position stores its own copy (2.3).' },
+  { a: '12-11.c2.liturgy.beatitudes[0]', b: '12-11.c2.matins.canons[1].odes.3.items[0]', relation: 'identical', note: 'Printed twice in the daily book; each position stores its own copy (2.3).' },
+  { a: '12-11.c2.liturgy.beatitudes[1]', b: '12-11.c2.matins.canons[1].odes.3.items[1]', relation: 'identical', note: 'Printed twice in the daily book; each position stores its own copy (2.3).' },
+  { a: '12-11.c2.liturgy.beatitudes[2]', b: '12-11.c2.matins.canons[1].odes.3.items[2]', relation: 'identical', note: 'Printed twice in the daily book; each position stores its own copy (2.3).' },
+  { a: '12-11.c2.liturgy.beatitudes[3]', b: '12-11.c2.matins.canons[1].odes.3.items[3]', relation: 'identical', note: 'Printed twice in the daily book; each position stores its own copy (2.3).' },
+  { a: '12-11.c2.liturgy.kontakia[0]', b: '12-11.c2.matins.kontakia_ode6[0]', relation: 'identical', note: 'Printed twice in the daily book; each position stores its own copy (2.3).' },
+  { a: '12-11.c2.liturgy.prokeimenon', b: '12-11.c2.matins.praises[1]', relation: 'identical', note: 'Printed twice in the daily book; each position stores its own copy (2.3).' },
+  { a: '12-11.c2.liturgy.troparia[0]', b: '12-11.c2.matins.troparia[0]', relation: 'identical', note: 'Printed twice in the daily book; each position stores its own copy (2.3).' },
+  { a: '12-11.c2.liturgy.troparia[0]', b: '12-11.c2.vespers.troparia[0]', relation: 'identical', note: 'Printed twice in the daily book; each position stores its own copy (2.3).' },
   // ── 12-26A, the Sunday after the Nativity (25 Dec 2026)
   { a: '09-05.c0.liturgy.communion_verse', b: '12-26.c1.liturgy.communion_verses[1]', relation: 'identical', note: 'Printed twice in the daily book; each position stores its own copy (2.3).' },
   { a: '09-06.c0.matins.canons[0].odes.6.irmos', b: '12-26.c1.matins.canons[1].odes.6.irmos', relation: 'identical', note: 'Printed twice in the daily book; each position stores its own copy (2.3).' },

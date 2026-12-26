@@ -5,6 +5,13 @@
 // sic still byte-matches the stored text at its locus, so silently correcting one
 // is a hard failure rather than an invisible improvement.
 export default [
+  // ── 12-11B, the Sunday of the Holy Forefathers (25 Dec 2026). Each confirmed with pdftotext -layout.
+  { path: '12-11.c2.matins.canons[1].odes.8.items[2]', file: '12-11B.pdf', locus: 'p11 Ode 8 troparion 3',
+    verbatim: 'Habbakuk', note: '"Habbakuk" for "Habakkuk".' },
+  { path: '12-11.c2.matins.canons[1].odes.9.items[3]', file: '12-11B.pdf', locus: 'p12 Ode 9 troparion 4',
+    verbatim: 'doth callout, crying', note: '"callout" for "call out".' },
+  { path: '12-11.c2.matins.exapostilarion_closer', file: '12-11B.pdf', locus: 'p12 Exapostilarion, Both now, Theotokion',
+    verbatim: 'descendents', note: '"descendents" for "descendants".' },
   // ── 12-26A, the Sunday after the Nativity (25 Dec 2026). Each confirmed with pdftotext -layout.
   { path: '12-26.c1.matins.canons[1].odes.3.items[2]', file: '12-26A.pdf', locus: 'p5-p6 Ode 3 troparion 3',
     verbatim: 'shall came forth', note: '"came" for "come".' },
