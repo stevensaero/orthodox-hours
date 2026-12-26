@@ -5,6 +5,13 @@
 // sic still byte-matches the stored text at its locus, so silently correcting one
 // is a hard failure rather than an invisible improvement.
 export default [
+  // ── 12-26A, the Sunday after the Nativity (25 Dec 2026). Each confirmed with pdftotext -layout.
+  { path: '12-26.c1.matins.canons[1].odes.3.items[2]', file: '12-26A.pdf', locus: 'p5-p6 Ode 3 troparion 3',
+    verbatim: 'shall came forth', note: '"came" for "come".' },
+  { path: '12-26.c1.matins.sessional_ode3[0]', file: '12-26A.pdf', locus: 'p6 Ode III sessional of the righteous ones',
+    verbatim: 'chorus With the angels', note: 'Capital "With" in mid-sentence.' },
+  { path: '12-26.c1.matins.praises_closer_rubric', file: '12-26A.pdf', locus: 'p12 Now and ever: Most blessed art Thou',
+    verbatim: 'Now and even.,', note: '"even." for "ever ...".' },
   // ── DECEMBER 26-30 (25 Dec 2026). Each confirmed against a second extraction
   // (pdftotext -layout) before being registered.
   { path: '12-26.c0.compline.canon.odes.6.items[2]', file: '12-26.pdf', locus: 'p5 Ode 6 troparion 3',

@@ -67,8 +67,9 @@ reading a tone number out of a printed label.
   `sourceLabel=s.raw(n).rstrip(':')`. The line is still stored as the rubric.
 - Check a suspected variant with an assertion that names the difference, not with a
   `sed | cut` of the extract: a cut line hid a word and produced a false variant row.
-- A movable Sunday printed in the Menaion (12-11B) is not encoded under a fixed date.
-  See Q-0019.
+- A movable Sunday printed in the Menaion (12-11B, 12-18B, 12-26A) is a service of the date
+  the book prints it under, with `movable` and `rank: None`: encoding_rule_v2.md 1.7. Built
+  for 12-26A (`d_12_26A.py`, the pattern to follow); 12-11B and 12-18B are owed.
 
 ## December: files left out, and Compline (24 Dec 2026)
 

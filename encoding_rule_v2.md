@@ -415,6 +415,35 @@ saint making all other services secondary selections." (Q-0018.)
 4. First case: St. Herman of Alaska, printed under 12 December (12-12C.pdf), served
    on 13 December; the martyrs of 12-13.pdf are the choice.
 
+### 1.7 A MOVABLE SUNDAY PRINTED IN THE MENAION (Q-0019, ruled by Bill, 24 Dec 2026)
+
+Some Menaion files are services of a SUNDAY THAT FALLS IN A SPAN OF DATES, printed among the
+files of the first date of the span: 12-11B (the Forefathers, 11 to 17 December), 12-18B (the
+Sunday before the Nativity, 18 to 24 December), 12-26A (the Sunday after the Nativity, 26 to
+31 December). First built for 12-26A in v0.62.0.
+
+- **Stored under the date the book prints it**, as one more service of that date (12-26A is
+  `12-26.c1`), with `movable: { from, to, weekday }` ('MM-DD', inclusive; 0 = Sunday). No new
+  file, no new loader.
+- **No rank.** `rank: None`, `fekula_section: None`. ODS vol. III states no rank for these
+  Sundays and none is inferred (1.1). The service is driven by its vol. III order, entered in
+  `orders.js` as structure only, with `dates: [from, to]` where the book gives the order for a
+  span (and another order for another span: enter each; `ods3OrderFor(path, dow, 'MM-DD')`).
+- **Hidden on every other day, first on its Sunday.** `servicesOf(day, key)` gives the FIXED
+  services of a date; `servicesOn(month, key, dow)` gives what is served (the movable Sunday
+  first); `allServicesOf(day, key)` gives everything stored (the gates, the reading view). A
+  movable service keeps the path it is stored at on the day it is served.
+- **On a Sunday shared with a saint** the Sunday is first and the saint of the date is a
+  choice: a stopgap until the combined orders of vol. III are built.
+- A hymn the page prints as the SUNDAY'S OWN (12-26A, "Communion Verse I: Praise the Lord
+  from the heavens") is captured and tagged `saint='resurrection'`; no plan counts it among
+  the hymns of the service, since the Octoechos gives it.
+- Troparia of the FEAST'S own canons that an order appoints at the Beatitudes are not printed
+  on the Sunday's page: the order lists the odes by date (`feastOdes`) and they are read from
+  the feast's page (`feastCanonBeatitudes`).
+- The OCA text of such a Sunday is slotted under the date it was served in its year (12-27 in
+  2026); the comparisons look up what is served on that day.
+
 ### 1.4 ODS vol. III ORDERS OVERRIDE THE GENERAL RULE (ruled by Bill, 14 Nov 2026)
 
 Vol. III prints, for 77 entries, the whole order of the day's services. Where it
