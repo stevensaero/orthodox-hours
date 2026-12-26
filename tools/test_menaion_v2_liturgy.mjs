@@ -17,6 +17,7 @@ import { servicesOf, entrancePlan, ocaFor } from '../src/data/menaion_v2/adapter
 import { resolveEntrance, resolveBeatitudes } from '../src/lib/liturgy-entrance.js';
 import { loadOcaDoc, ocaTexts } from '../src/data/oca_hymns/index.js';
 import { OCA_SLOTS } from '../src/data/oca_hymns/slots.js';
+import { ods3OrderFor } from '../src/data/ods_v3/orders.js';
 import * as OctoV2 from '../src/data/octoechos_v2/adapter.js';
 
 const table = process.argv.includes('--table');
@@ -68,7 +69,7 @@ for (const [key, slots] of Object.entries(OCA_SLOTS)) {
   const day = data[key.slice(0, 2)]?.[key]; if (!day) continue;
   const svc = servicesOf(day, key)[0]; const c = svc.c; const own = c.kind === 'feast';
   const doc = await loadOcaDoc(Object.values(slots)[0].doc);
-  const oca = ocaTexts(doc).filter((t) => /Divine Liturgy|^Entrance Verse$/i.test(t.section ?? '')   // a feast's own Liturgy text heads the entrance hymns "Entrance Verse" (12-25)
+  const oca = ocaTexts(doc).filter((t) => /Divine Liturgy|^Entrance Verse$|^\(?After the Entrance\)?$/i.test(t.section ?? '')   // a feast's own Liturgy text heads the entrance hymns "Entrance Verse" (12-25); a text of Vespers and Liturgy together heads them "(After the Entrance)" (12-26)
     && /^(Troparion|Kontakion)$/.test(t.label ?? '') && !/or this/i.test(t.head)
     // The hymns of the day of the week and for the departed are left out on both sides (SKIP): they are the weekday's, not the page's.
     && !/\((of the day|for the departed)\b/i.test(t.head)
@@ -77,7 +78,8 @@ for (const [key, slots] of Object.entries(OCA_SLOTS)) {
     .map((t) => ({ kind: (t.label === 'Troparion' ? 'T' : 'K') + ':' + (/Resurrection/i.test(t.subject ?? '') ? 'res' : /^(Fore|After)?feast$/i.test(t.subject ?? '') ? 'feast' : 'saint'), tone: t.tone, head: t.head }));
   const ld = ldFor(key, c);
   for (const preferOca of [true, false]) {
-    const plan = entrancePlan(c, svc.path, { oca: preferOca ? await ocaFor(day) : null, general });
+    // The vol. III order of the date is given as the tool gives it (hours-tool.jsx, v2Entrance).
+    const plan = entrancePlan(c, svc.path, { oca: preferOca ? await ocaFor(day) : null, general, order: ods3OrderFor(svc.path, ld.dow) });
     const r = resolveEntrance({ liturgicalData: ld, menaion: plan, sources });
     const ours = seq(r.elements).map((x) => ({ kind: kindOf(x.slot, own), tone: Number((x.e.toneNote ?? '').replace('Tone ', '')) || null, unresolved: !!x.e.unresolved, source: x.e.source }));
     const a = ours.map((x) => x.kind).join(' '); const b = oca.map((x) => x.kind).join(' ');
