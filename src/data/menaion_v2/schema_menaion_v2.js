@@ -216,7 +216,7 @@ export const DAILY_PAGE_COUNTS = {
   '12-10.pdf': 9, '12-10A.pdf': 19, '12-11.pdf': 8, '12-11A.pdf': 7, '12-12.pdf': 10, '12-12C.pdf': 17,
   '12-13.pdf': 17, '12-14.pdf': 6, '12-15.pdf': 12,
   '12-16.pdf': 5, '12-17.pdf': 12, '12-18.pdf': 7, '12-18A.pdf': 11,
-  '12-19.pdf': 6, '12-20.pdf': 20, '12-20A.pdf': 21, '12-21.pdf': 27, '12-21A.pdf': 14, '12-22.pdf': 20, '12-23.pdf': 18, '12-23A.pdf': 26, '12-24.pdf': 16, '12-25.pdf': 27, '12-31.pdf': 3,
+  '12-19.pdf': 6, '12-20.pdf': 20, '12-20A.pdf': 21, '12-21.pdf': 27, '12-21A.pdf': 14, '12-22.pdf': 20, '12-23.pdf': 18, '12-23A.pdf': 26, '12-24.pdf': 16, '12-25.pdf': 27, '12-26.pdf': 21, '12-27.pdf': 21, '12-28.pdf': 15, '12-29.pdf': 18, '12-30.pdf': 20, '12-31.pdf': 3,
 };
 // ── The General Menaion (§6.2) — enumerated FROM THE FOLDER ─────────────────
 // Never from encoding_rule_v2.md §2.1's prose, which is wrong in three ways:
@@ -715,6 +715,8 @@ export const DAILY_KEYS = {
     // 12-25: the Vespers of the Nativity, to which the Liturgy of St. Basil is joined on a weekday.
     ['great_prokeimenon_rubric', 'rubric', 'Note appointing a Great Prokeimenon in place of the day\'s (12-25, on a Friday)'],
     ['great_prokeimenon', 'labeled_items', 'Great Prokeimenon and its verses (12-25)'],
+    ['saturday_prokeimenon', 'labeled_items', 'The usual Prokeimenon and its verses, printed for a Saturday evening in place of the Great Prokeimenon (12-26)'],
+    ['great_prokeimenon_closing_rubric', 'rubric', 'Rubric closing the Great Prokeimenon ("thus chanted on the eve of the feast. Then followeth the litany", 12-26)'],
     ['readings_rubric', 'rubric', 'Rubric before the lessons ("the following readings, in order, with their Troparia and verses")'],
     ['readings_troparia_1', 'labeled_items', 'Troparion with its verses and refrains chanted after the third lesson, with its rubrics (12-25)'],
     ['readings_resume_rubric', 'rubric', '"And we resume the readings" (12-25)'],
@@ -756,6 +758,7 @@ export const DAILY_KEYS = {
     ['troparia', 'labeled_items', 'Troparia printed at the end of Vespers, where the service has more than one'],
   ],
   compline: [   // 11-27: a second saint's canon appointed at Compline, with stichera after it
+    ['stichera_glory', 'text', 'Glory after the stichera at Compline, where it has a hymn of its own (12-30)'],
     // 12-25: GREAT COMPLINE of the Nativity (the vigil): troparion, kontakion, Litiya, Aposticha.
     ['troparion', 'text', 'Troparion of the feast as printed at Great Compline (12-25)'],
     ['litiya_rubric', 'rubric', 'Litiya rubric at Great Compline (12-25)'],
@@ -783,6 +786,7 @@ export const DAILY_KEYS = {
   matins: [
     ['troparion_closer', 'closer', 'Theotokion after the troparion at God is the Lord'],
     ['psalm50_both_now', 'text', 'After Psalm 50, the Both now, where its text is printed (12-25)'],
+    ['hours_rubric', 'rubric', 'What is said at the Hours, printed under "AT THE HOURS" after Matins (12-26)'],
     ['troparia', 'labeled_items', 'Troparia at God is the Lord, where the service has more than one'],
     ['troparia_closing_rubric', 'rubric', 'Rubric closing the troparia ("Both now ..., of the forefeast")'],
     ['dismissal_troparia', 'labeled_items', 'Troparia printed after the Great Doxology, for the end of Matins (12-21)'],
@@ -820,6 +824,12 @@ export const DAILY_KEYS = {
   ],
   liturgy: [
     ['beatitudes_rubric', 'rubric', 'Beatitudes rubric'],
+    // 12-26: the clause of the Entrance verse through the afterfeast, printed "After the entrance, the Introit".
+    // NOT `entrance_verse`: that row is a feast's own verse sung INSTEAD of "O come, let us worship".
+    ['entrance_clause_rubric', 'rubric', 'Rubric before the Entrance verse\'s clause of the afterfeast (12-26)'],
+    ['entrance_clause', 'text', 'The Entrance verse\'s clause sung through the afterfeast ("O Son of God Who wast born of the Virgin", 12-26)'],
+    ['entrance_clause_note', 'rubric', '"And thus do we chant up to and including the apodosis of the feast" (12-26)'],
+    ['trisagion_rubric', 'rubric', '"The Trisagion is sung" (12-26)'],
     ['entrance_verse_rubric', 'rubric', 'Rubric for the entry verse ("Instead of O come let us worship", 12-25)'],
     ['trisagion_replacement_closing', 'labeled_items', 'The Glory and the last chanting of "As many as have been baptized" (12-25)'],
     ['closing_rubric', 'rubric', 'Rubric printed after the Communion Verse (12-25: the fast-free days)'],

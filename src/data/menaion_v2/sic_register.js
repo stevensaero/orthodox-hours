@@ -5,6 +5,24 @@
 // sic still byte-matches the stored text at its locus, so silently correcting one
 // is a hard failure rather than an invisible improvement.
 export default [
+  // ── DECEMBER 26-30 (25 Dec 2026). Each confirmed against a second extraction
+  // (pdftotext -layout) before being registered.
+  { path: '12-26.c0.compline.canon.odes.6.items[2]', file: '12-26.pdf', locus: 'p5 Ode 6 troparion 3',
+    verbatim: 'Having served. Christ', note: 'A stray full stop after "served".' },
+  { path: '12-26.c0.compline.closing_rubric', file: '12-26.pdf', locus: 'p8 Little Compline and Nocturnes on the afterfeast',
+    verbatim: 'of the. Father', note: 'A stray full stop after "the".' },
+  { path: '12-27.c0.matins.aposticha[3]', file: '12-27.pdf', locus: 'p17 Matins Aposticha verse 2',
+    verbatim: 'unto my Lord. ', note: 'A full stop where the verse elsewhere has a comma or colon.' },
+  { path: '12-27.c0.matins.aposticha[4]', file: '12-27.pdf', locus: 'p17 Matins Aposticha 3',
+    verbatim: 'O Jesus. Who', note: 'A full stop for a comma.' },
+  { path: '12-28.c0.vespers.lic_closer', file: '12-28.pdf', locus: 'p2 LIC Glory, Both now',
+    verbatim: 'who kneweth not a man', note: '"kneweth" for "knoweth" or "knew"; the same hymn also reads "the Son of God become the Son of the Virgin".' },
+  { path: '12-28.c0.matins.canons[1].odes.7.irmos', file: '12-28.pdf', locus: 'p9 Ode 7 irmos',
+    verbatim: 'by The fire. * Whereupon', note: 'Capital "The", as in 12-20, 12-20A and 12-23A.' },
+  { path: '12-29.c0.matins.canons[2].odes.7.items[2]', file: '12-29.pdf', locus: 'p11 Ode 7 Theotokion',
+    verbatim: 'Blethlehem', note: '"Blethlehem" for "Bethlehem".' },
+  { path: '12-30.c0.matins.aposticha_rubric', file: '12-30.pdf', locus: 'p18 Matins Aposticha rubric',
+    verbatim: 'At. the Aposticha', note: 'A stray full stop after "At".' },
   // ── DECEMBER 25 (25 Dec 2026). Confirmed against a second extraction (pdftotext -layout).
   { path: '12-25.c0.great_vespers.after_dismissal[0]', file: '12-25.pdf', locus: 'p9 Troparion after the dismissal',
     verbatim: 'the Son of righteousness', note: '"Son" where every other site of the troparion in the file reads "the Sun of Righteousness". The whole hymn at this site is in another wording.' },

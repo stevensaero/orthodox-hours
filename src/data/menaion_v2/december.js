@@ -48167,6 +48167,10233 @@ const DECEMBER = {
    }
   ]
  },
+ "12-26": {
+  "_encoded": [
+   "c0.identity",
+   "c0.vespers",
+   "c0.compline",
+   "c0.matins",
+   "c0.liturgy"
+  ],
+  "commemorations": [
+   {
+    "kind": "afterfeast",
+    "feast_ref": "nativity_christ",
+    "name": "the holy Hieromartyr Euthymius, Bishop of Sardis",
+    "title": {
+     "text": "SYNAXIS OF THE MOST HOLY THEOTOKOS COMMEMORATION OF THE HOLY HIEROMARTYR EUTHYMIUS, BISHOP OF SARDIS",
+     "tier": 1,
+     "src": {
+      "file": "12-26.pdf",
+      "locus": "p1 title"
+     },
+     "sourceLabel": "THE 26th DAY OF THE MONTH OF DECEMBER"
+    },
+    "rank": "doxology",
+    "fekula_section": "2G1",
+    "oca_primary": true,
+    "source_file": "12-26.pdf",
+    "note": "THE SECOND DAY OF THE NATIVITY: the Synaxis of the Most Holy Theotokos. RANK: ODS vol. III prints \"a doxology-rank service\" for 26 December (ods3-1226-mon pp. 98-101, ods3-1226-tue-sat pp. 101-104): decisive; in the afterfeast, section 2G1. The whole service is of the FEAST (items tagged `feast`): at Vespers 6 stichera of the feast, the Entrance and the Great Prokeimenon \"What God is as great as our God\" (with the usual prokeimenon printed for a Saturday evening), the aposticha of the feast and its troparion; at Matins both canons of the feast with their Ode IX of refrains, the kontakion and ikos of the feast after Ode III, and after Ode VI the kontakion and ikos of the SYNAXIS (tagged for the Synaxis). The Hieromartyr Euthymius has NO hymn in the day's services: his canon (Theophanes, Tone IV) and stichera are printed AT COMPLINE, \"on some other day\", with the rubrics for Compline and Nocturnes through the afterfeast; stored in `compline`; no service of the tool uses it. \"AT THE HOURS: Troparion of the feast; Kontakion of the synaxis\" is stored as `matins.hours_rubric`. At Liturgy: 8 Beatitude troparia (five printed, three Twice); \"After the entrance, the Introit: O Son of God Who wast born of the Virgin ... And thus do we chant up to and including the apodosis\", stored as `entrance_clause` (it is the clause of the Entrance verse, not a verse sung instead of it); the troparion of the feast and the kontakion of the Synaxis; in place of \"Meet it is\" the refrain and the irmos of Canon I, as on the feast (Q-0024). The heading of Ode IX is printed \"OODDEE IIXX\".",
+    "vespers": {
+     "order": [
+      "rubric",
+      "lic_rubric",
+      "lic",
+      "lic_closer",
+      "entrance_rubric",
+      "great_prokeimenon",
+      "great_prokeimenon_rubric",
+      "saturday_prokeimenon",
+      "great_prokeimenon_closing_rubric",
+      "aposticha_rubric",
+      "aposticha",
+      "aposticha_closer",
+      "troparia"
+     ],
+     "rubric": {
+      "text": "We do not chant any Kathisma, unless this feast falleth on Sunday.",
+      "tier": 1,
+      "src": {
+       "file": "12-26.pdf",
+       "locus": "p1 No kathisma, unless the feast fall on Sunday"
+      }
+     },
+     "lic_rubric": {
+      "text": "On “Lord I have cried ...,” 6 Stichera of the feast, in Tone II:",
+      "tier": 1,
+      "src": {
+       "file": "12-26.pdf",
+       "locus": "p1 LIC rubric"
+      }
+     },
+     "lic": [
+      {
+       "text": "Come, let us rejoice in the Lord, telling of this present mystery: The middle wall of partition hath been demolished, the fiery sword is removed, the cherub doth withdraw from the gate of life, and I partake of the food of paradise, from whence I was driven away because of disobedience; for the immutable Image of the Father, the Image of His eternity, doth assume the guise of a servant, issuing forth from the Mother who knew not wedlock, without undergoing change, yet He remained what He was before - our true God; and He hath received what He was not, becoming a man in His love for mankind. To Him let us cry aloud: O God Who wast born of the Virgin, have mercy on us!",
+       "tier": 1,
+       "src": {
+        "file": "12-26.pdf",
+        "locus": "p1 LIC 1"
+       },
+       "tone": 2,
+       "saint": "feast",
+       "repeat": 2
+      },
+      {
+       "text": "When the Lord Jesus was born from the holy Virgin, all things were enlightened; for when the shepherds piped, the magi offered homage and the angels sang, Herod was troubled, for God, the Savior of our souls, appeared in the flesh.",
+       "tier": 1,
+       "src": {
+        "file": "12-26.pdf",
+        "locus": "p1 LIC 2"
+       },
+       "composer": "Anatolius",
+       "saint": "feast",
+       "sourceLabel": "The composition of Anatolius",
+       "label_inline": true,
+       "repeat": 2
+      },
+      {
+       "text": "Thy kingdom, O Christ God, is a kingdom of all the ages, and thy dominion is for all generations. O Christ God Who wast incarnate by the Holy Spirit and became a man through the Ever-virgin Mary, Thou hast shone forth Thine advent upon us as light. O Light from Light, Effulgence of the Father, Thou hast illumined all creation. Every creature that hath breath praiseth Thee, the Image of the glory of the Father. O Thou Who art and ever shall be, O God Who hast shone forth from the Virgin: Have mercy upon us!",
+       "tier": 1,
+       "src": {
+        "file": "12-26.pdf",
+        "locus": "p1 LIC 3"
+       },
+       "label": "plain",
+       "saint": "feast"
+      },
+      {
+       "text": "What shall we offer Thee, O Christ, in that Thou hast appeared on earth as a man for our sake? For every creature fashioned by Thee offereth Thee thanksgiving: the angels, hymnody; the heavens, a star; the magi, gifts; the shepherds, their wonder; the earth, a cave; the wilderness, a manger; and we, the Virgin Mother. O God Who hast existed from before time, have mercy upon us!",
+       "tier": 1,
+       "src": {
+        "file": "12-26.pdf",
+        "locus": "p1 LIC 4"
+       },
+       "label": "plain",
+       "saint": "feast"
+      }
+     ],
+     "lic_closer": {
+      "text": "Glory to God in the highest, and on earth peace! Today Bethlehem receiveth Him Who is ever seated with the Father. Today the angels glorify as God the Babe Who was born. Glory to God in the highest, and on earth peace, good will among men!",
+      "tier": 1,
+      "src": {
+       "file": "12-26.pdf",
+       "locus": "p1 LIC Glory, Both now"
+      },
+      "type": "of_the_feast",
+      "saint": "feast",
+      "sourceLabel": "Glory ..., Both now ..., in Tone VI",
+      "tone": 6
+     },
+     "entrance_rubric": {
+      "text": "Entrance, and Great Prokeimenon, in Tone VII:",
+      "tier": 1,
+      "src": {
+       "file": "12-26.pdf",
+       "locus": "p2 Entrance, and Great Prokeimenon"
+      }
+     },
+     "great_prokeimenon": [
+      {
+       "text": "What God is as great as our God? * Thou art God Who worketh wonders.",
+       "tier": 2,
+       "src": {
+        "file": "12-26.pdf",
+        "locus": "p2 Great Prokeimenon"
+       },
+       "label_inline": true,
+       "label": "plain",
+       "tone": 7
+      },
+      {
+       "text": "Thou hast made Thy power known among the peoples; with Thine arm hast Thou redeemed Thy people.",
+       "tier": 1,
+       "src": {
+        "file": "12-26.pdf",
+        "locus": "p2 Great Prokeimenon verse 1"
+       },
+       "label": "refrain",
+       "sourceLabel": "Verse 1",
+       "label_inline": true
+      },
+      {
+       "text": "And I said: Now have I made a beginning; this change hath been wrought by the right hand of the Most High.",
+       "tier": 1,
+       "src": {
+        "file": "12-26.pdf",
+        "locus": "p2 Great Prokeimenon verse 2"
+       },
+       "label": "refrain",
+       "sourceLabel": "Verse 2",
+       "label_inline": true
+      },
+      {
+       "text": "I remembered the works of the Lord; for I will remember Thy wonders from the beginning.",
+       "tier": 1,
+       "src": {
+        "file": "12-26.pdf",
+        "locus": "p2 Great Prokeimenon verse 3"
+       },
+       "label": "refrain",
+       "sourceLabel": "Verse 3",
+       "label_inline": true
+      }
+     ],
+     "great_prokeimenon_rubric": {
+      "text": "Note: If it be Saturday evening, we chant the usual Prokeimenon, in Tone VI",
+      "tier": 1,
+      "src": {
+       "file": "12-26.pdf",
+       "locus": "p2 If it be Saturday evening: the usual Prokeimenon"
+      }
+     },
+     "saturday_prokeimenon": [
+      {
+       "text": "The Lord is King, * He is clothed with majesty.",
+       "tier": 2,
+       "src": {
+        "file": "12-26.pdf",
+        "locus": "p2 Saturday evening Prokeimenon"
+       },
+       "tone": 6,
+       "label": "plain",
+       "sourceLabel": "Prokeimenon, in Tone VI",
+       "label_inline": true
+      },
+      {
+       "text": "The Lord is clothed with strength and He hath girt Himself.",
+       "tier": 1,
+       "src": {
+        "file": "12-26.pdf",
+        "locus": "p2 Saturday Prokeimenon verse 1"
+       },
+       "label": "refrain",
+       "sourceLabel": "Verse 1",
+       "label_inline": true
+      },
+      {
+       "text": "For He established the world which shall not be shaken.",
+       "tier": 1,
+       "src": {
+        "file": "12-26.pdf",
+        "locus": "p2 Saturday Prokeimenon verse 2"
+       },
+       "label": "refrain",
+       "sourceLabel": "Verse 2",
+       "label_inline": true
+      },
+      {
+       "text": "Holiness becometh Thy house, O Lord, unto length of days.",
+       "tier": 1,
+       "src": {
+        "file": "12-26.pdf",
+        "locus": "p2 Saturday Prokeimenon verse 3"
+       },
+       "label": "refrain",
+       "sourceLabel": "Verse 3",
+       "label_inline": true
+      }
+     ],
+     "great_prokeimenon_closing_rubric": {
+      "text": "The Great Prokeimenon “What God is as great as our God ...” and its Stichoi are thus chanted on the eve of the feast. Then followeth the litany.",
+      "tier": 1,
+      "src": {
+       "file": "12-26.pdf",
+       "locus": "p2 The Great Prokeimenon is then chanted on the eve of the feast"
+      }
+     },
+     "aposticha_rubric": {
+      "text": "On the Aposticha, these Stichera, the composition of John, in Tone VIII:",
+      "tier": 1,
+      "src": {
+       "file": "12-26.pdf",
+       "locus": "p2 Aposticha rubric"
+      }
+     },
+     "aposticha": [
+      {
+       "text": "A most glorious mystery is wrought today: nature is restored and God becometh a man! He hath remained what He hath been, and what He hath not been, He hath taken upon Himself, without undergoing either commingling or division.",
+       "tier": 1,
+       "src": {
+        "file": "12-26.pdf",
+        "locus": "p2 Aposticha 1"
+       },
+       "label": "plain",
+       "tone": 8,
+       "composer": "John",
+       "saint": "feast"
+      },
+      {
+       "text": "From the womb before the morning star have I begotten Thee. * The Lord hath sworn and will not repent.",
+       "tier": 2,
+       "src": {
+        "file": "12-26.pdf",
+        "locus": "p2 Aposticha verse 1"
+       },
+       "label": "refrain",
+       "sourceLabel": "Verse",
+       "label_inline": true
+      },
+      {
+       "text": "Arriving in Bethlehem, O Lord, Thou didst make Thine abode in the cave; Thou Who hast heaven for Thy throne wast laid in a manger; Thou Whom the armies of the angels surround descended unto shepherds, that Thou mayest save our race, in that Thou art compassionate. Glory be to Thee!",
+       "tier": 1,
+       "src": {
+        "file": "12-26.pdf",
+        "locus": "p2 Aposticha 2"
+       },
+       "label": "plain",
+       "saint": "feast"
+      },
+      {
+       "text": "The Lord said unto my Lord: * Sit Thou at My right hand.",
+       "tier": 2,
+       "src": {
+        "file": "12-26.pdf",
+        "locus": "p2 Aposticha verse 2"
+       },
+       "label": "refrain",
+       "sourceLabel": "Verse",
+       "label_inline": true
+      },
+      {
+       "text": "How can I recount this great mystery? He Who is incorporeal hath become incarnate, the Word became flesh; the Invisible became visible; the Intangible is touched; the Beginningless One beginneth to be. The Son of God becometh the Son of man: Jesus Christ, yesterday, today, and for evermore!",
+       "tier": 1,
+       "src": {
+        "file": "12-26.pdf",
+        "locus": "p2 Aposticha 3"
+       },
+       "label": "plain",
+       "saint": "feast"
+      }
+     ],
+     "aposticha_closer": {
+      "text": "The shepherds hastened to Bethlehem, proclaiming the true Shepherd Who sitteth on the cherubim and lieth in the manger, having taken on the guise of a babe for our sake. O Lord, glory be to Thee!",
+      "tier": 1,
+      "src": {
+       "file": "12-26.pdf",
+       "locus": "p2 Aposticha Glory, Both now"
+      },
+      "type": "of_the_feast",
+      "saint": "feast",
+      "sourceLabel": "Glory ..., Both now ..., in Tone VIII",
+      "tone": 8
+     },
+     "troparia": [
+      {
+       "text": "Thy Nativity, O Christ our God, * hath shined the light of knowledge upon the world; * for thereby, they that worshipped the stars * were instructed by a star * to worship Thee, the Sun of Righteousness, * and to know Thee, the Dayspring from on high. * O Lord, glory be to Thee.",
+       "tier": 2,
+       "src": {
+        "file": "12-26.pdf",
+        "locus": "p3 Troparion of the feast at Vespers"
+       },
+       "label": "of_the_feast",
+       "saint": "feast",
+       "sourceLabel": "Troparion of the feast, in Tone IV",
+       "tone": 4
+      }
+     ]
+    },
+    "compline": {
+     "order": [
+      "canon",
+      "sessional_ode6",
+      "stichera",
+      "stichera_closer",
+      "closing_rubric"
+     ],
+     "canon": {
+      "title": "On some other day, the canon of the hieromartyr Euthymius is chanted, the acrostic whereof is: “Christ Who hath been born crowneth thee with swaddling bands, O father”, the composition of Theophanes, in Tone IV:",
+      "composer": "Theophanes",
+      "tone": 4,
+      "acrostic": "Christ Who hath been born crowneth thee with swaddling bands, O father",
+      "odes": {
+       "1": {
+        "irmos": {
+         "text": "Through the deep of the Red Sea, * marched dry shod Israel of old, * and by Moses’ outstretched hands, * raised in the form of a cross, * the power of Amalek was routed in the wilderness.",
+         "tier": 2,
+         "src": {
+          "file": "12-26.pdf",
+          "locus": "p4 Ode 1 irmos"
+         },
+         "sourceLabel": "Irmos",
+         "label_inline": true
+        },
+        "items": [
+         {
+          "text": "Wrapped in the wounds of stripes, thou didst piously worship the everlasting Lord Who was born and wrapped in swaddling bands.",
+          "tier": 1,
+          "src": {
+           "file": "12-26.pdf",
+           "locus": "p4 Ode 1 troparion 1"
+          },
+          "label": "plain"
+         },
+         {
+          "text": "The Lord Who was laid in a manger received as a Nativity gift the drops of thy blood and the sores of thy wounds, as better than gold, frankincense and myrrh, O father.",
+          "tier": 1,
+          "src": {
+           "file": "12-26.pdf",
+           "locus": "p4 Ode 1 troparion 2"
+          },
+          "label": "plain"
+         },
+         {
+          "text": "The Lord Who hath been born and received gold from the magi, O holy hierarch, receiveth from thee thine ardent love for Him, and the constancy and might of thy true patience.",
+          "tier": 1,
+          "src": {
+           "file": "12-26.pdf",
+           "locus": "p4 Ode 1 troparion 3"
+          },
+          "label": "plain"
+         },
+         {
+          "text": "Emulating the death of the Master by thine own death, O all-honored one manifest in sanctity, thou didst utter the words of the Master, praying radiantly for those who slew thee.",
+          "tier": 1,
+          "src": {
+           "file": "12-26.pdf",
+           "locus": "p4 Ode 1 troparion 4"
+          },
+          "label": "plain"
+         },
+         {
+          "text": "Today the Creator of all is born from thee for us, O blessed one, and He Who hath wrapped the sea in mist is wrapped in swaddling bands, O Ever-virgin Mother.",
+          "tier": 1,
+          "src": {
+           "file": "12-26.pdf",
+           "locus": "p4 Ode 1 Theotokion"
+          },
+          "label": "theotokion",
+          "sourceLabel": "Theotokion",
+          "label_inline": true
+         }
+        ]
+       },
+       "3": {
+        "irmos": {
+         "text": "Thy Church, O Christ, rejoiceth in Thee crying aloud: * Thou, O Lord, art my strength, * my refuge and foundation.",
+         "tier": 2,
+         "src": {
+          "file": "12-26.pdf",
+          "locus": "p4 Ode 3 irmos"
+         },
+         "sourceLabel": "Irmos",
+         "label_inline": true
+        },
+        "items": [
+         {
+          "text": "As a hierarch, instead of frankincense, gold and myrrh, thou didst offer the wounds of martyrdom to Christ Who was born in Bethlehem.",
+          "tier": 1,
+          "src": {
+           "file": "12-26.pdf",
+           "locus": "p4 Ode 3 troparion 1"
+          },
+          "label": "plain"
+         },
+         {
+          "text": "Thou didst emulate Stephen, the protomartyr of Christ, O Euthymius, praying for the salvation of those who slew thee.",
+          "tier": 1,
+          "src": {
+           "file": "12-26.pdf",
+           "locus": "p4 Ode 3 troparion 2"
+          },
+          "label": "plain"
+         },
+         {
+          "text": "With constancy of mind and valor of soul thou didst denounce the impious Leo who was raging against the Savior.",
+          "tier": 1,
+          "src": {
+           "file": "12-26.pdf",
+           "locus": "p4 Ode 3 troparion 3"
+          },
+          "label": "plain"
+         },
+         {
+          "text": "Thou didst carefully keep the commandment of the Savior, O venerable Euthymius, laying down thy life for thy friends.",
+          "tier": 1,
+          "src": {
+           "file": "12-26.pdf",
+           "locus": "p4 Ode 3 troparion 4"
+          },
+          "label": "plain"
+         },
+         {
+          "text": "Thou wast a field holding the uncontainable Creator, containing Him in the flesh, O divinely joyous and all-immaculate one.",
+          "tier": 1,
+          "src": {
+           "file": "12-26.pdf",
+           "locus": "p4 Ode 3 Theotokion"
+          },
+          "label": "theotokion",
+          "sourceLabel": "Theotokion",
+          "label_inline": true
+         }
+        ]
+       },
+       "4": {
+        "irmos": {
+         "text": "Beholding Thee, the Sun of righteousness, * lifted up upon the Cross, * the Church now standeth arrayed and doth worthily cry aloud: * Glory be to Thy power, O Lord!",
+         "tier": 2,
+         "src": {
+          "file": "12-26.pdf",
+          "locus": "p4 Ode 4 irmos"
+         },
+         "sourceLabel": "Irmos",
+         "label_inline": true
+        },
+        "items": [
+         {
+          "text": "Smitten upon thy face, thou wast enlightened by divine grace and the wisdom of discourse, O all-blessed one, becoming a companion of Christ Who was buffeted in the flesh for our sake.",
+          "tier": 1,
+          "src": {
+           "file": "12-26.pdf",
+           "locus": "p5 Ode 4 troparion 1"
+          },
+          "label": "plain"
+         },
+         {
+          "text": "The honors of thy priesthood were not shamed, nor were thy grey hairs disgraced, when the mindless ones, who did not honor thine old age, wounded thee without pity.",
+          "tier": 1,
+          "src": {
+           "file": "12-26.pdf",
+           "locus": "p5 Ode 4 troparion 2"
+          },
+          "label": "plain"
+         },
+         {
+          "text": "As a priceless gift thou didst offer thy precious blood to the Redeemer, Who was wrapped in swaddling bands and laid in a manger, O father Euthymius, for it was shed for Him.",
+          "tier": 1,
+          "src": {
+           "file": "12-26.pdf",
+           "locus": "p5 Ode 4 troparion 3"
+          },
+          "label": "plain"
+         },
+         {
+          "text": "He Who created the immaterial essences is born today as a man, taking flesh from thee, O Mother of God. To Him do we chant: glory to Christ God in the highest!",
+          "tier": 1,
+          "src": {
+           "file": "12-26.pdf",
+           "locus": "p5 Ode 4 Theotokion"
+          },
+          "label": "theotokion",
+          "sourceLabel": "Theotokion",
+          "label_inline": true
+         }
+        ]
+       },
+       "5": {
+        "irmos": {
+         "text": "Thou, O Lord, who camest into the world, * art my light, * a holy Light turning from the darkness of ignorance * those who sing Thy praises in faith.",
+         "tier": 2,
+         "src": {
+          "file": "12-26.pdf",
+          "locus": "p5 Ode 5 irmos"
+         },
+         "sourceLabel": "Irmos",
+         "label_inline": true
+        },
+        "items": [
+         {
+          "text": "To Thee, O Savior, is brought the animate image who honored the image of Thy precious body and the depiction of Thy body.",
+          "tier": 1,
+          "src": {
+           "file": "12-26.pdf",
+           "locus": "p5 Ode 5 troparion 1"
+          },
+          "label": "plain"
+         },
+         {
+          "text": "To Thee, O Master, is brought a pastor, the namesake of courage, who beareth on his own body the wounds of Thy body.",
+          "tier": 1,
+          "src": {
+           "file": "12-26.pdf",
+           "locus": "p5 Ode 5 troparion 2"
+          },
+          "label": "plain"
+         },
+         {
+          "text": "With the outpouring of thine unjustly shed blood thou didst quench the fire of the rage of the iniquitous, O most sacred and all-blessed Euthymius.",
+          "tier": 1,
+          "src": {
+           "file": "12-26.pdf",
+           "locus": "p5 Ode 5 troparion 3"
+          },
+          "label": "plain"
+         },
+         {
+          "text": "The onslaught of corruption hath ceased, for the Virgin hath given birth incorruptibly to Him Who hath freed corrupted human nature from corruption.",
+          "tier": 1,
+          "src": {
+           "file": "12-26.pdf",
+           "locus": "p5 Ode 5 Theotokion"
+          },
+          "label": "theotokion",
+          "sourceLabel": "Theotokion",
+          "label_inline": true
+         }
+        ]
+       },
+       "6": {
+        "irmos": {
+         "text": "The Church crieth out unto Thee O Lord, * ‘I will sacrifice unto Thee with a voice of praise * having been cleansed of the blood of the demons' * by the blood that for mercy's sake flowed from Thy side.",
+         "tier": 2,
+         "src": {
+          "file": "12-26.pdf",
+          "locus": "p5 Ode 6 irmos"
+         },
+         "sourceLabel": "Irmos",
+         "label_inline": true
+        },
+        "items": [
+         {
+          "text": "Emulating the nakedness of the Savior of all by thy nakedness, and enduring wounds and pain, O father, thou didst shed thy blood with His blood.",
+          "tier": 1,
+          "src": {
+           "file": "12-26.pdf",
+           "locus": "p5 Ode 6 troparion 1"
+          },
+          "label": "plain"
+         },
+         {
+          "text": "Made rich in the virtues, O all-blessed Euthymius, thou didst offer to Him Who was born from the Virgin gifts of love, hope and a divinely wise faith which abideth forever.",
+          "tier": 1,
+          "src": {
+           "file": "12-26.pdf",
+           "locus": "p5 Ode 6 troparion 2"
+          },
+          "label": "plain"
+         },
+         {
+          "text": "Having served. Christ lawfully, O divinely eloquent father, upon reaching thine end in blood thou didst receive divine and sanctifying discourse as a reward from Him.",
+          "tier": 1,
+          "src": {
+           "file": "12-26.pdf",
+           "locus": "p5 Ode 6 troparion 3"
+          },
+          "label": "plain"
+         },
+         {
+          "text": "He Who fashioned man according to His image hath restored him in His great loving-kindness, having perfectly clad Himself in him through thee, O Virgin Mother of God.",
+          "tier": 1,
+          "src": {
+           "file": "12-26.pdf",
+           "locus": "p5 Ode 6 Theotokion"
+          },
+          "label": "theotokion",
+          "sourceLabel": "Theotokion",
+          "label_inline": true
+         }
+        ]
+       },
+       "7": {
+        "irmos": {
+         "text": "In the Persian furnace the youths and descendants of Abraham, * burning with a love of piety * rather than by a flame of fire, * cried aloud saying: * Blessed art Thou in the temple of Thy glory, O Lord.",
+         "tier": 2,
+         "src": {
+          "file": "12-26.pdf",
+          "locus": "p6 Ode 7 irmos"
+         },
+         "sourceLabel": "Irmos",
+         "label_inline": true
+        },
+        "items": [
+         {
+          "text": "Having mingled the most sacred and divinely given anointing of the priesthood with thy blood, thou didst show thyself to be yet more sanctified, crying: Blessed art Thou in the temple of Thy glory, O Lord my God!",
+          "tier": 1,
+          "src": {
+           "file": "12-26.pdf",
+           "locus": "p6 Ode 7 troparion 1"
+          },
+          "label": "plain"
+         },
+         {
+          "text": "Having set thy feet upon the rock of faith, O all-blessed one, thou didst remain unmoved by all the assaults of temptations, crying out: Blessed art Thou in the temple of Thy glory, O Lord my God!",
+          "tier": 1,
+          "src": {
+           "file": "12-26.pdf",
+           "locus": "p6 Ode 7 troparion 2"
+          },
+          "label": "plain"
+         },
+         {
+          "text": "Thou didst draw down upon thee the grace of the divine protomartyr, whose most excellent emulator thou didst show thyself to be, bestowing blessings as rewards upon those who pitilessly slew thee, O all-blessed Euthymius.",
+          "tier": 1,
+          "src": {
+           "file": "12-26.pdf",
+           "locus": "p6 Ode 7 troparion 3"
+          },
+          "label": "plain"
+         },
+         {
+          "text": "Rejoice, O sanctified and divine habitation of the Most High! For through thee, O Theotokos, joy hath been given to those who cry: Blessed art thou among women, O all-immaculate Lady!",
+          "tier": 1,
+          "src": {
+           "file": "12-26.pdf",
+           "locus": "p6 Ode 7 Theotokion"
+          },
+          "label": "theotokion",
+          "sourceLabel": "Theotokion",
+          "label_inline": true
+         }
+        ]
+       },
+       "8": {
+        "irmos": {
+         "text": "Having spread his hands, Daniel closed the lions’ jaws * in their den; * while the zealously pious youths, * girded with virtue, * quenched the power of the fire and cried aloud: * Bless ye the Lord, all ye works of the Lord.",
+         "tier": 2,
+         "src": {
+          "file": "12-26.pdf",
+          "locus": "p6 Ode 8 irmos"
+         },
+         "sourceLabel": "Irmos",
+         "label_inline": true
+        },
+        "items": [
+         {
+          "text": "Contending mightily, O father Euthymius, thou didst stand before the tribunal; for thou hadst learned the most perfect boundary of love, in that thou didst consent to die for thy friends, who cry aloud: Bless the Lord, all ye works of the Lord!",
+          "tier": 1,
+          "src": {
+           "file": "12-26.pdf",
+           "locus": "p6 Ode 8 troparion 1"
+          },
+          "label": "plain"
+         },
+         {
+          "text": "Splendid in speech and mind, thou didst acquire a splendid soul and a radiant countenance; and now thou hast become yet more splendid, O Euthymius, opposing the God-hating emperors even to the shedding of thy blood, and crying aloud: Bless the Lord, all ye works of the Lord!",
+          "tier": 1,
+          "src": {
+           "file": "12-26.pdf",
+           "locus": "p6 Ode 8 troparion 2"
+          },
+          "label": "plain"
+         },
+         {
+          "text": "The mighty of the land, committing most iniquitous deeds, fell upon thee, O blessed one, to slay thee; but, stretching forth thy hands to the Redeemer Who was born from the pure Virgin, thou didst cry aloud: Bless the Lord, all ye works of the Lord!",
+          "tier": 1,
+          "src": {
+           "file": "12-26.pdf",
+           "locus": "p6 Ode 8 troparion 3"
+          },
+          "label": "plain"
+         },
+         {
+          "text": "Behold, now a ruler and prince hath manifestly failed from the tribe of Judah, for thou, O all-immaculate one, hast given birth to Christ, the expectation of the nations, for Whom things were stored up of old. To Him do we chant: Bless the Lord, all ye works of the Lord!",
+          "tier": 1,
+          "src": {
+           "file": "12-26.pdf",
+           "locus": "p7 Ode 8 Theotokion"
+          },
+          "label": "theotokion",
+          "sourceLabel": "Theotokion",
+          "label_inline": true
+         }
+        ]
+       },
+       "9": {
+        "irmos": {
+         "text": "A cornerstone not cut by hand O Virgin, * was cut from thee the unhewn mountain: * even Christ, Who hath joined together the disparate natures; * therefore rejoicing we magnify thee, * O Theotokos.",
+         "tier": 2,
+         "src": {
+          "file": "12-26.pdf",
+          "locus": "p7 Ode 9 irmos"
+         },
+         "sourceLabel": "Irmos",
+         "label_inline": true
+        },
+        "items": [
+         {
+          "text": "From things here thou hast passed over to the most calm haven, O father; for like a sparrow thou hast been delivered from the snare of those who hunted thee, O most courageous hieromartyr, blessing Him Who delivered thee.",
+          "tier": 1,
+          "src": {
+           "file": "12-26.pdf",
+           "locus": "p7 Ode 9 troparion 1"
+          },
+          "label": "plain"
+         },
+         {
+          "text": "Shining supra-naturally, thou didst depart unto the Master, the Light Who appeared from the heights of the East, illumined with the radiance of the star which hath now shone forth from Judah.",
+          "tier": 1,
+          "src": {
+           "file": "12-26.pdf",
+           "locus": "p7 Ode 9 troparion 2"
+          },
+          "label": "plain"
+         },
+         {
+          "text": "Thou hast now been deemed worthy to join chorus in the broad expanse of paradise, where the radiance of the blessed and the joy of the saints are, O Euthymius, for they have received thee as a victorious spiritual athlete.",
+          "tier": 1,
+          "src": {
+           "file": "12-26.pdf",
+           "locus": "p7 Ode 9 troparion 3"
+          },
+          "label": "plain"
+         },
+         {
+          "text": "Possessing boldness before God as a holy hierarch and martyr, O all-blessed one, amid this present winter ask thou peace for the Church and remission of offenses for those who hymn thee.",
+          "tier": 1,
+          "src": {
+           "file": "12-26.pdf",
+           "locus": "p7 Ode 9 troparion 4"
+          },
+          "label": "plain"
+         },
+         {
+          "text": "O most pure Birthgiver of God, thou hast caused the Rod to spring forth from the root of Jesse, giving birth for us today to Christ, the Flower of the Godhead, the uncontainable God Who hath now been swaddled as a babe.",
+          "tier": 1,
+          "src": {
+           "file": "12-26.pdf",
+           "locus": "p7 Ode 9 Theotokion"
+          },
+          "label": "theotokion",
+          "sourceLabel": "Theotokion",
+          "label_inline": true
+         }
+        ]
+       }
+      }
+     },
+     "sessional_ode6": {
+      "text": "Having suffered most patiently, O holy hierarch, wise Euthymius, as the magi offered gifts so didst thou offer thy blood to Christ, Who was born from the Virgin. Wherefore, thou hast received a twofold crown of victory, and standest before the all-holy Trinity, praying that we be saved.",
+      "tier": 1,
+      "src": {
+       "file": "12-26.pdf",
+       "locus": "p6 Sessional of the holy hieromartyr"
+      },
+      "saint": "Euthymius of Sardis",
+      "sourceLabel": "Sessional Hymn of the holy hieromartyr, in Tone I",
+      "spec_mel": "Thy tomb, O Savior ...",
+      "tone": 1
+     },
+     "stichera": [
+      {
+       "text": "Still dripping with blood, * swathed in its warmth * and emitting the vapor thereof, * thou didst stand before Christ, O divinely eloquent father Euthymius, * stretching forth now the sores of thy wounds * instead of supplications; * and thou didst pray for those who hymn thee earnestly. * O blessed one, ** pray thou for thy flock.",
+       "tier": 2,
+       "src": {
+        "file": "12-26.pdf",
+        "locus": "p7 Stichera of the holy hieromartyr 1"
+       },
+       "label": "plain",
+       "saint": "Euthymius of Sardis",
+       "tone": 8,
+       "sourceLabel": "Stichera of the holy hieromartyr, in Tone VIII",
+       "spec_mel": "O most glorious wonder ..."
+      },
+      {
+       "text": "Thou didst offer a gift unto Christ * Who hath been born * and hath become a babe in the flesh, O venerable one: * thine honorable gray hairs, * adorned with the gifts of the priesthood, O father, * and stained with the blood of thy suffering, * the Orthodox Faith, * hope fervent and truly inviolable, ** and love unshaken, O venerable one.",
+       "tier": 2,
+       "src": {
+        "file": "12-26.pdf",
+        "locus": "p7 Stichera of the holy hieromartyr 2"
+       },
+       "label": "plain",
+       "saint": "Euthymius of Sardis",
+       "sourceLabel": "Stichera of the holy hieromartyr, in Tone VIII",
+       "spec_mel": "O most glorious wonder ...",
+       "tone": 8
+      },
+      {
+       "text": "O venerable one, thou hast been shown to be * a tongue moved by the Spirit, * manifestly declaring true doctrines, * divinely exuding God-given grace, * a harp of piety played by God, * the immovable foundation of Orthodoxy, * a mouth flowing with honey, * a treasury of wisdom, ** the trumpet-voiced trumpet of the Churches.",
+       "tier": 2,
+       "src": {
+        "file": "12-26.pdf",
+        "locus": "p7 Stichera of the holy hieromartyr 3"
+       },
+       "label": "plain",
+       "saint": "Euthymius of Sardis",
+       "sourceLabel": "Stichera of the holy hieromartyr, in Tone VIII",
+       "spec_mel": "O most glorious wonder ...",
+       "tone": 8
+      }
+     ],
+     "stichera_closer": {
+      "text": "The pre-eternal God, receiving flesh through thy blood, * hath shown thee to be an intercessor for all, O pure one; * wherefore, deliver thou thy servants * from all want and every evil circumstance, * and from the snares of the most evil enemy, * and grant that all who glorify and do thee homage ** may partake of the splendor of the elect.",
+      "tier": 2,
+      "src": {
+       "file": "12-26.pdf",
+       "locus": "p8 Stichera Glory, Both now, Theotokion"
+      },
+      "type": "theotokion",
+      "saint": "Euthymius of Sardis",
+      "sourceLabel": "Glory ..., Both now ..., Theotokion"
+     },
+     "closing_rubric": {
+      "text": "Be it known that on the Afterfeast of the Nativity of Christ and Theophany, Little Compline is chanted without the canon of the Theotokos. At Compline on December 26th, after “It is truly meet” and the Trisagion through “Our Father”, we say the Kontakion for the synaxis of the Theotokos: “He Who was begotten of the. Father without mother before the morning star ...” At Nocturnes we read the usual Kathisma. After the first Trisagion, instead of “Behold, the Bridegroom ...,” we say the Troparion of the feast: “Thy nativity, O Christ our God ...,” after the second Trisagion, we say the Kontakion of the synaxis: “He Who was begotten of the Father ...,” then, “Lord, have mercy!”, 12 times, and the dismissal. We do not say the prayers: “Remember, O Lord ...”",
+      "tier": 1,
+      "src": {
+       "file": "12-26.pdf",
+       "locus": "p8 Little Compline and Nocturnes on the afterfeast"
+      }
+     }
+    },
+    "matins": {
+     "order": [
+      "god_is_lord_rubric",
+      "troparia",
+      "sessional_1",
+      "sessional_2",
+      "canon_rubric",
+      "canons",
+      "kontakia_ode3",
+      "sessional_ode3",
+      "kontakia_ode6",
+      "exapostilarion",
+      "praises_rubric",
+      "praises",
+      "praises_glory",
+      "praises_closer",
+      "great_doxology_rubric",
+      "hours_rubric"
+     ],
+     "god_is_lord_rubric": {
+      "text": "On “God is the Lord ...,” the Troparion of the feast:",
+      "tier": 1,
+      "src": {
+       "file": "12-26.pdf",
+       "locus": "p9 God is the Lord rubric"
+      }
+     },
+     "troparia": [
+      {
+       "text": "Thy Nativity, O Christ our God, * hath shined the light of knowledge upon the world; * for thereby, they that worshipped the stars * were instructed by a star * to worship Thee, the Sun of Righteousness, * and to know Thee, the Dayspring from on high. ** O Lord, glory be to Thee.",
+       "tier": 2,
+       "src": {
+        "file": "12-26.pdf",
+        "locus": "p9 Troparion of the feast at God is the Lord"
+       },
+       "label": "of_the_feast",
+       "saint": "feast",
+       "tone": 4,
+       "sourceLabel": "On “God is the Lord ...,” the Troparion of the feast",
+       "repeat": 3
+      }
+     ],
+     "sessional_1": [
+      {
+       "text": "When Jesus was born in Bethlehem of Judea, creation was enlightened, recognizing its Creator; and the choirs of the angels were amazed, beholding the Master, Who is inseparable from the Father, assuming the guise of a servant on earth. Glory be to God Who hath become incarnate! Glory be to Him Who hath been born on earth! Glory be to Him Whose good pleasure it was to save our race!",
+       "tier": 1,
+       "src": {
+        "file": "12-26.pdf",
+        "locus": "p9 Sessional 1"
+       },
+       "label": "plain",
+       "saint": "feast",
+       "sourceLabel": "After the 1st chanting of the Psalter, the Sessional Hymn, in Tone I",
+       "spec_mel": "When the stone had been sealed ...",
+       "tone": 1
+      },
+      {
+       "text": "Glory ..., Both now ..., the foregoing is repeated.",
+       "tier": 1,
+       "src": {
+        "file": "12-26.pdf",
+        "locus": "p9 Sessional 1 repeat device"
+       },
+       "label": [
+        "glory",
+        "both_now"
+       ]
+      }
+     ],
+     "sessional_2": [
+      {
+       "text": "Why dost thou marvel, O Mary? Wherefore art thou in awe of what hath taken place within thee? “Because I have given birth within time to the timeless Son,” said she; “and am unaccustomed to conceiving a babe, since I have not known a man, how is it that I give birth to a Son? Who hath ever seen a seedless birthgiving? For where God desireth, the order of nature is overturned, as is it written.” Christ is born, that He might restore His image which of old had fallen!",
+       "tier": 1,
+       "src": {
+        "file": "12-26.pdf",
+        "locus": "p9 Sessional 2"
+       },
+       "label": "plain",
+       "saint": "feast",
+       "sourceLabel": "After the 2nd chanting of the Psalter, the Sessional Hymn, in Tone IV",
+       "spec_mel": "Joseph marveled...",
+       "tone": 4
+      },
+      {
+       "text": "Glory ..., Both now ..., the foregoing is repeated.",
+       "tier": 1,
+       "src": {
+        "file": "12-26.pdf",
+        "locus": "p9 Sessional 2 repeat device"
+       },
+       "label": [
+        "glory",
+        "both_now"
+       ]
+      }
+     ],
+     "canon_rubric": {
+      "text": "Both canons of the feast, the Irmos of each being chanted twice, with 12 Troparia.",
+      "tier": 1,
+      "src": {
+       "file": "12-26.pdf",
+       "locus": "p9 Both canons of the feast, with 12 Troparia"
+      }
+     },
+     "canons": [
+      {
+       "title": "Canon I, the acrostic whereof is: “Having become man, Christ remaineth God as He was before”, the composition of Cosmas of Maiuma, in Tone I:",
+       "composer": "Cosmas of Maiuma",
+       "tone": 1,
+       "acrostic": "Having become man, Christ remaineth God as He was before",
+       "odes": {
+        "1": {
+         "irmos": {
+          "text": "Christ is born, render ye glory. * Christ cometh from heaven, meet ye Him. * Christ is on earth, be ye exalted. * O all the earth, sing unto the Lord, * and sing praises in gladness, O ye people, * for He hath been glorified.",
+          "tier": 2,
+          "src": {
+           "file": "12-26.pdf",
+           "locus": "p9 Ode 1 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "That which, though fashioned in the image of God, became wholly corrupt through transgression, having fallen away from the divine life, hath the wise Creator restored, for He hath been glorified.",
+           "tier": 1,
+           "src": {
+            "file": "12-26.pdf",
+            "locus": "p9 Ode 1 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "The Creator, seeing mankind, whom He had fashioned with His own hands, perishing, descended, bowing down the heavens, and becoming truly incarnate, taking upon Himself all the essence of man, through the pure and divine Virgin, for He hath been glorified.",
+           "tier": 1,
+           "src": {
+            "file": "12-26.pdf",
+            "locus": "p9 Ode 1 troparion 2"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Christ God, being the wisdom, Word, Power, Effulgence and Son of the Father, having made Himself unknowable to the powers of heaven, and even more so to those on earth, hath become a man and restored us, for He hath been glorified.",
+           "tier": 1,
+           "src": {
+            "file": "12-26.pdf",
+            "locus": "p9 Ode 1 troparion 3"
+           },
+           "label": "plain"
+          }
+         ]
+        },
+        "3": {
+         "irmos": {
+          "text": "To the Son who was begotten of the Father * without change before all ages, * and in the last times, without seed, was made flesh of the Virgin, * to Christ our God let us cry aloud: * Thou hast raised up our horn, holy art Thou, O Lord.",
+          "tier": 2,
+          "src": {
+           "file": "12-26.pdf",
+           "locus": "p10 Ode 3 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "Adam, fashioned of dust, partook of a higher inspiration, yet he was led to stumble into corruption through a woman's deceit, seeing Christ born from a woman, he cried aloud: O Thou Who for my sake hast become like me, holy art Thou O Lord!",
+           "tier": 1,
+           "src": {
+            "file": "12-26.pdf",
+            "locus": "p10 Ode 3 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "O Lord Christ, mingling with clay, Thou didst conform Thyself thereto, imparting Thy divine essence to vile flesh by participating therein, becoming earthly, yet remaining God, and lifting up our horn: holy art Thou O Lord!",
+           "tier": 1,
+           "src": {
+            "file": "12-26.pdf",
+            "locus": "p10 Ode 3 troparion 2"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "O Bethlehem, thou king of the princes of Judah, be glad! For Christ Who doth shepherd Israel, seated on the shoulders of the cherubim, hath manifestly come forth from thee, and, having lifted up our horn, hath established His reign over all.",
+           "tier": 1,
+           "src": {
+            "file": "12-26.pdf",
+            "locus": "p10 Ode 3 troparion 3"
+           },
+           "label": "plain"
+          }
+         ]
+        },
+        "4": {
+         "irmos": {
+          "text": "Rod of the root of Jesse, * and flower that blossomed from his stem, * O Christ, Thou hast sprung from the Virgin. * From the Mountain overshadowed by the forest * Thou hast come, made flesh from her that knew not wedlock, * O God who art not formed from matter. * Glory to Thy power, O Lord.",
+          "tier": 2,
+          "src": {
+           "file": "12-26.pdf",
+           "locus": "p11 Ode 4 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "O Christ Thou art He Whom Jacob foretold of old, as the expectation of the nations, and Who hath shone forth from the tribe of Judah, and come to overthrow the power of Damascus and the plunder of Samaria, transforming falsehood into godly faith. Glory to Thy power, O Lord!",
+           "tier": 1,
+           "src": {
+            "file": "12-26.pdf",
+            "locus": "p11 Ode 4 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Shining forth, a Star out of Jacob, O Master, Thou hast filled with joy the wise observers of the stars, the followers of the words of Balaam, the soothsayer of old; manifestly receiving the first-fruits of the nations who have entered in to worship Thee. Glory to Thy power, O Lord!",
+           "tier": 1,
+           "src": {
+            "file": "12-26.pdf",
+            "locus": "p11 Ode 4 troparion 2"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Like drops of rain falling upon the earth, and like the gentle rain upon the fleece, O Christ, Thou hast descended upon the womb of the Virgin. Ethiopia and Tharsis, the islands of Arabia and Saba, and they who rule all the land of the Medes, have fallen down before Thee, O Savior. Glory to Thy power, O Lord!",
+           "tier": 1,
+           "src": {
+            "file": "12-26.pdf",
+            "locus": "p11 Ode 4 troparion 3"
+           },
+           "label": "plain"
+          }
+         ]
+        },
+        "5": {
+         "irmos": {
+          "text": "As Thou art the God of peace and Father of compassions, * Thou hast sent unto us Thine angel of great counsel, * granting us peace. * Wherefore guided towards the light of the knowledge of God, * and watching by night we glorify Thee, * O Lover of mankind.",
+          "tier": 2,
+          "src": {
+           "file": "12-26.pdf",
+           "locus": "p12 Ode 5 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "Submitting to be recorded among Thy servants at the command of Caesar, Thou hast freed us slaves from the enemy and sin, O Christ; and having abased Thyself for us, Thou hast rendered our nature divine through Thy union and sharing therein.",
+           "tier": 1,
+           "src": {
+            "file": "12-26.pdf",
+            "locus": "p12 Ode 5 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Behold, the Virgin hath conceived in her womb, as was foretold of old, and hath given birth to God made man, yet remaineth a virgin. O ye sinners who for her sake have been reconciled with God, faithfully hymn her as the true Theotokos.",
+           "tier": 1,
+           "src": {
+            "file": "12-26.pdf",
+            "locus": "p12 Ode 5 troparion 2"
+           },
+           "label": "plain"
+          }
+         ]
+        },
+        "6": {
+         "irmos": {
+          "text": "The sea monster spat forth Jonah as it had received him, * like a babe from the womb: * while the Word, having dwelt in the Virgin and taken flesh, * came forth from her yet kept her incorrupt. * For being Himself not subject to decay. * He preserved His Mother free from all harm.",
+          "tier": 2,
+          "src": {
+           "file": "12-26.pdf",
+           "locus": "p13 Ode 6 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "Christ our God, Whom the Father begat before the morning star, hath come forth incarnate, from a womb. He Who ruleth over the most pure powers lieth in a manger of dumb beasts and is wrapped in swaddling-bands, loosing the knotted bonds of transgressions.",
+           "tier": 1,
+           "src": {
+            "file": "12-26.pdf",
+            "locus": "p13 Ode 6 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "A young Child, a Son, is born of the clay of Adam and given to the faithful: He is the Father and Prince of the age to come, and is called the angel of great Counsel. He is the mighty God Who exerciseth dominion over all creation.",
+           "tier": 1,
+           "src": {
+            "file": "12-26.pdf",
+            "locus": "p13 Ode 6 troparion 2"
+           },
+           "label": "plain"
+          }
+         ]
+        },
+        "7": {
+         "irmos": {
+          "text": "Scorning the impious decree of the godless one, * the children brought up together in godliness * feared not the threat of fire, * but standing in the midst of the flames, they sang: * “O God of our fathers, blessed art Thou.” The piping shepherds received an awesome vision of light; for the glory of the Lord shone round about them, and an angel cried aloud: Sing ye, for Christ, the blessed God of your fathers, is born!",
+          "tier": 2,
+          "src": {
+           "file": "12-26.pdf",
+           "locus": "p14 Ode 7 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "Suddenly, at the voice of the angel, the armies of heaven cried out: “Glory to God in the highest, and on earth peace, good-will among men! Christ hath shone forth: the blessed God of your fathers!”",
+           "tier": 1,
+           "src": {
+            "file": "12-26.pdf",
+            "locus": "p14 Ode 7 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "“What words are these?” said the shepherds; “Let us go and see what hath become of the blessed Christ!” And hastening to Bethlehem, they bowed down in worship with the Theotokos, chanting: “O God of our fathers, blessed art Thou!”",
+           "tier": 1,
+           "src": {
+            "file": "12-26.pdf",
+            "locus": "p14 Ode 7 troparion 2"
+           },
+           "label": "plain"
+          }
+         ]
+        },
+        "8": {
+         "irmos": {
+          "text": "The furnace moist with dew * was an image and prefiguring of a wonder past nature, * burning not the children whom it had received, * so the fire of the Godhead consumed not the Virgin's womb * into which it had descended. * Therefore in song let us sing: * Let the whole creation bless the Lord * and supremely exalt Him throughout all ages.",
+          "tier": 2,
+          "src": {
+           "file": "12-26.pdf",
+           "locus": "p14 Ode 8 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "The daughter of Babylon carried off the captive children of David from Sion to herself; but now she hath sent her own children, the magi bearing gifts, to the God-pleasing daughter of David, who prayeth. Wherefore, chanting, let us sing: Let all creation bless the Lord and supremely exalt Him throughout all ages!",
+           "tier": 1,
+           "src": {
+            "file": "12-26.pdf",
+            "locus": "p15 Ode 8 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "The harps refused to play their sad songs, for the children of Sion would not sing in a strange land; but Christ, shining forth in Bethlehem, hath destroyed all the delusion of Babylon and her musical instruments. Wherefore, chanting, let us sing: Let all creation bless the Lord and supremely exalt Him throughout all ages!",
+           "tier": 1,
+           "src": {
+            "file": "12-26.pdf",
+            "locus": "p15 Ode 8 troparion 2"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Babylon received the plunder of the kingdom of Sion and its captive riches; but Christ hath drawn its treasures to His Sion, guiding the star-observing kings by a star. Wherefore, chanting, let us sing: Let all creation bless the Lord and supremely exalt Him throughout all ages!",
+           "tier": 1,
+           "src": {
+            "file": "12-26.pdf",
+            "locus": "p15 Ode 8 troparion 3"
+           },
+           "label": "plain"
+          }
+         ]
+        },
+        "9": {
+         "preface": [
+          {
+           "text": "At Ode IX we do not chant the Magnificat, but instead, sing the refrains, as on the feast itself",
+           "tier": 1,
+           "src": {
+            "file": "12-26.pdf",
+            "locus": "p15 Ode 9 preface rubric"
+           },
+           "label": "rubric"
+          },
+          {
+           "text": "Magnify, O my soul, the most pure Virgin Theotokos, who is more honorable and more glorious than the armies on high!",
+           "tier": 1,
+           "src": {
+            "file": "12-26.pdf",
+            "locus": "p15 Ode 9 preface refrain"
+           },
+           "label": "refrain",
+           "sourceLabel": "Refrain",
+           "label_inline": true
+          }
+         ],
+         "irmos": {
+          "text": "A strange and most wondrous mystery do I see: * the cave is heaven; * the Virgin the throne of the cherubim; * the manger a room, in which Christ God, * whom nothing can contain, is laid. * Whom we praise and magnify.",
+          "tier": 2,
+          "src": {
+           "file": "12-26.pdf",
+           "locus": "p15 Ode 9 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "Then the second choir chanteth the same refrain, and the irmos. To each of the remaining 6 refrains we assign a Troparion.",
+           "tier": 1,
+           "src": {
+            "file": "12-26.pdf",
+            "locus": "p15 Ode 9 Canon I rubric"
+           },
+           "label": "rubric"
+          },
+          {
+           "text": "Magnify, O my soul, God Who was born in the flesh of the Virgin.",
+           "tier": 1,
+           "src": {
+            "file": "12-26.pdf",
+            "locus": "p15 Ode 9 Canon I refrain"
+           },
+           "label": "refrain",
+           "sourceLabel": "Refrain",
+           "label_inline": true
+          },
+          {
+           "text": "Magnify, O my soul, the King Who was born in the cave.",
+           "tier": 1,
+           "src": {
+            "file": "12-26.pdf",
+            "locus": "p15 Ode 9 Canon I refrain"
+           },
+           "label": "refrain",
+           "sourceLabel": "Refrain",
+           "label_inline": true
+          },
+          {
+           "text": "The magi beheld the excellent course of the strange star which had newly appeared, illumining the heavens and marking the birth of Christ the King in Bethlehem, for our salvation.",
+           "tier": 1,
+           "src": {
+            "file": "12-26.pdf",
+            "locus": "p15 Ode 9 Canon I 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Magnify, O my soul, God Who is worshipped by the magi.",
+           "tier": 1,
+           "src": {
+            "file": "12-26.pdf",
+            "locus": "p16 Ode 9 Canon I refrain"
+           },
+           "label": "refrain",
+           "sourceLabel": "Refrain",
+           "label_inline": true
+          },
+          {
+           "text": "Magnify, O my soul, Him Who was proclaimed to the magi by the star.",
+           "tier": 1,
+           "src": {
+            "file": "12-26.pdf",
+            "locus": "p16 Ode 9 Canon I refrain"
+           },
+           "label": "refrain",
+           "sourceLabel": "Refrain",
+           "label_inline": true
+          },
+          {
+           "text": "The star revealed the newborn infant King to the magi who said: “Where is He, for we have come to worship Him?” But Herod who fought against God, enraged, was troubled, seeking to slay the Christ.",
+           "tier": 1,
+           "src": {
+            "file": "12-26.pdf",
+            "locus": "p16 Ode 9 Canon I 2"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Magnify, O my soul, the only pure Virgin Theotokos, who gave birth to Christ the King.",
+           "tier": 1,
+           "src": {
+            "file": "12-26.pdf",
+            "locus": "p16 Ode 9 Canon I refrain"
+           },
+           "label": "refrain",
+           "sourceLabel": "Refrain",
+           "label_inline": true
+          },
+          {
+           "text": "The magi and shepherds have come to worship Christ Who hath been born in the city of Bethlehem.",
+           "tier": 1,
+           "src": {
+            "file": "12-26.pdf",
+            "locus": "p16 Ode 9 Canon I refrain"
+           },
+           "label": "refrain",
+           "sourceLabel": "Refrain",
+           "label_inline": true
+          },
+          {
+           "text": "Herod inquired concerning the time of the star, following whose course the magi worshipped Christ with gifts in Bethlehem; but, guided thereby to their homeland, they left the cruel murderer of the infants behind in mockery.",
+           "tier": 1,
+           "src": {
+            "file": "12-26.pdf",
+            "locus": "p16 Ode 9 Canon I 3"
+           },
+           "label": "plain"
+          }
+         ]
+        }
+       }
+      },
+      {
+       "title": "Canon II, the composition of John of Damascus, in Tone I:",
+       "composer": "John of Damascus",
+       "tone": 1,
+       "odes": {
+        "1": {
+         "irmos": {
+          "text": "The Master saved His people by working a wonder, * making solid the watery waves of the sea of old; * and having willingly been born of the Virgin, * He hath set before us a path leading to heaven. * Let us glorify Him Who is by nature equal to both the Father and mankind.",
+          "tier": 2,
+          "src": {
+           "file": "12-26.pdf",
+           "locus": "p10 Ode 1 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "Thy sacred womb, which was clearly depicted by the bush which burned without being consumed, bore the Word, mingling God with the form of a mortal man and loosing the wretched womb of Eve from the ancient bitter curse. Let us glorify Him, O ye mortals!",
+           "tier": 1,
+           "src": {
+            "file": "12-26.pdf",
+            "locus": "p10 Ode 1 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "The star plainly showed to the magi, Thee the merciful Word, existent before the sun, Who came to bring an end to sin, and wast wrapped in swaddling bands in a meager cave, and rejoicing, they beheld the very Lord Himself, as a man.",
+           "tier": 1,
+           "src": {
+            "file": "12-26.pdf",
+            "locus": "p10 Ode 1 troparion 2"
+           },
+           "label": "plain"
+          }
+         ],
+         "katavasia_rubric": {
+          "text": "Katavasia: The Festal Irmoi of both canons.",
+          "tier": 1,
+          "src": {
+           "file": "12-26.pdf",
+           "locus": "p10 Katavasia: the festal Irmoi of both canons"
+          }
+         }
+        },
+        "3": {
+         "irmos": {
+          "text": "Look upon the hymns of Thy servants, O Benefactor, * and humble the vaunted pride of the enemy; * bearing far above sin those who hymn Thee * making them unshakably firm by the foundation of faith, * O Thou good One Who seest all.",
+          "tier": 2,
+          "src": {
+           "file": "12-26.pdf",
+           "locus": "p10 Ode 3 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "Having been deemed worthy to behold the supremely rich Offspring of the most pure Bride, which passeth understanding, the chorus of shepherds bowed down in awe-filled homage; and the ranks of incorporeal beings hymned Christ the King, Who became incarnate without seed.",
+           "tier": 1,
+           "src": {
+            "file": "12-26.pdf",
+            "locus": "p10 Ode 3 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "In His tender compassion, He Who reigneth over the heights of heaven became like us through the unwedded maiden; the Word Who before was immaterial, was later clothed in material flesh, that He might draw to Himself the first-formed man, who had fallen.",
+           "tier": 1,
+           "src": {
+            "file": "12-26.pdf",
+            "locus": "p11 Ode 3 troparion 2"
+           },
+           "label": "plain"
+          }
+         ]
+        },
+        "4": {
+         "irmos": {
+          "text": "The renewal of the human race was hymned of old * and proclaimed beforehand by the prophet Habbakuk, * who having ineffably been deemed worthy to behold in image; * the Word coming forth from the mountain, * the Virgin, as a little Babe, * for the restoration of the people.",
+          "tier": 2,
+          "src": {
+           "file": "12-26.pdf",
+           "locus": "p12 Ode 4 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "Willingly receiving flesh from the Virgin, the Most High hath issued forth as equal to men, to cleanse us of the venom of the serpent's head, leading all from the sunless gates of Hades to life-bearing light, in that He is God.",
+           "tier": 1,
+           "src": {
+            "file": "12-26.pdf",
+            "locus": "p12 Ode 4 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "The nations who of old were overwhelmed by corruption, having escaped the greatest enemy, lift up their hands with hymns of praise, honoring the one Christ as Benefactor, Who hath come to us in His mercy.",
+           "tier": 1,
+           "src": {
+            "file": "12-26.pdf",
+            "locus": "p12 Ode 4 troparion 2"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Having sprouted forth from the root of Jesse, O Virgin, thou didst transcend the laws of human nature, giving birth to the pre-eternal Word of the Father, in that He Himself was well pleased to pass through thy sealed womb in His strange abasement.",
+           "tier": 1,
+           "src": {
+            "file": "12-26.pdf",
+            "locus": "p12 Ode 4 troparion 3"
+           },
+           "label": "plain"
+          }
+         ]
+        },
+        "5": {
+         "irmos": {
+          "text": "O Christ Who art our cleansing, come unto us, * who out of the night of the deeds of gloomy delusion, * valiantly hymn Thee as a Benefactor, * grant-ing us an expeditious path, * ascending upon which we find glory.",
+          "tier": 2,
+          "src": {
+           "file": "12-26.pdf",
+           "locus": "p12 Ode 5 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "By His coming in the flesh the Master hath again cut down the cruel enmity directed against us, that He might destroy the soul-destroying ruler, uniting the world with the immaterial beings, making the Begetter accessible to creation.",
+           "tier": 1,
+           "src": {
+            "file": "12-26.pdf",
+            "locus": "p12 Ode 5 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "The people who of old were darkened have finally seen the light of the radiance of the Most High; and the Son bringeth the nations to the Father as an inheritance, bestowing ineffable grace where sin once flourished exceedingly.",
+           "tier": 1,
+           "src": {
+            "file": "12-26.pdf",
+            "locus": "p12 Ode 5 troparion 2"
+           },
+           "label": "plain"
+          }
+         ]
+        },
+        "6": {
+         "irmos": {
+          "text": "Dwelling in the uttermost depths of the sea, * Jonah besought Thee to come and still the tempest; * and I, pierced by the arrow of the tyrant, * chant unto Thee, O Christ * Thou Destroyer of evil, * do Thou come quickly unto my slothfulness!",
+          "tier": 2,
+          "src": {
+           "file": "12-26.pdf",
+           "locus": "p13 Ode 6 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "God the Word, Who from the beginning was with God, now strengtheneth that which of old was seen to be weakened, that he may preserve that which He Himself shares with us, straightway showing it to be free from the passions.",
+           "tier": 1,
+           "src": {
+            "file": "12-26.pdf",
+            "locus": "p13 Ode 6 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "He Who dwelleth in light, and, contrary to His dignity, hath now been well pleased to dwell in a manger, cometh forth from the loins of Abraham for the sake of us who have fallen into the deep darkness of transgressions, that, for the salvation of mankind, He might raise up His fallen children.",
+           "tier": 1,
+           "src": {
+            "file": "12-26.pdf",
+            "locus": "p13 Ode 6 troparion 2"
+           },
+           "label": "plain"
+          }
+         ]
+        },
+        "7": {
+         "irmos": {
+          "text": "Captured by the love of the King of all, * the children reviled the uncontrollable rage and ungodly blasphemies of the tyrant, * and the great fire submitted to them as they spake unto the Master saying: * Blessed art Thou throughout the ages",
+          "tier": 2,
+          "src": {
+           "file": "12-26.pdf",
+           "locus": "p14 Ode 7 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "The furnace which had been raised to a sevenfold heat savagely burnt the minions, but spared the youths who were wholly consumed with the fear of God; for the flame crowned them when the Lord freely granted them dew for the sake of their piety.",
+           "tier": 1,
+           "src": {
+            "file": "12-26.pdf",
+            "locus": "p14 Ode 7 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "O Christ our Helper, using Thine ineffable incarnation as a bulwark of defense, and having taken on our form, Thou hast put to shame the adversary of mankind, bearing the richness of Thy deification, which we hope for, having fallen from the heights into the darkness of the uttermost depths.",
+           "tier": 1,
+           "src": {
+            "file": "12-26.pdf",
+            "locus": "p14 Ode 7 troparion 2"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Thou hast most mightily cast down sin, which is exalted in evil without restraint, frenzied from the perversion of the world; and those whom it formerly attracted hast Thou saved from its snares today, having become incarnate of Thine own will, O Benefactor.",
+           "tier": 1,
+           "src": {
+            "file": "12-26.pdf",
+            "locus": "p14 Ode 7 troparion 3"
+           },
+           "label": "plain"
+          }
+         ]
+        },
+        "8": {
+         "irmos": {
+          "text": "The children who in the time of the Old Covenant * were cast into the fire, * prefigured the unconsumed womb of the maiden, * which hath supra-naturally given birth yet remaineth sealed; * and both wondrously working as a single miracle * moveth the people to hymn the Grace of each.",
+          "tier": 2,
+          "src": {
+           "file": "12-26.pdf",
+           "locus": "p15 Ode 8 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "Mankind, having fled the destructive delusion of becoming divine, unceasingly hymneth the Word Who hath abased Himself, and like the youths and all creation, with fear and trembling offereth meager praise, being corrupt, but wisely enduring.",
+           "tier": 1,
+           "src": {
+            "file": "12-26.pdf",
+            "locus": "p15 Ode 8 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Thou hast come, O Restoration of the nations, to bring lost human nature back from the hills of the wilderness to the flowered pastures; that Thou mightest extinguish the violent power of the manslayer, having by providence appeared as God and man.",
+           "tier": 1,
+           "src": {
+            "file": "12-26.pdf",
+            "locus": "p15 Ode 8 troparion 2"
+           },
+           "label": "plain"
+          }
+         ]
+        },
+        "9": {
+         "preface": [
+          {
+           "text": "Then the first choir chanteth the refrain of Canon II:",
+           "tier": 1,
+           "src": {
+            "file": "12-26.pdf",
+            "locus": "p16 Ode 9 Canon II preface rubric"
+           },
+           "label": "rubric"
+          },
+          {
+           "text": "Today the Virgin giveth birth to the Master within the cave.",
+           "tier": 1,
+           "src": {
+            "file": "12-26.pdf",
+            "locus": "p16 Ode 9 Canon II preface refrain"
+           },
+           "label": "refrain",
+           "sourceLabel": "Refrain",
+           "label_inline": true
+          }
+         ],
+         "irmos": {
+          "text": "From fear it may be easier, * for us to prefer silence, * for though not fraught with danger, O Virgin, * it is difficult to fashion hymns fittingly wrought for thee. * Yet, O Mother, grant us the power to chant in such a way, * insofar as it is our will.",
+          "tier": 2,
+          "src": {
+           "file": "12-26.pdf",
+           "locus": "p16 Ode 9 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "The second choir chanteth the refrain",
+           "tier": 1,
+           "src": {
+            "file": "12-26.pdf",
+            "locus": "p16 Ode 9 Canon II rubric"
+           },
+           "label": "rubric"
+          },
+          {
+           "text": "Today the Master is born as a babe of the Virgin Mother.",
+           "tier": 1,
+           "src": {
+            "file": "12-26.pdf",
+            "locus": "p16 Ode 9 Canon II refrain"
+           },
+           "label": "refrain",
+           "sourceLabel": "Refrain",
+           "label_inline": true
+          },
+          {
+           "text": "And it likewise chanteth the Irmos:",
+           "tier": 1,
+           "src": {
+            "file": "12-26.pdf",
+            "locus": "p16 Ode 9 Canon II rubric"
+           },
+           "label": "rubric"
+          },
+          {
+           "text": "Irmos: From fear it may be easier ...,",
+           "tier": 1,
+           "src": {
+            "file": "12-26.pdf",
+            "locus": "p16 The Irmos again, by its first words"
+           },
+           "label": "rubric"
+          },
+          {
+           "text": "Then the refrains are chanted with the Troparia, as follows:",
+           "tier": 1,
+           "src": {
+            "file": "12-26.pdf",
+            "locus": "p16 Ode 9 Canon II rubric"
+           },
+           "label": "rubric"
+          },
+          {
+           "text": "Today the shepherds see the Savior wrapped in swaddling-bands and lying in a manger.",
+           "tier": 1,
+           "src": {
+            "file": "12-26.pdf",
+            "locus": "p16 Ode 9 Canon II refrain"
+           },
+           "label": "refrain",
+           "sourceLabel": "Refrain",
+           "label_inline": true
+          },
+          {
+           "text": "Today the Master, Who is intangible is wrapped in rags as a babe.",
+           "tier": 1,
+           "src": {
+            "file": "12-26.pdf",
+            "locus": "p16 Ode 9 Canon II refrain"
+           },
+           "label": "refrain",
+           "sourceLabel": "Refrain",
+           "label_inline": true
+          },
+          {
+           "text": "Today all creation rejoiceth and is glad, for Christ is born of the Virgin maiden.",
+           "tier": 1,
+           "src": {
+            "file": "12-26.pdf",
+            "locus": "p16 Ode 9 Canon II refrain"
+           },
+           "label": "refrain",
+           "sourceLabel": "Refrain",
+           "label_inline": true
+          },
+          {
+           "text": "O pure Mother, having beheld the indistinct images and dim shadows of the Word Who hath newly appeared through the closed gates, but mindful now of His true radiance, we bless thy womb as is meet.",
+           "tier": 1,
+           "src": {
+            "file": "12-26.pdf",
+            "locus": "p16 Ode 9 Canon II 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "The heavenly hosts proclaim to the world the Savior, Lord and Master Who hath been born.",
+           "tier": 1,
+           "src": {
+            "file": "12-26.pdf",
+            "locus": "p16 Ode 9 Canon II refrain"
+           },
+           "label": "refrain",
+           "sourceLabel": "Refrain",
+           "label_inline": true
+          },
+          {
+           "text": "Magnify, O my soul, the might of the indivisible Godhead in three Hypostases!",
+           "tier": 1,
+           "src": {
+            "file": "12-26.pdf",
+            "locus": "p16 Instead of Glory"
+           },
+           "label": "refrain",
+           "sourceLabel": "Instead of Glory ...,",
+           "label_inline": true
+          },
+          {
+           "text": "Magnify, O my soul, her who hath delivered us from the curse.",
+           "tier": 1,
+           "src": {
+            "file": "12-26.pdf",
+            "locus": "p16 Instead of Both now"
+           },
+           "label": "refrain",
+           "sourceLabel": "Instead of Both now ...,",
+           "label_inline": true
+          },
+          {
+           "text": "Having attained their desire and been deemed worthy to see the advent of God, the people who delight in Christ are now consoled by this, insofar as thou bestowest life-bearing grace to those who worship this glory, O pure Virgin.",
+           "tier": 1,
+           "src": {
+            "file": "12-26.pdf",
+            "locus": "p17 Ode 9 Canon II troparion 2"
+           },
+           "label": "plain"
+          }
+         ],
+         "closing": [
+          {
+           "text": "Then both choirs, having come down together, chant the first refrain of the feast, and the Irmos of Canon I, and afterward the first refrain of Canon II, and its Irmos. And all bow down.",
+           "tier": 1,
+           "src": {
+            "file": "12-26.pdf",
+            "locus": "p17 Ode 9 closing rubric"
+           },
+           "label": "rubric"
+          },
+          {
+           "text": "Magnify, O my soul, the most pure Virgin Theotokos, who is more honorable and more glorious than the armies on high!",
+           "tier": 1,
+           "src": {
+            "file": "12-26.pdf",
+            "locus": "p17 Ode 9 closing refrain"
+           },
+           "label": "refrain",
+           "sourceLabel": "Refrain",
+           "label_inline": true
+          },
+          {
+           "text": "A strange and most wondrous mystery do I see: * the cave is heaven; * the Virgin the throne of the cherubim; * the manger a room, in which Christ God, * whom nothing can contain, is laid. * Whom we praise and magnify.",
+           "tier": 2,
+           "src": {
+            "file": "12-26.pdf",
+            "locus": "p17 Katavasia I"
+           },
+           "label": "plain",
+           "sourceLabel": "Katavasia I",
+           "label_inline": true
+          },
+          {
+           "text": "Today the Master is born as a babe of the Virgin Mother.",
+           "tier": 1,
+           "src": {
+            "file": "12-26.pdf",
+            "locus": "p17 Ode 9 closing, Canon II refrain"
+           },
+           "label": "refrain",
+           "sourceLabel": "Refrain",
+           "label_inline": true
+          }
+         ],
+         "katavasia": {
+          "text": "From fear it may be easier, * for us to prefer silence, * for though not fraught with danger, O Virgin, * it is difficult to fashion hymns fittingly wrought for thee. * Yet, O Mother, grant us the power to chant in such a way, * insofar as it is our will.",
+          "tier": 2,
+          "src": {
+           "file": "12-26.pdf",
+           "locus": "p17 Katavasia II"
+          },
+          "sourceLabel": "Katavasia II",
+          "label_inline": true
+         }
+        }
+       }
+      }
+     ],
+     "kontakia_ode3": [
+      {
+       "text": "Today the Virgin giveth birth to Him Who is transcendent in essence; * and the earth offereth a cave to Him Who is unapproachable. * angels with shepherds give glory; * the Magi journey with a star; ** for our sake a young Child is born, Who is the pre-eternal God.",
+       "tier": 2,
+       "src": {
+        "file": "12-26.pdf",
+        "locus": "p11 Kontakion of the feast (after Ode III)"
+       },
+       "label": "plain",
+       "saint": "feast",
+       "sourceLabel": "Kontakion of the feast, in Tone III",
+       "tone": 3
+      },
+      {
+       "text": "Bethlehem hath opened Eden! We have found Joy in a secret place: come, and let us receive the things of paradise within the cave. There the unwatered Root hath blossomed, bearing forgiveness as its fruit. There an unfailing Wellspring hath been found, from whence David of old longed to drink. There the Virgin hath given birth to the Babe, straightway quenching the thirst of Adam and David. Wherefore, let us hasten to this place where now is born a young Child, the pre-eternal God!",
+       "tier": 1,
+       "src": {
+        "file": "12-26.pdf",
+        "locus": "p11 Ikos of the feast"
+       },
+       "label": "plain",
+       "saint": "feast",
+       "sourceLabel": "Ikos",
+       "label_inline": true
+      }
+     ],
+     "sessional_ode3": [
+      {
+       "text": "The first-fruits of the nations hath heaven brought to Thee Who liest as a babe in the manger, summoning the magi by the star; and they were in awe to see, not scepters or thrones, but utter poverty. For what is more lowly than a cave? What is more humble than the swaddling bands, wherein the richness of Thy divinity hath shone forth? O Lord, glory be to Thee!",
+       "tier": 1,
+       "src": {
+        "file": "12-26.pdf",
+        "locus": "p11 Ode III sessional"
+       },
+       "label": "plain",
+       "saint": "feast",
+       "sourceLabel": "Sessional Hymn, in Tone VIII",
+       "tone": 8
+      }
+     ],
+     "kontakia_ode6": [
+      {
+       "text": "He Who was born of the Father without mother * before the morning star * hath today become incarnate from thee on earth without a father; * wherefore, the star announceth glad tidings to the magi, * and the angels and shepherds hymn thine ineffable birthgiving, ** O thou who art full of grace.",
+       "tier": 2,
+       "src": {
+        "file": "12-26.pdf",
+        "locus": "p13 Kontakion of the Synaxis (after Ode VI)"
+       },
+       "label": "plain",
+       "saint": "Synaxis of the Theotokos",
+       "sourceLabel": "Kontakion of the Synaxis, in Tone VI",
+       "tone": 6
+      },
+      {
+       "text": "O mystic vine, thou hast given rise to the uncultivated Grapes, for bearing Him in thine arms as on branches, thou didst say: “Thou art my Fruit, Thou art my Life! Wherefore, I have known that I yet am what I was. Thou art my God; for, beholding the seal of my virginity inviolate, I proclaim Thee the true Word Who hast become flesh. I have not known seed, and I acknowledge Thee to be the Destroyer of corruption; for I am pure, since Thou hast issued forth from me, and hast left my womb as Thou found it. Yea, I see that it is pure! Therefore, all creation joineth chorus, crying out to me: Rejoice, O thou who art full of grace!”",
+       "tier": 1,
+       "src": {
+        "file": "12-26.pdf",
+        "locus": "p13 Ikos of the Synaxis"
+       },
+       "label": "plain",
+       "saint": "Synaxis of the Theotokos",
+       "sourceLabel": "Ikos",
+       "label_inline": true
+      }
+     ],
+     "exapostilarion": {
+      "text": "From on high our Savior, the Dayspring of the East hath visited us and we who are in shadowy darkness have truly found Him; for the Lord hath been born from the Virgin.",
+      "tier": 1,
+      "src": {
+       "file": "12-26.pdf",
+       "locus": "p17 Exapostilarion"
+      },
+      "sourceLabel": "Exapostilarion of the feast",
+      "saint": "feast",
+      "repeat": 3
+     },
+     "praises_rubric": {
+      "text": "On the Praises, 4 Stichera of the feast, in Tone IV:",
+      "tier": 1,
+      "src": {
+       "file": "12-26.pdf",
+       "locus": "p17 Praises rubric"
+      }
+     },
+     "praises": [
+      {
+       "text": "Be glad, O ye righteous! Rejoice, O heavens! Leap up, ye mountains for Christ hath been born! The Virgin sitteth, holding the incarnate Word of God in her bosom, like unto the cherubim. Shepherds marvel at Him Who hath been born; the magi offer gifts to the Master; and the angels say, chanting: O unapproachable Lord, glory be to Thee!",
+       "tier": 1,
+       "src": {
+        "file": "12-26.pdf",
+        "locus": "p17 Praises 1"
+       },
+       "label": "plain",
+       "saint": "feast",
+       "tone": 4
+      },
+      {
+       "text": "O Virgin Theotokos having given birth to the Savior, thou hast abolished the ancient curse of Eve; for thou didst become the Mother of Him in Whom the Father is well pleased bearing the incarnate Word of God in thy bosom. This mystery is not subject to testingbut with faith alone we all glorify it, crying out with thee and saying: O ineffable Lord, glory be to Thee!",
+       "tier": 1,
+       "src": {
+        "file": "12-26.pdf",
+        "locus": "p17 Praises 2"
+       },
+       "label": "plain",
+       "saint": "feast"
+      },
+      {
+       "text": "Come let us hymn the Mother of the Savior, who even after giving birth wast revealed to be a Virgin. Rejoice O animate city of God the King, wherein Christ making His abode, hath wrought salvation! We chant with Gabriel and offer up glory with the magi saying: O Theotokos, entreat Him Who became incarnate from thee, that we be saved!",
+       "tier": 1,
+       "src": {
+        "file": "12-26.pdf",
+        "locus": "p17 Praises 3"
+       },
+       "label": "plain",
+       "saint": "feast"
+      },
+      {
+       "text": "The Father was well pleased; the Word became flesh; the Virgin gave birth to God incarnate; the star proclaimeth Him; the magi offer Him worship; the shepherds marvel, and creation rejoiceth.",
+       "tier": 1,
+       "src": {
+        "file": "12-26.pdf",
+        "locus": "p18 Praises 4"
+       },
+       "label": "plain",
+       "saint": "feast"
+      }
+     ],
+     "praises_glory": {
+      "text": "Today invisible nature is joined to men through the Virgin! Today the boundless Essence is wrapped in swaddling bands in Bethlehem! Today God guideth the magi by the star, to offer Him homage, announcing beforehand His own three-day burial in their gold, myrrh and frankincense. To Him do we chant: O Christ God Who hast become incarnate through the Virgin, save Thou our souls!",
+      "tier": 1,
+      "src": {
+       "file": "12-26.pdf",
+       "locus": "p18 Praises Glory"
+      },
+      "saint": "feast",
+      "sourceLabel": "Glory ..., in Tone VI",
+      "tone": 6
+     },
+     "praises_closer": {
+      "text": "Today Christ is born of the Virgin in Bethlehem! Today the Beginningless beginneth to be and the Word becometh incarnate! The hosts of heaven rejoice, and earth and men are glad! The magi offer gifts to the Master, and the shepherds marvel at Him Who hath been born! And we cry out unceasingly: Glory to God in the highest, and on earth peace, good will among men!",
+      "tier": 1,
+      "src": {
+       "file": "12-26.pdf",
+       "locus": "p18 Praises Both now"
+      },
+      "type": "of_the_feast",
+      "saint": "feast",
+      "composer": "John the Monk",
+      "sourceLabel": "Both now ..., the composition of John the monk, in Tone II",
+      "tone": 2
+     },
+     "great_doxology_rubric": {
+      "text": "Great Doxology. After the Trisagion, the Troparion of the feast; litanies and dismissal. First Hour and final dismissal.",
+      "tier": 1,
+      "src": {
+       "file": "12-26.pdf",
+       "locus": "p18 Great Doxology; the Troparion of the feast; First Hour"
+      }
+     },
+     "hours_rubric": {
+      "text": "Troparion of the feast; Kontakion of the synaxis.",
+      "tier": 1,
+      "src": {
+       "file": "12-26.pdf",
+       "locus": "p18 At the Hours: Troparion of the feast; Kontakion of the synaxis"
+      }
+     }
+    },
+    "liturgy": {
+     "order": [
+      "beatitudes_rubric",
+      "beatitudes",
+      "entrance_clause_rubric",
+      "entrance_clause",
+      "entrance_clause_note",
+      "troparia",
+      "kontakia",
+      "trisagion_rubric",
+      "prokeimenon",
+      "prokeimenon_verse",
+      "epistle",
+      "alleluia",
+      "alleluia_verse",
+      "gospel",
+      "megalynarion_rubric",
+      "megalynarion_refrain",
+      "megalynarion",
+      "communion_verses"
+     ],
+     "beatitudes_rubric": {
+      "text": "On the Beatitudes, 8 Troparia: 4 from ODE III of Canon I, and 4 from ODE VI of Canon II.",
+      "tier": 1,
+      "src": {
+       "file": "12-26.pdf",
+       "locus": "p19 Beatitudes rubric"
+      }
+     },
+     "beatitudes": [
+      {
+       "text": "Adam, fashioned of dust, partook of a higher inspiration, yet he was led to stumble into corruption through a woman's deceit, seeing Christ born from a woman, he cried aloud: O Thou Who for my sake hast become like me, holy art Thou O Lord!",
+       "tier": 1,
+       "src": {
+        "file": "12-26.pdf",
+        "locus": "p19 Beatitude 1"
+       },
+       "label": "plain",
+       "repeat": 2
+      },
+      {
+       "text": "O Lord Christ, mingling with clay, Thou didst conform Thyself thereto, imparting Thy divine essence to vile flesh by participating therein, becoming earthly, yet remaining God, and lifting up our horn: holy art Thou O Lord!",
+       "tier": 1,
+       "src": {
+        "file": "12-26.pdf",
+        "locus": "p19 Beatitude 2"
+       },
+       "label": "plain"
+      },
+      {
+       "text": "O Bethlehem, thou king of the princes of Judah, be glad! For Christ Who doth shepherd Israel, seated on the shoulders of the cherubim, hath manifestly come forth from thee, and, having lifted up our horn, hath established His reign over all.",
+       "tier": 1,
+       "src": {
+        "file": "12-26.pdf",
+        "locus": "p19 Beatitude 3"
+       },
+       "label": "plain"
+      },
+      {
+       "text": "God the Word, Who from the beginning was with God, intending to preserve the nature which He Himself shareth with us, now strengtheneth it, which from of old was weak, by another fellowship with it, straightway showing it to be free from the passions.",
+       "tier": 1,
+       "src": {
+        "file": "12-26.pdf",
+        "locus": "p19 Beatitude 4"
+       },
+       "label": "plain",
+       "repeat": 2
+      },
+      {
+       "text": "He Who dwelleth in light, and, contrary to His dignity, hath now been well pleased to dwell in a manger, cometh forth for our sake from the loins of Abraham for us who have darkenedly fallen into the darkness of transgressions, that, for the salvation of men, He might raise up His children who have fallen low.",
+       "tier": 1,
+       "src": {
+        "file": "12-26.pdf",
+        "locus": "p19 Beatitude 5"
+       },
+       "label": "plain",
+       "repeat": 2
+      }
+     ],
+     "entrance_clause_rubric": {
+      "text": "After the entrance, the Introit:",
+      "tier": 1,
+      "src": {
+       "file": "12-26.pdf",
+       "locus": "p19 After the entrance, the Introit"
+      }
+     },
+     "entrance_clause": {
+      "text": "O Son of God Who wast born of the Virgin, save us who chant unto Thee: Alleluia!",
+      "tier": 1,
+      "src": {
+       "file": "12-26.pdf",
+       "locus": "p19 The Entrance verse of the afterfeast"
+      }
+     },
+     "entrance_clause_note": {
+      "text": "And thus do we chant up to and including the apodosis of the feast.",
+      "tier": 1,
+      "src": {
+       "file": "12-26.pdf",
+       "locus": "p19 Thus up to and including the apodosis"
+      }
+     },
+     "troparia": [
+      {
+       "text": "Thy Nativity, O Christ our God, * hath shined the light of knowledge upon the world; * for thereby, they that worshipped the stars * were instructed by a star * to worship Thee, the Sun of Righteousness, * and to know Thee, the Dayspring from on high. ** O Lord, glory be to Thee.",
+       "tier": 2,
+       "src": {
+        "file": "12-26.pdf",
+        "locus": "p19 Troparion of the feast at Liturgy"
+       },
+       "label": "plain",
+       "saint": "feast",
+       "sourceLabel": "Troparion of the feast, in Tone IV",
+       "tone": 4
+      }
+     ],
+     "kontakia": [
+      {
+       "text": "He Who was born of the Father without mother * before the morning star * hath today become incarnate from thee on earth * without a father; * wherefore, the star announceth glad tidings to the magi, * and the angels and shepherds hymn thine ineffable birthgiving, ** O thou who art full of grace.",
+       "tier": 2,
+       "src": {
+        "file": "12-26.pdf",
+        "locus": "p19 Kontakion of the Synaxis at Liturgy"
+       },
+       "label": [
+        "glory",
+        "both_now"
+       ],
+       "saint": "Synaxis of the Theotokos",
+       "sourceLabel": "Glory ..., Both now ..., Kontakion of the synaxis, in Tone VI",
+       "tone": 6
+      }
+     ],
+     "trisagion_rubric": {
+      "text": "The Trisagion is sung.",
+      "tier": 1,
+      "src": {
+       "file": "12-26.pdf",
+       "locus": "p19 The Trisagion is sung"
+      }
+     },
+     "prokeimenon": {
+      "text": "The Song of the Theotokos: My soul doth magnify the Lord, * and my spirit hath rejoiced in God my Savior.",
+      "tier": 2,
+      "src": {
+       "file": "12-26.pdf",
+       "locus": "p20 Liturgy Prokeimenon"
+      },
+      "sourceLabel": "Prokeimenon, in Tone III",
+      "label_inline": true,
+      "tone": 3
+     },
+     "prokeimenon_verse": {
+      "text": "For He hath looked upon the lowliness of His handmaiden; for behold, from henceforth all generations shall call me blessed.",
+      "tier": 1,
+      "src": {
+       "file": "12-26.pdf",
+       "locus": "p20 Liturgy Prokeimenon verse"
+      },
+      "label": "refrain",
+      "sourceLabel": "Verse",
+      "label_inline": true
+     },
+     "epistle": {
+      "heading": "EPISTLE TO THE HEBREWS,",
+      "src": {
+       "file": "12-26.pdf",
+       "locus": "p20 Epistle"
+      },
+      "citation_verbatim": "§ 306 (HEB 2:11-18)",
+      "citation": {
+       "book": "Hebrews",
+       "chapter": 2,
+       "verses": "11-18",
+       "pericope_number": 306
+      },
+      "citation_basis": "printed"
+     },
+     "alleluia": {
+      "text": "Arise, O Lord, into Thy rest, Thou and the ark of Thy holiness.",
+      "tier": 1,
+      "src": {
+       "file": "12-26.pdf",
+       "locus": "p20 Alleluia"
+      },
+      "sourceLabel": "Alleluia, in Tone VIII",
+      "label_inline": true,
+      "tone": 8
+     },
+     "alleluia_verse": {
+      "text": "The Lord hath sworn in truth unto David, and He will not annul it.",
+      "tier": 1,
+      "src": {
+       "file": "12-26.pdf",
+       "locus": "p20 Alleluia verse"
+      },
+      "label": "refrain",
+      "sourceLabel": "Verse",
+      "label_inline": true
+     },
+     "gospel": {
+      "heading": "GOSPEL ACCORDING TO MATTHEW,",
+      "src": {
+       "file": "12-26.pdf",
+       "locus": "p20 Gospel"
+      },
+      "citation_verbatim": "§4 (MT 2:13-23)",
+      "citation": {
+       "book": "Matthew",
+       "chapter": 2,
+       "verses": "13-23",
+       "pericope_number": 4
+      },
+      "citation_basis": "printed"
+     },
+     "megalynarion_rubric": {
+      "text": "In place of “Meet it is” we chant the following",
+      "tier": 1,
+      "src": {
+       "file": "12-26.pdf",
+       "locus": "p21 In place of \"Meet it is\""
+      }
+     },
+     "megalynarion_refrain": {
+      "text": "Magnify, O my soul, the most pure Virgin Theotokos, who is more honorable and more glorious than the armies on high!",
+      "tier": 1,
+      "src": {
+       "file": "12-26.pdf",
+       "locus": "p21 Refrain before the festal Irmos"
+      },
+      "label": "refrain",
+      "sourceLabel": "Refrain",
+      "label_inline": true
+     },
+     "megalynarion": {
+      "text": "A strange and most wondrous mystery do I see: * the cave is heaven; * the Virgin the throne of the cherubim; * the manger a room, in which Christ God, * whom nothing can contain, is laid. * Whom we praise and magnify.",
+      "tier": 2,
+      "src": {
+       "file": "12-26.pdf",
+       "locus": "p21 Irmos of Ode IX of Canon I, at Liturgy"
+      },
+      "sourceLabel": "Katavasia I",
+      "label_inline": true
+     },
+     "communion_verses": [
+      {
+       "text": "The Lord hath sent redemption unto His people.",
+       "tier": 1,
+       "src": {
+        "file": "12-26.pdf",
+        "locus": "p21 Communion Verse of the feast"
+       },
+       "label": "of_the_feast",
+       "saint": "feast",
+       "sourceLabel": "Communion Verse",
+       "label_inline": true
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "12-27": {
+  "_encoded": [
+   "c0.identity",
+   "c0.vespers",
+   "c0.matins",
+   "c0.liturgy"
+  ],
+  "commemorations": [
+   {
+    "kind": "afterfeast",
+    "feast_ref": "nativity_christ",
+    "name": "the holy Apostle, Protomartyr and Archdeacon Stephen",
+    "title": {
+     "text": "AFTERFEAST OF THE NATIVITY OF OUR LORD AND SAVIOR JESUS CHRIST COMMEMORATION OF THE HOLY APOSTLE, PROTOMARTYR AND ARCHDEACON STEPHEN COMMEMORATION OF OUR VENERABLE FATHER THEODORE THE BRANDED, THE CONFESSOR, BROTHER OF ST. THEOPHANES THE HYMNOGRAPHER",
+     "tier": 1,
+     "src": {
+      "file": "12-27.pdf",
+      "locus": "p1 title"
+     },
+     "sourceLabel": "THE 27th DAY OF THE MONTH OF DECEMBER"
+    },
+    "rank": "six_stichera",
+    "fekula_section": "2G1",
+    "oca_primary": true,
+    "source_file": "12-27.pdf",
+    "note": "THE THIRD DAY OF THE NATIVITY. One printed service for the afterfeast, the Protomartyr Stephen and St. Theodore the Branded: one entry, items tagged with `saint`. Rank by the 1.1 waterfall: no Little Vespers, no Polyeleos, no Great Doxology (stichera on the Praises AND an aposticha at Matins), 3 + 3 stichera at Lord I have cried: `six_stichera`; in the afterfeast, Fekula 2G1. ODS vol. III has no fixed entry for 27 December (its 26 to 30 December Sunday entry is the movable Sunday after the Nativity). Lord I have cried: 3 of the apostle and 3 of the venerable one; none of the feast until the Both now. Three troparia (apostle; Glory, the venerable one; Both now, the feast). Matins: the first canon of the feast \"with 6 Troparia, including the Irmos; and two canons, of the saints, with 4 Troparia each\" (the apostle's by John of Damascus, Tone V; the venerable one's by Theophanes, Tone IV); Ode IV of the apostle's canon prints two troparia and no Theotokion; the kontakion and ikos of the feast after Ode III, of the apostle after Ode VI; six stichera of the apostle on the Praises in three tones. At Liturgy: two prokeimena, the Acts reading (6:8-7:60, printed without a pericope number), two Alleluias, and two communion verses; in place of \"Meet it is\" the refrain and the irmos of Canon I (Q-0024). The three Beatitude troparia of the feast are in another wording than the same troparia at Matins, and the kontakion of the apostle at Liturgy is unpointed and worded a little differently than after Ode VI; all as printed, each at its own place.",
+    "vespers": {
+     "order": [
+      "lic_rubric",
+      "lic",
+      "lic_glory",
+      "lic_closer",
+      "aposticha_rubric",
+      "aposticha",
+      "aposticha_glory",
+      "aposticha_closer",
+      "troparia"
+     ],
+     "lic_rubric": {
+      "text": "On “Lord, I have cried ...,” 6 Stichera; 3 of the holy apostle, in Tone IV:",
+      "tier": 1,
+      "src": {
+       "file": "12-27.pdf",
+       "locus": "p1 LIC rubric"
+      }
+     },
+     "lic": [
+      {
+       "text": "Having enlightened thy thought * with the grace of the spirit, * thou didst appear like an angel * in countenance, O Stephen, * thy body, luminous with inner splendor, * emitting spiritual radiance upon those who beheld thee, * for which cause thou didst receive a vision of light, * for the heavens were most gloriously opened to thee, ** thou first among martyrs, and their boast.",
+       "tier": 2,
+       "src": {
+        "file": "12-27.pdf",
+        "locus": "p1 LIC 1"
+       },
+       "label": "plain",
+       "saint": "Stephen",
+       "tone": 4,
+       "spec_mel": "As one valiant among the martyrs ..."
+      },
+      {
+       "text": "The castings of stones * were to thee like steps * and a ladder leading up to heaven; * for, entering thereupon thou didst behold * the Lord standing at the right hand of the Father, * stretching forth to thee the crown for which thou wast named * with His life-bearing right hand. * Close before Him dost thou stand ** as a worthy victor, the foremost of spiritual athletes.",
+       "tier": 2,
+       "src": {
+        "file": "12-27.pdf",
+        "locus": "p1 LIC 2"
+       },
+       "label": "plain",
+       "saint": "Stephen",
+       "spec_mel": "As one valiant among the martyrs ..."
+      },
+      {
+       "text": "Radiant with signs and wonders, * thou didst utterly destroy the assembly of the most iniquitous with thy dogmas; * and, slain by them, * put to death by stoning, * thou didst pray for the forgiveness * of those who slew thee, * emulating thereby the Savior's cry, * into Whose hands thou didst commit thy spirit, ** O sacred Stephen.",
+       "tier": 2,
+       "src": {
+        "file": "12-27.pdf",
+        "locus": "p1 LIC 3"
+       },
+       "label": "plain",
+       "saint": "Stephen",
+       "spec_mel": "As one valiant among the martyrs ..."
+      },
+      {
+       "text": "To the bitterness of thine exile * was added the most grievous misery of imprisonment, * O venerable one, * when he who iniquitously * usurped the lawful throne * grievously perverted the laws of the Faith * and cast down the most pure image of the Savior. * But by the grace of God, O favorite of Christ, ** thou didst put him to shame.",
+       "tier": 2,
+       "src": {
+        "file": "12-27.pdf",
+        "locus": "p1 LIC (venerable one) 1"
+       },
+       "label": "plain",
+       "saint": "Theodore the Branded",
+       "tone": 4,
+       "sourceLabel": "And 3 Stichera of the venerable one, in the same melody"
+      },
+      {
+       "text": "Neither prison, nor confinement, * nor lightless gloom, * nor wounds, nor beatings, * nor grievous, long and unbearable affliction, * nor lack of food, * could separate thee from thy love for God, * O divinely eloquent father Theodore; * for thou didst steadfastly endure them, ** foreseeing the reward of thy labors.",
+       "tier": 2,
+       "src": {
+        "file": "12-27.pdf",
+        "locus": "p1 LIC (venerable one) 2"
+       },
+       "label": "plain",
+       "saint": "Theodore the Branded",
+       "sourceLabel": "And 3 Stichera of the venerable one, in the same melody"
+      },
+      {
+       "text": "In place of tribulation * the just Judge of the contest hath given thee liberty; * in place of darkness, radiance. * And for that which was graven on thy face, O wondrous one, * thou hast been written in the Book of Life, * and hast been numbered * among the firstborn of the Church in the highest, * and hast most joyously come ** to the feast of the angels.",
+       "tier": 2,
+       "src": {
+        "file": "12-27.pdf",
+        "locus": "p1 LIC (venerable one) 3"
+       },
+       "label": "plain",
+       "saint": "Theodore the Branded",
+       "sourceLabel": "And 3 Stichera of the venerable one, in the same melody"
+      }
+     ],
+     "lic_glory": {
+      "text": "A most splendid crown is offered to the King and Master of all, Who was born on earth, fashioned not of rubies, but resplendent with the drops of thy blood, O Stephen. Come, ye who love the martyrs, and, taking up hymns as though they were flowers, let us crown him, and chanting hymns, let us say: O protomartyr, who illumined thy soul with wisdom and grace, entreat Christ God that He grant us peace and great mercy!",
+      "tier": 1,
+      "src": {
+       "file": "12-27.pdf",
+       "locus": "p2 LIC Glory"
+      },
+      "saint": "Stephen",
+      "sourceLabel": "Glory ..., the composition of Anatolius, in Tone II",
+      "tone": 2
+     },
+     "lic_closer": {
+      "text": "A great and most glorious wonder is wrought today: A Virgin giveth birth, yet her womb suffereth no corruption! The Word is incarnate, yet is not separated from the Father! angels give glory in company with shepherds; and with them we cry aloud: Glory to God in the highest, and on earth peace, good will toward mankind!",
+      "tier": 1,
+      "src": {
+       "file": "12-27.pdf",
+       "locus": "p2 LIC Both now"
+      },
+      "type": "of_the_feast",
+      "saint": "feast",
+      "tone": 2,
+      "sourceLabel": "Both now ..., in the same tone"
+     },
+     "aposticha_rubric": {
+      "text": "On the Aposticha, these Stichera, in Tone I:",
+      "tier": 1,
+      "src": {
+       "file": "12-27.pdf",
+       "locus": "p2 Aposticha rubric"
+      }
+     },
+     "aposticha": [
+      {
+       "text": "Let us hymn Him Who is now worshipped * by angels, shepherds and Magi, * Who shone forth from the Father before the ages, * and, as the Son, ever existeth in the bosom of the Father, * Who in latter times hath sat upon His Mother's arms ** as upon a throne.",
+       "tier": 2,
+       "src": {
+        "file": "12-27.pdf",
+        "locus": "p2 Aposticha 1"
+       },
+       "label": "plain",
+       "tone": 1,
+       "saint": "feast",
+       "spec_mel": "Joy of the ranks of heaven ..."
+      },
+      {
+       "text": "From the womb before the morning star * have I begotten Thee.",
+       "tier": 2,
+       "src": {
+        "file": "12-27.pdf",
+        "locus": "p2 Aposticha verse 1"
+       },
+       "label": "refrain",
+       "sourceLabel": "Verse",
+       "label_inline": true
+      },
+      {
+       "text": "Assembling in Bethlehem, O ye faithful, * let us behold the Creator of all lying in a manger * and those who bear * a choice gift of three substances * from the land of Chaldea to the King and God, ** Who for our sake was to lie three days dead.",
+       "tier": 2,
+       "src": {
+        "file": "12-27.pdf",
+        "locus": "p2 Aposticha 2"
+       },
+       "label": "plain",
+       "saint": "feast",
+       "spec_mel": "Joy of the ranks of heaven ..."
+      },
+      {
+       "text": "The Lord said unto my Lord, * Sit Thou at My right hand.",
+       "tier": 2,
+       "src": {
+        "file": "12-27.pdf",
+        "locus": "p2 Aposticha verse 2"
+       },
+       "label": "refrain",
+       "sourceLabel": "Verse",
+       "label_inline": true
+      },
+      {
+       "text": "From the Virgin Thou wast born in the cave, * and, surrounding Thee, the angelic armies cried aloud: * Glory to Thee, O God, in the highest, * Who hast been born in the guise of a servant, * and hast renewed the world * in the womb of the Virgin, ** the Mother that hath not known a man.",
+       "tier": 2,
+       "src": {
+        "file": "12-27.pdf",
+        "locus": "p2 Aposticha 3"
+       },
+       "label": "plain",
+       "saint": "feast",
+       "spec_mel": "Joy of the ranks of heaven ..."
+      }
+     ],
+     "aposticha_glory": {
+      "text": "First among martyrs and deacons hast thou been shown to be, O apostle Stephen; adornment of spiritual athletes, confirmation of the faithful, glory of the righteous. In that thou dost stand before the throne of the King of all, ask thou cleansing of transgressions for us who celebrate thine honored memory, that we be deemed worthy of the Kingdom of heaven.",
+      "tier": 1,
+      "src": {
+       "file": "12-27.pdf",
+       "locus": "p2 Aposticha Glory"
+      },
+      "saint": "Stephen",
+      "sourceLabel": "Glory ..., the composition of Anatolius, in Tone VI",
+      "tone": 6
+     },
+     "aposticha_closer": {
+      "text": "Today all the angels hold chorus in heaven, and men rejoice, and all creation leapeth for joy because of the Lord and Savior born in Bethlehem, for all the delusion of idolatry hath ceased, and Christ reigneth throughout the ages.",
+      "tier": 1,
+      "src": {
+       "file": "12-27.pdf",
+       "locus": "p2 Aposticha Both now"
+      },
+      "type": "of_the_feast",
+      "saint": "feast",
+      "sourceLabel": "Both now ..., the composition of Gerasimus, in Tone VI",
+      "tone": 6
+     },
+     "troparia": [
+      {
+       "text": "Thou didst fight the good fight, * denouncing the impiety of the tyrants, O proto-martyr and apostle of Christ; * for, stoned at the hands of the iniquitous ones, * thou hast received a crown from on high * from the right hand of the Lord, * and didst exclaim to God, crying out: ** O Lord, lay not this sin to their charge!",
+       "tier": 2,
+       "src": {
+        "file": "12-27.pdf",
+        "locus": "p3 Troparion of the holy apostle"
+       },
+       "label": "plain",
+       "saint": "Stephen",
+       "sourceLabel": "Troparion of the holy apostle, in Tone IV",
+       "tone": 4
+      },
+      {
+       "text": "Instructor in Orthodoxy, teacher of piety and purity, * beacon for the whole world, divinely inspired adornment of monastics, * O Theodore most wise, by thy teachings hast thou illumined all. ** O harp of the Spirit, entreat Christ God, that our souls be saved.",
+       "tier": 2,
+       "src": {
+        "file": "12-27.pdf",
+        "locus": "p3 Troparion of the venerable one"
+       },
+       "label": "glory",
+       "saint": "Theodore the Branded",
+       "sourceLabel": "Glory ..., the Troparion of the venerable one, in Tone VIII",
+       "tone": 8
+      },
+      {
+       "text": "Thy Nativity, O Christ our God, * hath shined the light of knowledge upon the world; * for thereby, they that worshipped the stars * were instructed by a star * to worship Thee, the Sun of Righteousness, * and to know Thee, the Dayspring from on high. ** O Lord, glory be to Thee.",
+       "tier": 2,
+       "src": {
+        "file": "12-27.pdf",
+        "locus": "p3 Troparion of the feast"
+       },
+       "label": [
+        "both_now",
+        "of_the_feast"
+       ],
+       "saint": "feast",
+       "sourceLabel": "Both now ..., the Troparion of the feast, in Tone IV",
+       "tone": 4
+      }
+     ]
+    },
+    "matins": {
+     "order": [
+      "god_is_lord_rubric",
+      "troparia",
+      "troparia_closing_rubric",
+      "sessional_1",
+      "sessional_2",
+      "canon_rubric",
+      "canons",
+      "kontakia_ode3",
+      "sessional_ode3",
+      "kontakia_ode6",
+      "exapostilarion",
+      "exapostilarion_closer",
+      "praises_rubric",
+      "praises",
+      "praises_glory",
+      "praises_closer",
+      "aposticha_rubric",
+      "aposticha",
+      "aposticha_glory",
+      "aposticha_closer"
+     ],
+     "god_is_lord_rubric": {
+      "text": "On “God is the Lord ...,” the Troparion of the feast, in Tone IV:",
+      "tier": 1,
+      "src": {
+       "file": "12-27.pdf",
+       "locus": "p4 God is the Lord rubric"
+      }
+     },
+     "troparia": [
+      {
+       "text": "Thy Nativity, O Christ our God, * hath shined the light of knowledge upon the world; * for thereby, they that worshipped the stars * were instructed by a star * to worship Thee, the Sun of Righteousness, * and to know Thee, the Dayspring from on high. ** O Lord, glory be to Thee.",
+       "tier": 2,
+       "src": {
+        "file": "12-27.pdf",
+        "locus": "p4 Troparion of the feast at God is the Lord"
+       },
+       "label": "of_the_feast",
+       "saint": "feast",
+       "tone": 4,
+       "sourceLabel": "On “God is the Lord ...,” the Troparion of the feast, in Tone IV"
+      },
+      {
+       "text": "Thou didst fight the good fight, * denouncing the impiety of the tyrants, O proto-martyr and apostle of Christ; * for, stoned at the hands of the iniquitous ones, * thou hast received a crown from on high * from the right hand of the Lord, * and didst exclaim to God, crying out: ** O Lord, lay not this sin to their charge!",
+       "tier": 2,
+       "src": {
+        "file": "12-27.pdf",
+        "locus": "p4 Troparion of the apostle at God is the Lord"
+       },
+       "label": "plain",
+       "saint": "Stephen",
+       "sourceLabel": "Then the Troparion of the apostle, in Tone IV",
+       "tone": 4
+      },
+      {
+       "text": "Instructor in Orthodoxy, teacher of piety and purity, * beacon for the whole world, divinely inspired adornment of monastics, * O Theodore most wise, by thy teachings hast thou illumined all. ** O harp of the Spirit, entreat Christ God, that our souls be saved.",
+       "tier": 2,
+       "src": {
+        "file": "12-27.pdf",
+        "locus": "p4 Troparion of the venerable one at God is the Lord"
+       },
+       "label": "glory",
+       "saint": "Theodore the Branded",
+       "sourceLabel": "Glory ..., the Troparion of the venerable one, in Tone VIII",
+       "tone": 8
+      }
+     ],
+     "troparia_closing_rubric": {
+      "text": "Both now ..., the Troparion of the feast (Once).",
+      "tier": 1,
+      "src": {
+       "file": "12-27.pdf",
+       "locus": "p4 Both now, the Troparion of the feast (Once)"
+      }
+     },
+     "sessional_1": [
+      {
+       "text": "She who conceived without seed giveth birth unto the Redeemer; Magi come to worship Life, and mortals and angels give glory. The manger and the cave offer gifts, raising a hymn to the newborn Babe, the pre-eternal God.",
+       "tier": 1,
+       "src": {
+        "file": "12-27.pdf",
+        "locus": "p4 Sessional 1"
+       },
+       "label": "plain",
+       "saint": "feast",
+       "sourceLabel": "After the 1st chanting of the Psalter, the Sessional Hymn, in Tone III",
+       "spec_mel": "This day the Virgin ...",
+       "tone": 3
+      },
+      {
+       "text": "Glory ..., Both now ..., the foregoing repeated.",
+       "tier": 1,
+       "src": {
+        "file": "12-27.pdf",
+        "locus": "p4 Sessional 1 repeat device"
+       },
+       "label": [
+        "glory",
+        "both_now"
+       ]
+      }
+     ],
+     "sessional_2": [
+      {
+       "text": "How can He that is in no wise limited be contained in a womb? How can He that is in the bosom of the Father rest in the arms of a Mother? He knoweth all things as He hath been well-pleased and hath willed; for, though incorporeal, He willingly became incarnate, and for our sake became that which He had not been, and, without departing from His essence, partook of our nature. Christ hath been twice begotten, wishing to fill the world on high!",
+       "tier": 1,
+       "src": {
+        "file": "12-27.pdf",
+        "locus": "p4 Sessional 2"
+       },
+       "label": "plain",
+       "saint": "feast",
+       "sourceLabel": "After the 2nd chanting of the Psalter, the Sessional Hymn, in Tone IV",
+       "spec_mel": "Joseph was amazed ...",
+       "tone": 4
+      },
+      {
+       "text": "Glory ..., Both now ..., the foregoing is repeated.",
+       "tier": 1,
+       "src": {
+        "file": "12-27.pdf",
+        "locus": "p4 Sessional 2 repeat device"
+       },
+       "label": [
+        "glory",
+        "both_now"
+       ]
+      }
+     ],
+     "canon_rubric": {
+      "text": "The first canon of the feast, with 6 Troparia, including the Irmos; and two canons, of the saints, with 4 Troparia each.",
+      "tier": 1,
+      "src": {
+       "file": "12-27.pdf",
+       "locus": "p4 Canon rubric"
+      }
+     },
+     "canons": [
+      {
+       "title": "Canon of the feast, in Tone I:",
+       "tone": 1,
+       "odes": {
+        "1": {
+         "irmos": {
+          "text": "Christ is born, render ye glory. * Christ cometh from heaven, meet ye Him. * Christ is on earth, be ye exalted. * O all the earth, sing unto the Lord, * and sing praises in gladness, O ye people, * for He hath been glorified.",
+          "tier": 2,
+          "src": {
+           "file": "12-27.pdf",
+           "locus": "p4 Ode 1 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "That which, though fashioned in the image of God, became wholly corrupt through transgression, having fallen away from the divine life, hath the wise Creator restored, for He hath been glorified.",
+           "tier": 1,
+           "src": {
+            "file": "12-27.pdf",
+            "locus": "p5 Ode 1 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "The Creator, seeing mankind, whom He had fashioned with His own hands, perishing, descended, bowing down the heavens, and becoming truly incarnate, taking upon Himself all the essence of man, through the pure and divine Virgin, for He hath been glorified.",
+           "tier": 1,
+           "src": {
+            "file": "12-27.pdf",
+            "locus": "p5 Ode 1 troparion 2"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Christ God, being the wisdom, Word, Power, Effulgence and Son of the Father, having made Himself unknowable to the powers of heaven, and even more so to those on earth, hath become a man and restored us, for He hath been glorified.",
+           "tier": 1,
+           "src": {
+            "file": "12-27.pdf",
+            "locus": "p5 Ode 1 troparion 3"
+           },
+           "label": "plain"
+          }
+         ]
+        },
+        "3": {
+         "irmos": {
+          "text": "To the Son who was begotten of the Father * without change before all ages, * and in the last times, without seed, was made flesh of the Virgin, * to Christ our God let us cry aloud: * Thou hast raised up our horn, holy art Thou, O Lord.",
+          "tier": 2,
+          "src": {
+           "file": "12-27.pdf",
+           "locus": "p6 Ode 3 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "Adam, fashioned of dust, partook of a higher inspiration, yet he was led to stumble into corruption through a woman's deceit, seeing Christ born from a woman, he cried aloud: O Thou Who for my sake hast become like me, holy art Thou O Lord!",
+           "tier": 1,
+           "src": {
+            "file": "12-27.pdf",
+            "locus": "p6 Ode 3 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "O Lord Christ, mingling with clay, Thou didst conform Thyself thereto, imparting Thy divine essence to vile flesh by participating therein, becoming earthly, yet remaining God, and lifting up our horn: holy art Thou O Lord!",
+           "tier": 1,
+           "src": {
+            "file": "12-27.pdf",
+            "locus": "p6 Ode 3 troparion 2"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "O Bethlehem, thou king of the princes of Judah, be glad! For Christ Who doth shepherd Israel, seated on the shoulders of the cherubim, hath manifestly come forth from thee, and, having lifted up our horn, hath established His reign over all.",
+           "tier": 1,
+           "src": {
+            "file": "12-27.pdf",
+            "locus": "p6 Ode 3 troparion 3"
+           },
+           "label": "plain"
+          }
+         ]
+        },
+        "4": {
+         "irmos": {
+          "text": "Rod of the root of Jesse, * and flower that blossomed from his stem, * O Christ, Thou hast sprung from the Virgin. * From the Mountain overshadowed by the forest * Thou hast come, made flesh from her that knew not wedlock, * O God who art not formed from matter. * Glory to Thy power, O Lord.",
+          "tier": 2,
+          "src": {
+           "file": "12-27.pdf",
+           "locus": "p8 Ode 4 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "O Christ Thou art He Whom Jacob foretold of old, as the expectation of the nations, and Who hath shone forth from the tribe of Judah, and come to overthrow the power of Damascus and the plunder of Samaria, transforming falsehood into godly faith. Glory to Thy power, O Lord!",
+           "tier": 1,
+           "src": {
+            "file": "12-27.pdf",
+            "locus": "p8 Ode 4 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Shining forth, a Star out of Jacob, O Master, Thou hast filled with joy the wise observers of the stars, the followers of the words of Balaam, the soothsayer of old; manifestly receiving the first-fruits of the nations who have entered in to worship Thee. Glory to Thy power, O Lord!",
+           "tier": 1,
+           "src": {
+            "file": "12-27.pdf",
+            "locus": "p8 Ode 4 troparion 2"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Like drops of rain falling upon the earth, and like the gentle rain upon the fleece, O Christ, Thou hast descended upon the womb of the Virgin. Ethiopia and Tharsis, the islands of Arabia and Saba, and they who rule all the land of the Medes, have fallen down before Thee, O Savior. Glory to Thy power, O Lord!",
+           "tier": 1,
+           "src": {
+            "file": "12-27.pdf",
+            "locus": "p8 Ode 4 troparion 3"
+           },
+           "label": "plain"
+          }
+         ]
+        },
+        "5": {
+         "irmos": {
+          "text": "As Thou art the God of peace and Father of compassions, * Thou hast sent unto us Thine angel of great counsel, * granting us peace. * Wherefore guided towards the light of the knowledge of God, * and watching by night we glorify Thee, * O Lover of mankind.",
+          "tier": 2,
+          "src": {
+           "file": "12-27.pdf",
+           "locus": "p9 Ode 5 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "Submitting to be recorded among Thy servants at the command of Caesar, Thou hast freed us slaves from the enemy and sin, O Christ; and having abased Thyself for us, Thou hast rendered our nature divine through Thy union and sharing therein.",
+           "tier": 1,
+           "src": {
+            "file": "12-27.pdf",
+            "locus": "p9 Ode 5 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Behold, the Virgin hath conceived in her womb, as was foretold of old, and hath given birth to God made man, yet remaineth a virgin. O ye sinners who for her sake have been reconciled with God, faithfully hymn her as the true Theotokos.",
+           "tier": 1,
+           "src": {
+            "file": "12-27.pdf",
+            "locus": "p9 Ode 5 troparion 2"
+           },
+           "label": "plain"
+          }
+         ]
+        },
+        "6": {
+         "irmos": {
+          "text": "The sea monster spat forth Jonah as it had received him, * like a babe from the womb: * while the Word, having dwelt in the Virgin and taken flesh, * came forth from her yet kept her incorrupt. * For being Himself not subject to decay. * He preserved His Mother free from all harm.",
+          "tier": 2,
+          "src": {
+           "file": "12-27.pdf",
+           "locus": "p10 Ode 6 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "Christ our God, Whom the Father begat before the morning star, hath come forth incarnate, from a womb. He Who ruleth over the most pure powers lieth in a manger of dumb beasts and is wrapped in swaddling-bands, loosing the knotted bonds of transgressions.",
+           "tier": 1,
+           "src": {
+            "file": "12-27.pdf",
+            "locus": "p10 Ode 6 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "A young Child, a Son, is born of the clay of Adam and given to the faithful: He is the Father and Prince of the age to come, and is called the angel of great Counsel. He is the mighty God Who exerciseth dominion over all creation.",
+           "tier": 1,
+           "src": {
+            "file": "12-27.pdf",
+            "locus": "p10 Ode 6 troparion 2"
+           },
+           "label": "plain"
+          }
+         ]
+        },
+        "7": {
+         "irmos": {
+          "text": "Scorning the impious decree of the godless one, * the children brought up together in godliness * feared not the threat of fire, * but standing in the midst of the flames, they sang: * “O God of our fathers, blessed art Thou.” The piping shepherds received an awesome vision of light; for the glory of the Lord shone round about them, and an angel cried aloud: Sing ye, for Christ, the blessed God of your fathers, is born!",
+          "tier": 2,
+          "src": {
+           "file": "12-27.pdf",
+           "locus": "p11 Ode 7 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "Suddenly, at the voice of the angel, the armies of heaven cried out: “Glory to God in the highest, and on earth peace, good-will among men! Christ hath shone forth: the blessed God of your fathers!”",
+           "tier": 1,
+           "src": {
+            "file": "12-27.pdf",
+            "locus": "p11 Ode 7 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "“What words are these?” said the shepherds; “Let us go and see what hath become of the blessed Christ!” And hastening to Bethlehem, they bowed down in worship with the Theotokos, chanting: “O God of our fathers, blessed art Thou!”",
+           "tier": 1,
+           "src": {
+            "file": "12-27.pdf",
+            "locus": "p11 Ode 7 troparion 2"
+           },
+           "label": "plain"
+          }
+         ]
+        },
+        "8": {
+         "irmos": {
+          "text": "The furnace moist with dew * was an image and prefiguring of a wonder past nature, * burning not the children whom it had received, * so the fire of the Godhead consumed not the Virgin's womb * into which it had descended. * Therefore in song let us sing: * Let the whole creation bless the Lord * and supremely exalt Him throughout all ages.",
+          "tier": 2,
+          "src": {
+           "file": "12-27.pdf",
+           "locus": "p12 Ode 8 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "The daughter of Babylon carried off the captive children of David from Sion to herself; but now she hath sent her own children, the magi bearing gifts, to the God-pleasing daughter of David, who prayeth. Wherefore, chanting, let us sing: Let all creation bless the Lord and supremely exalt Him throughout all ages!",
+           "tier": 1,
+           "src": {
+            "file": "12-27.pdf",
+            "locus": "p13 Ode 8 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "The harps refused to play their sad songs, for the children of Sion would not sing in a strange land; but Christ, shining forth in Bethlehem, hath destroyed all the delusion of Babylon and her musical instruments. Wherefore, chanting, let us sing: Let all creation bless the Lord and supremely exalt Him throughout all ages!",
+           "tier": 1,
+           "src": {
+            "file": "12-27.pdf",
+            "locus": "p13 Ode 8 troparion 2"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Babylon received the plunder of the kingdom of Sion and its captive riches; but Christ hath drawn its treasures to His Sion, guiding the star-observing kings by a star. Wherefore, chanting, let us sing: Let all creation bless the Lord and supremely exalt Him throughout all ages!",
+           "tier": 1,
+           "src": {
+            "file": "12-27.pdf",
+            "locus": "p13 Ode 8 troparion 3"
+           },
+           "label": "plain"
+          }
+         ]
+        },
+        "9": {
+         "irmos": {
+          "text": "A strange and most wondrous mystery do I see: * the cave is heaven; * the Virgin the throne of the cherubim; * the manger a room, in which Christ God, * whom nothing can contain, is laid. * Whom we praise and magnify.",
+          "tier": 2,
+          "src": {
+           "file": "12-27.pdf",
+           "locus": "p14 Ode 9 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "The magi beheld the excellent course of the strange star which had newly appeared, illumining the heavens and marking the birth of Christ the King in Bethlehem, for our salvation.",
+           "tier": 1,
+           "src": {
+            "file": "12-27.pdf",
+            "locus": "p14 Ode 9 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "The star revealed the newborn infant King to the magi who said: “Where is He, for we have come to worship Him?” But Herod who fought against God, enraged, was troubled, seeking to slay the Christ.",
+           "tier": 1,
+           "src": {
+            "file": "12-27.pdf",
+            "locus": "p14 Ode 9 troparion 2"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Herod inquired concerning the time of the star, following whose course the magi worshipped Christ with gifts in Bethlehem; but, guided thereby to their homeland, they left the cruel murderer of the infants behind in mockery.",
+           "tier": 1,
+           "src": {
+            "file": "12-27.pdf",
+            "locus": "p14 Ode 9 troparion 3"
+           },
+           "label": "plain"
+          }
+         ]
+        }
+       }
+      },
+      {
+       "title": "Canon of the holy apostle, the composition of John of Damascus, in Tone V",
+       "composer": "John of Damascus",
+       "tone": 5,
+       "odes": {
+        "1": {
+         "irmos": {
+          "text": "Christ, who with an upraised arm * bringeth wars to naught, * hath shaken horse and rider in the Red Sea; * but Israel hath He saved * as they chanted a song of victory.",
+          "tier": 2,
+          "src": {
+           "file": "12-27.pdf",
+           "locus": "p5 Ode 1 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "Come ye, and with wreaths of hymns let us gloriously crown the first martyr of the Church of Christ; and, crowned with the divine grace of Stephen, let us chant a hymn of victory.",
+           "tier": 1,
+           "src": {
+            "file": "12-27.pdf",
+            "locus": "p5 Ode 1 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Possessed of the meek mind of the Teacher and humility wrought by God through love, O Stephen, thou didst become the most senior of the deacons and an intercessor for widows.",
+           "tier": 1,
+           "src": {
+            "file": "12-27.pdf",
+            "locus": "p5 Ode 1 troparion 2"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "As is meet, thou wast called to help the apostles of Christ; and being a faithful deacon, thou didst, by thy blood, pass on to the place where Christ is, O Stephen, thou namesake of crowns.",
+           "tier": 1,
+           "src": {
+            "file": "12-27.pdf",
+            "locus": "p5 Ode 1 troparion 3"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "For mankind's sake, O Christ, Thou wast borne by the Virgin and wrapped as a babe in swaddling clothes; and Thy protomartyr, buried beneath the stones cast at him, hath shed his human life.",
+           "tier": 1,
+           "src": {
+            "file": "12-27.pdf",
+            "locus": "p5 Ode 1 Theotokion"
+           },
+           "label": "theotokion",
+           "sourceLabel": "Theotokion",
+           "label_inline": true
+          }
+         ]
+        },
+        "3": {
+         "irmos": {
+          "text": "By Thy command Thou didst establish the earth upon nothing * and suspended it unsupported; * do Thou establish Thy Church on the unshakeable rock of Thy commandments, O Christ, * Who alone art good * and the Lover of mankind.",
+          "tier": 2,
+          "src": {
+           "file": "12-27.pdf",
+           "locus": "p6 Ode 3 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "Stephen, the warrior of Christ, having lawfully arrayed himself against the murderers, vested in the invincible power of God, denounced all the wicked opposition of the iniquitous.",
+           "tier": 1,
+           "src": {
+            "file": "12-27.pdf",
+            "locus": "p6 Ode 3 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Aflame with the zeal of the love of Christ and having stripped down for combat, filled with faith and the Spirit of God, O protomartyr, thou didst proclaim to all the divinely appointed preaching of the fishermen.",
+           "tier": 1,
+           "src": {
+            "file": "12-27.pdf",
+            "locus": "p6 Ode 3 troparion 2"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "As a proclaimer of the hidden and truly divine life, heedless of this present life, through deed the protomartyr manifestly showed to all truth triumphant, having assented to death, O Master.",
+           "tier": 1,
+           "src": {
+            "file": "12-27.pdf",
+            "locus": "p6 Ode 3 troparion 3"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "For our sake the Master entered the cave of life through condescension; and Stephen, chief among the martyrs, departeth from human burdens, overcome by the love of the Master.",
+           "tier": 1,
+           "src": {
+            "file": "12-27.pdf",
+            "locus": "p7 Ode 3 Theotokion"
+           },
+           "label": "theotokion",
+           "sourceLabel": "Theotokion",
+           "label_inline": true
+          }
+         ]
+        },
+        "4": {
+         "irmos": {
+          "text": "Habbakuk, prophetically apprehending * Thy divine self-emptying, O Christ, * cried out to Thee with trembling: * Thou hast come for the salvation of Thy people; * to save Thine anointed ones.",
+          "tier": 2,
+          "src": {
+           "file": "12-27.pdf",
+           "locus": "p8 Ode 4 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "Emulating the zeal of the angels, and splendidly adorned with an angelic countenance, thou didst behold the glory of God and the radiance thereof.",
+           "tier": 1,
+           "src": {
+            "file": "12-27.pdf",
+            "locus": "p8 Ode 4 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "The slanderer, judge and tyrant, the slayer of mankind and father of lies, appeared, O Stephen, but he vanquished himself, laying the very snares into which he fell.",
+           "tier": 1,
+           "src": {
+            "file": "12-27.pdf",
+            "locus": "p8 Ode 4 troparion 2"
+           },
+           "label": "plain"
+          }
+         ]
+        },
+        "5": {
+         "irmos": {
+          "text": "O Thou Who hast clothed Thyself in light as with a garment, * I rise early unto Thee and cry out to Thee: * Enlighten my darkened soul, O Christ, * in that Thou alone art compassionate! More exalted than the heavenly spheres and full of Thine ineffable glory, O Christ, Thy protomartyr hath shone forth like an angel.",
+          "tier": 2,
+          "src": {
+           "file": "12-27.pdf",
+           "locus": "p9 Ode 5 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "With deluges of divinely eloquent words the protomartyr inundated the vile murderers; and, pelted by their countless stones, he received a victor's crown.",
+           "tier": 1,
+           "src": {
+            "file": "12-27.pdf",
+            "locus": "p9 Ode 5 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "The boldness of the divine zeal of the protomartyr was invincible, for manfully did he stand against the murderers, even unto the shedding of his blood.",
+           "tier": 1,
+           "src": {
+            "file": "12-27.pdf",
+            "locus": "p9 Ode 5 troparion 2"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "The protomartyr beheld Him, Who came forth from the Mother who know not a man, standing in the heavens in the immutable divinity and glory of the Father.",
+           "tier": 1,
+           "src": {
+            "file": "12-27.pdf",
+            "locus": "p9 Ode 5 Theotokion"
+           },
+           "label": "theotokion",
+           "sourceLabel": "Theotokion",
+           "label_inline": true
+          }
+         ]
+        },
+        "6": {
+         "irmos": {
+          "text": "Calm the raging sea of the passions, * O Master Christ, * with its soul-destroying tempest, * and lead me up from corruption * in that Thou art compassionate.",
+          "tier": 2,
+          "src": {
+           "file": "12-27.pdf",
+           "locus": "p10 Ode 6 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "Stephen, the glorious chief of the martyrs, having transcended the faithful laws of nature by grace, hath been rendered luminous by the glory of God.",
+           "tier": 1,
+           "src": {
+            "file": "12-27.pdf",
+            "locus": "p10 Ode 6 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Being a most renowned emulator of Thine honored Passion, O Master Christ, Stephen repayeth his murderers with a blessing.",
+           "tier": 1,
+           "src": {
+            "file": "12-27.pdf",
+            "locus": "p10 Ode 6 troparion 2"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Preserve Thou those who hymn the protomartyr untouched by vile murder, and grant them Thine inheritance, in that Thou art compassionate.",
+           "tier": 1,
+           "src": {
+            "file": "12-27.pdf",
+            "locus": "p10 Ode 6 troparion 3"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Thy birth was the beginning of the salvation of the universe and the foundation of the godly confession of the martyrs.",
+           "tier": 1,
+           "src": {
+            "file": "12-27.pdf",
+            "locus": "p10 Ode 6 Theotokion"
+           },
+           "label": "theotokion",
+           "sourceLabel": "Theotokion",
+           "label_inline": true
+          }
+         ]
+        },
+        "7": {
+         "irmos": {
+          "text": "The supremely exalted Lord of our fathers * quenched the flame, * and bedewed the youths * as they chanted in harmony: * O God, blessed art Thou!",
+          "tier": 2,
+          "src": {
+           "file": "12-27.pdf",
+           "locus": "p12 Ode 7 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "The iniquitous, gnashing their teeth like beasts and falling upon Stephen with murderous intent, slew him as he chanted in a godly manner: O God, Blessed art Thou!",
+           "tier": 1,
+           "src": {
+            "file": "12-27.pdf",
+            "locus": "p12 Ode 7 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "O Stephen, adorned with stones as with many-colored and comely flowers, thou didst offer thyself unto Christ, the Bestower of life, crying out: O God, Blessed art Thou!",
+           "tier": 1,
+           "src": {
+            "file": "12-27.pdf",
+            "locus": "p12 Ode 7 troparion 2"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Almost insurmountable was the opposition of Paul, who at first persecuted the saints, but later led the Gentiles unto Christ throughout all ages.",
+           "tier": 1,
+           "src": {
+            "file": "12-27.pdf",
+            "locus": "p12 Ode 7 troparion 3"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Caught up by the Holy Spirit, O Stephen, thou didst ineffably behold the Son and the Father, and thou didst cry out to the Trinity: O God, Blessed art Thou!",
+           "tier": 1,
+           "src": {
+            "file": "12-27.pdf",
+            "locus": "p12 Ode 7 troparion 4"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "An animate crown is offered unto Thee, as to a king, O Thou Who shone forth from the divine and pure Virgin, for in a godly manner we chant unto Thee: O God, Blessed art Thou!",
+           "tier": 1,
+           "src": {
+            "file": "12-27.pdf",
+            "locus": "p12 Ode 7 Theotokion"
+           },
+           "label": "theotokion",
+           "sourceLabel": "Theotokion",
+           "label_inline": true
+          }
+         ]
+        },
+        "8": {
+         "irmos": {
+          "text": "Unto Thee the Fashioner of all, * the children in the furnace chanted a hymn: * All ye works of the Lord, * supremely exalt Him throughout all ages.",
+          "tier": 2,
+          "src": {
+           "file": "12-27.pdf",
+           "locus": "p13 Ode 8 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "Come, ye who are noetically illumined by the glory of Stephen, let us chant unto God incarnate: Hymn ye the Lord, all ye works, and supremely exalt Him throughout all ages!",
+           "tier": 1,
+           "src": {
+            "file": "12-27.pdf",
+            "locus": "p13 Ode 8 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "For thee, O Stephen, is fashioned a wreath of sufferings, as for one who hath conquered most wicked falsehood. Wherefore, thou didst cry aloud: Hymn the Lord and supremely exalt Him throughout all ages.",
+           "tier": 1,
+           "src": {
+            "file": "12-27.pdf",
+            "locus": "p13 Ode 8 troparion 2"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Christ appeared to thee in the glory of the Father, manifestly promising thee recompense for thy sufferings. Wherefore, thou didst cry aloud: Hymn the Lord and supremely exalt Him throughout all ages!",
+           "tier": 1,
+           "src": {
+            "file": "12-27.pdf",
+            "locus": "p13 Ode 8 troparion 3"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "The nativity of the Master and the commemoration of the protomartyr are cause for us to join chorus. Wherefore, let us unceasingly hymn the Lord and supremely exalt Him throughout all ages!",
+           "tier": 1,
+           "src": {
+            "file": "12-27.pdf",
+            "locus": "p13 Ode 8 troparion 4"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Thee, who in a manner past understanding hast given birth unto the Lord, the God-man, yet remainest a virgin, O Virgin, all we, the works of the Lord, hymn and supremely exalt throughout all ages.",
+           "tier": 1,
+           "src": {
+            "file": "12-27.pdf",
+            "locus": "p13 Ode 8 Theotokion"
+           },
+           "label": "theotokion",
+           "sourceLabel": "Theotokion",
+           "label_inline": true
+          }
+         ]
+        },
+        "9": {
+         "irmos": {
+          "text": "O Isaiah, rejoice and be glad! * The Virgin hath conceived in her womb, * and hath borne a Son, Emmanuel, * Who is both God and man; * and Orient is His name; * Him we magnify, and the Virgin we call blessed.",
+          "tier": 2,
+          "src": {
+           "file": "12-27.pdf",
+           "locus": "p14 Ode 9 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "O Stephen, thou hast surpassed all degrees of praise, and with every word thou didst carry away trophies of victory. For the human mind is incapable of weaving a crown of praise worthy of thee.",
+           "tier": 1,
+           "src": {
+            "file": "12-27.pdf",
+            "locus": "p14 Ode 9 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Oh, the blessed voice with which thou didst hold forth, O Stephen! Lay not this sin to the charge of my murderers, O Master Christ, thou didst cry, But, as Thou art my God and Creator, receive Thou my spirit as a sacrifice of savor most sweet.",
+           "tier": 1,
+           "src": {
+            "file": "12-27.pdf",
+            "locus": "p14 Ode 9 troparion 2"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Thou didst receive recompense for thy sufferings: a victor's wreath from the right hand of the Almighty, and now, O all-blessed one, standing before the King of all, with glory and grace crown thou those who hymn thee.",
+           "tier": 1,
+           "src": {
+            "file": "12-27.pdf",
+            "locus": "p14 Ode 9 troparion 3"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "The timeless Son, begotten of the Father, hath received from the Virgin a beginning of existence in time. Slain for His sake, Stephen, the emulator of Christ, hath now inherited everlasting life from the Origin thereof.",
+           "tier": 1,
+           "src": {
+            "file": "12-27.pdf",
+            "locus": "p15 Ode 9 Theotokion"
+           },
+           "label": "theotokion",
+           "sourceLabel": "Theotokion",
+           "label_inline": true
+          }
+         ]
+        }
+       }
+      },
+      {
+       "title": "Canon of the venerable one, the acrostic whereof is: “I weave thy praises, O my brother,” the composition of Theophanes, in Tone IV:",
+       "composer": "Theophanes",
+       "tone": 4,
+       "acrostic": "I weave thy praises, O my brother",
+       "odes": {
+        "1": {
+         "irmos": {
+          "text": "Through the deep of the Red Sea, * marched dry shod Israel of old, * and by Moses’ outstretched hands, * raised in the form of a cross, * the power of Amalek was routed in the wilderness.",
+          "tier": 2,
+          "src": {
+           "file": "12-27.pdf",
+           "locus": "p5 Ode 1 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "The cherubim, beholding the inscription graven on thine honored brow, withdrew from the Tree of Life; and the fiery sword giveth way to thee with high esteem, O all-wise Theodore.",
+           "tier": 1,
+           "src": {
+            "file": "12-27.pdf",
+            "locus": "p5 Ode 1 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "An inscription was set above the head of Christ the King, written on the Tree of the Cross; but thine inscription was graven on thy face, O all-wise one, inscribed thereon magnificently.",
+           "tier": 1,
+           "src": {
+            "file": "12-27.pdf",
+            "locus": "p5 Ode 1 troparion 2"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Lifted up upon the Cross, the Lord was pierced through His side; and thou, stretched out on the rack and branded like a prized lamb, didst patiently endure the red-hot needles, O initiate of the sacred mysteries.",
+           "tier": 1,
+           "src": {
+            "file": "12-27.pdf",
+            "locus": "p6 Ode 1 troparion 3"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Adorned with all manner of wisdom, O father Theodore, thou didst openly denounce the ruler for his evildoing; and by enduring torments disquieted his heretical thoughts.",
+           "tier": 1,
+           "src": {
+            "file": "12-27.pdf",
+            "locus": "p6 Ode 1 troparion 4"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Thou wast the abode of the supremely wise Wisdom, O most pure Birthgiver of God; who alone art the salvation and hymn of the faithful, for today thou hast given birth unto divine Deliverance for us.",
+           "tier": 1,
+           "src": {
+            "file": "12-27.pdf",
+            "locus": "p6 Ode 1 Theotokion"
+           },
+           "label": "theotokion",
+           "sourceLabel": "Theotokion",
+           "label_inline": true
+          }
+         ]
+        },
+        "3": {
+         "irmos": {
+          "text": "Thy Church, O Christ, rejoiceth in Thee crying aloud: * Thou, O Lord, art my strength, * my refuge and foundation.",
+          "tier": 2,
+          "src": {
+           "file": "12-27.pdf",
+           "locus": "p7 Ode 3 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "Unable to say anything against thy doctrines, O venerable one, he who was filled with pagan madness resorted to blows.",
+           "tier": 1,
+           "src": {
+            "file": "12-27.pdf",
+            "locus": "p7 Ode 3 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Thou didst patiently endure wounds on thy shoulders and breast for Christ's sake, and blows to thy head, O divinely-inspired one.",
+           "tier": 1,
+           "src": {
+            "file": "12-27.pdf",
+            "locus": "p7 Ode 3 troparion 2"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "With spiritual wisdom and zeal of mind didst thou put to shame the impious and iniquitous one by thy most sacred dogmas.",
+           "tier": 1,
+           "src": {
+            "file": "12-27.pdf",
+            "locus": "p7 Ode 3 troparion 3"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "With prophetic eyes David beheld thee in Bethlehem, O Mother of God, as a coffer bearing the supremely divine Infant.",
+           "tier": 1,
+           "src": {
+            "file": "12-27.pdf",
+            "locus": "p7 Ode 3 Theotokion"
+           },
+           "label": "theotokion",
+           "sourceLabel": "Theotokion",
+           "label_inline": true
+          }
+         ]
+        },
+        "4": {
+         "irmos": {
+          "text": "Beholding Thee, the Sun of righteousness, * lifted up upon the Cross, * the Church now standeth arrayed and doth worthily cry aloud: * Glory be to Thy power, O Lord!",
+          "tier": 2,
+          "src": {
+           "file": "12-27.pdf",
+           "locus": "p8 Ode 4 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "Stretched out upon the rack, O Theodore, with audacious vehemence and barbaric cruelty wast thou branded as one who venerated the icon of Christ and the Mother of God.",
+           "tier": 1,
+           "src": {
+            "file": "12-27.pdf",
+            "locus": "p9 Ode 4 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Having served the Master through abstinence from thy youth, O blessed one, placing thy trust constantly in Him, thou wast straightway most splendidly adorned with the blood of thy witnessing.",
+           "tier": 1,
+           "src": {
+            "file": "12-27.pdf",
+            "locus": "p9 Ode 4 troparion 2"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Luminous as the sun, O God-bearer, thou didst hasten from the East, emitting the rays of thy confession and thine exceedingly wise and most valiant opposition.",
+           "tier": 1,
+           "src": {
+            "file": "12-27.pdf",
+            "locus": "p9 Ode 4 troparion 3"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Blessed is God the Word, Who in His tender compassion cometh to Bethlehem from thy womb which knoweth not wedlock, O most pure one. Him do thou now entreat, that He save those who have recourse unto thee.",
+           "tier": 1,
+           "src": {
+            "file": "12-27.pdf",
+            "locus": "p9 Ode 4 Theotokion"
+           },
+           "label": "theotokion",
+           "sourceLabel": "Theotokion",
+           "label_inline": true
+          }
+         ]
+        },
+        "5": {
+         "irmos": {
+          "text": "Thou, O Lord, who camest into the world, * art my light, * a holy Light turning from the darkness of ignorance * those who sing Thy praises in faith.",
+          "tier": 2,
+          "src": {
+           "file": "12-27.pdf",
+           "locus": "p9 Ode 5 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "Sojourning in a strange land, thou didst steadfastly endure exile, affliction, wounding, imprisonment, and the vilest of dungeons.",
+           "tier": 1,
+           "src": {
+            "file": "12-27.pdf",
+            "locus": "p10 Ode 5 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Now thou dost truly rejoice, receiving a victor's crown on the splendid and radiant feast of the godly protomartyr.",
+           "tier": 1,
+           "src": {
+            "file": "12-27.pdf",
+            "locus": "p10 Ode 5 troparion 2"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "The vow of piety which thou didst make in thy childhood, thou didst keep even unto the end, remaining undefiled, O invincible Theodore.",
+           "tier": 1,
+           "src": {
+            "file": "12-27.pdf",
+            "locus": "p10 Ode 5 troparion 3"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "We brandish thee as an invincible weapon against the foe, O Bride of God, for we have acquired thee as our help and hope of salvation.",
+           "tier": 1,
+           "src": {
+            "file": "12-27.pdf",
+            "locus": "p10 Ode 5 Theotokion"
+           },
+           "label": "theotokion",
+           "sourceLabel": "Theotokion",
+           "label_inline": true
+          }
+         ]
+        },
+        "6": {
+         "irmos": {
+          "text": "The Church crieth out unto Thee O Lord, * ‘I will sacrifice unto Thee with a voice of praise * having been cleansed of the blood of the demons' * by the blood that for mercy's sake flowed from Thy side.",
+          "tier": 2,
+          "src": {
+           "file": "12-27.pdf",
+           "locus": "p10 Ode 6 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "Still drenched by the sweat of thy struggles, thou didst stand before the Judge of the contest, Who by His just judgment doth govern all creation, O all-blessed God-bearer Theodore.",
+           "tier": 1,
+           "src": {
+            "file": "12-27.pdf",
+            "locus": "p11 Ode 6 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Naught could separate thee from the love of Christ: neither the wounding of thy body, nor the threat of the death sentence, nor the loss of friends, O all-blessed Theodore.",
+           "tier": 1,
+           "src": {
+            "file": "12-27.pdf",
+            "locus": "p11 Ode 6 troparion 2"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "As a most radiant son of light and of the day, thou didst repose full of light, growing up towards the radiance of God, ever overflowing with light day and night, O thou who art pleasing unto God.",
+           "tier": 1,
+           "src": {
+            "file": "12-27.pdf",
+            "locus": "p11 Ode 6 troparion 3"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Having found thee alone to be a most pure lily, a lily of the valley amid the thorns, O Mother of God, the noetic Bridegroom made His abode within thee.",
+           "tier": 1,
+           "src": {
+            "file": "12-27.pdf",
+            "locus": "p11 Ode 6 Theotokion"
+           },
+           "label": "theotokion",
+           "sourceLabel": "Theotokion",
+           "label_inline": true
+          }
+         ]
+        },
+        "7": {
+         "irmos": {
+          "text": "In the Persian furnace the youths and descendants of Abraham, * burning with a love of piety * rather than by a flame of fire, * cried aloud saying: * Blessed art Thou in the temple of Thy glory, O Lord.",
+          "tier": 2,
+          "src": {
+           "file": "12-27.pdf",
+           "locus": "p12 Ode 7 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "Aflame with Orthodox zeal, O all-wise one, with boldness thou didst spurn the food of vile and grievous heresy, crying aloud: Blessed art Thou, O Lord my God!",
+           "tier": 1,
+           "src": {
+            "file": "12-27.pdf",
+            "locus": "p12 Ode 7 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "The discourse of wisdom, the discourse of dogmas, the discourse of most pious doctrines did God the Word give unto thee, O father, who cried aloud: Blessed art Thou, O Lord my God!",
+           "tier": 1,
+           "src": {
+            "file": "12-27.pdf",
+            "locus": "p12 Ode 7 troparion 2"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Having shone forth from the East like the sun, O father Theodore, thou didst shine forth the radiance of piety upon the earth, enlightening and teaching it the veneration of icons.",
+           "tier": 1,
+           "src": {
+            "file": "12-27.pdf",
+            "locus": "p12 Ode 7 troparion 3"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Thou hast been revealed to be all-adorned, exceedingly glorious, and splendid with the light of virginity, O Mother, who hast given birth unto God in the flesh, and who wrapped in swaddling clothes Him Who manifestly clotheth all things.",
+           "tier": 1,
+           "src": {
+            "file": "12-27.pdf",
+            "locus": "p12 Ode 7 Theotokion"
+           },
+           "label": "theotokion",
+           "sourceLabel": "Theotokion",
+           "label_inline": true
+          }
+         ]
+        },
+        "8": {
+         "irmos": {
+          "text": "Having spread his hands, Daniel closed the lions’ jaws * in their den; * while the zealously pious youths, * girded with virtue, * quenched the power of the fire and cried aloud: * Bless ye the Lord, all ye works of the Lord.",
+          "tier": 2,
+          "src": {
+           "file": "12-27.pdf",
+           "locus": "p13 Ode 8 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "Trusting, like a lion, in the strength of thy spirit, O all-blessed one, thou wast not afraid of the assault of the heretic, the namesake of savagery. And, spitting upon him, rejoicing thou didst cry out to the people: Bless the Lord, all ye works of the Lord!",
+           "tier": 1,
+           "src": {
+            "file": "12-27.pdf",
+            "locus": "p13 Ode 8 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Having adorned thy soul with manliness and acquired a mind full of understanding, thou didst perfect thy will with chastity, O blessed one, and directing thy thoughts with righteousness, thou dost cry aloud: Bless the Lord, all ye works of the Lord!",
+           "tier": 1,
+           "src": {
+            "file": "12-27.pdf",
+            "locus": "p14 Ode 8 troparion 2"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "By thy chastenings thou didst dry up the rushing torrent of heresy, O venerable father, destroying the snares of the impious with thy most wise instructions, and crying aloud: Bless the Lord, all ye works of the Lord!",
+           "tier": 1,
+           "src": {
+            "file": "12-27.pdf",
+            "locus": "p14 Ode 8 troparion 3"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "God, Who fashioned human nature in the beginning. is therein clothed through thy most pure and holy womb, O all-pure one, being born today in Bethlehem in accordance with the prophecies. Wherefore, we all call thee blessed, O Mary, Bride of God.",
+           "tier": 1,
+           "src": {
+            "file": "12-27.pdf",
+            "locus": "p14 Ode 8 Theotokion"
+           },
+           "label": "theotokion",
+           "sourceLabel": "Theotokion",
+           "label_inline": true
+          }
+         ]
+        },
+        "9": {
+         "irmos": {
+          "text": "A cornerstone not cut by hand O Virgin, * was cut from thee the unhewn mountain: * even Christ, Who hath joined together the disparate natures; * therefore rejoicing we magnify thee, * O Theotokos.",
+          "tier": 2,
+          "src": {
+           "file": "12-27.pdf",
+           "locus": "p15 Ode 9 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "Compelled by the will of God, thou didst readily endure the assaults of persecutions, O divinely wise one; and having set at naught the savagery of the persecutor, thou hast received a crown for thy struggles, O father.",
+           "tier": 1,
+           "src": {
+            "file": "12-27.pdf",
+            "locus": "p15 Ode 9 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Thou hast discovered heavenly riches, and an abiding home instead of bitter imprisonment, exile and wandering. And thou dost now live in rapture, receiving eternal delight.",
+           "tier": 1,
+           "src": {
+            "file": "12-27.pdf",
+            "locus": "p15 Ode 9 troparion 2"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Offering hymnody unto the Master, O father, cease not to offer prayers concerning my infirmity, for the sake of our brotherhood and dwelling together; that, as we have lived together, we may also attain deification together.",
+           "tier": 1,
+           "src": {
+            "file": "12-27.pdf",
+            "locus": "p15 Ode 9 troparion 3"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "We magnify thee, O Virgin, as the true Theotokos and divine maiden, for, in a manner transcending comprehension and all telling, thou hast given birth in Bethlehem unto God the Word and wrapped Him in swaddling clothes.",
+           "tier": 1,
+           "src": {
+            "file": "12-27.pdf",
+            "locus": "p15 Ode 9 Theotokion"
+           },
+           "label": "theotokion",
+           "sourceLabel": "Theotokion",
+           "label_inline": true
+          }
+         ]
+        }
+       }
+      }
+     ],
+     "kontakia_ode3": [
+      {
+       "text": "Today the Virgin giveth birth to Him Who is transcendent in essence; * and the earth offereth a cave to Him Who is unapproachable. * angels with shepherds give glory; * the Magi journey with a star; ** for our sake a young Child is born, Who is the pre-eternal God.",
+       "tier": 2,
+       "src": {
+        "file": "12-27.pdf",
+        "locus": "p7 Kontakion of the feast (after Ode III)"
+       },
+       "label": "plain",
+       "saint": "feast",
+       "sourceLabel": "Kontakion of the feast, in Tone III",
+       "tone": 3
+      },
+      {
+       "text": "Bethlehem hath opened Eden! We have found Joy in a secret place: come, and let us receive the things of paradise within the cave. There the unwatered Root hath blossomed, bearing forgiveness as its fruit. There an unfailing Wellspring hath been found, from whence David of old longed to drink. There the Virgin hath given birth to the Babe, straightway quenching the thirst of Adam and David. Wherefore, let us hasten to this place where now is born a young Child, the pre-eternal God!",
+       "tier": 1,
+       "src": {
+        "file": "12-27.pdf",
+        "locus": "p7 Ikos of the feast"
+       },
+       "label": "plain",
+       "saint": "feast",
+       "sourceLabel": "Ikos",
+       "label_inline": true
+      }
+     ],
+     "sessional_ode3": [
+      {
+       "text": "O apostle of Christ, first among the deacons, wise protomartyr, chief among the martyrs: having sanctified the ends of the earth with thy sufferings, thou hast also illumined the souls of all mankind with miracles. O all-praised Stephen, from all manner of tribulations deliver those who honor thee.",
+       "tier": 1,
+       "src": {
+        "file": "12-27.pdf",
+        "locus": "p7 Ode III sessional, of the apostle"
+       },
+       "label": "plain",
+       "saint": "Stephen",
+       "sourceLabel": "Sessional Hymn of the holy apostle, in Tone I",
+       "spec_mel": "Thy tomb, O Savior ...",
+       "tone": 1
+      },
+      {
+       "text": "Thou wast a mouth of boldness, most wisely putting to shame the audacity of the tyrant by the patient endurance of thy sufferings; for, branded on the brow for the most precious icon of Christ, O Theodore, thou didst proclaim to all that it is meet to honor and glorify Him, begging great mercy for us.",
+       "tier": 1,
+       "src": {
+        "file": "12-27.pdf",
+        "locus": "p7 Ode III sessional, of the venerable one"
+       },
+       "label": "glory",
+       "saint": "Theodore the Branded",
+       "sourceLabel": "Glory ..., Sessional Hymn of the venerable one, in Tone III",
+       "spec_mel": "Of the divine faith ...",
+       "tone": 3
+      },
+      {
+       "text": "Gazing upon Him Whom she had conceived without seed, the all-immaculate one exclaimed in wonder to Him Who was born from her: Even though Thou hast been wrapped in the guise of human nature, yet all things proclaim Thee to be God, O beginningless Child, Who art co-beginningless with the beginningless Father and grantest unto all great mercy!",
+       "tier": 1,
+       "src": {
+        "file": "12-27.pdf",
+        "locus": "p8 Ode III sessional, Theotokion"
+       },
+       "label": "both_now",
+       "saint": "feast",
+       "sourceLabel": "Both now ..., Theotokion, in Tone III",
+       "tone": 3
+      }
+     ],
+     "kontakia_ode6": [
+      {
+       "text": "Yesterday the Master came to us in the flesh, * and today his servant departeth from the flesh. * Yesterday He Who reigneth over all flesh was born, * and today his servant is slain by stoning. ** For His sake the godly protomartyr Stephen doth meet his end.",
+       "tier": 2,
+       "src": {
+        "file": "12-27.pdf",
+        "locus": "p11 Kontakion of the holy apostle (after Ode VI)"
+       },
+       "label": "plain",
+       "saint": "Stephen",
+       "sourceLabel": "Kontakion of the holy apostle, in Tone III",
+       "spec_mel": "Today the Virgin ...",
+       "tone": 3
+      },
+      {
+       "text": "Like a radiant star Stephen the protomartyr doth shine forth on the Nativity of Christ, illumining and enlightening the ends of the earth, but casting a pall of darkness over all the impiety of the Jews. Reproving them with words of wisdom, discoursing from the Scriptures, and persuading those who Jesus - born from the Virgin - is the Son of God and God, the godly protomartyr Stephen put to shame their impious wickedness.",
+       "tier": 1,
+       "src": {
+        "file": "12-27.pdf",
+        "locus": "p11 Ikos of the holy apostle"
+       },
+       "label": "plain",
+       "saint": "Stephen",
+       "sourceLabel": "Ikos",
+       "label_inline": true
+      }
+     ],
+     "exapostilarion": {
+      "text": "Thou didst behold the beginningless Word standing at the right hand of the Father, and thy face was filled with ineffable light, O boast of the apostles and glory of the martyrs. And adorned with a crown fashioned of the rocks of thy stoning, thou didst receive a divine end.",
+      "tier": 1,
+      "src": {
+       "file": "12-27.pdf",
+       "locus": "p15 Exapostilarion of the holy apostle"
+      },
+      "label": "plain",
+      "saint": "Stephen",
+      "sourceLabel": "Exapostilarion of the holy apostle",
+      "spec_mel": "By the Spirit in the sanctuary ..."
+     },
+     "exapostilarion_closer": {
+      "text": "Having been born as a babe, Thou wast laid in a manger, and the star summoned forth wise men three in number. Shepherds, marveling at the wonder, hastened to behold God Who had become a man; and the choirs of angels, amazed, cried aloud: Glory to God in the highest!",
+      "tier": 1,
+      "src": {
+       "file": "12-27.pdf",
+       "locus": "p15 Exapostilarion of the Feast"
+      },
+      "type": "of_the_feast",
+      "saint": "feast",
+      "label": [
+       "glory",
+       "both_now",
+       "of_the_feast"
+      ],
+      "sourceLabel": "Glory ..., Both now ..., Exapostilarion of the Feast"
+     },
+     "praises_rubric": {
+      "text": "On the Praises, 6 Stichera of the holy apostle, in the appointed Tone:",
+      "tier": 1,
+      "src": {
+       "file": "12-27.pdf",
+       "locus": "p15 Praises rubric"
+      }
+     },
+     "praises": [
+      {
+       "text": "O ye faithful, let us weave for the protomartyr a spiritual athlete's wreath, fashioned of words as of flowers. For he prepared the martyrs' way, and cried out in joy, I see the heavens opened and the Son of God standing at the right hand of the invisible Father!",
+       "tier": 1,
+       "src": {
+        "file": "12-27.pdf",
+        "locus": "p15 Praises 1"
+       },
+       "tone": 1,
+       "composer": "Cyprian",
+       "label": "plain",
+       "saint": "Stephen",
+       "sourceLabel": "In Tone I, the composition of Cyprian",
+       "label_inline": true
+      },
+      {
+       "text": "First among the deacons and first among the martyrs hast thou shown thyself to be, O most holy Stephen; for thou wast a path for the saints bringing many martyrs to the Lord. Wherefore, heaven was opened unto thee, and God appeared to Thee. Him do thou beseech, that our souls be saved.",
+       "tier": 1,
+       "src": {
+        "file": "12-27.pdf",
+        "locus": "p16 Praises 2"
+       },
+       "tone": 2,
+       "composer": "Anatolius",
+       "label": "plain",
+       "saint": "Stephen",
+       "sourceLabel": "In Tone II, the composition of Anatolius",
+       "label_inline": true
+      },
+      {
+       "text": "In sanctity wast thou clothed, O blessed Stephen, protomartyr and first deacon, who hast a portion with the angels. Intercede and pray to the Lord, the sinless Savior, on our behalf.",
+       "tier": 1,
+       "src": {
+        "file": "12-27.pdf",
+        "locus": "p16 Praises 3"
+       },
+       "label": "plain",
+       "saint": "Stephen"
+      },
+      {
+       "text": "As is meet, let us honor Stephen, the valiant protomartyr, first deacon and favorite of Christ; for, standing in the midst of the iniquitous, he beheld the Son standing at the right hand of the Father.",
+       "tier": 1,
+       "src": {
+        "file": "12-27.pdf",
+        "locus": "p16 Praises 4"
+       },
+       "label": "plain",
+       "saint": "Stephen"
+      },
+      {
+       "text": "O glorious Stephen, citizen of heaven, blessed favorite of Christ: Pray thou on behalf of our souls!",
+       "tier": 1,
+       "src": {
+        "file": "12-27.pdf",
+        "locus": "p16 Praises 5"
+       },
+       "tone": 4,
+       "composer": "John the Monk",
+       "label": "plain",
+       "saint": "Stephen",
+       "sourceLabel": "In Tone IV, the composition of John the Monk",
+       "label_inline": true
+      },
+      {
+       "text": "Stephen, the goodly beginning of martyrdom, full of grace and power, working great wonders and signs among the people, was slain by the iniquitous by stoning. Yet he shone forth as an angel, and beheld at the right hand of power the glory of Thee, Who wast crucified for our sake, and was taken away to heaven by the Spirit of grace; wherefore, abiding now with the choirs of the angels, he prayeth that our souls be saved.",
+       "tier": 1,
+       "src": {
+        "file": "12-27.pdf",
+        "locus": "p16 Praises 6"
+       },
+       "label": "plain",
+       "saint": "Stephen"
+      }
+     ],
+     "praises_glory": {
+      "text": "O apostle and protomartyr, portal of martyrdom, glory of the righteous, and boast of the apostles: standing in the tribunal thou didst behold the heavens opened, and the Son of God standing at the right hand of the invisible Father. Wherefore with thy countenance shining like that of an angel, in joy thou didst cry out concerning those who were stoning thee to death: Lay not this sin to their charge! And now pray thou for those who praise thee with love, that they may receive the cleansing of their sins and great mercy.",
+      "tier": 1,
+      "src": {
+       "file": "12-27.pdf",
+       "locus": "p16 Praises Glory"
+      },
+      "saint": "Stephen",
+      "sourceLabel": "Glory ..., the composition of Cyprian, in Tone VI",
+      "tone": 6
+     },
+     "praises_closer": {
+      "text": "An unapproachable mystery hath been accomplished today in Bethlehem: the Invisible One is seen, the Incorporeal One is incarnate, the Word taketh on flesh, and becometh that which He had not been. A Virgin giveth birth in a cave unto a little Babe, the Fashioner of creation. A manger is formed into a heavenly throne, and beasts represent the ranks of the cherubim, Shepherds marvel, Magi bear gifts, and angels, chanting, say: Glory to God in the highest, and on earth peace good will among all mankind, O immutable Emmanuel!",
+      "tier": 1,
+      "src": {
+       "file": "12-27.pdf",
+       "locus": "p16 Praises Both now"
+      },
+      "type": "of_the_feast",
+      "saint": "feast",
+      "sourceLabel": "Both now ..., the composition of John the Monk, in Tone VI",
+      "tone": 6
+     },
+     "aposticha_rubric": {
+      "text": "On the Aposticha, these Stichera of the feast, in Tone VI:",
+      "tier": 1,
+      "src": {
+       "file": "12-27.pdf",
+       "locus": "p17 Matins Aposticha rubric"
+      }
+     },
+     "aposticha": [
+      {
+       "text": "All creation riseth with joy to meet the feast, and the heavens rejoice with us; for the Creator, incarnate of the Virgin, hath most gloriously been seen in a manger in Bethlehem of Judah. Let us say to the people: O our blessed God, Who hast been born, glory be to Thee!",
+       "tier": 1,
+       "src": {
+        "file": "12-27.pdf",
+        "locus": "p17 Matins Aposticha 1"
+       },
+       "label": "plain",
+       "tone": 6,
+       "saint": "feast",
+       "spec_mel": "Proceed, ye hosts of angels ..."
+      },
+      {
+       "text": "From the womb before the morning star * have I begotten Thee.",
+       "tier": 2,
+       "src": {
+        "file": "12-27.pdf",
+        "locus": "p17 Matins Aposticha verse 1"
+       },
+       "label": "refrain",
+       "sourceLabel": "Verse",
+       "label_inline": true
+      },
+      {
+       "text": "Being the pre-eternal Word, Thou didst come to earth to become incarnate from the Virgin, and wast seen as a Babe, that Thou mightest make mortals heavenly. Wise men didst Thou bring from Persia to worship Thee, O compassionate One, and with them we cry out in joy: O our blessed God, Who hast been born, glory be to Thee!",
+       "tier": 1,
+       "src": {
+        "file": "12-27.pdf",
+        "locus": "p17 Matins Aposticha 2"
+       },
+       "label": "plain",
+       "saint": "feast",
+       "spec_mel": "Proceed, ye hosts of angels ..."
+      },
+      {
+       "text": "The Lord said unto my Lord. * Sit Thou at My right hand.",
+       "tier": 2,
+       "src": {
+        "file": "12-27.pdf",
+        "locus": "p17 Matins Aposticha verse 2"
+       },
+       "label": "refrain",
+       "sourceLabel": "Verse",
+       "label_inline": true
+      },
+      {
+       "text": "O Jesus. Who for our sake shone forth from the Father before the ages, for our sake Thou didst appear as a little Babe, wishing to renew all mankind, which had grown old through the transgression. Wherefore, in thanksgiving we all ever cry out to Thee: O our blessed God, Who hast been born, glory be to Thee!",
+       "tier": 1,
+       "src": {
+        "file": "12-27.pdf",
+        "locus": "p17 Matins Aposticha 3"
+       },
+       "label": "plain",
+       "saint": "feast",
+       "spec_mel": "Proceed, ye hosts of angels ..."
+      }
+     ],
+     "aposticha_glory": {
+      "text": "Rejoice in the Lord, O crown-bearer Stephen, thou emulator of the Master, for thou wast the first martyr of Christ our King, and hast abolished the falsehood of the iniquitous Jews, praying unto the Lord for us.",
+      "tier": 1,
+      "src": {
+       "file": "12-27.pdf",
+       "locus": "p17 Matins Aposticha Glory"
+      },
+      "saint": "Stephen",
+      "sourceLabel": "Glory ..., The composition of Cyprian, in Tone VIII",
+      "tone": 8
+     },
+     "aposticha_closer": {
+      "text": "How can I describe the great mystery? The Incorporeal One is incarnate, the Word assumeth flesh, the Invisible One is seen, the Intangible One is touched, and the Beginningless One hath a beginning in time. The Son of God becometh the Son of man, even Jesus Christ, the same yesterday, today, and forever!",
+      "tier": 1,
+      "src": {
+       "file": "12-27.pdf",
+       "locus": "p17 Matins Aposticha Both now"
+      },
+      "type": "of_the_feast",
+      "saint": "feast",
+      "sourceLabel": "Both now ..., The composition of John the Monk, in Tone VIII",
+      "tone": 8
+     }
+    },
+    "liturgy": {
+     "order": [
+      "beatitudes_rubric",
+      "beatitudes",
+      "troparia",
+      "kontakia",
+      "prokeimena",
+      "epistles",
+      "alleluias",
+      "gospels",
+      "megalynarion_rubric",
+      "megalynarion_refrain",
+      "megalynarion",
+      "communion_verses"
+     ],
+     "beatitudes_rubric": {
+      "text": "On the Beatitudes, 8 Troparia: 4 from ODE I of the canon of the feast, and 4 from ODE III of the canon of the holy apostle.",
+      "tier": 1,
+      "src": {
+       "file": "12-27.pdf",
+       "locus": "p18 Beatitudes rubric"
+      }
+     },
+     "beatitudes": [
+      {
+       "text": "That which is in the image of God, but which became wholly corrupt through the transgression, having fallen from the blessings of divine life, doth the wise Creator make new again, for He hath been glorified.",
+       "tier": 1,
+       "src": {
+        "file": "12-27.pdf",
+        "locus": "p18 Beatitude 1"
+       },
+       "label": "plain",
+       "repeat": 2
+      },
+      {
+       "text": "The Creator, when he beheld man perishing, whom He had fashioned with His own hands, bowed the heavens also, and came down. And from the divine and pure Virgin He taketh upon Himself all man's nature, becoming truly incarnate, for He hath been glorified!",
+       "tier": 1,
+       "src": {
+        "file": "12-27.pdf",
+        "locus": "p18 Beatitude 2"
+       },
+       "label": "plain"
+      },
+      {
+       "text": "Christ God, the Wisdom, Word, Power and radiant Splendor of the Father, having hidden His powers, both heavenly and earthly, and become incarnate, hath renewed us, for He hath been glorified!",
+       "tier": 1,
+       "src": {
+        "file": "12-27.pdf",
+        "locus": "p18 Beatitude 3"
+       },
+       "label": "plain"
+      },
+      {
+       "text": "Stephen, the warrior of Christ, having lawfully arrayed himself against the deicides, vested in the invincible power of God, denounced all the wicked opposition of the iniquitous.",
+       "tier": 1,
+       "src": {
+        "file": "12-27.pdf",
+        "locus": "p18 Beatitude 4"
+       },
+       "label": "plain"
+      },
+      {
+       "text": "Aflame with the zeal of the love of Christ and having stripped down for combat, filled with faith and the Spirit of God, O protomartyr, thou didst proclaim to all the divinely appointed preaching of the fishermen.",
+       "tier": 1,
+       "src": {
+        "file": "12-27.pdf",
+        "locus": "p18 Beatitude 5"
+       },
+       "label": "plain"
+      },
+      {
+       "text": "As a proclaimer of the hidden and truly divine life, heedless of this present life, through deed the protomartyr manifestly showed to all truth triumphant, having assented to death, O Master.",
+       "tier": 1,
+       "src": {
+        "file": "12-27.pdf",
+        "locus": "p18 Beatitude 6"
+       },
+       "label": "plain"
+      },
+      {
+       "text": "For our sake the Master entered the cave of life through condescension; and Stephen, chief among the martyrs, departeth from human burdens, overcome by the love of the Master.",
+       "tier": 1,
+       "src": {
+        "file": "12-27.pdf",
+        "locus": "p18 Beatitude Theotokion"
+       },
+       "label": "theotokion",
+       "sourceLabel": "Theotokion",
+       "label_inline": true
+      }
+     ],
+     "troparia": [
+      {
+       "text": "Thy Nativity, O Christ our God, * hath shined the light of knowledge upon the world; * for thereby, they that worshipped the stars * were instructed by a star * to worship Thee, the Sun of Righteousness, * and to know Thee, the Dayspring from on high. * O Lord, glory be to Thee.",
+       "tier": 2,
+       "src": {
+        "file": "12-27.pdf",
+        "locus": "p18 Troparion of the feast at Liturgy"
+       },
+       "label": "plain",
+       "saint": "feast",
+       "sourceLabel": "Troparion of the feast, in Tone IV",
+       "tone": 4
+      },
+      {
+       "text": "Thou didst fight the good fight, * denouncing the impiety of the tyrants, O proto-martyr and apostle of Christ; * for, stoned at the hands of the iniquitous ones, * thou hast received a crown from on high * from the right hand of the Lord, * and didst exclaim to God, crying out: ** O Lord, lay not this sin to their charge!",
+       "tier": 2,
+       "src": {
+        "file": "12-27.pdf",
+        "locus": "p18 Troparion of the holy apostle at Liturgy"
+       },
+       "label": "plain",
+       "saint": "Stephen",
+       "sourceLabel": "Troparion of the holy apostle, in Tone IV",
+       "tone": 4
+      },
+      {
+       "text": "Instructor in Orthodoxy, teacher of piety and purity, * beacon for the whole world, divinely inspired adornment of monastics, * O Theodore most wise, by thy teachings hast thou illumined all. ** O harp of the Spirit, entreat Christ God, that our souls be saved.",
+       "tier": 2,
+       "src": {
+        "file": "12-27.pdf",
+        "locus": "p19 Troparion of the venerable one at Liturgy"
+       },
+       "label": "plain",
+       "saint": "Theodore the Branded",
+       "sourceLabel": "Troparion of the venerable one, in Tone VIII",
+       "tone": 8
+      }
+     ],
+     "kontakia": [
+      {
+       "text": "Yesterday the Master came to us in the flesh, and today his servant departeth from the flesh. Yesterday He that reigneth over the flesh was born, and today his servant is slain by stoning. For His sake the godly protomartyr Stephen doth meet his end.",
+       "tier": 1,
+       "src": {
+        "file": "12-27.pdf",
+        "locus": "p19 Kontakion of the holy apostle at Liturgy"
+       },
+       "label": "plain",
+       "saint": "Stephen",
+       "sourceLabel": "Kontakion of the holy apostle, in Tone III",
+       "tone": 3
+      },
+      {
+       "text": "Today the Virgin giveth birth to Him Who is transcendent in essence; * and the earth offereth a cave to Him Who is unapproachable. * angels with shepherds give glory; * the Magi journey with a star; ** for our sake a young Child is born, Who is the pre-eternal God.",
+       "tier": 2,
+       "src": {
+        "file": "12-27.pdf",
+        "locus": "p19 Kontakion of the feast at Liturgy"
+       },
+       "label": "plain",
+       "saint": "feast",
+       "sourceLabel": "Kontakion of the feast, in Tone III",
+       "tone": 3
+      }
+     ],
+     "prokeimena": [
+      {
+       "text": "Let all the earth worship Thee and chant unto Thee; * let them chant unto Thy name, O Most High.",
+       "tier": 2,
+       "src": {
+        "file": "12-27.pdf",
+        "locus": "p19 Prokeimenon of the feast"
+       },
+       "tone": 8,
+       "saint": "feast",
+       "sourceLabel": "The Prokeimenon, in the VIII Tone",
+       "label_inline": true
+      },
+      {
+       "text": "Their sound hath gone forth into all the earth, and their words unto the ends of the world.",
+       "tier": 1,
+       "src": {
+        "file": "12-27.pdf",
+        "locus": "p19 Prokeimenon of the apostle"
+       },
+       "tone": 8,
+       "saint": "Stephen",
+       "sourceLabel": "Prokeimenon, in Tone VIII",
+       "label_inline": true
+      },
+      {
+       "text": "The heavens declare the glory of God, and the firmament proclaimeth the work of His hands.",
+       "tier": 1,
+       "src": {
+        "file": "12-27.pdf",
+        "locus": "p19 Prokeimenon verse"
+       },
+       "label": "refrain",
+       "saint": "Stephen",
+       "sourceLabel": "Verse",
+       "label_inline": true
+      }
+     ],
+     "epistles": [
+      {
+       "heading": "THE ACTS OF THE APOSTLES",
+       "src": {
+        "file": "12-27.pdf",
+        "locus": "p19 Epistle"
+       },
+       "citation_verbatim": "(6:8-7:60)",
+       "citation": {
+        "book": "Acts",
+        "chapter": 6,
+        "verses": "6:8-7:60"
+       },
+       "citation_basis": "printed"
+      }
+     ],
+     "alleluias": [
+      {
+       "text": "The heavens declare the glory of God, and the firmament proclaimeth the work of His hands.",
+       "tier": 1,
+       "src": {
+        "file": "12-27.pdf",
+        "locus": "p20 Alleluia of the feast"
+       },
+       "saint": "feast",
+       "sourceLabel": "Alleluia, in Tone I",
+       "label_inline": true,
+       "tone": 1
+      },
+      {
+       "text": "The heavens shall confess Thy wonders, O Lord, and Thy truth in the congregation of the saints.",
+       "tier": 1,
+       "src": {
+        "file": "12-27.pdf",
+        "locus": "p20 Alleluia of the apostle"
+       },
+       "saint": "Stephen",
+       "sourceLabel": "Alleluia, in Tone I",
+       "label_inline": true,
+       "tone": 1
+      },
+      {
+       "text": "God Who is glorified in the council of the saints.",
+       "tier": 1,
+       "src": {
+        "file": "12-27.pdf",
+        "locus": "p20 Alleluia verse"
+       },
+       "label": "refrain",
+       "saint": "Stephen",
+       "sourceLabel": "Verse",
+       "label_inline": true
+      }
+     ],
+     "gospels": [
+      {
+       "heading": "THE GOSPEL ACCORDING TO ST. MATTHEW",
+       "src": {
+        "file": "12-27.pdf",
+        "locus": "p20 Gospel"
+       },
+       "citation_verbatim": "(21 :33-42)",
+       "citation": {
+        "book": "Matthew",
+        "chapter": 21,
+        "verses": "33-42"
+       },
+       "citation_basis": "printed"
+      }
+     ],
+     "megalynarion_rubric": {
+      "text": "In place of “Meet it is” we chant the following",
+      "tier": 1,
+      "src": {
+       "file": "12-27.pdf",
+       "locus": "p21 In place of \"Meet it is\""
+      }
+     },
+     "megalynarion_refrain": {
+      "text": "Magnify, O my soul, the most pure Virgin Theotokos, who is more honorable and more glorious than the armies on high!",
+      "tier": 1,
+      "src": {
+       "file": "12-27.pdf",
+       "locus": "p21 Refrain before the festal Irmos"
+      },
+      "label": "refrain",
+      "sourceLabel": "Refrain",
+      "label_inline": true
+     },
+     "megalynarion": {
+      "text": "A strange and most wondrous mystery do I see: * the cave is heaven; * the Virgin the throne of the cherubim; * the manger a room, in which Christ God, * whom nothing can contain, is laid. * Whom we praise and magnify.",
+      "tier": 2,
+      "src": {
+       "file": "12-27.pdf",
+       "locus": "p21 Irmos of Ode IX of the feast, at Liturgy"
+      },
+      "sourceLabel": "Katavasia I",
+      "label_inline": true
+     },
+     "communion_verses": [
+      {
+       "text": "The Lord hath sent redemption unto His people.",
+       "tier": 1,
+       "src": {
+        "file": "12-27.pdf",
+        "locus": "p21 Communion Verse of the Feast"
+       },
+       "label": "of_the_feast",
+       "saint": "feast",
+       "sourceLabel": "Communion Verse of the Feast",
+       "label_inline": true
+      },
+      {
+       "text": "Their sound hath gone forth into all the earth, and their words unto the ends of the world.",
+       "tier": 1,
+       "src": {
+        "file": "12-27.pdf",
+        "locus": "p21 Verse of the holy apostle"
+       },
+       "label": "plain",
+       "saint": "Stephen",
+       "sourceLabel": "Verse of the holy apostle",
+       "label_inline": true
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "12-28": {
+  "_encoded": [
+   "c0.identity",
+   "c0.vespers",
+   "c0.matins",
+   "c0.liturgy"
+  ],
+  "commemorations": [
+   {
+    "kind": "afterfeast",
+    "feast_ref": "nativity_christ",
+    "name": "the twenty thousand holy Martyrs burned alive in Nicomedia",
+    "title": {
+     "text": "AFTERFEAST OF THE NATIVITY OF CHRIST COMMEMORATION OF THE TWENTY THOUSAND MARTYRS BURNED ALIVE IN NICOMEDIA",
+     "tier": 1,
+     "src": {
+      "file": "12-28.pdf",
+      "locus": "p1 title"
+     },
+     "sourceLabel": "THE 28th DAY OF THE MONTH OF DECEMBER"
+    },
+    "rank": "six_stichera",
+    "fekula_section": "2G1",
+    "oca_primary": true,
+    "source_file": "12-28.pdf",
+    "note": "THE FOURTH DAY OF THE NATIVITY: the afterfeast with the twenty thousand Martyrs of Nicomedia. One entry, items tagged with `saint`. Rank word by Bill's ruling of 14 Nov 2026 (a day in a feast period with 3 + 3 stichera and no doxology is `six_stichera`); Fekula 2G1. ODS vol. III has no fixed entry for 28 December. Lord I have cried: 3 of the feast and 3 of the martyrs, one Glory, Both now of the feast. Matins: the canon of the feast is the SECOND canon (John the Monk) \"with 8 Troparia, including the Irmos\", and the martyrs' by Joseph \"with 4\"; the kontakion of the martyrs after Ode III and the kontakion and ikos of the feast after Ode VI; the exapostilarion of the feast Thrice; NO stichera on the Praises are printed; an aposticha of the feast. At Liturgy: two prokeimena, two Alleluias and two communion verses (the feast's and the saints'); in place of \"Meet it is\" the refrain and \"Katavasia I\", the irmos of Canon I (Q-0024).",
+    "vespers": {
+     "order": [
+      "lic_rubric",
+      "lic",
+      "lic_closer",
+      "aposticha_rubric",
+      "aposticha",
+      "aposticha_closer",
+      "troparia"
+     ],
+     "lic_rubric": {
+      "text": "On “Lord, I have cried ...,” 6 Stichera: 3 of the feast, in Tone V:",
+      "tier": 1,
+      "src": {
+       "file": "12-28.pdf",
+       "locus": "p1 LIC rubric"
+      }
+     },
+     "lic": [
+      {
+       "text": "As One most perfect in the image of God, Thou didst bear the guise of Adam, and desirest to be held in mine arms, O Thou Who in Thy power holdest all things in Thy hand. And the pure and all-immaculate one declared, saying: “How is it that I have wrapped Thee in swaddling bands as a babe? How is it that I nurture Thee with milk, Who feedest all? How is it that I marvel at Thy poverty, which surpasseth understanding? How can I call Thee my Son, if I am now Thy handmaiden? I hymn and bless Thee, Who grantest the world great mercy!”",
+       "tier": 1,
+       "src": {
+        "file": "12-28.pdf",
+        "locus": "p1 LIC 1"
+       },
+       "label": "plain",
+       "saint": "feast",
+       "tone": 5,
+       "spec_mel": "Rejoice ..."
+      },
+      {
+       "text": "Seeing the pre-eternal God incarnate from her as a babe, holding Him in her arms and kissing Him often, full of joy, the all-immaculate one declared to Him: “O God Most High, invisible King, how is it that I see Thee, but cannot understand the mystery of Thy boundless poverty? For this least and strangest of caves containeth Thee Who wast born therein without violating my virginity, but preserving my womb as it was before birth giving, and granting great mercy unto all.”",
+       "tier": 1,
+       "src": {
+        "file": "12-28.pdf",
+        "locus": "p1 LIC 2"
+       },
+       "label": "plain",
+       "saint": "feast",
+       "spec_mel": "Rejoice ..."
+      },
+      {
+       "text": "Declaring these things in awe as a servant, the pure one heard the magi standing together before the cave, and said unto them: “Whom seek ye? For I see that ye have come from a faraway land: having Persian dress and wisdom, ye have made a strange departure and journey. With haste ye have come to worship Him Who hath journeyed from the highest and hath strangely made His abode within me, granting the world great mercy.”",
+       "tier": 1,
+       "src": {
+        "file": "12-28.pdf",
+        "locus": "p1 LIC 3"
+       },
+       "label": "plain",
+       "saint": "feast",
+       "spec_mel": "Rejoice ..."
+      },
+      {
+       "text": "Enlivened by strength, * fortified mightily * and endowed with the power of Christ the Master, * in the weakness of your nature * ye were shown to be invincible, O spiritual athletes, * vanquishing the enemy amid your struggles. * Pray ye for those who celebrate * your holy and luminous memory, ** O glorious great martyrs.",
+       "tier": 2,
+       "src": {
+        "file": "12-28.pdf",
+        "locus": "p1 LIC (martyrs) 1"
+       },
+       "label": "plain",
+       "saint": "Martyrs of Nicomedia",
+       "tone": 4,
+       "sourceLabel": "And 3 Stichera of the holy martyrs, in Tone IV",
+       "spec_mel": "As one valiant among the martyrs ..."
+      },
+      {
+       "text": "Theophilus, Dorotheus and Mygdonius, * together with Gorgonius and Secundus, * Peter and Indes, * who were valorous in word and deed, * rejoicing, have vanquished * the hordes of the enemy; * and they pray that those who faithfully celebrate * their most honored memory ** be delivered from all misfortunes.",
+       "tier": 2,
+       "src": {
+        "file": "12-28.pdf",
+        "locus": "p1 LIC (martyrs) 2"
+       },
+       "label": "plain",
+       "saint": "Martyrs of Nicomedia",
+       "sourceLabel": "And 3 Stichera of the holy martyrs, in Tone IV",
+       "spec_mel": "As one valiant among the martyrs ...",
+       "tone": 4
+      },
+      {
+       "text": "Youths and virgins, * elders and children, * together showed forth the same valor. * Wherefore, as peers * they have received their rewards through grace, * abiding with God, the King of all. * Let us honor them with sacred hymns * as radiant beacons of the whole world, ** twenty thousand in number.",
+       "tier": 2,
+       "src": {
+        "file": "12-28.pdf",
+        "locus": "p1 LIC (martyrs) 3"
+       },
+       "label": "plain",
+       "saint": "Martyrs of Nicomedia",
+       "sourceLabel": "And 3 Stichera of the holy martyrs, in Tone IV",
+       "spec_mel": "As one valiant among the martyrs ...",
+       "tone": 4
+      }
+     ],
+     "lic_closer": {
+      "text": "Let the heavens be glad, and let the earth rejoice! For today angels and mortals have truly become a single flock. O the wonder! The Invisible One becometh visible; the Word becometh flesh; the Son of God become the Son of the Virgin! And the Virgin who kneweth not a man is seen to be the Mother of God, and, a Mother after giving birth, she is found to be a virgin! The incarnate Word of the Father lieth in a manger, and shepherds are become his heralds, sharing in the mystery. Magi from the East have brought gifts, guided by the star, and have worshiped the newborn Savior. And, fervently opening the treasuries of our hearts, with them we who love the feasts of the Church also offer Him good works - faith, hope and love - like gold, frankincense and myrrh, crying out to Him with the words of the incorporeal ones: Glory to God in the highest, and on earth peace, goodwill among all mankind! For He hath come to save our whole race from deception!",
+      "tier": 1,
+      "src": {
+       "file": "12-28.pdf",
+       "locus": "p2 LIC Glory, Both now"
+      },
+      "type": "of_the_feast",
+      "saint": "feast",
+      "label": [
+       "glory",
+       "both_now",
+       "of_the_feast"
+      ],
+      "sourceLabel": "Glory ..., Both now ..., in Tone V",
+      "tone": 5
+     },
+     "aposticha_rubric": {
+      "text": "On the Aposticha, Stichera of the feast, in Tone II:",
+      "tier": 1,
+      "src": {
+       "file": "12-28.pdf",
+       "locus": "p2 Aposticha rubric"
+      }
+     },
+     "aposticha": [
+      {
+       "text": "Divinely assuming * all of the first Adam * from the Virgin, O Christ, * Thou wast born in the cave ** and laid, swaddled, in the manger.",
+       "tier": 2,
+       "src": {
+        "file": "12-28.pdf",
+        "locus": "p2 Aposticha 1"
+       },
+       "label": "plain",
+       "tone": 2,
+       "saint": "feast",
+       "spec_mel": "O house of Ephratha ..."
+      },
+      {
+       "text": "From the womb before the morning star have I begotten Thee. * The Lord hath sworn and will not repent.",
+       "tier": 2,
+       "src": {
+        "file": "12-28.pdf",
+        "locus": "p2 Aposticha verse 1"
+       },
+       "label": "refrain",
+       "sourceLabel": "Verse",
+       "label_inline": true
+      },
+      {
+       "text": "Sing out prophetically, O David, * striking thy harp, * for from thy loins, * from whence the Theotokos hath sprung, ** is Christ born today.",
+       "tier": 2,
+       "src": {
+        "file": "12-28.pdf",
+        "locus": "p2 Aposticha 2"
+       },
+       "label": "plain",
+       "saint": "feast",
+       "spec_mel": "O house of Ephratha ..."
+      },
+      {
+       "text": "The Lord said unto my Lord: * Sit Thou at My right hand.",
+       "tier": 2,
+       "src": {
+        "file": "12-28.pdf",
+        "locus": "p2 Aposticha verse 2"
+       },
+       "label": "refrain",
+       "sourceLabel": "Verse",
+       "label_inline": true
+      },
+      {
+       "text": "O ye faithful, let us offer * praise fit for God * with the shepherds and magi, * and glory with the angels, ** to God Who hath sprung forth from the Virgin.",
+       "tier": 2,
+       "src": {
+        "file": "12-28.pdf",
+        "locus": "p2 Aposticha 3"
+       },
+       "label": "plain",
+       "saint": "feast",
+       "spec_mel": "O house of Ephratha ..."
+      }
+     ],
+     "aposticha_closer": {
+      "text": "“Glory to God in the highest!” is heard from the incorporeal ones in Bethlehem today, addressed to Him Who was well pleased to become Peace on earth. Now the Virgin hath become more spacious than the heavens, for Light hath shone forth upon the darkened and lifted up the lowly who chant with the angels: Glory to God in the highest!",
+      "tier": 1,
+      "src": {
+       "file": "12-28.pdf",
+       "locus": "p2 Aposticha Glory, Both now"
+      },
+      "type": "of_the_feast",
+      "saint": "feast",
+      "label": [
+       "glory",
+       "both_now",
+       "of_the_feast"
+      ],
+      "sourceLabel": "Glory ..., Both now ..., in Tone I",
+      "tone": 1
+     },
+     "troparia": [
+      {
+       "text": "O spiritual athletes of the Lord, * blessed is the ground which hath been watered by your blood, * and holy the habitations which have received your bodies; * for in your contest ye vanquished the enemy * and preached Christ with boldness. * Entreat Him, we pray, in that He is good, ** that our souls be saved.",
+       "tier": 2,
+       "src": {
+        "file": "12-28.pdf",
+        "locus": "p2 Troparion of the holy martyrs"
+       },
+       "label": "plain",
+       "saint": "Martyrs of Nicomedia",
+       "sourceLabel": "Troparion of the holy martyrs, in Tone II",
+       "tone": 2
+      },
+      {
+       "text": "Thy Nativity, O Christ our God, * hath shined the light of knowledge upon the world; * for thereby, they that worshipped the stars * were instructed by a star * to worship Thee, the Sun of Righteousness, * and to know Thee, the Dayspring from on high. ** O Lord, glory be to Thee.",
+       "tier": 2,
+       "src": {
+        "file": "12-28.pdf",
+        "locus": "p3 Troparion of the feast"
+       },
+       "label": [
+        "glory",
+        "both_now",
+        "of_the_feast"
+       ],
+       "saint": "feast",
+       "sourceLabel": "Glory ..., Both now ..., Troparion of the feast, in Tone IV",
+       "tone": 4
+      }
+     ]
+    },
+    "matins": {
+     "order": [
+      "god_is_lord_rubric",
+      "troparia",
+      "troparia_closing_rubric",
+      "sessional_1",
+      "sessional_2",
+      "canon_rubric",
+      "canons",
+      "kontakia_ode3",
+      "sessional_ode3",
+      "kontakia_ode6",
+      "exapostilarion",
+      "aposticha_rubric",
+      "aposticha",
+      "aposticha_closer"
+     ],
+     "god_is_lord_rubric": {
+      "text": "On “God is the Lord ...,” the Troparion of the feast in Tone IV:",
+      "tier": 1,
+      "src": {
+       "file": "12-28.pdf",
+       "locus": "p4 God is the Lord rubric"
+      }
+     },
+     "troparia": [
+      {
+       "text": "Thy Nativity, O Christ our God, * hath shined the light of knowledge upon the world; * for thereby, they that worshipped the stars * were instructed by a star * to worship Thee, the Sun of Righteousness, * and to know Thee, the Dayspring from on high. * O Lord, glory be to Thee.",
+       "tier": 2,
+       "src": {
+        "file": "12-28.pdf",
+        "locus": "p4 Troparion of the feast at God is the Lord"
+       },
+       "label": "of_the_feast",
+       "saint": "feast",
+       "tone": 4,
+       "sourceLabel": "On “God is the Lord ...,” the Troparion of the feast in Tone IV",
+       "repeat": 2
+      },
+      {
+       "text": "O spiritual athletes of the Lord, * blessed is the ground which hath been watered by your blood, * and holy the habitations which have received your bodies; * for in your contest ye vanquished the enemy * and preached Christ with boldness. * Entreat Him, we pray, in that He is good, ** that our souls be saved.",
+       "tier": 2,
+       "src": {
+        "file": "12-28.pdf",
+        "locus": "p4 Troparion of the holy martyrs at God is the Lord"
+       },
+       "label": "glory",
+       "saint": "Martyrs of Nicomedia",
+       "sourceLabel": "Glory ..., that of the holy martyrs, in Tone II",
+       "tone": 2
+      }
+     ],
+     "troparia_closing_rubric": {
+      "text": "Both now ..., that of the feast (Once).",
+      "tier": 1,
+      "src": {
+       "file": "12-28.pdf",
+       "locus": "p4 Both now, that of the feast (Once)"
+      }
+     },
+     "sessional_1": [
+      {
+       "text": "O Jesus Who sittest in the highest on the fiery throne with the beginningless Father and Thy divine Spirit, Thou wast pleased to be born in the flesh from the Virgin who knew not a man; wherefore, the star revealed Thee to the magi from Persia. Glory be to Thy most good counsel! Glory be to Thine appearance! Glory be to Thine utter condescension toward mankind!",
+       "tier": 1,
+       "src": {
+        "file": "12-28.pdf",
+        "locus": "p4 Sessional 1"
+       },
+       "label": "plain",
+       "saint": "feast",
+       "sourceLabel": "After the 1st chanting of the Psalter, the Sessional Hymn, in Tone I",
+       "spec_mel": "When the stone had been sealed by the Jews ...",
+       "tone": 1
+      },
+      {
+       "text": "Glory ..., Both now ..., the foregoing is repeated.",
+       "tier": 1,
+       "src": {
+        "file": "12-28.pdf",
+        "locus": "p4 Sessional 1 repeat device"
+       },
+       "label": [
+        "glory",
+        "both_now"
+       ]
+      }
+     ],
+     "sessional_2": [
+      {
+       "text": "O Theotokos, thou didst bear in thy womb, in the flesh, the one and uncommingled Godhead of the Trinity, the pre-eternal and unapproachable One, Who is equally everlasting with the invisible Father. Thy grace hath shone forth in the world, O all-hymned one. Wherefore, we cry out unceasingly: Rejoice, O pure Virgin Mother!",
+       "tier": 1,
+       "src": {
+        "file": "12-28.pdf",
+        "locus": "p4 Sessional 2"
+       },
+       "label": "plain",
+       "saint": "feast",
+       "sourceLabel": "After the 2nd chanting of the Psalter, the Sessional Hymn, in Tone III",
+       "spec_mel": "Awed by the beauty of thy virginity ...",
+       "tone": 3
+      },
+      {
+       "text": "Glory ..., Both now ..., the foregoing is repeated.",
+       "tier": 1,
+       "src": {
+        "file": "12-28.pdf",
+        "locus": "p4 Sessional 2 repeat device"
+       },
+       "label": [
+        "glory",
+        "both_now"
+       ]
+      }
+     ],
+     "canon_rubric": {
+      "text": "Canon of the feast, with 8 Troparia, including the Irmos; and that of the holy martyrs, with 4 Troparia.",
+      "tier": 1,
+      "src": {
+       "file": "12-28.pdf",
+       "locus": "p4 Canon rubric"
+      }
+     },
+     "canons": [
+      {
+       "title": "Canon of the feast, the composition of John the monk, in Tone I:",
+       "composer": "John the Monk",
+       "tone": 1,
+       "odes": {
+        "1": {
+         "irmos": {
+          "text": "The Master saved His people by working a wonder, * making solid the watery waves of the sea of old; * and having willingly been born of the Virgin, * He hath set before us a path leading to heaven. * Let us glorify Him Who is by nature equal to both the Father and mankind.",
+          "tier": 2,
+          "src": {
+           "file": "12-28.pdf",
+           "locus": "p4 Ode 1 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "Thy sacred womb, which was clearly depicted by the bush which burned without being consumed, bore the Word, mingling God with the form of a mortal man and loosing the wretched womb of Eve from the ancient bitter curse. Let us glorify Him, O ye mortals!",
+           "tier": 1,
+           "src": {
+            "file": "12-28.pdf",
+            "locus": "p5 Ode 1 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "The star plainly showed to the magi, Thee the merciful Word, existent before the sun, Who came to bring an end to sin, and wast wrapped in swaddling bands in a meager cave, and rejoicing, they beheld the very Lord Himself, as a man.",
+           "tier": 1,
+           "src": {
+            "file": "12-28.pdf",
+            "locus": "p5 Ode 1 troparion 2"
+           },
+           "label": "plain"
+          }
+         ]
+        },
+        "3": {
+         "irmos": {
+          "text": "Look upon the hymns of Thy servants, O Benefactor, * and humble the vaunted pride of the enemy; * bearing far above sin those who hymn Thee * making them unshakably firm by the foundation of faith, * O Thou good One Who seest all.",
+          "tier": 2,
+          "src": {
+           "file": "12-28.pdf",
+           "locus": "p5 Ode 3 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "Having been deemed worthy to behold the supremely rich Offspring of the most pure Bride, which passeth understanding, the chorus of shepherds bowed down in awe-filled homage; and the ranks of incorporeal beings hymned Christ the King, Who became incarnate without seed.",
+           "tier": 1,
+           "src": {
+            "file": "12-28.pdf",
+            "locus": "p5 Ode 3 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "In His tender compassion, He Who reigneth over the heights of heaven became like us through the unwedded maiden; the Word Who before was immaterial, was later clothed in material flesh, that He might draw to Himself the first-formed man, who had fallen.",
+           "tier": 1,
+           "src": {
+            "file": "12-28.pdf",
+            "locus": "p5 Ode 3 troparion 2"
+           },
+           "label": "plain"
+          }
+         ]
+        },
+        "4": {
+         "irmos": {
+          "text": "The renewal of the human race was hymned of old * and proclaimed beforehand by the prophet Habbakuk, * who having ineffably been deemed worthy to behold in image; * the Word coming forth from the mountain, * the Virgin, as a little Babe, * for the restoration of the people.",
+          "tier": 2,
+          "src": {
+           "file": "12-28.pdf",
+           "locus": "p6 Ode 4 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "Willingly receiving flesh from the Virgin, the Most High hath issued forth as equal to men, to cleanse us of the venom of the serpent's head, leading all from the sunless gates of Hades to life-bearing light, in that He is God.",
+           "tier": 1,
+           "src": {
+            "file": "12-28.pdf",
+            "locus": "p7 Ode 4 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "The nations who of old were overwhelmed by corruption, having escaped the greatest enemy, lift up their hands with hymns of praise, honoring the one Christ as Benefactor, Who hath come to us in His mercy.",
+           "tier": 1,
+           "src": {
+            "file": "12-28.pdf",
+            "locus": "p7 Ode 4 troparion 2"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Having sprouted forth from the root of Jesse, O Virgin, thou didst transcend the laws of human nature, giving birth to the pre-eternal Word of the Father, in that He Himself was well pleased to pass through thy sealed womb in His strange abasement.",
+           "tier": 1,
+           "src": {
+            "file": "12-28.pdf",
+            "locus": "p7 Ode 4 troparion 3"
+           },
+           "label": "plain"
+          }
+         ]
+        },
+        "5": {
+         "irmos": {
+          "text": "O Christ Who art our cleansing, come unto us, * who out of the night of the deeds of gloomy delusion, * valiantly hymn Thee as a Benefactor, * grant-ing us an expeditious path, * ascending upon which we find glory.",
+          "tier": 2,
+          "src": {
+           "file": "12-28.pdf",
+           "locus": "p7 Ode 5 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "By His coming in the flesh the Master hath again cut down the cruel enmity directed against us, that He might destroy the soul-destroying ruler, uniting the world with the immaterial beings, making the Begetter accessible to creation.",
+           "tier": 1,
+           "src": {
+            "file": "12-28.pdf",
+            "locus": "p7 Ode 5 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "The people who of old were darkened have finally seen the light of the radiance of the Most High; and the Son bringeth the nations to the Father as an inheritance, bestowing ineffable grace where sin once flourished exceedingly.",
+           "tier": 1,
+           "src": {
+            "file": "12-28.pdf",
+            "locus": "p7 Ode 5 troparion 2"
+           },
+           "label": "plain"
+          }
+         ]
+        },
+        "6": {
+         "irmos": {
+          "text": "Dwelling in the uttermost depths of the sea, * Jonah besought Thee to come and still the tempest; * and I, pierced by the arrow of the tyrant, * chant unto Thee, O Christ * Thou Destroyer of evil, * do Thou come quickly unto my slothfulness!",
+          "tier": 2,
+          "src": {
+           "file": "12-28.pdf",
+           "locus": "p8 Ode 6 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "God the Word, Who from the beginning was with God, now strengtheneth that which of old was seen to be weakened, that he may preserve that which He Himself shares with us, straightway showing it to be free from the passions.",
+           "tier": 1,
+           "src": {
+            "file": "12-28.pdf",
+            "locus": "p8 Ode 6 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "He Who dwelleth in light, and, contrary to His dignity, hath now been well pleased to dwell in a manger, cometh forth from the loins of Abraham for the sake of us who have fallen into the deep darkness of transgressions, that, for the salvation of mankind, He might raise up His fallen children.",
+           "tier": 1,
+           "src": {
+            "file": "12-28.pdf",
+            "locus": "p8 Ode 6 troparion 2"
+           },
+           "label": "plain"
+          }
+         ]
+        },
+        "7": {
+         "irmos": {
+          "text": "Captured by the love of the King of all, * the children reviled the uncontrollable rage and ungodly blasphemies of the tyrant, * and the great fire submitted to them as they spake unto the Master saying: * Blessed art Thou throughout the ages",
+          "tier": 2,
+          "src": {
+           "file": "12-28.pdf",
+           "locus": "p9 Ode 7 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "The furnace which had been raised to a sevenfold heat savagely burnt the minions, but spared the youths who were wholly consumed with the fear of God; for the flame crowned them when the Lord freely granted them dew for the sake of their piety.",
+           "tier": 1,
+           "src": {
+            "file": "12-28.pdf",
+            "locus": "p9 Ode 7 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "O Christ our Helper, using Thine ineffable incarnation as a bulwark of defense, and having taken on our form, Thou hast put to shame the adversary of mankind, bearing the richness of Thy deification, which we hope for, having fallen from the heights into the darkness of the uttermost depths.",
+           "tier": 1,
+           "src": {
+            "file": "12-28.pdf",
+            "locus": "p9 Ode 7 troparion 2"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Thou hast most mightily cast down sin, which is exalted in evil without restraint, frenzied from the perversion of the world; and those whom it formerly attracted hast Thou saved from its snares today, having become incarnate of Thine own will, O Benefactor.",
+           "tier": 1,
+           "src": {
+            "file": "12-28.pdf",
+            "locus": "p9 Ode 7 troparion 3"
+           },
+           "label": "plain"
+          }
+         ]
+        },
+        "8": {
+         "irmos": {
+          "text": "The children who in the time of the Old Covenant * were cast into the fire, * prefigured the unconsumed womb of the maiden, * which hath supra-naturally given birth yet remaineth sealed; * and both wondrously working as a single miracle * moveth the people to hymn the Grace of each.",
+          "tier": 2,
+          "src": {
+           "file": "12-28.pdf",
+           "locus": "p10 Ode 8 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "Mankind, having fled the destructive delusion of becoming divine, unceasingly hymneth the Word Who hath abased Himself, and like the youths and all creation, with fear and trembling offereth meager praise, being corrupt, but wisely enduring.",
+           "tier": 1,
+           "src": {
+            "file": "12-28.pdf",
+            "locus": "p10 Ode 8 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Thou hast come, O Restoration of the nations, to bring lost human nature back from the hills of the wilderness to the flowered pastures; that Thou mightest extinguish the violent power of the manslayer, having by providence appeared as God and man.",
+           "tier": 1,
+           "src": {
+            "file": "12-28.pdf",
+            "locus": "p10 Ode 8 troparion 2"
+           },
+           "label": "plain"
+          }
+         ]
+        },
+        "9": {
+         "irmos": {
+          "text": "From fear it may be easier, * for us to prefer silence, * for though not fraught with danger, O Virgin, * it is difficult to fashion hymns fittingly wrought for thee. * Yet, O Mother, grant us the power to chant in such a way, * insofar as it is our will.",
+          "tier": 2,
+          "src": {
+           "file": "12-28.pdf",
+           "locus": "p10 Ode 9 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "O pure Mother, having beheld the indistinct images and dim shadows of the Word Who hath newly appeared through the closed gates, but mindful now of His true radiance, we bless thy womb as is meet.",
+           "tier": 1,
+           "src": {
+            "file": "12-28.pdf",
+            "locus": "p11 Ode 9 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Having attained their desire and been deemed worthy to see the advent of God, the people who delight in Christ are now consoled by this, insofar as thou bestowest life-bearing grace to those who worship this glory, O pure Virgin.",
+           "tier": 1,
+           "src": {
+            "file": "12-28.pdf",
+            "locus": "p11 Ode 9 troparion 2"
+           },
+           "label": "plain"
+          }
+         ]
+        }
+       }
+      },
+      {
+       "title": "Canon of the holy martyrs, the acrostic whereof is: “The multitude of right victorious martyrs saveth me”, the composition of Joseph, in Tone I:",
+       "composer": "Joseph",
+       "tone": 1,
+       "acrostic": "The multitude of right victorious martyrs saveth me",
+       "odes": {
+        "1": {
+         "irmos": {
+          "text": "Let us all chant a triumphant hymn unto God * Who wrought wondrous miracles * with His upraised arm, * and saved Israel, * for He hath been glorified.",
+          "tier": 2,
+          "src": {
+           "file": "12-28.pdf",
+           "locus": "p5 Ode 1 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "O vast multitude of honored martyrs, wash away the multitude of my many transgressions by your mediation, and grant me discourse, that I may hymn your feast.",
+           "tier": 1,
+           "src": {
+            "file": "12-28.pdf",
+            "locus": "p5 Ode 1 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "O most radiant beacons of the Church, right victorious martyrs who have glorified Christ with your members, ye have now been glorified in your radiant memorial.",
+           "tier": 1,
+           "src": {
+            "file": "12-28.pdf",
+            "locus": "p5 Ode 1 troparion 2"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "The divine love of the passion-bearers abolished the godless tyranny of the unbelievers and destroyed the evil opposition of the demons with grace.",
+           "tier": 1,
+           "src": {
+            "file": "12-28.pdf",
+            "locus": "p5 Ode 1 troparion 3"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Confessing the omnipotent God, Who assumed flesh and destroyed death by death, the martyrs were slain, and have received life everlasting.",
+           "tier": 1,
+           "src": {
+            "file": "12-28.pdf",
+            "locus": "p5 Ode 1 troparion 4"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "O all-hymned and blessed one, I hymn thee who hast given birth to the supremely hymned God in the flesh, Who hath magnified the spiritual athletes who have vanquished the foe.",
+           "tier": 1,
+           "src": {
+            "file": "12-28.pdf",
+            "locus": "p5 Ode 1 Theotokion"
+           },
+           "label": "theotokion",
+           "sourceLabel": "Theotokion",
+           "label_inline": true
+          }
+         ]
+        },
+        "3": {
+         "irmos": {
+          "text": "Let my heart be established in Thy will O Christ God, * Who hath established a second heaven over the waters, * and founded the earth upon the waters, * O all-powerful One.",
+          "tier": 2,
+          "src": {
+           "file": "12-28.pdf",
+           "locus": "p6 Ode 3 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "Burning most beautifully with the love of Christ, O all-praised ones, ye were in nowise afraid when the fire was kindled; and having found your end therein, ye have been glorified together.",
+           "tier": 1,
+           "src": {
+            "file": "12-28.pdf",
+            "locus": "p6 Ode 3 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Proclaiming God with lively voice, O all-praised warriors of Christ, ye were undaunted by the threats of the ungodly, and ye met your end, crying out with one voice as did the children.",
+           "tier": 1,
+           "src": {
+            "file": "12-28.pdf",
+            "locus": "p6 Ode 3 troparion 2"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "“Let us not fear the fire which is our fellow servant!” the valiant ones cried out together, rejoicing in soul; “We are slain for Thee, O Savior, Who hast slain and abolished death!”",
+           "tier": 1,
+           "src": {
+            "file": "12-28.pdf",
+            "locus": "p6 Ode 3 troparion 3"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "In a manner past all telling and understanding, O pure Virgin, God became man through thee, that He might deify mankind; wherefore, together we, the faithful, call thee blessed.",
+           "tier": 1,
+           "src": {
+            "file": "12-28.pdf",
+            "locus": "p6 Ode 3 Theotokion"
+           },
+           "label": "theotokion",
+           "sourceLabel": "Theotokion",
+           "label_inline": true
+          }
+         ]
+        },
+        "4": {
+         "irmos": {
+          "text": "I have heard report of Thee, O Lord * and I am afraid. * Having understood Thy works, * I have glorified Thy might, * thus said the prophet.",
+          "tier": 2,
+          "src": {
+           "file": "12-28.pdf",
+           "locus": "p7 Ode 4 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "Having bound their hearts with Thy love, O Word, the spiritual athletes who were slain like innocent lambs for Thy sake revealed themselves to be emulators of Thy suffering.",
+           "tier": 1,
+           "src": {
+            "file": "12-28.pdf",
+            "locus": "p7 Ode 4 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Sailing your souls to the haven of salvation by the Spirit, O blessed and holy ones, ye escaped the storm of the madness of idolatry.",
+           "tier": 1,
+           "src": {
+            "file": "12-28.pdf",
+            "locus": "p7 Ode 4 troparion 2"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "In the contest of martyrdom ye showed yourselves to be steadfast, unshaken and undaunted, overcoming the opposition of the persecutors with divine faith.",
+           "tier": 1,
+           "src": {
+            "file": "12-28.pdf",
+            "locus": "p7 Ode 4 troparion 3"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Delivered from the ancient curse by thy birth giving, O blessed one, we who glorify thee as the Theotokos have received blessing, life and deliverance.",
+           "tier": 1,
+           "src": {
+            "file": "12-28.pdf",
+            "locus": "p7 Ode 4 Theotokion"
+           },
+           "label": "theotokion",
+           "sourceLabel": "Theotokion",
+           "label_inline": true
+          }
+         ]
+        },
+        "5": {
+         "irmos": {
+          "text": "Shine forth thy radiant and everlasting light * upon us who rise early at dawn, * unto the judgments of Thy commandments, * O Master, Lover of mankind, * Christ our God.",
+          "tier": 2,
+          "src": {
+           "file": "12-28.pdf",
+           "locus": "p7 Ode 5 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "The memorial of Thy spiritual athletes, which is manifest in light, hath shone forth and illumined the ends of the earth with divine distributions of miracles, O Christ our God.",
+           "tier": 1,
+           "src": {
+            "file": "12-28.pdf",
+            "locus": "p7 Ode 5 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "The sacred ministers offering sacrifice were themselves offered as perfect whole burnt offerings, magnifying Christ with all the many other martyrs.",
+           "tier": 1,
+           "src": {
+            "file": "12-28.pdf",
+            "locus": "p8 Ode 5 troparion 2"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Made temples of God through baptism, the saints received a holy end together in the house of God, and have been taken up to the temple of heaven.",
+           "tier": 1,
+           "src": {
+            "file": "12-28.pdf",
+            "locus": "p8 Ode 5 troparion 3"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "That He might unite to those on high those who through disobedience had fallen headlong into the great pit, God made His abode within thy womb and became a man, O all-immaculate one.",
+           "tier": 1,
+           "src": {
+            "file": "12-28.pdf",
+            "locus": "p8 Ode 5 Theotokion"
+           },
+           "label": "theotokion",
+           "sourceLabel": "Theotokion",
+           "label_inline": true
+          }
+         ]
+        },
+        "6": {
+         "irmos": {
+          "text": "Emulating the prophet Jonah, I cry aloud: * Free Thou my life from corruption, O good One; * and save me who crieth out: * O Savior of the world, Glory be to Thee! Thou wast the leader of the sacred people, O glorious hieromartyr Anthimus, and didst send those who suffered before thee into the joy of heaven.",
+          "tier": 2,
+          "src": {
+           "file": "12-28.pdf",
+           "locus": "p8 Ode 6 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "Like pure gold in the midst of the fire your martyric piety was recognized by Jesus, far outshining the brilliance of the sun.",
+           "tier": 1,
+           "src": {
+            "file": "12-28.pdf",
+            "locus": "p8 Ode 6 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Having died in the flesh, ye have inherited true life with Christ, Who hath shown you to be more powerful than your tortures.",
+           "tier": 1,
+           "src": {
+            "file": "12-28.pdf",
+            "locus": "p8 Ode 6 troparion 2"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "By the power of Jesus Who was born of Thee, O Mary, thou didst truly remain a virgin after giving birth, as thou wast before birth giving: a truly and most glorious wonder!",
+           "tier": 1,
+           "src": {
+            "file": "12-28.pdf",
+            "locus": "p8 Ode 6 Theotokion"
+           },
+           "label": "theotokion",
+           "sourceLabel": "Theotokion",
+           "label_inline": true
+          }
+         ]
+        },
+        "7": {
+         "irmos": {
+          "text": "Thy children who were in the furnace O Savior, * were neither touched nor troubled by The fire. * Whereupon the three sang, as with a single mouth * Thy praises and blessed Thee, saying: * 'O God of our fathers, Blessed art Thou.'",
+          "tier": 2,
+          "src": {
+           "file": "12-28.pdf",
+           "locus": "p9 Ode 7 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "Looking toward those things alone which are abiding, O blessed ones, by divine power ye were shown to be greater than the fire like the three godly children in Babylon, and are illumined with divine light.",
+           "tier": 1,
+           "src": {
+            "file": "12-28.pdf",
+            "locus": "p9 Ode 7 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Reviling the irrational edict of the tyrants, O wise ones, with the sacred women and the godly children ye truly offered yourselves wholly to the King of all as a sacrifice.",
+           "tier": 1,
+           "src": {
+            "file": "12-28.pdf",
+            "locus": "p9 Ode 7 troparion 2"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Reverently placing the enlightenment of the knowledge of Christ within your souls, ye truly passed through the dark cloud of ungodliness, O spiritual athletes, and have arrived in everlasting light.",
+           "tier": 1,
+           "src": {
+            "file": "12-28.pdf",
+            "locus": "p9 Ode 7 troparion 3"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Thou hast been revealed to be greater than the heavens, O thou who hast given birth to the Master and God of all, Him do thou earnestly beseech without ceasing, O all-holy and pure one, that He save those who hymn thee with ardent faith.",
+           "tier": 1,
+           "src": {
+            "file": "12-28.pdf",
+            "locus": "p10 Ode 7 Theotokion"
+           },
+           "label": "theotokion",
+           "sourceLabel": "Theotokion",
+           "label_inline": true
+          }
+         ]
+        },
+        "8": {
+         "irmos": {
+          "text": "Unto Christ who saved the children * that sang His praises * and who bedewed the raging furnace, * let us hymn and supremely exalt throughout all ages.",
+          "tier": 2,
+          "src": {
+           "file": "12-28.pdf",
+           "locus": "p10 Ode 8 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "The relics of the martyrs pour forth a healing myrrh of divine fragrance and remove the stench of the passions from those who with faith hymn Thee as Christ throughout the ages.",
+           "tier": 1,
+           "src": {
+            "file": "12-28.pdf",
+            "locus": "p10 Ode 8 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Walking in the midst of the fire, O most comely spiritual athletes, ye showed yourselves to be like roses, crying out with fervor: Hymn and supremely exalt Christ throughout the ages!",
+           "tier": 1,
+           "src": {
+            "file": "12-28.pdf",
+            "locus": "p10 Ode 8 troparion 2"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Having suffered together, the youths and virgins, the old and the young, holy infants and a countless multitude of women have received a place in the choirs on high.",
+           "tier": 1,
+           "src": {
+            "file": "12-28.pdf",
+            "locus": "p10 Ode 8 troparion 3"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Ezekiel beheld thee, O Virgin, as the closed portal through which Jesus passed, making His abode within thy womb, and assuming flesh from thy blood without undergoing commingling.",
+           "tier": 1,
+           "src": {
+            "file": "12-28.pdf",
+            "locus": "p10 Ode 8 Theotokion"
+           },
+           "label": "theotokion",
+           "sourceLabel": "Theotokion",
+           "label_inline": true
+          }
+         ]
+        },
+        "9": {
+         "irmos": {
+          "text": "The light-bearing cloud upon whom * the beginningless Master of all descended from heaven, * like the dew upon the fleece, * and of whom He was incarnate, * becoming a man for our sake, * let us all magnify as the pure Mother of God.",
+          "tier": 2,
+          "src": {
+           "file": "12-28.pdf",
+           "locus": "p11 Ode 9 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "Like willingly slaughtered sheep ye were immolated together, and as pure sacrifices ye brought yourselves to the Master Who was slain for us mortals, O right victorious martyrs; and together ye have received crowns of triumph as is meet.",
+           "tier": 1,
+           "src": {
+            "file": "12-28.pdf",
+            "locus": "p11 Ode 9 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Standing before the Lord with the holy prophets, the honored apostles and the choirs of chosen angels, O ye multitude of sacred martyrs, pray that He save from perils and misfortunes, those who bless you with faith.",
+           "tier": 1,
+           "src": {
+            "file": "12-28.pdf",
+            "locus": "p11 Ode 9 troparion 2"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Your sacred memory far outshineth the rays of the sun, O all-praised spiritual athletes, ever dispelling the darkness of the demons, and enlightening all who bless you with faith and love as is meet.",
+           "tier": 1,
+           "src": {
+            "file": "12-28.pdf",
+            "locus": "p11 Ode 9 troparion 3"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "O all-immaculate and pure one, who hast given birth to the divine Light Who shone forth from the Father, take pity on my soul, which hath been darkened by the deceptions of life and hath become the plaything of the demons, and grant that through light it may find saving repentance.",
+           "tier": 1,
+           "src": {
+            "file": "12-28.pdf",
+            "locus": "p11 Ode 9 Theotokion"
+           },
+           "label": "theotokion",
+           "sourceLabel": "Theotokion",
+           "label_inline": true
+          }
+         ]
+        }
+       }
+      }
+     ],
+     "kontakia_ode3": [
+      {
+       "text": "Made steadfast in soul by faith, the twenty thousand holy spiritual athletes accepted suffering by fire, crying out to Him Who was born from the Virgin: “O pre-eternal God, accept us as wholeburnt offerings to Thee, as Thou didst accept the gold, myrrh and frankincense from the Persian kings!”",
+       "tier": 1,
+       "src": {
+        "file": "12-28.pdf",
+        "locus": "p6 Kontakion of the holy martyrs (after Ode III)"
+       },
+       "label": "plain",
+       "saint": "Martyrs of Nicomedia",
+       "sourceLabel": "Kontakion of the holy martyrs, in Tone II",
+       "spec_mel": "The steadfast ...",
+       "tone": 2
+      }
+     ],
+     "sessional_ode3": [
+      {
+       "text": "The honored army of the twenty thousand martyrs hath shone forth upon us, illumining the hearts and minds of the pious for the sake of their faith; for, aflame with the divine love of the Master, with zeal the valiant ones accepted a holy demise by fire.",
+       "tier": 1,
+       "src": {
+        "file": "12-28.pdf",
+        "locus": "p6 Ode III sessional"
+       },
+       "label": "plain",
+       "saint": "Martyrs of Nicomedia",
+       "sourceLabel": "Sessional Hymn of the holy martyrs, in Tone I",
+       "spec_mel": "Thy tomb, O Savior ...",
+       "tone": 1
+      },
+      {
+       "text": "For our sake Thou wast laid in a manger of dumb beasts, O long-suffering Savior, having become a babe of Thine own will; and the shepherds hymned Thee with the angels, crying aloud: “Glory and praise to Christ our God, Who hath been born on earth and deified the nature of mortals!”",
+       "tier": 1,
+       "src": {
+        "file": "12-28.pdf",
+        "locus": "p6 Ode III sessional, of the feast"
+       },
+       "type": "of_the_feast",
+       "saint": "feast",
+       "label": [
+        "glory",
+        "both_now",
+        "of_the_feast"
+       ],
+       "sourceLabel": "Glory ..., Both now ..., Sessional Hymn of the feast, in Tone I",
+       "tone": 1
+      }
+     ],
+     "kontakia_ode6": [
+      {
+       "text": "Today the Virgin giveth birth to Him Who is transcendent in essence; * and the earth offereth a cave to Him Who is unapproachable. * angels with shepherds give glory; * the Magi journey with a star; ** for our sake a young Child is born, Who is the pre-eternal God.",
+       "tier": 2,
+       "src": {
+        "file": "12-28.pdf",
+        "locus": "p8 Kontakion of the feast (after Ode VI)"
+       },
+       "label": "plain",
+       "saint": "feast",
+       "sourceLabel": "Kontakion of the feast, in Tone III",
+       "spec_mel": "Today the Virgin ...",
+       "tone": 3
+      },
+      {
+       "text": "Bethlehem hath opened Eden! We have found Joy in a secret place: come, and let us receive the things of paradise within the cave. There the unwatered Root hath blossomed, bearing forgiveness as its fruit. There an unfailing Wellspring hath been found, from whence David of old longed to drink. There the Virgin hath given birth to the Babe, straightway quenching the thirst of Adam and David. Wherefore, let us hasten to this place where now is born a young Child, the pre-eternal God!",
+       "tier": 1,
+       "src": {
+        "file": "12-28.pdf",
+        "locus": "p9 Ikos of the feast"
+       },
+       "label": "plain",
+       "saint": "feast",
+       "sourceLabel": "Ikos",
+       "label_inline": true
+      }
+     ],
+     "exapostilarion": {
+      "text": "From on high our Savior, the Dayspring of the East hath visited us and we who are in shadowy darkness have truly found Him; for the Lord hath been born from the Virgin.",
+      "tier": 1,
+      "src": {
+       "file": "12-28.pdf",
+       "locus": "p11 Exapostilarion"
+      },
+      "sourceLabel": "Exapostilarion of the feast",
+      "saint": "feast",
+      "repeat": 3
+     },
+     "aposticha_rubric": {
+      "text": "On the Aposticha, Stichera of the feast, in Tone VI:",
+      "tier": 1,
+      "src": {
+       "file": "12-28.pdf",
+       "locus": "p11 Matins Aposticha rubric"
+      }
+     },
+     "aposticha": [
+      {
+       "text": "O house of Ephratha, * holy city of Sion, * with joy receive the Master of all * Who within thee is ineffably born from the Virgin, * desiring to record in the census of paradise * those who had fallen away. * To Him do we cry aloud: * Blessed art Thou Who hast come! ** Glory be to Thee, O our God!",
+       "tier": 2,
+       "src": {
+        "file": "12-28.pdf",
+        "locus": "p11 Matins Aposticha 1"
+       },
+       "label": "plain",
+       "tone": 6,
+       "saint": "feast",
+       "spec_mel": "Go on before us, O angelic hosts ..."
+      },
+      {
+       "text": "From the womb before the morning star have I begotten Thee. * The Lord hath sworn and will not repent.",
+       "tier": 2,
+       "src": {
+        "file": "12-28.pdf",
+        "locus": "p11 Matins Aposticha verse 1"
+       },
+       "label": "refrain",
+       "sourceLabel": "Verse",
+       "label_inline": true
+      },
+      {
+       "text": "The choir of those who piped, * beholding Thee, O Word, cried: Thou hast revealed Thyself to be like us, * wrapped in swaddling bands in the cave, * lying in the manger; * hymning Thee openly with the angels, they sang: * Glory to God in the highest! * And with them we cry aloud: * Blessed art Thou Who hast been born! ** Glory be to Thee, O our God!",
+       "tier": 2,
+       "src": {
+        "file": "12-28.pdf",
+        "locus": "p12 Matins Aposticha 2"
+       },
+       "label": "plain",
+       "saint": "feast",
+       "spec_mel": "Go on before us, O angelic hosts ..."
+      },
+      {
+       "text": "The Lord said unto my Lord: * Sit Thou at My right hand.",
+       "tier": 2,
+       "src": {
+        "file": "12-28.pdf",
+        "locus": "p12 Matins Aposticha verse 2"
+       },
+       "label": "refrain",
+       "sourceLabel": "Verse",
+       "label_inline": true
+      },
+      {
+       "text": "He among the prophets whose voice is great crieth out: * The Master desireth to be born as a babe * from the womb of the Virgin, * in a manner transcending all telling and understanding, * for He is truly the angel of great counsel, * the Life of the living! * And with them we also cry aloud: * Blessed art Thou Who hast been born! ** Glory be to Thee, O our God!",
+       "tier": 2,
+       "src": {
+        "file": "12-28.pdf",
+        "locus": "p12 Matins Aposticha 3"
+       },
+       "label": "plain",
+       "saint": "feast",
+       "spec_mel": "Go on before us, O angelic hosts ..."
+      }
+     ],
+     "aposticha_closer": {
+      "text": "Heaven and earth are glad today, as the prophets said, and angels and mortals keep spiritual festival, for God hath appeared in the flesh, born of the Virgin, to those who sit in darkness and shadow: the cave and the manger have received Him; the shepherds proclaim the wonder; the magi from the East bring gifts to Bethlehem; and with our unworthy lips we offer Him the praise of the angels: Glory to God in the highest, and on earth peace! For the expectation of the nations hath come, and coming hath saved us from slavery to the enemy.",
+      "tier": 1,
+      "src": {
+       "file": "12-28.pdf",
+       "locus": "p12 Matins Aposticha Glory, Both now"
+      },
+      "type": "of_the_feast",
+      "saint": "feast",
+      "label": [
+       "glory",
+       "both_now",
+       "of_the_feast"
+      ],
+      "sourceLabel": "Glory ..., Both now ..., in Tone I",
+      "tone": 1
+     }
+    },
+    "liturgy": {
+     "order": [
+      "beatitudes_rubric",
+      "beatitudes",
+      "troparia",
+      "kontakia",
+      "prokeimena",
+      "epistles",
+      "alleluias",
+      "gospels",
+      "megalynarion_rubric",
+      "megalynarion_refrain",
+      "megalynarion",
+      "communion_verses"
+     ],
+     "beatitudes_rubric": {
+      "text": "On the Beatitudes, 6 Troparia: 3 from ODE IV, and 3 from ODE V of the canon of the feast.",
+      "tier": 1,
+      "src": {
+       "file": "12-28.pdf",
+       "locus": "p13 Beatitudes rubric"
+      }
+     },
+     "beatitudes": [
+      {
+       "text": "Receiving flesh from the Virgin of His own will, the Most High hath issued forth, equal to men, to purge away the venom of the serpent's head, leading all from the sunless gates of Hades to life-bearing light, in that He is God.",
+       "tier": 1,
+       "src": {
+        "file": "12-28.pdf",
+        "locus": "p13 Beatitude 1"
+       },
+       "label": "plain"
+      },
+      {
+       "text": "The nations who of old were overwhelmed by corruption, having escaped the greatest enemy, lift up their hands with hymns of praise, honoring the one Christ as Benefactor, Who hath come to us in His mercy.",
+       "tier": 1,
+       "src": {
+        "file": "12-28.pdf",
+        "locus": "p13 Beatitude 2"
+       },
+       "label": "plain"
+      },
+      {
+       "text": "Having grown forth from the root of Jesse, O Virgin, thou didst transcend the laws of human nature, giving birth to the pre-eternal Word of the Father, in that He Himself was well pleased to pass through thy sealed womb in His strange abasement.",
+       "tier": 1,
+       "src": {
+        "file": "12-28.pdf",
+        "locus": "p13 Beatitude 3"
+       },
+       "label": "plain"
+      },
+      {
+       "text": "By His coming in the flesh the Master hath again cut down the cruel enmity directed against us, that He might destroy the soul-destroying ruler, uniting the world with the immaterial beings, making the Begetter accessible to creation.",
+       "tier": 1,
+       "src": {
+        "file": "12-28.pdf",
+        "locus": "p13 Beatitude 4"
+       },
+       "label": "plain",
+       "repeat": 2
+      },
+      {
+       "text": "The people who of old were darkened have finally seen the light of the radiance of the Most High; and the Son bringeth the nations to the Father as an inheritance, bestowing ineffable grace where sin once flourished exceedingly.",
+       "tier": 1,
+       "src": {
+        "file": "12-28.pdf",
+        "locus": "p13 Beatitude 5"
+       },
+       "label": "plain"
+      }
+     ],
+     "troparia": [
+      {
+       "text": "Thy Nativity, O Christ our God, * hath shined the light of knowledge upon the world; * for thereby, they that worshipped the stars * were instructed by a star * to worship Thee, the Sun of Righteousness, * and to know Thee, the Dayspring from on high. ** O Lord, glory be to Thee.",
+       "tier": 2,
+       "src": {
+        "file": "12-28.pdf",
+        "locus": "p13 Troparion of the feast at Liturgy"
+       },
+       "label": "plain",
+       "saint": "feast",
+       "sourceLabel": "Troparion of the feast, in Tone IV",
+       "tone": 4
+      },
+      {
+       "text": "O spiritual athletes of the Lord, * blessed is the ground which hath been watered by your blood, * and holy the habitations which have received your bodies; * for in your contest ye vanquished the enemy * and preached Christ with boldness. * Entreat Him, we pray, in that He is good, ** that our souls be saved.",
+       "tier": 2,
+       "src": {
+        "file": "12-28.pdf",
+        "locus": "p13 Troparion of the holy martyrs at Liturgy"
+       },
+       "label": "plain",
+       "saint": "Martyrs of Nicomedia",
+       "sourceLabel": "Troparion of the holy martyrs, in Tone II",
+       "tone": 2
+      }
+     ],
+     "kontakia": [
+      {
+       "text": "Made steadfast in soul by faith, the twenty thousand holy spiritual athletes accepted suffering by fire, crying out to Him Who was born from the Virgin: “O pre-eternal God, accept us as wholeburnt offerings to Thee, as Thou didst accept the gold, myrrh and frankincense from the Persian kings!”",
+       "tier": 1,
+       "src": {
+        "file": "12-28.pdf",
+        "locus": "p13 Kontakion of the holy martyrs at Liturgy"
+       },
+       "label": "plain",
+       "saint": "Martyrs of Nicomedia",
+       "sourceLabel": "Kontakion of the holy martyrs, in Tone II",
+       "tone": 2
+      },
+      {
+       "text": "Today the Virgin giveth birth to Him Who is transcendent in essence; * and the earth offereth a cave to Him Who is unapproachable. * angels with shepherds give glory; * the Magi journey with a star; ** for our sake a young Child is born, Who is the pre-eternal God.",
+       "tier": 2,
+       "src": {
+        "file": "12-28.pdf",
+        "locus": "p13 Kontakion of the feast at Liturgy"
+       },
+       "label": "plain",
+       "saint": "feast",
+       "sourceLabel": "Kontakion of the feast, in Tone III",
+       "tone": 3
+      }
+     ],
+     "prokeimena": [
+      {
+       "text": "Let all the earth worship Thee and chant unto Thee; * let them chant unto Thy name, O Most High.",
+       "tier": 2,
+       "src": {
+        "file": "12-28.pdf",
+        "locus": "p14 Prokeimenon of the feast"
+       },
+       "tone": 8,
+       "saint": "feast",
+       "sourceLabel": "The Prokeimenon, in the VIII Tone",
+       "label_inline": true
+      },
+      {
+       "text": "Thou, O Lord, shalt keep us and shalt preserve us * from this generation, and for evermore.",
+       "tier": 2,
+       "src": {
+        "file": "12-28.pdf",
+        "locus": "p14 Prokeimenon of the saints"
+       },
+       "tone": 5,
+       "saint": "Martyrs of Nicomedia",
+       "sourceLabel": "Prokeimenon of the saints, in Tone V",
+       "label_inline": true
+      },
+      {
+       "text": "Save me, O Lord, for a righteous man there is no more; for truths have diminished from the sons of men.",
+       "tier": 1,
+       "src": {
+        "file": "12-28.pdf",
+        "locus": "p14 Prokeimenon verse"
+       },
+       "label": "refrain",
+       "saint": "Martyrs of Nicomedia",
+       "sourceLabel": "Verse",
+       "label_inline": true
+      }
+     ],
+     "epistles": [
+      {
+       "heading": "EPISTLE TO THE ROMANS,",
+       "src": {
+        "file": "12-28.pdf",
+        "locus": "p14 Epistle"
+       },
+       "citation_verbatim": "§ 96, (ROM. 8: 3-9)",
+       "citation": {
+        "book": "Romans",
+        "chapter": 8,
+        "verses": "3-9",
+        "pericope_number": 96
+       },
+       "citation_basis": "printed"
+      }
+     ],
+     "alleluias": [
+      {
+       "text": "The heavens declare the glory of God, and the firmament proclaimeth the work of His hands.",
+       "tier": 1,
+       "src": {
+        "file": "12-28.pdf",
+        "locus": "p14 Alleluia of the feast"
+       },
+       "saint": "feast",
+       "sourceLabel": "Alleluia, in Tone I",
+       "label_inline": true,
+       "tone": 1
+      },
+      {
+       "text": "Shout with jubilation unto the Lord all the earth; chant ye unto His name, give glory in praise of Him.",
+       "tier": 1,
+       "src": {
+        "file": "12-28.pdf",
+        "locus": "p14 Alleluia of the saints"
+       },
+       "saint": "Martyrs of Nicomedia",
+       "sourceLabel": "Alleluia, in Tone IV",
+       "label_inline": true,
+       "tone": 4
+      },
+      {
+       "text": "For Thou hast proved us, O God, and by fire hast Thou tried us even as silver is tried by fire.",
+       "tier": 1,
+       "src": {
+        "file": "12-28.pdf",
+        "locus": "p14 Alleluia verse"
+       },
+       "label": "refrain",
+       "saint": "Martyrs of Nicomedia",
+       "sourceLabel": "Verse",
+       "label_inline": true
+      }
+     ],
+     "gospels": [
+      {
+       "heading": "GOSPEL ACCORDING TO LUKE,",
+       "src": {
+        "file": "12-28.pdf",
+        "locus": "p14 Gospel"
+       },
+       "citation_verbatim": "§51, (LK 10:19-21)",
+       "citation": {
+        "book": "Luke",
+        "chapter": 10,
+        "verses": "19-21",
+        "pericope_number": 51
+       },
+       "citation_basis": "printed"
+      }
+     ],
+     "megalynarion_rubric": {
+      "text": "In place of “Meet it is” we chant the following",
+      "tier": 1,
+      "src": {
+       "file": "12-28.pdf",
+       "locus": "p14 In place of \"Meet it is\""
+      }
+     },
+     "megalynarion_refrain": {
+      "text": "Magnify, O my soul, the most pure Virgin Theotokos, who is more honorable and more glorious than the armies on high!",
+      "tier": 1,
+      "src": {
+       "file": "12-28.pdf",
+       "locus": "p14 Refrain before the festal Irmos"
+      },
+      "label": "refrain",
+      "sourceLabel": "Refrain",
+      "label_inline": true
+     },
+     "megalynarion": {
+      "text": "A strange and most wondrous mystery do I see: * the cave is heaven; * the Virgin the throne of the cherubim; * the manger a room, in which Christ God, * whom nothing can contain, is laid. * Whom we praise and magnify.",
+      "tier": 2,
+      "src": {
+       "file": "12-28.pdf",
+       "locus": "p15 Irmos of Ode IX of Canon I of the feast, at Liturgy"
+      },
+      "sourceLabel": "Katavasia I",
+      "label_inline": true
+     },
+     "communion_verses": [
+      {
+       "text": "The Lord hath sent redemption unto His people.",
+       "tier": 1,
+       "src": {
+        "file": "12-28.pdf",
+        "locus": "p15 Communion Verse of the feast"
+       },
+       "label": "of_the_feast",
+       "saint": "feast",
+       "sourceLabel": "Communion Verse",
+       "label_inline": true
+      },
+      {
+       "text": "Rejoice in the Lord, O ye righteous; praise is due the righteous",
+       "tier": 1,
+       "src": {
+        "file": "12-28.pdf",
+        "locus": "p15 Communion Verse of the saints"
+       },
+       "label": "plain",
+       "saint": "Martyrs of Nicomedia",
+       "sourceLabel": "Communion Verse",
+       "label_inline": true
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "12-29": {
+  "_encoded": [
+   "c0.identity",
+   "c0.vespers",
+   "c0.matins",
+   "c0.liturgy"
+  ],
+  "commemorations": [
+   {
+    "kind": "afterfeast",
+    "feast_ref": "nativity_christ",
+    "name": "the fourteen thousand holy Infants slain for Christ's sake in Bethlehem",
+    "title": {
+     "text": "AFTERFEAST OF THE NATIVITY OF OUR LORD JESUS CHRIST COMMEMORATION OF THE FOURTEEN THOUSAND INFANTS SLAIN FOR CHRIST'S SAKE IN BETHLEHEM OF JUDEA BY HEROD & OF OUR VENERABLE FATHER MARCELLUS, ABBOT OF THE MONASTERY OF THE SLEEPLESS ONES",
+     "tier": 1,
+     "src": {
+      "file": "12-29.pdf",
+      "locus": "p1 title"
+     },
+     "sourceLabel": "THE 29th DAY OF THE MONTH OF DECEMBER"
+    },
+    "rank": "six_stichera",
+    "fekula_section": "2G1",
+    "oca_primary": true,
+    "source_file": "12-29.pdf",
+    "note": "THE FIFTH DAY OF THE NATIVITY: the afterfeast with the Holy Innocents and St. Marcellus. One printed service: one entry, items tagged with `saint`. Rank by the 1.1 waterfall: no Little Vespers, no Polyeleos, no Great Doxology (stichera on the Praises AND an aposticha at Matins), 3 + 3 stichera: `six_stichera`; in the afterfeast, Fekula 2G1. ODS vol. III has no fixed entry for 29 December. Lord I have cried: 3 of the infants and 3 of the venerable one; Glory of the innocents (Andrew of Crete), Both now of the feast. Three troparia. Matins: the first canon of the feast \"with 6 Troparia; and two canons of the saints, with a total of 8\"; the kontakion and ikos of the feast after Ode III, of the innocents after Ode VI; on the Praises \"4 Stichera of the holy innocents\" (three printed, the first Twice, in Tones I, II and III), Glory of the venerable one. At Liturgy: two prokeimena, two Alleluias (neither with a verse), the Gospel of the flight into Egypt, two communion verses; in place of \"Meet it is\" the refrain and the irmos of Canon I (Q-0024).",
+    "vespers": {
+     "order": [
+      "lic_rubric",
+      "lic",
+      "lic_glory",
+      "lic_closer",
+      "aposticha_rubric",
+      "aposticha",
+      "aposticha_glory",
+      "aposticha_closer",
+      "troparia"
+     ],
+     "lic_rubric": {
+      "text": "On “Lord, I have cried ...,” 6 Stichera: 3 of the holy infants, in Tone IV:",
+      "tier": 1,
+      "src": {
+       "file": "12-29.pdf",
+       "locus": "p1 LIC rubric"
+      }
+     },
+     "lic": [
+      {
+       "text": "The iniquitous one, * seeking the hidden Treasure, * slew the innocent babes on this day; * and Rachel was inconsolable, * beholding their unjust slaughter * and untimely death, * and wept for them, her womb wracked with pain. * But she is gladdened now, ** seeing them in the bosom of Abraham.",
+       "tier": 2,
+       "src": {
+        "file": "12-29.pdf",
+        "locus": "p1 LIC 1"
+       },
+       "label": "plain",
+       "saint": "Holy Innocents",
+       "tone": 4,
+       "spec_mel": "As one, valiant among the martyrs ..."
+      },
+      {
+       "text": "The all-iniquitous king * searched for the timeless King * Who had come under time, * and, unable to find and slay Him, * he cut down a multitude of innocent babes. * Thereby making them martyrs * and citizens of heaven on high, * though he knew it not; ** and they reprove his madness throughout all ages.",
+       "tier": 2,
+       "src": {
+        "file": "12-29.pdf",
+        "locus": "p1 LIC 2"
+       },
+       "label": "plain",
+       "saint": "Holy Innocents",
+       "spec_mel": "As one, valiant among the martyrs ..."
+      },
+      {
+       "text": "When Thou wast born of the Virgin, * O pre-eternal Lord, * and didst become a babe in Thy goodness, * a choir of babes were admitted * by virtue of the blood of their martyrdom, * their calm souls illumined, O Thou Who art most just; * and Thou hast made them to dwell in the mansions of everlasting life, * where they denounce the malice of Herod ** and His most cruel insanity.",
+       "tier": 2,
+       "src": {
+        "file": "12-29.pdf",
+        "locus": "p1 LIC 3"
+       },
+       "label": "plain",
+       "saint": "Holy Innocents",
+       "spec_mel": "As one, valiant among the martyrs ..."
+      },
+      {
+       "text": "A model of abstinence for monastics * hast thou shown thyself to be, * O most wise and God-bearing Marcellus, * a pillar of fire extending spiritually from earth to the heavens * through abstinence, O most wise one, * a converser of purity, * a truly genuine preserver of silence, * an animate tower of courage, ** and a most excellent rule of virtue.",
+       "tier": 2,
+       "src": {
+        "file": "12-29.pdf",
+        "locus": "p1 LIC (venerable one) 1"
+       },
+       "label": "plain",
+       "saint": "Marcellus",
+       "tone": 4,
+       "sourceLabel": "And 3 Stichera of the venerable one, in the same melody"
+      },
+      {
+       "text": "The uprisings of the passions * didst thou cause to wither away, O venerable one, * through mighty vigils and instruction in the Scriptures, * by earnest supplications * and the outpouring of tears. * Wherefore, thou hast truly been revealed to be * a habitation worthy of the Master, * granting healings unto those who approach thee with faith, ** having been deemed worthy of the delight of immortality.",
+       "tier": 2,
+       "src": {
+        "file": "12-29.pdf",
+        "locus": "p1 LIC (venerable one) 2"
+       },
+       "label": "plain",
+       "saint": "Marcellus",
+       "sourceLabel": "And 3 Stichera of the venerable one, in the same melody"
+      },
+      {
+       "text": "Delighting most directly * in the beauty of thy Master, * without the mediation of the mirror of the flesh * and most clearly being such, * O all-blessed one, * pray thou for those who in purity praise * thy most sacred memory * and honor it with psalms and hymns, ** that we may obtain mercy on the Day of Judgment.",
+       "tier": 2,
+       "src": {
+        "file": "12-29.pdf",
+        "locus": "p1 LIC (venerable one) 3"
+       },
+       "label": "plain",
+       "saint": "Marcellus",
+       "sourceLabel": "And 3 Stichera of the venerable one, in the same melody"
+      }
+     ],
+     "lic_glory": {
+      "text": "The most iniquitous Herod, seeing the star which is the brightest of all creation, was troubled, and seized the suckling infants from their mothers' arms; but Elizabeth, taking up John, entreated the stone, saying: “Receive thou a mother and her child!” O Lord, Thou treasure which the manger held, Whom the star announced and to Whom the magi paid homage, glory be to Thee!",
+      "tier": 1,
+      "src": {
+       "file": "12-29.pdf",
+       "locus": "p2 LIC Glory, of the innocents"
+      },
+      "saint": "Holy Innocents",
+      "sourceLabel": "Glory ..., of the innocents, the composition of Andrew of Crete, in Tone VIII",
+      "tone": 8
+     },
+     "lic_closer": {
+      "text": "A most glorious mystery is wrought today: nature is restored and God becometh a man! Yet He hath remained what He hath been, and what He hath not been, that hath He taken upon Himself, without undergoing either commingling or division.",
+      "tier": 1,
+      "src": {
+       "file": "12-29.pdf",
+       "locus": "p2 LIC Both now"
+      },
+      "type": "of_the_feast",
+      "saint": "feast",
+      "tone": 8,
+      "sourceLabel": "Both now ..., in the same Tone"
+     },
+     "aposticha_rubric": {
+      "text": "On the Aposticha, Stichera of the feast, in Tone VI:",
+      "tier": 1,
+      "src": {
+       "file": "12-29.pdf",
+       "locus": "p2 Aposticha rubric"
+      }
+     },
+     "aposticha": [
+      {
+       "text": "An awesome mystery do I behold! For God Who holdeth all creation in the palm of His hand is surrounded in the flesh in a manger of dumb beasts, and He Who clotheth the sea in darkness is wrapped in rags.",
+       "tier": 1,
+       "src": {
+        "file": "12-29.pdf",
+        "locus": "p2 Aposticha 1"
+       },
+       "label": "plain",
+       "tone": 6,
+       "saint": "feast",
+       "spec_mel": "On the third day ..."
+      },
+      {
+       "text": "From the womb before the morning star have I begotten Thee. * The Lord hath sworn and will not repent.",
+       "tier": 2,
+       "src": {
+        "file": "12-29.pdf",
+        "locus": "p2 Aposticha verse 1"
+       },
+       "label": "refrain",
+       "sourceLabel": "Verse",
+       "label_inline": true
+      },
+      {
+       "text": "Our incorporeal God hath become incarnate! He Who is without beginning hath taken on a beginning! He Who is full now emptieth Himself through the Virgin in a little cave! And He Who nurtureth every creature is nurtured on milk as a babe.",
+       "tier": 1,
+       "src": {
+        "file": "12-29.pdf",
+        "locus": "p2 Aposticha 2"
+       },
+       "label": "plain",
+       "saint": "feast",
+       "spec_mel": "On the third day ..."
+      },
+      {
+       "text": "The Lord said unto my Lord: * Sit Thou at My right hand.",
+       "tier": 2,
+       "src": {
+        "file": "12-29.pdf",
+        "locus": "p2 Aposticha verse 2"
+       },
+       "label": "refrain",
+       "sourceLabel": "Verse",
+       "label_inline": true
+      },
+      {
+       "text": "Shepherds dance at Thy nativity and offer up glory with the angels; the star offereth a gift, and magi pay homage; and mankind, saved, magnifies the Theotokos.",
+       "tier": 1,
+       "src": {
+        "file": "12-29.pdf",
+        "locus": "p2 Aposticha 3"
+       },
+       "label": "plain",
+       "saint": "feast",
+       "spec_mel": "On the third day ..."
+      }
+     ],
+     "aposticha_glory": {
+      "text": "When Jesus was born in Bethlehem of Judea, the dominion of the Jews was abolished. Let the infants slaughtered for Christ leap up, and let Judea lament; for a voice was heard in Rama: Rachel, weeping, bewailing her children, as it is written, for the all-iniquitous Herod in slaying the babes fulfilled the Scriptures, filling Judea with innocent blood and staining the earth red with it, but the Church of the nations is mystically purified thereby and arrayed in beauty. The Truth is come! God Who hath been born from the Virgin hath appeared to those who sit in shadow, that He may save us all.",
+      "tier": 1,
+      "src": {
+       "file": "12-29.pdf",
+       "locus": "p2 Aposticha Glory, of the innocents"
+      },
+      "saint": "Holy Innocents",
+      "sourceLabel": "Glory ..., of the innocents, the composition of Andrew of Crete, in Tone VIII",
+      "tone": 8
+     },
+     "aposticha_closer": {
+      "text": "O Lord, having arrived in Bethlehem, Thou didst make Thine abode in the cave; Thou Who hast heaven for Thy throne wast laid in a manger; Thou Whom the armies of the angels surround didst descend unto shepherds, that Thou mayest save our race, in that Thou art compassionate. Glory be to Thee!",
+      "tier": 1,
+      "src": {
+       "file": "12-29.pdf",
+       "locus": "p2 Aposticha Both now"
+      },
+      "type": "of_the_feast",
+      "saint": "feast",
+      "sourceLabel": "Both now ..., the composition of John the Monk, in Tone VIII",
+      "tone": 8
+     },
+     "troparia": [
+      {
+       "text": "Through the pangs of Thy saints, * wherewith they suffered for Thee, O Lord, * be thou entreated; and heal all our pains, ** we pray Thee, O Lover of mankind.",
+       "tier": 2,
+       "src": {
+        "file": "12-29.pdf",
+        "locus": "p3 Troparion of the holy innocents"
+       },
+       "label": "plain",
+       "saint": "Holy Innocents",
+       "sourceLabel": "Troparion of the holy innocents, in Tone I",
+       "tone": 1
+      },
+      {
+       "text": "In thee, O father, the image of God was preserved, * for taking up thy cross, thou didst follow after Christ; * by activity thou didst learn to disdain the flesh, as something transient, * but to care for thy soul as something immortal. ** Wherefore, with the angels thy spirit doth rejoice, O venerable Marcellus.",
+       "tier": 2,
+       "src": {
+        "file": "12-29.pdf",
+        "locus": "p3 Troparion of the venerable one"
+       },
+       "label": "glory",
+       "saint": "Marcellus",
+       "sourceLabel": "Glory ..., that of the venerable one, in Tone VIII",
+       "tone": 8
+      },
+      {
+       "text": "Thy Nativity, O Christ our God, * hath shined the light of knowledge upon the world; * for thereby, they that worshipped the stars * were instructed by a star * to worship Thee, the Sun of Righteousness, * and to know Thee, the Dayspring from on high. ** O Lord, glory be to Thee.",
+       "tier": 2,
+       "src": {
+        "file": "12-29.pdf",
+        "locus": "p3 Troparion of the feast"
+       },
+       "label": [
+        "both_now",
+        "of_the_feast"
+       ],
+       "saint": "feast",
+       "sourceLabel": "Both now ..., that of the feast, in Tone IV",
+       "tone": 4
+      }
+     ]
+    },
+    "matins": {
+     "order": [
+      "god_is_lord_rubric",
+      "troparia",
+      "troparia_closing_rubric",
+      "sessional_1",
+      "sessional_2",
+      "canon_rubric",
+      "canons",
+      "kontakia_ode3",
+      "sessional_ode3",
+      "kontakia_ode6",
+      "exapostilarion",
+      "exapostilarion_closer",
+      "praises_rubric",
+      "praises",
+      "praises_glory",
+      "praises_closer",
+      "aposticha_rubric",
+      "aposticha",
+      "aposticha_glory",
+      "aposticha_closer"
+     ],
+     "god_is_lord_rubric": {
+      "text": "On “God is the Lord ...,” the Troparion of the feast, in Tone IV:",
+      "tier": 1,
+      "src": {
+       "file": "12-29.pdf",
+       "locus": "p4 God is the Lord rubric"
+      }
+     },
+     "troparia": [
+      {
+       "text": "Thy Nativity, O Christ our God, * hath shined the light of knowledge upon the world; * for thereby, they that worshipped the stars * were instructed by a star * to worship Thee, the Sun of Righteousness, * and to know Thee, the Dayspring from on high. ** O Lord, glory be to Thee.",
+       "tier": 2,
+       "src": {
+        "file": "12-29.pdf",
+        "locus": "p4 Troparion of the feast at God is the Lord"
+       },
+       "label": "of_the_feast",
+       "saint": "feast",
+       "tone": 4,
+       "sourceLabel": "On “God is the Lord ...,” the Troparion of the feast, in Tone IV",
+       "repeat": 1
+      },
+      {
+       "text": "Through the pangs of Thy saints, * wherewith they suffered for Thee, O Lord, * be thou entreated; ** and heal all our pains, we pray Thee, O Lover of mankind.",
+       "tier": 2,
+       "src": {
+        "file": "12-29.pdf",
+        "locus": "p4 Troparion of the holy innocents at God is the Lord"
+       },
+       "label": "plain",
+       "saint": "Holy Innocents",
+       "sourceLabel": "That of the holy innocents, in Tone I",
+       "tone": 1
+      },
+      {
+       "text": "In thee, O father, the image of God was preserved, * for taking up thy cross, thou didst follow after Christ; * by activity thou didst learn to disdain the flesh, as something transient, * but to care for thy soul as something immortal. ** Wherefore, with the angels thy spirit doth rejoice, O venerable Marcellus.",
+       "tier": 2,
+       "src": {
+        "file": "12-29.pdf",
+        "locus": "p4 Troparion of the venerable one at God is the Lord"
+       },
+       "label": "glory",
+       "saint": "Marcellus",
+       "sourceLabel": "Glory ..., that of the venerable one, in Tone VIII",
+       "tone": 8
+      }
+     ],
+     "troparia_closing_rubric": {
+      "text": "Both now ..., that of the feast (Once).",
+      "tier": 1,
+      "src": {
+       "file": "12-29.pdf",
+       "locus": "p4 Both now, that of the feast (Once)"
+      }
+     },
+     "sessional_1": [
+      {
+       "text": "Accompanying the star shining with brilliance, the magi arrived from Persia at the cave of Bethlehem, thankfully offering fitting gifts to the newborn King and the Virgin Mother, being directed to worship Him from among the nations.",
+       "tier": 1,
+       "src": {
+        "file": "12-29.pdf",
+        "locus": "p4 Sessional 1"
+       },
+       "label": "plain",
+       "saint": "feast",
+       "sourceLabel": "After the 1st chanting of the Psalter, the Sessional Hymn, in tone V",
+       "spec_mel": "The co-beginningless Word ..."
+      },
+      {
+       "text": "Glory ..., Both now ..., the foregoing is repeated.",
+       "tier": 1,
+       "src": {
+        "file": "12-29.pdf",
+        "locus": "p4 Sessional 1 repeat device"
+       },
+       "label": [
+        "glory",
+        "both_now"
+       ]
+      }
+     ],
+     "sessional_2": [
+      {
+       "text": "As the music of the shepherds' pipes fall silent, the angelic choir exclaimed aloud, saying: “Chant ye divine praise, O ye who watch over sheep! Cry ye aloud, singing, for Christ the Lord hath been born, Whose good pleasure it is, as God, to save the race of mankind!”",
+       "tier": 1,
+       "src": {
+        "file": "12-29.pdf",
+        "locus": "p4 Sessional 2"
+       },
+       "label": "plain",
+       "saint": "feast",
+       "sourceLabel": "After the 2nd chanting of the Psalter, the Sessional Hymn, in Tone VIII",
+       "spec_mel": "Thou hast risen from the dead ...",
+       "tone": 8
+      },
+      {
+       "text": "Most glorious is this mystery, O ye faithful: God is born of the Virgin, as is known. The ranks of angels, marveling at His condescension, cry aloud, chanting, for Christ the Lord is born, Whose good pleasure it is, as God, to save the human race!",
+       "tier": 1,
+       "src": {
+        "file": "12-29.pdf",
+        "locus": "p4 Sessional 2, at Glory, Both now"
+       },
+       "label": [
+        "glory",
+        "both_now"
+       ],
+       "saint": "feast",
+       "tone": 8,
+       "sourceLabel": "Glory ..., Both now ..., in the same tone and melody"
+      }
+     ],
+     "canon_rubric": {
+      "text": "Canon of the feast, with 6 Troparia; and two canons of the saints, with a total of 8 Troparia.",
+      "tier": 1,
+      "src": {
+       "file": "12-29.pdf",
+       "locus": "p4 Canon rubric"
+      }
+     },
+     "canons": [
+      {
+       "title": "Canon of the feast, the composition of Cosmas of Maiuma, in Tone I:",
+       "composer": "Cosmas of Maiuma",
+       "tone": 1,
+       "odes": {
+        "1": {
+         "irmos": {
+          "text": "Christ is born, render ye glory. * Christ cometh from heaven, meet ye Him. * Christ is on earth, be ye exalted. * O all the earth, sing unto the Lord, * and sing praises in gladness, O ye people, * for He hath been glorified.",
+          "tier": 2,
+          "src": {
+           "file": "12-29.pdf",
+           "locus": "p4 Ode 1 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "That which, though fashioned in the image of God, became wholly corrupt through transgression, having fallen away from the divine life, hath the wise Creator restored, for He hath been glorified.",
+           "tier": 1,
+           "src": {
+            "file": "12-29.pdf",
+            "locus": "p5 Ode 1 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "The Creator, seeing mankind, whom He had fashioned with His own hands, perishing, descended, bowing down the heavens, and becoming truly incarnate, taking upon Himself all the essence of man, through the pure and divine Virgin, for He hath been glorified.",
+           "tier": 1,
+           "src": {
+            "file": "12-29.pdf",
+            "locus": "p5 Ode 1 troparion 2"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Christ God, being the wisdom, Word, Power, Effulgence and Son of the Father, having made Himself unknowable to the powers of heaven, and even more so to those on earth, hath become a man and restored us, for He hath been glorified.",
+           "tier": 1,
+           "src": {
+            "file": "12-29.pdf",
+            "locus": "p5 Ode 1 troparion 3"
+           },
+           "label": "plain"
+          }
+         ]
+        },
+        "3": {
+         "irmos": {
+          "text": "To the Son who was begotten of the Father * without change before all ages, * and in the last times, without seed, was made flesh of the Virgin, * to Christ our God let us cry aloud: * Thou hast raised up our horn, holy art Thou, O Lord.",
+          "tier": 2,
+          "src": {
+           "file": "12-29.pdf",
+           "locus": "p5 Ode 3 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "Adam, fashioned of dust, partook of a higher inspiration, yet he was led to stumble into corruption through a woman's deceit, seeing Christ born from a woman, he cried aloud: O Thou Who for my sake hast become like me, holy art Thou O Lord!",
+           "tier": 1,
+           "src": {
+            "file": "12-29.pdf",
+            "locus": "p6 Ode 3 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "O Lord Christ, mingling with clay, Thou didst conform Thyself thereto, imparting Thy divine essence to vile flesh by participating therein, becoming earthly, yet remaining God, and lifting up our horn: holy art Thou O Lord!",
+           "tier": 1,
+           "src": {
+            "file": "12-29.pdf",
+            "locus": "p6 Ode 3 troparion 2"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "O Bethlehem, thou king of the princes of Judah, be glad! For Christ Who doth shepherd Israel, seated on the shoulders of the cherubim, hath manifestly come forth from thee, and, having lifted up our horn, hath established His reign over all.",
+           "tier": 1,
+           "src": {
+            "file": "12-29.pdf",
+            "locus": "p6 Ode 3 troparion 3"
+           },
+           "label": "plain"
+          }
+         ]
+        },
+        "4": {
+         "irmos": {
+          "text": "Rod of the root of Jesse, * and flower that blossomed from his stem, * O Christ, Thou hast sprung from the Virgin. * From the Mountain overshadowed by the forest * Thou hast come, made flesh from her that knew not wedlock, * O God who art not formed from matter. * Glory to Thy power, O Lord.",
+          "tier": 2,
+          "src": {
+           "file": "12-29.pdf",
+           "locus": "p7 Ode 4 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "O Christ Thou art He Whom Jacob foretold of old, as the expectation of the nations, and Who hath shone forth from the tribe of Judah, and come to overthrow the power of Damascus and the plunder of Samaria, transforming falsehood into godly faith. Glory to Thy power, O Lord!",
+           "tier": 1,
+           "src": {
+            "file": "12-29.pdf",
+            "locus": "p7 Ode 4 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Shining forth, a Star out of Jacob, O Master, Thou hast filled with joy the wise observers of the stars, the followers of the words of Balaam, the soothsayer of old; manifestly receiving the first-fruits of the nations who have entered in to worship Thee. Glory to Thy power, O Lord!",
+           "tier": 1,
+           "src": {
+            "file": "12-29.pdf",
+            "locus": "p7 Ode 4 troparion 2"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Like drops of rain falling upon the earth, and like the gentle rain upon the fleece, O Christ, Thou hast descended upon the womb of the Virgin. Ethiopia and Tharsis, the islands of Arabia and Saba, and they who rule all the land of the Medes, have fallen down before Thee, O Savior. Glory to Thy power, O Lord!",
+           "tier": 1,
+           "src": {
+            "file": "12-29.pdf",
+            "locus": "p8 Ode 4 troparion 3"
+           },
+           "label": "plain"
+          }
+         ]
+        },
+        "5": {
+         "irmos": {
+          "text": "As Thou art the God of peace and Father of compassions, * Thou hast sent unto us Thine angel of great counsel, * granting us peace. * Wherefore guided towards the light of the knowledge of God, * and watching by night we glorify Thee, * O Lover of mankind.",
+          "tier": 2,
+          "src": {
+           "file": "12-29.pdf",
+           "locus": "p8 Ode 5 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "Submitting to be recorded among Thy servants at the command of Caesar, Thou hast freed us slaves from the enemy and sin, O Christ; and having abased Thyself for us, Thou hast rendered our nature divine through Thy union and sharing therein.",
+           "tier": 1,
+           "src": {
+            "file": "12-29.pdf",
+            "locus": "p8 Ode 5 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Behold, the Virgin hath conceived in her womb, as was foretold of old, and hath given birth to God made man, yet remaineth a virgin. O ye sinners who for her sake have been reconciled with God, faithfully hymn her as the true Theotokos.",
+           "tier": 1,
+           "src": {
+            "file": "12-29.pdf",
+            "locus": "p9 Ode 5 troparion 2"
+           },
+           "label": "plain"
+          }
+         ]
+        },
+        "6": {
+         "irmos": {
+          "text": "The sea monster spat forth Jonah as it had received him, * like a babe from the womb: * while the Word, having dwelt in the Virgin and taken flesh, * came forth from her yet kept her incorrupt. * For being Himself not subject to decay. * He preserved His Mother free from all harm.",
+          "tier": 2,
+          "src": {
+           "file": "12-29.pdf",
+           "locus": "p9 Ode 6 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "Christ our God, Whom the Father begat before the morning star, hath come forth incarnate, from a womb. He Who ruleth over the most pure powers lieth in a manger of dumb beasts and is wrapped in swaddling-bands, loosing the knotted bonds of transgressions.",
+           "tier": 1,
+           "src": {
+            "file": "12-29.pdf",
+            "locus": "p9 Ode 6 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "A young Child, a Son, is born of the clay of Adam and given to the faithful: He is the Father and Prince of the age to come, and is called the angel of great Counsel. He is the mighty God Who exerciseth dominion over all creation.",
+           "tier": 1,
+           "src": {
+            "file": "12-29.pdf",
+            "locus": "p10 Ode 6 troparion 2"
+           },
+           "label": "plain"
+          }
+         ]
+        },
+        "7": {
+         "irmos": {
+          "text": "Scorning the impious decree of the godless one, * the children brought up together in godliness * feared not the threat of fire, * but standing in the midst of the flames, they sang: * “O God of our fathers, blessed art Thou.” The piping shepherds received an awesome vision of light; for the glory of the Lord shone round about them, and an angel cried aloud: Sing ye, for Christ, the blessed God of your fathers, is born!",
+          "tier": 2,
+          "src": {
+           "file": "12-29.pdf",
+           "locus": "p11 Ode 7 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "Suddenly, at the voice of the angel, the armies of heaven cried out: “Glory to God in the highest, and on earth peace, good-will among men! Christ hath shone forth: the blessed God of your fathers!”",
+           "tier": 1,
+           "src": {
+            "file": "12-29.pdf",
+            "locus": "p11 Ode 7 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "“What words are these?” said the shepherds; “Let us go and see what hath become of the blessed Christ!” And hastening to Bethlehem, they bowed down in worship with the Theotokos, chanting: “O God of our fathers, blessed art Thou!”",
+           "tier": 1,
+           "src": {
+            "file": "12-29.pdf",
+            "locus": "p11 Ode 7 troparion 2"
+           },
+           "label": "plain"
+          }
+         ]
+        },
+        "8": {
+         "irmos": {
+          "text": "The furnace moist with dew * was an image and prefiguring of a wonder past nature, * burning not the children whom it had received, * so the fire of the Godhead consumed not the Virgin's womb * into which it had descended. * Therefore in song let us sing: * Let the whole creation bless the Lord * and supremely exalt Him throughout all ages.",
+          "tier": 2,
+          "src": {
+           "file": "12-29.pdf",
+           "locus": "p12 Ode 8 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "The daughter of Babylon carried off the captive children of David from Sion to herself; but now she hath sent her own children, the magi bearing gifts, to the God-pleasing daughter of David, who prayeth. Wherefore, chanting, let us sing: Let all creation bless the Lord and supremely exalt Him throughout all ages!",
+           "tier": 1,
+           "src": {
+            "file": "12-29.pdf",
+            "locus": "p12 Ode 8 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "The harps refused to play their sad songs, for the children of Sion would not sing in a strange land; but Christ, shining forth in Bethlehem, hath destroyed all the delusion of Babylon and her musical instruments. Wherefore, chanting, let us sing: Let all creation bless the Lord and supremely exalt Him throughout all ages!",
+           "tier": 1,
+           "src": {
+            "file": "12-29.pdf",
+            "locus": "p12 Ode 8 troparion 2"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Babylon received the plunder of the kingdom of Sion and its captive riches; but Christ hath drawn its treasures to His Sion, guiding the star-observing kings by a star. Wherefore, chanting, let us sing: Let all creation bless the Lord and supremely exalt Him throughout all ages!",
+           "tier": 1,
+           "src": {
+            "file": "12-29.pdf",
+            "locus": "p12 Ode 8 troparion 3"
+           },
+           "label": "plain"
+          }
+         ]
+        },
+        "9": {
+         "irmos": {
+          "text": "A strange and most wondrous mystery do I see: * the cave is heaven; * the Virgin the throne of the cherubim; * the manger a room, in which Christ God, * whom nothing can contain, is laid. * Whom we praise and magnify.",
+          "tier": 2,
+          "src": {
+           "file": "12-29.pdf",
+           "locus": "p13 Ode 9 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "The magi beheld the excellent course of the strange star which had newly appeared, illumining the heavens and marking the birth of Christ the King in Bethlehem, for our salvation.",
+           "tier": 1,
+           "src": {
+            "file": "12-29.pdf",
+            "locus": "p13 Ode 9 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "The star revealed the newborn infant King to the magi who said: “Where is He, for we have come to worship Him?” But Herod who fought against God, enraged, was troubled, seeking to slay the Christ.",
+           "tier": 1,
+           "src": {
+            "file": "12-29.pdf",
+            "locus": "p13 Ode 9 troparion 2"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Herod inquired concerning the time of the star, following whose course the magi worshipped Christ with gifts in Bethlehem; but, guided thereby to their homeland, they left the cruel murderer of the infants behind in mockery.",
+           "tier": 1,
+           "src": {
+            "file": "12-29.pdf",
+            "locus": "p13 Ode 9 troparion 3"
+           },
+           "label": "plain"
+          }
+         ]
+        }
+       }
+      },
+      {
+       "title": "Canon of the holy innocents, in Tone IV:",
+       "tone": 4,
+       "odes": {
+        "1": {
+         "irmos": {
+          "text": "Parting the abyss of the Red Sea, * God drowned Pharaoh therein, * but led Moses dryshod over to the wilderness, * and rained manna as food upon the people of Israel, * for He is mighty.",
+          "tier": 2,
+          "src": {
+           "file": "12-29.pdf",
+           "locus": "p5 Ode 1 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "The star shone in Bethlehem and abolished the dark curse of Eden; and a day of salvation is given to the predecessors of our race, for from the Virgin's cloud Jesus shineth forth, Who is the enlightenment of those in darkness.",
+           "tier": 1,
+           "src": {
+            "file": "12-29.pdf",
+            "locus": "p5 Ode 1 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "The contest openeth today for the babes who are faithful to Christ and God, and they denounce the princes and authorities of the enemy and with sense manfully reproved the infantile rage of Herod.",
+           "tier": 1,
+           "src": {
+            "file": "12-29.pdf",
+            "locus": "p5 Ode 1 troparion 2"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "O pure one, thou art ever truly a divine fortress and impregnable rampart, a noetic bridge and undefeatable tower, a foundation and protection, for whose sake we are all saved from misfortunes.",
+           "tier": 1,
+           "src": {
+            "file": "12-29.pdf",
+            "locus": "p5 Ode 1 Theotokion"
+           },
+           "label": "theotokion",
+           "sourceLabel": "Theotokion",
+           "label_inline": true
+          }
+         ]
+        },
+        "3": {
+         "irmos": {
+          "text": "Having established the thunder * and fashioned the wind: * do Thou make me steadfast O Lord, * that I may hymn Thee in truth and do Thy will; * for there is none holy like unto Thee, O our God.",
+          "tier": 2,
+          "src": {
+           "file": "12-29.pdf",
+           "locus": "p6 Ode 3 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "Our God and Creator, issuing forth through the Virgin's portal, hath ineffably fashioned an abode of flesh for Himself, becoming a babe and is laid in a manger.",
+           "tier": 1,
+           "src": {
+            "file": "12-29.pdf",
+            "locus": "p6 Ode 3 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "The infant spiritual athletes born at the time of Christ's incarnation, have blinded the insane fury of Herod and shown themselves to be the most splendid eyes of the Church.",
+           "tier": 1,
+           "src": {
+            "file": "12-29.pdf",
+            "locus": "p6 Ode 3 troparion 2"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "From thee, O Virgin who knew not wedlock, the Lord was born on earth without father and begotten without mother before all ages, appearing and forming Himself supra-naturally; and He granteth the restoration of deification to those born of Adam.",
+           "tier": 1,
+           "src": {
+            "file": "12-29.pdf",
+            "locus": "p6 Ode 3 Theotokion"
+           },
+           "label": "theotokion",
+           "sourceLabel": "Theotokion",
+           "label_inline": true
+          }
+         ]
+        },
+        "4": {
+         "irmos": {
+          "text": "I have heard report of Thee, and I am afraid; * said the prophet; * Having understood Thy works, * I am in awe of Thee O Lord, * Glory to Thy power, O Lord!",
+          "tier": 2,
+          "src": {
+           "file": "12-29.pdf",
+           "locus": "p8 Ode 4 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "The Virgin, the means by which the Lord was born, in a manner past understanding hath reconciled heaven and its inhabitants with those of earth; breaking down the middle wall of enmity.",
+           "tier": 1,
+           "src": {
+            "file": "12-29.pdf",
+            "locus": "p8 Ode 4 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "The multitude of infants who suffered martyrdom for the God of all, received the reward of their suffering from Him. For their sake Herod hath been grievously put to shame.",
+           "tier": 1,
+           "src": {
+            "file": "12-29.pdf",
+            "locus": "p8 Ode 4 troparion 2"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "O all-immaculate one, having conceived the divine Word in thy womb at the angel's awesome word, thou hast given birth to Him in the flesh in a manner past all telling. Wherefore, we glorify thee as the Theotokos.",
+           "tier": 1,
+           "src": {
+            "file": "12-29.pdf",
+            "locus": "p8 Ode 4 Theotokion"
+           },
+           "label": "theotokion",
+           "sourceLabel": "Theotokion",
+           "label_inline": true
+          }
+         ]
+        },
+        "5": {
+         "irmos": {
+          "text": "Shine upon me, O Lord, * the light of Thy commandments, * for my soul riseth early to Thee and hymneth Thee: * For Thou art our God, * and unto Thee do I flee, O King of peace.",
+          "tier": 2,
+          "src": {
+           "file": "12-29.pdf",
+           "locus": "p9 Ode 5 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "The material Sun is covered with clouds, and the noetic and all-immaterial One, in His infinite compassion, is clad in the flesh; and today He is wrapped in swaddling-clothes in a cave for our sake.",
+           "tier": 1,
+           "src": {
+            "file": "12-29.pdf",
+            "locus": "p9 Ode 5 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Herod is stained with the blood of foul murder; for, seeking to slay God, the Master and King of all, he cruelly rageth in fury against the infants.",
+           "tier": 1,
+           "src": {
+            "file": "12-29.pdf",
+            "locus": "p9 Ode 5 troparion 2"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "With the splendor of thy supplication, O pure Birthgiver of God, enlighten the blindness of my heart, for thou alone hast shone forth the Lord, the Lamp and Sun of glory.",
+           "tier": 1,
+           "src": {
+            "file": "12-29.pdf",
+            "locus": "p9 Ode 5 Theotokion"
+           },
+           "label": "theotokion",
+           "sourceLabel": "Theotokion",
+           "label_inline": true
+          }
+         ]
+        },
+        "6": {
+         "irmos": {
+          "text": "The tempest of my many sins doth engulf me, * and my soul is thereby weakened. * But do Thou O Lord Who art merciful, * descend to me and lead up my life.",
+          "tier": 2,
+          "src": {
+           "file": "12-29.pdf",
+           "locus": "p10 Ode 6 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "Today the divine mystery of the incarnation of the Word hath been accomplished, O Theotokos. For through thee the pre-eternal God hath appeared in the flesh, to deify that which He hath taken upon Himself.",
+           "tier": 1,
+           "src": {
+            "file": "12-29.pdf",
+            "locus": "p10 Ode 6 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Rachel, weeping over her children, foretold of old the infants who would receive untimely slaughter for Christ. Wherefore, she turned away, and could not be comforted.",
+           "tier": 1,
+           "src": {
+            "file": "12-29.pdf",
+            "locus": "p10 Ode 6 troparion 2"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Thy divine birth giving, O all-holy one, cut down the curse which blossomed forth in paradise, and, throwing open the way to the tree of life for mankind, it hath poured forth blessing.",
+           "tier": 1,
+           "src": {
+            "file": "12-29.pdf",
+            "locus": "p10 Ode 6 Theotokion"
+           },
+           "label": "theotokion",
+           "sourceLabel": "Theotokion",
+           "label_inline": true
+          }
+         ]
+        },
+        "7": {
+         "irmos": {
+          "text": "In the Persian furnace the youths and descendants of Abraham, * burning with a love of piety * rather than by a flame of fire, * cried aloud saying: * Blessed art Thou in the temple of Thy glory, O Lord.",
+          "tier": 2,
+          "src": {
+           "file": "12-29.pdf",
+           "locus": "p11 Ode 7 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "Bethlehem rejoiceth with us today; for she receiveth the Infinite One in her cave, crying: Blessed art Thou, the only God of our fathers!",
+           "tier": 1,
+           "src": {
+            "file": "12-29.pdf",
+            "locus": "p11 Ode 7 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "O Word of God, the innocent and undefiled victims who were slaughtered for Thee beforehand cry out: Blessed art Thou, O Lord God of our fathers!",
+           "tier": 1,
+           "src": {
+            "file": "12-29.pdf",
+            "locus": "p11 Ode 7 troparion 2"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Rejoice, tranquil haven of repentance, wherein finding refuge we say: O Theotokos, blessed art thou, who alone hast given birth to the God of our fathers!",
+           "tier": 1,
+           "src": {
+            "file": "12-29.pdf",
+            "locus": "p11 Ode 7 Theotokion"
+           },
+           "label": "theotokion",
+           "sourceLabel": "Theotokion",
+           "label_inline": true
+          }
+         ]
+        },
+        "8": {
+         "irmos": {
+          "text": "In wisdom hast Thou fashioned all things, O Master, * Thou didst establish the earth firmly upon the fathomless depths of the waters, * in accordance with Thy knowledge, * wherefore we hymn Thee chanting: * Unceasingly bless ye the Lord all ye works of the Lord.",
+          "tier": 2,
+          "src": {
+           "file": "12-29.pdf",
+           "locus": "p12 Ode 8 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "The angels glorify the power of Him Who hath been born; the shepherds marvel, the magi offer homage, and the heavens declare the Creator with a star. And with them we all cry aloud, chanting: Bless the Lord, all ye works of the Lord!",
+           "tier": 1,
+           "src": {
+            "file": "12-29.pdf",
+            "locus": "p12 Ode 8 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "When Thou wast born, O Christ, a multitude of innocents with their blood joined battle today, arming themselves mightily against Herod. Wherefore, we all cry aloud, chanting: Bless the Lord, all ye works of the Lord!",
+           "tier": 1,
+           "src": {
+            "file": "12-29.pdf",
+            "locus": "p12 Ode 8 troparion 2"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "The prophets of God proclaimed thee, O pure one, to be the Virgin, the temple, the portal and cloud, the unburnt bush, the jar of manna, the rod which sprouted forth, the ark and lamp-stand, the tablets of the law, the holy mountain, from whence the Stone was quarried.",
+           "tier": 1,
+           "src": {
+            "file": "12-29.pdf",
+            "locus": "p12 Ode 8 Theotokion"
+           },
+           "label": "theotokion",
+           "sourceLabel": "Theotokion",
+           "label_inline": true
+          }
+         ]
+        },
+        "9": {
+         "irmos": {
+          "text": "For the mighty One hath done great things to me, * and holy is His name; * and His mercy is upon them that fear Him * unto generation and generation.",
+          "tier": 2,
+          "src": {
+           "file": "12-29.pdf",
+           "locus": "p13 Ode 9 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "He Who is in the bosom of the Father is wholly within thee, and the Fashioner of heaven is Himself fashioned and abaseth Himself for my sake; and, wrapped in swad-dling bands, He looseth the bonds of my transgressions.",
+           "tier": 1,
+           "src": {
+            "file": "12-29.pdf",
+            "locus": "p13 Ode 9 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "In Rama the bitter lamentation of Rachel is heard, her weeping, contrition and cries of Alas! For Herod, the vile murderous foe, hath assailed the children of Bethlehem.",
+           "tier": 1,
+           "src": {
+            "file": "12-29.pdf",
+            "locus": "p13 Ode 9 troparion 2"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "By thy birthgiving mortals have been deified, O Virgin; for thou hast given birth to God, the Nurturer of all, Who is equally glorified with the Father, and feeds Him with milk. O what a strange wonder!",
+           "tier": 1,
+           "src": {
+            "file": "12-29.pdf",
+            "locus": "p13 Ode 9 Theotokion"
+           },
+           "label": "theotokion",
+           "sourceLabel": "Theotokion",
+           "label_inline": true
+          }
+         ]
+        }
+       }
+      },
+      {
+       "title": "Canon of the venerable one, in Tone VI:",
+       "tone": 6,
+       "odes": {
+        "1": {
+         "irmos": {
+          "text": "When Israel walked on foot in the sea as on dry land, * on seeing their pursuer Pharaoh drowned, * they cried: * Let us sing to God * a song of victory.",
+          "tier": 2,
+          "src": {
+           "file": "12-29.pdf",
+           "locus": "p5 Ode 1 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "Creation is restored and the nature of mortals is renewed through the flesh of Christ, the Creator of all, Who, in a manner past understanding, is born of a pure and most holy Mother.",
+           "tier": 1,
+           "src": {
+            "file": "12-29.pdf",
+            "locus": "p5 Ode 1 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Receiving understanding from the God of truth, and seeking. Him unceasingly throughout thy pure life, O Marcellus, thou didst please Him with divine virtues.",
+           "tier": 1,
+           "src": {
+            "file": "12-29.pdf",
+            "locus": "p5 Ode 1 troparion 2"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "The land of our forefather's curse, which is in Eden, received deliverance when the Redeemer was born therein through thee, O pure one, renewing and sanctifying it.",
+           "tier": 1,
+           "src": {
+            "file": "12-29.pdf",
+            "locus": "p5 Ode 1 Theotokion"
+           },
+           "label": "theotokion",
+           "sourceLabel": "Theotokion",
+           "label_inline": true
+          }
+         ]
+        },
+        "3": {
+         "irmos": {
+          "text": "There is none as holy as Thou, * O Lord my God, * who hast exalted the horn of Thy faithful O good One, * and strengthened us upon the rock * of Thy confession.",
+          "tier": 2,
+          "src": {
+           "file": "12-29.pdf",
+           "locus": "p6 Ode 3 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "Ye clouds, drop forth the sweetness of gladness upon the earth! For Christ, born in the flesh in a cave transcending all understanding, hath shone forth from the cloud of light.",
+           "tier": 1,
+           "src": {
+            "file": "12-29.pdf",
+            "locus": "p6 Ode 3 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Armed with steadfastness of spirit against the noetic foe, O God-bearer, thou didst mightily cut down the hordes thereof and hast been crowned with a wreath of victory.",
+           "tier": 1,
+           "src": {
+            "file": "12-29.pdf",
+            "locus": "p6 Ode 3 troparion 2"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "The Word of God, ineffably incarnate from thy most pure and precious blood, O pure one, hath, as God, shown thee to be the Lady of all creatures.",
+           "tier": 1,
+           "src": {
+            "file": "12-29.pdf",
+            "locus": "p6 Ode 3 Theotokion"
+           },
+           "label": "theotokion",
+           "sourceLabel": "Theotokion",
+           "label_inline": true
+          }
+         ]
+        },
+        "4": {
+         "irmos": {
+          "text": "Christ is my power, * my God and my Lord, * the holy Church divinely singeth, * crying with a pure mind, * keeping festival in the Lord.",
+          "tier": 2,
+          "src": {
+           "file": "12-29.pdf",
+           "locus": "p8 Ode 4 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "Seeing Thy descent into the cave, O Lord Christ, the noetic ranks were stricken with awe and hymned Thine inconceivable mercy.",
+           "tier": 1,
+           "src": {
+            "file": "12-29.pdf",
+            "locus": "p8 Ode 4 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Thy pangs and sweat are mingled with the streams of the infants' blood, O venerable Marcellus, and are offered as precious gifts to Him Who hath been born in the flesh.",
+           "tier": 1,
+           "src": {
+            "file": "12-29.pdf",
+            "locus": "p8 Ode 4 troparion 2"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "The gentiles bearing gifts, seeing in thee one comely with lustrous beauty, shining with the splendor of thy Son, O pure one, hymned this new and most glorious sight.",
+           "tier": 1,
+           "src": {
+            "file": "12-29.pdf",
+            "locus": "p8 Ode 4 Theotokion"
+           },
+           "label": "theotokion",
+           "sourceLabel": "Theotokion",
+           "label_inline": true
+          }
+         ]
+        },
+        "5": {
+         "irmos": {
+          "text": "Illumine with Thy divine light, I pray, O good One, * the souls of those who with love rise early to pray to Thee, * that they may know Thee, O Word of God, * as the true God, * Who recalleth us from the darkness of sin.",
+          "tier": 2,
+          "src": {
+           "file": "12-29.pdf",
+           "locus": "p9 Ode 5 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "The cup of Thy compassion overflowed upon all Thy creations, O Christ, and filled all with mercy in abundance when Thou didst appear and wast born in the flesh.",
+           "tier": 1,
+           "src": {
+            "file": "12-29.pdf",
+            "locus": "p9 Ode 5 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Having rid thy soul of material darkness and all earthly and corrupt beauty by the pangs of thine asceticism, O venerable Marcellus, thou wast shown forth in the world as a peer of the angels.",
+           "tier": 1,
+           "src": {
+            "file": "12-29.pdf",
+            "locus": "p9 Ode 5 troparion 2"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "He Who was born of thee in the flesh in the cave, O pure one, hath poured forth noetic streams of immortality and watered human nature with incorruption, enriching it, in that He is compassionate.",
+           "tier": 1,
+           "src": {
+            "file": "12-29.pdf",
+            "locus": "p9 Ode 5 Theotokion"
+           },
+           "label": "theotokion",
+           "sourceLabel": "Theotokion",
+           "label_inline": true
+          }
+         ]
+        },
+        "6": {
+         "irmos": {
+          "text": "Beholding the sea of life surging with the tempest of temptations, * I run to Thy calm haven, and cry to Thee: * Raise up my life from corruption, * O greatly merciful One.",
+          "tier": 2,
+          "src": {
+           "file": "12-29.pdf",
+           "locus": "p10 Ode 6 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "The earth hath exuded a most fragrant myrrh from within itself: Him Who, transcending understanding, was poured forth as myrrh, poured forth in the flesh from the Virgin, filling hearts with a divine fragrance.",
+           "tier": 1,
+           "src": {
+            "file": "12-29.pdf",
+            "locus": "p10 Ode 6 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Wisely looking past that which is transitory and unstable in life, O Marcellus, thou didst elevate the desire for things spiritual, which abide eternally, and which thou hast obtained by the pangs of asceticism.",
+           "tier": 1,
+           "src": {
+            "file": "12-29.pdf",
+            "locus": "p10 Ode 6 troparion 2"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "God, the timeless Word, hath been born in the flesh from thee, O most pure virgin, that He may impart unto all the everlasting life, an eternal inheritance and glory incorruptible.",
+           "tier": 1,
+           "src": {
+            "file": "12-29.pdf",
+            "locus": "p10 Ode 6 Theotokion"
+           },
+           "label": "theotokion",
+           "sourceLabel": "Theotokion",
+           "label_inline": true
+          }
+         ]
+        },
+        "7": {
+         "irmos": {
+          "text": "An angel made the furnace bedew the holy children. * But the command of God consumed the Chaldeans * and prevailed upon the tyrant to cry: * “O God of our fathers, blessed art Thou.”",
+          "tier": 2,
+          "src": {
+           "file": "12-29.pdf",
+           "locus": "p11 Ode 7 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "He Who was born in the cave hath by His knowledge made steadfast all creation, which had been whirled about by ungodliness, but now crieth unceasingly to Him: O God of our fathers, Blessed art Thou!",
+           "tier": 1,
+           "src": {
+            "file": "12-29.pdf",
+            "locus": "p11 Ode 7 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "With the fire of asceticism thou didst consume the pleasures of the flesh, O Marcellus; and with the dew of dispassion thou didst water thy soul, crying out to Christ with splendor: O God of our fathers, Blessed art Thou!",
+           "tier": 1,
+           "src": {
+            "file": "12-29.pdf",
+            "locus": "p11 Ode 7 troparion 2"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "All of creation beheld thy divine majesty O bride of God, seeing the Lord of all assuming flesh from thee, and as God being born in the town of Blethlehem, and with the shepherds, and magi they all hymn thee.",
+           "tier": 1,
+           "src": {
+            "file": "12-29.pdf",
+            "locus": "p11 Ode 7 Theotokion"
+           },
+           "label": "theotokion",
+           "sourceLabel": "Theotokion",
+           "label_inline": true
+          }
+         ]
+        },
+        "8": {
+         "irmos": {
+          "text": "Thou didst make flame bedew the holy children, * and didst burn the sacrifice of a righteous man with water. * For Thou alone, O Christ, dost do all as Thou willest, * Thee do we supremely exalt throughout all ages.",
+          "tier": 2,
+          "src": {
+           "file": "12-29.pdf",
+           "locus": "p12 Ode 8 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "Creation arrayed itself in radiant vesture and cast off all its former grief when the Renewer and Master was born on earth. Him do we supremely exalt throughout the ages!",
+           "tier": 1,
+           "src": {
+            "file": "12-29.pdf",
+            "locus": "p13 Ode 8 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Armed with the virtues, O venerable Marcellus, thou didst do battle with hordes of demons victorious over them, thou didst win the trophies of victory, receiving the grace of miracles from God.",
+           "tier": 1,
+           "src": {
+            "file": "12-29.pdf",
+            "locus": "p13 Ode 8 troparion 2"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "He Who was born of thee in a cave, O all-immaculate Theotokos, hath prepared everlasting mansions for those who sincerely hymn thee and supremely exalt thine ineffable birthgiving.",
+           "tier": 1,
+           "src": {
+            "file": "12-29.pdf",
+            "locus": "p13 Ode 8 Theotokion"
+           },
+           "label": "theotokion",
+           "sourceLabel": "Theotokion",
+           "label_inline": true
+          }
+         ]
+        },
+        "9": {
+         "irmos": {
+          "text": "It is impossible for mankind to see God * upon Whom the orders of angels dare not gaze; * but through thee, O all-pure one, * did the Word Incarnate become a man * and with the heavenly Hosts * Him we magnify and thee we call blessed.",
+          "tier": 2,
+          "src": {
+           "file": "12-29.pdf",
+           "locus": "p13 Ode 9 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "The mercy of Thy love for the nations which surpasseth understanding is now shown forth, O Christ; for Thou didst impoverish Thyself by assuming flesh, O Master, that Thou mayest cause us to share in higher riches, in that Thou art good and greatly merciful, O Lord.",
+           "tier": 1,
+           "src": {
+            "file": "12-29.pdf",
+            "locus": "p14 Ode 9 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Taking the cross of Christ upon thy shoulder, O blessed father Marcellus, and emulating His sufferings, thou didst crucify thyself wholly to the world; for thou didst become a participant in the resurrection and higher glory, wherein be thou mindful of us.",
+           "tier": 1,
+           "src": {
+            "file": "12-29.pdf",
+            "locus": "p14 Ode 9 troparion 2"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "God Who was born in the flesh through thee, O all-pure one, hath made us children of God and imparted pristine dignity to those who accept Him, and who earnestly glorify thee, the Mother of God, magnifying thee.",
+           "tier": 1,
+           "src": {
+            "file": "12-29.pdf",
+            "locus": "p14 Ode 9 Theotokion"
+           },
+           "label": "theotokion",
+           "sourceLabel": "Theotokion",
+           "label_inline": true
+          }
+         ]
+        }
+       }
+      }
+     ],
+     "kontakia_ode3": [
+      {
+       "text": "Today the Virgin giveth birth to Him Who is transcendent in essence; * and the earth offereth a cave to Him Who is unapproachable. * angels with shepherds give glory; * the Magi journey with a star; * for our sake a young Child is born, Who is the pre-eternal God.",
+       "tier": 2,
+       "src": {
+        "file": "12-29.pdf",
+        "locus": "p6 Kontakion of the feast (after Ode III)"
+       },
+       "label": "plain",
+       "saint": "feast",
+       "sourceLabel": "Kontakion of the feast, in Tone III",
+       "tone": 3
+      },
+      {
+       "text": "Bethlehem hath opened Eden! We have found Joy in a secret place: come, and let us receive the things of paradise within the cave. There the unwatered Root hath blossomed, bearing forgiveness as its fruit. There an unfailing Wellspring hath been found, from whence David of old longed to drink. There the Virgin hath given birth to the Babe, straightway quenching the thirst of Adam and David. Wherefore, let us hasten to this place where now is born a young Child, the pre-eternal God!",
+       "tier": 1,
+       "src": {
+        "file": "12-29.pdf",
+        "locus": "p7 Ikos of the feast"
+       },
+       "label": "plain",
+       "saint": "feast",
+       "sourceLabel": "Ikos",
+       "label_inline": true
+      }
+     ],
+     "sessional_ode3": [
+      {
+       "text": "The army of infants is offered up as pleasing immolations, sacrificed for faith to Christ Who, as Creator and King, is born today from the Virgin.",
+       "tier": 1,
+       "src": {
+        "file": "12-29.pdf",
+        "locus": "p7 Ode III sessional, of the innocents"
+       },
+       "label": "plain",
+       "saint": "Holy Innocents",
+       "sourceLabel": "Sessional Hymn of the holy innocents, in Tone III",
+       "spec_mel": "Thou hast appeared ...",
+       "tone": 3
+      },
+      {
+       "text": "Having cleansed thy soul first with the burning embers of purity, thou didst curb thy body for the sake of incorruptible strength, O all-praised Marcellus; wherefore, thou hast been revealed to be a divine habitation, dispelling infirmities and ever enlightening with faith those who have recourse to thee and praise thee.",
+       "tier": 1,
+       "src": {
+        "file": "12-29.pdf",
+        "locus": "p7 Ode III sessional, of the venerable one"
+       },
+       "label": "glory",
+       "saint": "Marcellus",
+       "sourceLabel": "Glory ..., that of the venerable one, in Tone IV",
+       "spec_mel": "Go thou quickly before ...",
+       "tone": 4
+      },
+      {
+       "text": "The cruel King Herod marveled when He learned of the young Messiah, and he sought furiously for the King Who was born on earth, as if for a foe. Consumed with fear and great terror, he sent an army to furiously slaughter the babes born in Bethlehem, attempting to slay thereby the Creator Who, in His compassion, had abased Himself, having issued forth from the Virgin's womb, seeking to save our race.",
+       "tier": 1,
+       "src": {
+        "file": "12-29.pdf",
+        "locus": "p7 Ode III sessional, at Both now"
+       },
+       "label": "both_now",
+       "saint": "feast",
+       "tone": 4,
+       "sourceLabel": "Both now ..., in the same tone",
+       "spec_mel": "Joseph marveled ..."
+      }
+     ],
+     "kontakia_ode6": [
+      {
+       "text": "The star sent the magi to Him Who was born, * and Herod cruelly sent an unjust army, ** seeking to slay Him Who lay as a babe in the manger.",
+       "tier": 2,
+       "src": {
+        "file": "12-29.pdf",
+        "locus": "p10 Kontakion of the holy innocents (after Ode VI)"
+       },
+       "label": "plain",
+       "saint": "Holy Innocents",
+       "sourceLabel": "Kontakion of the holy innocents, in Tone IV",
+       "spec_mel": "Thou hast appeared ...",
+       "tone": 4
+      },
+      {
+       "text": "As those in heaven and those below rejoice now together in the appearance of the King of all, only Herod himself and the Jews, the slayers of the prophets, are grieved; for it is fitting that they alone lament, since they shall henceforth reign no longer. But the kingdom of the Lord shall have dominion, putting down the audacity of the enemy and assembling multitudes of the faithful, together with the honored infants, to gaze upon Him Who lieth as a babe in the manger.",
+       "tier": 1,
+       "src": {
+        "file": "12-29.pdf",
+        "locus": "p10 Ikos of the holy innocents"
+       },
+       "label": "plain",
+       "saint": "Holy Innocents",
+       "sourceLabel": "Ikos",
+       "label_inline": true
+      }
+     ],
+     "exapostilarion": {
+      "text": "Waging war against God, the accursed Herod, sending forth his soldiers, reaped the yet un-ripened green meadow of the infants; but he was unable to slay the newborn Lord and is filled with all manner of shame.",
+      "tier": 1,
+      "src": {
+       "file": "12-29.pdf",
+       "locus": "p14 Exapostilarion of the holy innocents"
+      },
+      "label": "plain",
+      "saint": "Holy Innocents",
+      "sourceLabel": "Exapostilarion of the holy innocents",
+      "spec_mel": "The Cross is the preserver ..."
+     },
+     "exapostilarion_closer": {
+      "text": "From on high our Savior, the Dayspring of the East hath visited us and we who are in shadowy darkness have truly found Him; for the Lord hath been born from the Virgin.",
+      "tier": 1,
+      "src": {
+       "file": "12-29.pdf",
+       "locus": "p14 Exapostilarion of the feast"
+      },
+      "type": "of_the_feast",
+      "saint": "feast",
+      "label": [
+       "glory",
+       "both_now",
+       "of_the_feast"
+      ],
+      "sourceLabel": "Glory ..., Both now ..., that of the feast"
+     },
+     "praises_rubric": {
+      "text": "On the Praises, 4 Stichera of the holy innocents, by Cyprian, in Tone I:",
+      "tier": 1,
+      "src": {
+       "file": "12-29.pdf",
+       "locus": "p14 Praises rubric"
+      }
+     },
+     "praises": [
+      {
+       "text": "The first sacrifice to Thy most pure nativity was that of the infants, O Christ God; for Herod, desiring to lay hold of Thee Whom none can hold, did not recognize Thee, bringing before Thee instead a choir of martyrs. Wherefore, we entreat Thee Who hast become a man, that Thou save our souls.",
+       "tier": 1,
+       "src": {
+        "file": "12-29.pdf",
+        "locus": "p14 Praises 1"
+       },
+       "tone": 1,
+       "composer": "Cyprian",
+       "saint": "Holy Innocents",
+       "repeat": 2
+      },
+      {
+       "text": "Your slaughter hath come unto the ears of the Lord of Sabaoth, O honored martyrs; for ye shed your blood for His sake, and rest in the bosom of Abraham, and have cast aside the vile malice of Herod forever, through the power of the newborn Christ.",
+       "tier": 1,
+       "src": {
+        "file": "12-29.pdf",
+        "locus": "p14 Praises 2"
+       },
+       "tone": 2,
+       "label": "plain",
+       "saint": "Holy Innocents",
+       "sourceLabel": "In Tone II",
+       "label_inline": true
+      },
+      {
+       "text": "Abominable is Herod's slaughter of the infants because of his vile murder, and pure is the sacrifice of the children, for they were of the same age as Christ, our salvation, and were sacrificed as a new immolation sent up in advance. Weep not for thy children, O Rachel, being mindful of the bosom of Abraham, which is the abode of all who rejoice.",
+       "tier": 1,
+       "src": {
+        "file": "12-29.pdf",
+        "locus": "p14 Praises 3"
+       },
+       "tone": 3,
+       "label": "plain",
+       "saint": "Holy Innocents",
+       "sourceLabel": "In Tone III",
+       "label_inline": true
+      }
+     ],
+     "praises_glory": {
+      "text": "O venerable father, thou gavest neither sleep to thine eyes nor slumber to thine eyelids until thou didst free soul and body from the passions and prepare thyself as a habitation for the Spirit; for Christ, coming with the Father, hath made His abode within thee, and thou art a favorite of the consubstantial Trinity. O Marcellus our father, great preacher, pray thou that we be saved.",
+      "tier": 1,
+      "src": {
+       "file": "12-29.pdf",
+       "locus": "p14 Praises Glory, of the venerable one"
+      },
+      "saint": "Marcellus",
+      "sourceLabel": "Glory ..., of the venerable one, in Tone V",
+      "tone": 5
+     },
+     "praises_closer": {
+      "text": "All creation, beholding Thee, the Creator and Fashioner of all, born in the flesh in Bethlehem, is restored and renewed. The light of the sun hath spread abroad, and the earth rejoiceth; the magi from Persia offer gifts to the King of all; the shepherds, marveling, are amazed, and with her who gave birth to God in the flesh bow down before Him. O the wonder! The Nurturer is nourished by the all-pure Mother for the salvation and restoration of the world.",
+      "tier": 1,
+      "src": {
+       "file": "12-29.pdf",
+       "locus": "p15 Praises Both now"
+      },
+      "type": "of_the_feast",
+      "saint": "feast",
+      "sourceLabel": "Both now ..., in Tone V",
+      "tone": 5
+     },
+     "aposticha_rubric": {
+      "text": "On the Aposticha, these Stichera of the feast, in Tone VI:",
+      "tier": 1,
+      "src": {
+       "file": "12-29.pdf",
+       "locus": "p15 Matins Aposticha rubric"
+      }
+     },
+     "aposticha": [
+      {
+       "text": "The mountains and hills, * the valleys and fields, hymned Christ Who was born from the Virgin; * and from heaven the star showed to the magi * Him Who lieth in the cave as a babe, * clad in the body of a servant. * To Him let us cry aloud: * Blessed art Thou Who hast been born! ** O our God, glory be to Thee!",
+       "tier": 2,
+       "src": {
+        "file": "12-29.pdf",
+        "locus": "p15 Matins Aposticha 1"
+       },
+       "label": "plain",
+       "tone": 6,
+       "saint": "feast",
+       "spec_mel": "Ye hosts of angels ..."
+      },
+      {
+       "text": "From the womb before the morning star have I begotten Thee; * the Lord hath sworn and will not repent.",
+       "tier": 2,
+       "src": {
+        "file": "12-29.pdf",
+        "locus": "p15 Matins Aposticha verse 1"
+       },
+       "label": "refrain",
+       "sourceLabel": "Verse",
+       "label_inline": true
+      },
+      {
+       "text": "“What is this great and incomprehensible poverty * wherewith Adam hath been enriched with divine gifts?” * cried the Virgin, * holding in her arms Emmanuel, * our God and Creator, * Who received flesh from her. * To Him let us cry: * Blessed art Thou Who hast been born! ** O our God, glory be to Thee!",
+       "tier": 2,
+       "src": {
+        "file": "12-29.pdf",
+        "locus": "p15 Matins Aposticha 2"
+       },
+       "label": "plain",
+       "saint": "feast",
+       "spec_mel": "Ye hosts of angels ..."
+      },
+      {
+       "text": "The Lord said unto my Lord: * Sit Thou at My right hand.",
+       "tier": 2,
+       "src": {
+        "file": "12-29.pdf",
+        "locus": "p15 Matins Aposticha verse 2"
+       },
+       "label": "refrain",
+       "sourceLabel": "Verse",
+       "label_inline": true
+      },
+      {
+       "text": "O Virgin, thou didst shine forth Christ, * the Sun, the noetic dawn, * holding Him in thine embrace, * by Whom all rational nature hath been enlightened * with the effulgence of perfect knowledge, * and is now deemed worthy of incorruption, * crying out with faith: * Blessed art Thou Who hast been born! ** O our God, glory be to Thee!",
+       "tier": 2,
+       "src": {
+        "file": "12-29.pdf",
+        "locus": "p15 Matins Aposticha 3"
+       },
+       "label": "plain",
+       "saint": "feast",
+       "spec_mel": "Ye hosts of angels ..."
+      }
+     ],
+     "aposticha_glory": {
+      "text": "A Babe hath now appeared on earth, * Who was begotten of the Father before all ages. * Rejoice, all creation! * Let the heavens be glad, * beholding those who before were rejected * now reconciled with God once more, * and who cry out to Him: * Blessed art Thou Who hast been born! ** O our God, glory be to Thee!",
+      "tier": 2,
+      "src": {
+       "file": "12-29.pdf",
+       "locus": "p15 Matins Aposticha Glory"
+      },
+      "saint": "feast",
+      "tone": 6,
+      "sourceLabel": "Glory ..., in the same melody"
+     },
+     "aposticha_closer": {
+      "text": "With mouths of eternal flame * the heavenly hosts above hymn * the One Who was born in a cave * in His ineffable mercy. * May we also be deemed worthy * to chant to Him with our tongues of clay, * unceasingly crying unto Him: * Blessed art Thou Who hast been born! ** O our God, glory be to Thee!",
+      "tier": 2,
+      "src": {
+       "file": "12-29.pdf",
+       "locus": "p15 Matins Aposticha Both now"
+      },
+      "type": "of_the_feast",
+      "saint": "feast",
+      "tone": 6,
+      "sourceLabel": "Both now ..., in the same melody"
+     }
+    },
+    "liturgy": {
+     "order": [
+      "beatitudes_rubric",
+      "beatitudes",
+      "troparia",
+      "kontakia",
+      "prokeimena",
+      "epistles",
+      "alleluias",
+      "gospels",
+      "megalynarion_rubric",
+      "megalynarion_refrain",
+      "megalynarion",
+      "communion_verses"
+     ],
+     "beatitudes_rubric": {
+      "text": "On the Beatitudes, 8 Troparia: 4 from ODE VII of the canon of the feast, and 4 from ODE VI of the canon of the holy innocents.",
+      "tier": 1,
+      "src": {
+       "file": "12-29.pdf",
+       "locus": "p16 Beatitudes rubric"
+      }
+     },
+     "beatitudes": [
+      {
+       "text": "The piping shepherds received an awesome vision of light; for the glory of the Lord shone round about them, and an angel cried out: Sing ye, for Christ, the blessed God of your fathers, is born!",
+       "tier": 1,
+       "src": {
+        "file": "12-29.pdf",
+        "locus": "p16 Beatitude 1"
+       },
+       "label": "plain",
+       "repeat": 2
+      },
+      {
+       "text": "Suddenly, at the voice of the angel, the armies of heaven cried out: “Glory to God in the highest, and on earth peace, good-will among men! Christ hath shone forth: the blessed God of your fathers!”",
+       "tier": 1,
+       "src": {
+        "file": "12-29.pdf",
+        "locus": "p16 Beatitude 2"
+       },
+       "label": "plain"
+      },
+      {
+       "text": "“What words are these?” said the shepherds; “Let us go and see what hath taken place, the blessed Christ!” And hastening to Bethlehem, they bowed down in worship with the Theotokos, chanting: “O God of our fathers, blessed art Thou!”",
+       "tier": 1,
+       "src": {
+        "file": "12-29.pdf",
+        "locus": "p16 Beatitude 3"
+       },
+       "label": "plain"
+      },
+      {
+       "text": "Today is the divine mystery of the incarnation of the Word accomplished, O Theotokos. For through thee hath the pre-eternal God appeared in the flesh, to deify that which He hath taken upon Him.",
+       "tier": 1,
+       "src": {
+        "file": "12-29.pdf",
+        "locus": "p16 Beatitude 4"
+       },
+       "label": "plain",
+       "repeat": 2
+      },
+      {
+       "text": "Rachel, weeping over her children, foretold of old the infants who received untimely slaughter for Christ. Wherefore, she turned away and would not be comforted.",
+       "tier": 1,
+       "src": {
+        "file": "12-29.pdf",
+        "locus": "p16 Beatitude 5"
+       },
+       "label": "plain"
+      },
+      {
+       "text": "Thy divine birth giving, O all-holy one, cut down the curse which blossomed forth in paradise, and, throwing open the way to the tree of life for men, it hath poured forth blessing.",
+       "tier": 1,
+       "src": {
+        "file": "12-29.pdf",
+        "locus": "p16 Beatitude Theotokion"
+       },
+       "label": "theotokion",
+       "sourceLabel": "Theotokion",
+       "label_inline": true
+      }
+     ],
+     "troparia": [
+      {
+       "text": "Thy Nativity, O Christ our God, * hath shined the light of knowledge upon the world; * for thereby, they that worshipped the stars * were instructed by a star * to worship Thee, the Sun of Righteousness, * and to know Thee, the Dayspring from on high. ** O Lord, glory be to Thee.",
+       "tier": 2,
+       "src": {
+        "file": "12-29.pdf",
+        "locus": "p16 Troparion of the feast at Liturgy"
+       },
+       "label": "plain",
+       "saint": "feast",
+       "sourceLabel": "Troparion of the feast, in Tone IV",
+       "tone": 4
+      },
+      {
+       "text": "Through the pangs of Thy saints, * wherewith they suffered for Thee, O Lord, * be thou entreated; ** and heal all our pains, we pray Thee, O Lover of mankind.",
+       "tier": 2,
+       "src": {
+        "file": "12-29.pdf",
+        "locus": "p16 Troparion of the holy innocents at Liturgy"
+       },
+       "label": "plain",
+       "saint": "Holy Innocents",
+       "sourceLabel": "Troparion of the holy innocents, in Tone I",
+       "tone": 1
+      },
+      {
+       "text": "In thee, O father, the image of God was preserved, * for taking up thy cross, thou didst follow after Christ; * by activity thou didst learn to disdain the flesh, as something transient, * but to care for thy soul as something immortal. ** Wherefore, with the angels thy spirit doth rejoice, O venerable Marcellus.",
+       "tier": 2,
+       "src": {
+        "file": "12-29.pdf",
+        "locus": "p16 Troparion of the venerable one at Liturgy"
+       },
+       "label": "plain",
+       "saint": "Marcellus",
+       "sourceLabel": "Troparion of the venerable one, in Tone VIII",
+       "tone": 8
+      }
+     ],
+     "kontakia": [
+      {
+       "text": "The star sent the magi to Him Who was born, * and Herod cruelly sent an unjust army, ** seeking to slay Him Who lay as a babe in the manger.",
+       "tier": 2,
+       "src": {
+        "file": "12-29.pdf",
+        "locus": "p16 Kontakion of the holy innocents at Liturgy"
+       },
+       "label": "plain",
+       "saint": "Holy Innocents",
+       "sourceLabel": "Kontakion of the holy innocents, in Tone IV",
+       "tone": 4
+      },
+      {
+       "text": "Today the Virgin giveth birth to Him Who is transcendent in essence; * and the earth offereth a cave to Him Who is unapproachable. * angels with shepherds give glory; * the Magi journey with a star; ** for our sake a young Child is born, Who is the pre-eternal God.",
+       "tier": 2,
+       "src": {
+        "file": "12-29.pdf",
+        "locus": "p17 Kontakion of the feast at Liturgy"
+       },
+       "label": "plain",
+       "saint": "feast",
+       "sourceLabel": "Kontakion of the feast, in Tone III",
+       "tone": 3
+      }
+     ],
+     "prokeimena": [
+      {
+       "text": "Let all the earth worship Thee and chant unto Thee; * let them chant unto Thy name, O Most High.",
+       "tier": 2,
+       "src": {
+        "file": "12-29.pdf",
+        "locus": "p17 Prokeimenon of the feast"
+       },
+       "tone": 8,
+       "saint": "feast",
+       "sourceLabel": "The Prokeimenon, in the VIII Tone",
+       "label_inline": true
+      },
+      {
+       "text": "Praise the Lord, O ye servants, * praise ye the name of the Lord.",
+       "tier": 2,
+       "src": {
+        "file": "12-29.pdf",
+        "locus": "p17 Prokeimenon of the innocents"
+       },
+       "tone": 6,
+       "saint": "Holy Innocents",
+       "sourceLabel": "Prokeimenon, in Tone VI",
+       "label_inline": true
+      },
+      {
+       "text": "Who maketh the barren woman to dwell in a house and be a mother rejoicing over children.",
+       "tier": 1,
+       "src": {
+        "file": "12-29.pdf",
+        "locus": "p17 Prokeimenon verse"
+       },
+       "label": "refrain",
+       "saint": "Holy Innocents",
+       "sourceLabel": "Verse",
+       "label_inline": true
+      }
+     ],
+     "epistles": [
+      {
+       "heading": "EPISTLE TO THE CORINTHIANS,",
+       "src": {
+        "file": "12-29.pdf",
+        "locus": "p17 Epistle"
+       },
+       "citation_verbatim": "§ 180 (II COR. 5: 15-21)",
+       "citation": {
+        "book": "2 Corinthians",
+        "chapter": 5,
+        "verses": "15-21",
+        "pericope_number": 180
+       },
+       "citation_basis": "printed"
+      }
+     ],
+     "alleluias": [
+      {
+       "text": "The heavens declare the glory of God, and the firmament proclaimeth the work of His hands.",
+       "tier": 1,
+       "src": {
+        "file": "12-29.pdf",
+        "locus": "p17 Alleluia of the feast"
+       },
+       "saint": "feast",
+       "sourceLabel": "Alleluia, in Tone I",
+       "label_inline": true,
+       "tone": 1
+      },
+      {
+       "text": "They have poured out their blood like water round about Jerusalem, and there was none to bury them.",
+       "tier": 1,
+       "src": {
+        "file": "12-29.pdf",
+        "locus": "p17 Alleluia of the innocents"
+       },
+       "saint": "Holy Innocents",
+       "sourceLabel": "Alleluia, in Tone V",
+       "label_inline": true,
+       "tone": 5
+      }
+     ],
+     "gospels": [
+      {
+       "heading": "GOSPEL ACCORDING TO MATTHEW,",
+       "src": {
+        "file": "12-29.pdf",
+        "locus": "p17 Gospel"
+       },
+       "citation_verbatim": "§ 4 (2: 13-23)",
+       "citation": {
+        "book": "Matthew",
+        "chapter": 2,
+        "verses": "13-23",
+        "pericope_number": 4
+       },
+       "citation_basis": "printed"
+      }
+     ],
+     "megalynarion_rubric": {
+      "text": "In place of “Meet it is” we chant the following",
+      "tier": 1,
+      "src": {
+       "file": "12-29.pdf",
+       "locus": "p18 In place of \"Meet it is\""
+      }
+     },
+     "megalynarion_refrain": {
+      "text": "Magnify, O my soul, the most pure Virgin Theotokos, who is more honorable and more glorious than the armies on high!",
+      "tier": 1,
+      "src": {
+       "file": "12-29.pdf",
+       "locus": "p18 Refrain before the festal Irmos"
+      },
+      "label": "refrain",
+      "sourceLabel": "Refrain",
+      "label_inline": true
+     },
+     "megalynarion": {
+      "text": "A strange and most wondrous mystery do I see: * the cave is heaven; * the Virgin the throne of the cherubim; * the manger a room, in which Christ God, * whom nothing can contain, is laid. * Whom we praise and magnify.",
+      "tier": 2,
+      "src": {
+       "file": "12-29.pdf",
+       "locus": "p18 Irmos of Ode IX of the feast, at Liturgy"
+      },
+      "sourceLabel": "Katavasia I",
+      "label_inline": true
+     },
+     "communion_verses": [
+      {
+       "text": "The Lord hath sent redemption unto His people.",
+       "tier": 1,
+       "src": {
+        "file": "12-29.pdf",
+        "locus": "p18 Communion Hymn of the feast"
+       },
+       "label": "of_the_feast",
+       "saint": "feast",
+       "sourceLabel": "Communion Hymn",
+       "label_inline": true
+      },
+      {
+       "text": "Rejoice in the Lord, O ye righteous; praise is meet for the upright.",
+       "tier": 1,
+       "src": {
+        "file": "12-29.pdf",
+        "locus": "p18 Another, for the martyrs"
+       },
+       "label": "plain",
+       "saint": "Holy Innocents",
+       "sourceLabel": "Another for the martyrs",
+       "label_inline": true
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "12-30": {
+  "_encoded": [
+   "c0.identity",
+   "c0.vespers",
+   "c0.compline",
+   "c0.matins",
+   "c0.liturgy"
+  ],
+  "commemorations": [
+   {
+    "kind": "afterfeast",
+    "feast_ref": "nativity_christ",
+    "name": "the holy Martyr Anysia and the venerable Melania",
+    "title": {
+     "text": "AFTERFEAST OF THE NATIVITY OF CHRIST COMMEMORATION OF THE HOLY MARTYR ANYSIA & THE VENERABLE ZOTICUS THE COMMEMORATION OF THE VENERABLE MELANIA IS TRANSFERRED TO THIS DAY BECAUSE OF THE APODOSIS OF THE NATIVITY OF CHRIST",
+     "tier": 1,
+     "src": {
+      "file": "12-30.pdf",
+      "locus": "p1 title"
+     },
+     "sourceLabel": "THE 30th DAY OF THE MONTH OF DECEMBER"
+    },
+    "rank": "six_stichera",
+    "fekula_section": "2G1",
+    "oca_primary": true,
+    "source_file": "12-30.pdf",
+    "note": "THE SIXTH DAY OF THE NATIVITY: the afterfeast with the Martyr Anysia, and the venerable Melania, whose commemoration \"is transferred to this day because of the apodosis\" (her own day is 31 December). The title also names the venerable Zoticus; he has NO hymn in the day's services, only a canon (Tone VIII) and stichera printed AT COMPLINE, stored in `compline`; no service of the tool uses it. One entry, items tagged with `saint`. Rank word by Bill's ruling of 14 Nov 2026 (a day in a feast period with 3 + 3 stichera and no doxology is `six_stichera`); Fekula 2G1. ODS vol. III has no fixed entry for 30 December. Lord I have cried: 3 of the martyr and 3 of Melania; one Glory, Both now, of the feast. ONLY the troparion and kontakion of the feast are printed anywhere: none of the martyr or of Melania. Matins: the second canon of the feast (John the Monk) \"with 6 Troparia; and two canons, one for each of the saints, with a total of 8\"; after Ode III three sessional hymns and no kontakion; the kontakion and ikos of the feast after Ode VI; the exapostilarion of the feast Thrice; no stichera on the Praises; an aposticha of the feast. At Liturgy only the Beatitudes rubric and troparia, the troparion and kontakion of the feast, the hymn in place of \"Meet it is\" (Q-0024) and the communion verse are printed: no prokeimenon, Epistle, Alleluia or Gospel.",
+    "vespers": {
+     "order": [
+      "lic_rubric",
+      "lic",
+      "lic_closer",
+      "aposticha_rubric",
+      "aposticha",
+      "aposticha_closer",
+      "troparia"
+     ],
+     "lic_rubric": {
+      "text": "On “Lord, I have cried ...,” 6 Stichera: 3 of the holy martyr, in Tone IV:",
+      "tier": 1,
+      "src": {
+       "file": "12-30.pdf",
+       "locus": "p1 LIC rubric"
+      }
+     },
+     "lic": [
+      {
+       "text": "Made radiant by the splendor of virginity, * O all-praised one, * thou didst shine forth in the struggles of martyrdom; * for, refusing to worship the sun, * thou didst endure unjust slaughter, * and, dyed with thy blood, * thou hast come to stand before the Sun of glory, * illumined by the splendors ** emitted by Him, O crowned one.",
+       "tier": 2,
+       "src": {
+        "file": "12-30.pdf",
+        "locus": "p1 LIC 1"
+       },
+       "label": "plain",
+       "saint": "Anysia",
+       "tone": 4,
+       "spec_mel": "As one valiant; among the martyrs ..."
+      },
+      {
+       "text": "Showing forth heartfelt love, O glorious one, * thou didst drench the earth * with tears of compunction, * and wipe the footstool of Christ dry with thy hair, * contemplating and looking toward Him as transcendent, * Whom thou didst desire; * and, touching His feet noetically, * thou didst enlighten thy soul ** with most divine visions.",
+       "tier": 2,
+       "src": {
+        "file": "12-30.pdf",
+        "locus": "p1 LIC 2"
+       },
+       "label": "plain",
+       "saint": "Anysia",
+       "spec_mel": "As one valiant; among the martyrs ..."
+      },
+      {
+       "text": "Having distributed thy wealth * and provided for the poor, * thou didst betroth thyself to thine incorrupt Bridegroom, O all-glorious one, * and as a dowry didst bring unto Him * the streams of thy blood * and the endurance of sufferings * which thou didst bear, O Anysia. * Wherefore the Most High hath set thee to dwell in His bridal-chamber ** as a passion-bearer and martyr.",
+       "tier": 2,
+       "src": {
+        "file": "12-30.pdf",
+        "locus": "p1 LIC 3"
+       },
+       "label": "plain",
+       "saint": "Anysia",
+       "spec_mel": "As one valiant; among the martyrs ..."
+      },
+      {
+       "text": "O thou who hast enrolled in the choirs of the angels, * when divine love set thee aflame * and caused thee to soar far above visible things * because of thy dispassion and purity, * then with words of trust in God * thou didst bring thy spouse to life, * putting aside the fleeting and inconstant tumult of life. * Wherefore, having found with him * everlasting life and delight, * thou prayest to the Master, ** that He save our souls.",
+       "tier": 2,
+       "src": {
+        "file": "12-30.pdf",
+        "locus": "p1 LIC (Melania) 1"
+       },
+       "label": "plain",
+       "saint": "Melania",
+       "tone": 4,
+       "sourceLabel": "And 3 Stichera of the venerable Melania, in Tone IV",
+       "spec_mel": "Called from on high ..."
+      },
+      {
+       "text": "Desiring the life of the angels * when thou didst spit out sweet food, * having trained thyself in abstinence and the keeping of vigil, * in lying on the ground and in purity, * thou didst become the most pure vessel * of the divine Spirit, * adorned for Him with all-splendid gifts, * O all-honored one. * Wherefore, thou didst draw the people toward His divine love, O Melania, * and didst lead them to the Master, ** the Savior of our souls.",
+       "tier": 2,
+       "src": {
+        "file": "12-30.pdf",
+        "locus": "p1 LIC (Melania) 2"
+       },
+       "label": "plain",
+       "saint": "Melania",
+       "sourceLabel": "And 3 Stichera of the venerable Melania, in Tone IV",
+       "spec_mel": "Called from on high ...",
+       "tone": 4
+      },
+      {
+       "text": "Adorned with the beauties of the virtues, * when thou didst fulfill the word of the Savior, * thou didst give to the poor and wretched, * distributing ten thousands of golden coins, * and didst receive heavenly riches, * being enriched forever * with righteousness, * incorruption and deliverance. * Wherefore, we honor thy repose * and earnestly entreat thee: Entreat the Creator, ** that He enlighten our souls.",
+       "tier": 2,
+       "src": {
+        "file": "12-30.pdf",
+        "locus": "p2 LIC (Melania) 3"
+       },
+       "label": "plain",
+       "saint": "Melania",
+       "sourceLabel": "And 3 Stichera of the venerable Melania, in Tone IV",
+       "spec_mel": "Called from on high ...",
+       "tone": 4
+      }
+     ],
+     "lic_closer": {
+      "text": "“Glory to God in the highest!” is heard from the incorporeal ones in Bethlehem today, addressed to Him Who was well pleased to become Peace on earth. Now the Virgin hath become more spacious than the heavens, for Light hath shone forth upon darkened souls and lifted up the lowly who chant with the angels: Glory to God in the highest!",
+      "tier": 1,
+      "src": {
+       "file": "12-30.pdf",
+       "locus": "p2 LIC Glory, Both now, of the feast"
+      },
+      "type": "of_the_feast",
+      "saint": "feast",
+      "label": [
+       "glory",
+       "both_now",
+       "of_the_feast"
+      ],
+      "sourceLabel": "Glory ..., Both now ..., of the feast, in Tone I",
+      "tone": 1
+     },
+     "aposticha_rubric": {
+      "text": "On the Aposticha, these Stichera of the feast, in Tone II:",
+      "tier": 1,
+      "src": {
+       "file": "12-30.pdf",
+       "locus": "p2 Aposticha rubric"
+      }
+     },
+     "aposticha": [
+      {
+       "text": "Christ, shining forth * as a star from Jacob, * hath enlightened the nations * with the light of divine knowledge. ** Let us glorify Him!",
+       "tier": 2,
+       "src": {
+        "file": "12-30.pdf",
+        "locus": "p2 Aposticha 1"
+       },
+       "label": "plain",
+       "tone": 2,
+       "saint": "feast",
+       "spec_mel": "O house of Ephratha ..."
+      },
+      {
+       "text": "From the womb before the morning star have I begotten Thee. * The Lord hath sworn and will not repent.",
+       "tier": 2,
+       "src": {
+        "file": "12-30.pdf",
+        "locus": "p2 Aposticha verse 1"
+       },
+       "label": "refrain",
+       "sourceLabel": "Verse",
+       "label_inline": true
+      },
+      {
+       "text": "Rejoice, O Bethlehem, * thou city of David, * for He Who was begotten of the Father * without mother, hath become incarnate within thee ** without father from the pure Virgin, the divine maiden.",
+       "tier": 2,
+       "src": {
+        "file": "12-30.pdf",
+        "locus": "p2 Aposticha 2"
+       },
+       "label": "plain",
+       "saint": "feast",
+       "spec_mel": "O house of Ephratha ..."
+      },
+      {
+       "text": "The Lord said unto my Lord: * Sit Thou at My right hand.",
+       "tier": 2,
+       "src": {
+        "file": "12-30.pdf",
+        "locus": "p2 Aposticha verse 2"
+       },
+       "label": "refrain",
+       "sourceLabel": "Verse",
+       "label_inline": true
+      },
+      {
+       "text": "The Word of the Father, * assuming flesh, hath been born, * wrapped in swad-dling clothes * and lain in a manger, ** releasing me from irrationality.",
+       "tier": 2,
+       "src": {
+        "file": "12-30.pdf",
+        "locus": "p2 Aposticha 3"
+       },
+       "label": "plain",
+       "saint": "feast",
+       "spec_mel": "O house of Ephratha ..."
+      }
+     ],
+     "aposticha_closer": {
+      "text": "Beholding that which He had created according to His image and likeness corrupted by disobedience, Jesus descended, bowing down the heavens, and made His abode in the Virgin's womb without undergoing change, that in her He might restore Adam Who had become corrupt, yet crieth: Glory to Thine appearance, O my Redeemer and God!",
+      "tier": 1,
+      "src": {
+       "file": "12-30.pdf",
+       "locus": "p2 Aposticha Glory, Both now"
+      },
+      "type": "of_the_feast",
+      "saint": "feast",
+      "label": [
+       "glory",
+       "both_now",
+       "of_the_feast"
+      ],
+      "sourceLabel": "Glory ..., Both now ..., in Tone I",
+      "tone": 1
+     },
+     "troparia": [
+      {
+       "text": "Thy Nativity, O Christ our God, * hath shined the light of knowledge upon the world; * for thereby, they that worshipped the stars * were instructed by a star * to worship Thee, the Sun of Righteousness, * and to know Thee, the Dayspring from on high. ** O Lord, glory be to Thee.",
+       "tier": 2,
+       "src": {
+        "file": "12-30.pdf",
+        "locus": "p2 Troparion of the feast"
+       },
+       "label": "of_the_feast",
+       "saint": "feast",
+       "sourceLabel": "Troparion of the feast, in Tone IV",
+       "tone": 4
+      }
+     ]
+    },
+    "compline": {
+     "order": [
+      "canon",
+      "sessional_ode6",
+      "stichera",
+      "stichera_glory",
+      "stichera_closer"
+     ],
+     "canon": {
+      "title": "Canon of our venerable father Zoticus, in Tone VIII:",
+      "tone": 8,
+      "odes": {
+       "1": {
+        "irmos": {
+         "text": "Let us sing unto the Lord, * who led His people through the Red Sea: * for He alone hath gloriously been glorified.",
+         "tier": 2,
+         "src": {
+          "file": "12-30.pdf",
+          "locus": "p3 Ode 1 irmos"
+         },
+         "sourceLabel": "Irmos",
+         "label_inline": true
+        },
+        "items": [
+         {
+          "text": "O Zoticus, entreat Christ, that He enlighten from on high my darkened thoughts, that I may hymn thee worthily.",
+          "tier": 1,
+          "src": {
+           "file": "12-30.pdf",
+           "locus": "p3 Ode 1 troparion 1"
+          },
+          "label": "plain"
+         },
+         {
+          "text": "Thou didst show thyself to be an emulator of the angels by thy life on earth, O divinely wise one, spurning the beauties of life as was fitting.",
+          "tier": 1,
+          "src": {
+           "file": "12-30.pdf",
+           "locus": "p3 Ode 1 troparion 2"
+          },
+          "label": "plain"
+         },
+         {
+          "text": "The race of mankind is edified because of thee, O Virgin, for, without leaving the highest, God descended to earth.",
+          "tier": 1,
+          "src": {
+           "file": "12-30.pdf",
+           "locus": "p3 Ode 1 Theotokion"
+          },
+          "label": "theotokion",
+          "sourceLabel": "Theotokion",
+          "label_inline": true
+         }
+        ]
+       },
+       "3": {
+        "irmos": {
+         "text": "O Lord, thou art the confirmation of those who flee to Thee, * Thou art the Light of those in darkness, * and my spirit doth hymn Thee.",
+         "tier": 2,
+         "src": {
+          "file": "12-30.pdf",
+          "locus": "p3 Ode 3 irmos"
+         },
+         "sourceLabel": "Irmos",
+         "label_inline": true
+        },
+        "items": [
+         {
+          "text": "Come, ye sojourners, and let us joyfully lift up our voices today, blessing Zoticus on this, his splendid festival.",
+          "tier": 1,
+          "src": {
+           "file": "12-30.pdf",
+           "locus": "p3 Ode 3 troparion 1"
+          },
+          "label": "plain"
+         },
+         {
+          "text": "Like Abraham in his day, thou didst set up a tent as thy dwelling-place, receiving all the poor and richly nurturing them.",
+          "tier": 1,
+          "src": {
+           "file": "12-30.pdf",
+           "locus": "p3 Ode 3 troparion 2"
+          },
+          "label": "plain"
+         },
+         {
+          "text": "In thy birth giving, O all-pure one, thou didst cause every tempest to cease; wherefore, rulers vanquish the enemy, reveling in peace.",
+          "tier": 1,
+          "src": {
+           "file": "12-30.pdf",
+           "locus": "p3 Ode 3 Theotokion"
+          },
+          "label": "theotokion",
+          "sourceLabel": "Theotokion",
+          "label_inline": true
+         }
+        ]
+       },
+       "4": {
+        "irmos": {
+         "text": "O Lord, I have heard the mystery of Thy dispensation; * I have considered Thy works, * and I have glorified Thy Divinity.",
+         "tier": 2,
+         "src": {
+          "file": "12-30.pdf",
+          "locus": "p3 Ode 4 irmos"
+         },
+         "sourceLabel": "Irmos",
+         "label_inline": true
+        },
+        "items": [
+         {
+          "text": "This radiant solemnity of the venerable Zoticus hath now shone forth, summoning all to the celebration of the nativity of Christ.",
+          "tier": 1,
+          "src": {
+           "file": "12-30.pdf",
+           "locus": "p3 Ode 4 troparion 1"
+          },
+          "label": "plain"
+         },
+         {
+          "text": "Having been adorned with miracles, thou hast left us most glorious miracles, thine honored corrections on earth, O all-blessed one, as a divine model.",
+          "tier": 1,
+          "src": {
+           "file": "12-30.pdf",
+           "locus": "p3 Ode 4 troparion 2"
+          },
+          "label": "plain"
+         },
+         {
+          "text": "O Birthgiver of God, we have found thee to be a mercy-seat and impregnable refuge amid battles, and rulers bear thy dominion, O pure one.",
+          "tier": 1,
+          "src": {
+           "file": "12-30.pdf",
+           "locus": "p3 Ode 4 Theotokion"
+          },
+          "label": "theotokion",
+          "sourceLabel": "Theotokion",
+          "label_inline": true
+         }
+        ]
+       },
+       "5": {
+        "irmos": {
+         "text": "Illumine us O Lord with Thy commandments, * and with Thine arm raised on high * grant us Thy peace, * O Lover of mankind!",
+         "tier": 2,
+         "src": {
+          "file": "12-30.pdf",
+          "locus": "p3 Ode 5 irmos"
+         },
+         "sourceLabel": "Irmos",
+         "label_inline": true
+        },
+        "items": [
+         {
+          "text": "O wondrous one, adornment of the virtues, thy precious corrections have been shown to be a divine home and vesture for the naked.",
+          "tier": 1,
+          "src": {
+           "file": "12-30.pdf",
+           "locus": "p3 Ode 5 troparion 1"
+          },
+          "label": "plain"
+         },
+         {
+          "text": "Healing leprosy, O sacred father, thou didst make thine honored house into a hospital, wherein every infirmity is treated as is meet.",
+          "tier": 1,
+          "src": {
+           "file": "12-30.pdf",
+           "locus": "p3 Ode 5 troparion 2"
+          },
+          "label": "plain"
+         },
+         {
+          "text": "Great and adored is the mystery which was manifest within thee, O Ever-virgin Theotokos; for, lo! we mortals have truly become reconciled with God.",
+          "tier": 1,
+          "src": {
+           "file": "12-30.pdf",
+           "locus": "p4 Ode 5 Theotokion"
+          },
+          "label": "theotokion",
+          "sourceLabel": "Theotokion",
+          "label_inline": true
+         }
+        ]
+       },
+       "6": {
+        "irmos": {
+         "text": "The abyss of my sins and the storm of my transgressions * disquieten me and thrust me down * into the depths of despondency; * but do Thou stretch forth Thy mighty arm, * unto me as Thou didst to Peter, * and save me, O my Guide.",
+         "tier": 2,
+         "src": {
+          "file": "12-30.pdf",
+          "locus": "p4 Ode 6 irmos"
+         },
+         "sourceLabel": "Irmos",
+         "label_inline": true
+        },
+        "items": [
+         {
+          "text": "All of us, the faithful, know thee to be a temple of the Spirit, O most glorious one, for thou didst make thy house, wherein every ailment is expelled by thy prayers, into a magnificent temple.",
+          "tier": 1,
+          "src": {
+           "file": "12-30.pdf",
+           "locus": "p4 Ode 6 troparion 1"
+          },
+          "label": "plain"
+         },
+         {
+          "text": "Emulating Abraham, thou didst render hospitality to strangers on earth, most blessedly receiving the homeless, the naked, the wandering, the halt, the poor and the sojourners.",
+          "tier": 1,
+          "src": {
+           "file": "12-30.pdf",
+           "locus": "p4 Ode 6 troparion 2"
+          },
+          "label": "plain"
+         },
+         {
+          "text": "He Who showed forth the cave as heaven on earth, O Virgin, hath shown thee to be a heavenly temple surrounded by angelic choirs chanting with faith: Glory in the highest to thine Offspring!",
+          "tier": 1,
+          "src": {
+           "file": "12-30.pdf",
+           "locus": "p4 Ode 6 Theotokion"
+          },
+          "label": "theotokion",
+          "sourceLabel": "Theotokion",
+          "label_inline": true
+         }
+        ]
+       },
+       "7": {
+        "irmos": {
+         "text": "The Hebrew children in the furnace * boldly trampled upon the flames, * changing the fire into dew, they cried aloud: * 'Blessed art Thou, O Lord our God, throughout the ages'.",
+         "tier": 2,
+         "src": {
+          "file": "12-30.pdf",
+          "locus": "p4 Ode 7 irmos"
+         },
+         "sourceLabel": "Irmos",
+         "label_inline": true
+        },
+        "items": [
+         {
+          "text": "Thou hast joined all the venerable and the choirs of the incorporeal ones, O all-blessed Zoticus, and with them criest aloud: Blessed art Thou, O Lord our God, throughout the ages!",
+          "tier": 1,
+          "src": {
+           "file": "12-30.pdf",
+           "locus": "p4 Ode 7 troparion 1"
+          },
+          "label": "plain"
+         },
+         {
+          "text": "By power and grace, O divinely wise one, thou wast shown to be the protector of widows and the weak, and the father of orphans, crying aloud: Blessed art Thou, O Lord our God, throughout the ages!",
+          "tier": 1,
+          "src": {
+           "file": "12-30.pdf",
+           "locus": "p4 Ode 7 troparion 2"
+          },
+          "label": "plain"
+         },
+         {
+          "text": "O Theotokos, destroy the might of the barbarians and save thy people; and make steadfast faithful rulers, who cry aloud: Blessed is the Fruit of thy womb, O all-pure one!",
+          "tier": 1,
+          "src": {
+           "file": "12-30.pdf",
+           "locus": "p4 Ode 7 Theotokion"
+          },
+          "label": "theotokion",
+          "sourceLabel": "Theotokion",
+          "label_inline": true
+         }
+        ]
+       },
+       "8": {
+        "irmos": {
+         "text": "In his wrath the Chaldean tyrant made the furnace blaze, * with heat fanned sevenfold for the servants of God; * but when he perceived that they had been saved by a greater power * he cried aloud to the Creator and Redeemer; * “Ye children bless, ye priests praise, * ye people, supremely exalt Him throughout all ages”.",
+         "tier": 2,
+         "src": {
+          "file": "12-30.pdf",
+          "locus": "p4 Ode 8 irmos"
+         },
+         "sourceLabel": "Irmos",
+         "label_inline": true
+        },
+        "items": [
+         {
+          "text": "These trophies of victory, these corrections, and the tears of poor women have shown thy temple to be higher than heaven, and opened to thee the gates of the kingdom. For thou didst cry out with faith: Ye children bless; ye priests hymn; ye people supremely exalt Him throughout all ages!",
+          "tier": 1,
+          "src": {
+           "file": "12-30.pdf",
+           "locus": "p5 Ode 8 troparion 1"
+          },
+          "label": "plain"
+         },
+         {
+          "text": "Thou gavest neither sleep to thine eyes nor slumber to thine eyelids, O right wondrous God-pleaser, until thou didst utterly complete thy godly task as a noetic paradise of Christ, crying: Ye children bless; ye priests hymn; ye people supremely exalt Him throughout all ages!",
+          "tier": 1,
+          "src": {
+           "file": "12-30.pdf",
+           "locus": "p5 Ode 8 troparion 2"
+          },
+          "label": "plain"
+         },
+         {
+          "text": "Becoming man for our salvation, Thou didst come to us in the tender compassion of Thy mercy, making Thine abode within the cave, wrapped in swaddling bands; and Thou hast raised mortals up from the passions, who chant together: Hymn the Lord ye priests; ye people supremely exalt Him throughout all ages!",
+          "tier": 1,
+          "src": {
+           "file": "12-30.pdf",
+           "locus": "p5 Ode 8 Theotokion"
+          },
+          "label": "theotokion",
+          "sourceLabel": "Theotokion",
+          "label_inline": true
+         }
+        ]
+       },
+       "9": {
+        "irmos": {
+         "text": "Heaven was stricken with awe, * and the ends of the earth were filled with amazement, * for God hath appeared in the flesh, * and thy womb was rendered more spacious than the heavens. * Wherefore, the ranks of men and of angels * magnify thee as the Theotokos.",
+         "tier": 2,
+         "src": {
+          "file": "12-30.pdf",
+          "locus": "p5 Ode 9 irmos"
+         },
+         "sourceLabel": "Irmos",
+         "label_inline": true
+        },
+        "items": [
+         {
+          "text": "Grace hath been given thee by God, O father, to heal the infirmities of the poor, the lame and those with withered limbs; and faithfully receiving them as ones beloved of Christ, with them thou dost ever rejoice, abiding in the bosom of Abraham.",
+          "tier": 1,
+          "src": {
+           "file": "12-30.pdf",
+           "locus": "p5 Ode 9 troparion 1"
+          },
+          "label": "plain"
+         },
+         {
+          "text": "Thou didst feed to satiety every stranger, naked person and wanderer, O father, and with the patriarchs and the righteous thou dost now ever splendidly rejoice where Christ is the wealth and delight, the eternal hope of the saved, the treasure of all.",
+          "tier": 1,
+          "src": {
+           "file": "12-30.pdf",
+           "locus": "p5 Ode 9 troparion 2"
+          },
+          "label": "plain"
+         },
+         {
+          "text": "As the Mother of God, as the intercessor and haven of those who honor thee, as the refuge of all who have recourse to thee, O Virgin, as the joy of kings, their glory, confirmation and worthy crown, O Theotokos, save thou thy people.",
+          "tier": 1,
+          "src": {
+           "file": "12-30.pdf",
+           "locus": "p5 Ode 9 Theotokion"
+          },
+          "label": "theotokion",
+          "sourceLabel": "Theotokion",
+          "label_inline": true
+         }
+        ]
+       }
+      }
+     },
+     "sessional_ode6": {
+      "text": "With the dew of abstinence, O venerable Zoticus, thou didst extinguish the furnace of the passions, having been enriched with the gift of healing by God; and thou didst receive the faithful, to heal their cruel pangs and to drive away from them hordes of the demons. Wherefore, with gladness we honor thee.",
+      "tier": 1,
+      "src": {
+       "file": "12-30.pdf",
+       "locus": "p4 Sessional of the venerable one"
+      },
+      "saint": "Zoticus",
+      "sourceLabel": "Sessional Hymn of the venerable one, in Tone V",
+      "spec_mel": "The co-beginningless Word ...",
+      "tone": 5
+     },
+     "stichera": [
+      {
+       "text": "In character thou didst show thyself to be like Abraham, O wise one, for thou didst make the abundance of thy home accessible to all, giving to those in need and presenting alms to the poor.",
+       "tier": 1,
+       "src": {
+        "file": "12-30.pdf",
+        "locus": "p5 Stichera of the venerable one 1"
+       },
+       "label": "plain",
+       "saint": "Zoticus",
+       "tone": 6,
+       "sourceLabel": "Stichera of the venerable one, in Tone VI",
+       "spec_mel": "On the third day ..."
+      },
+      {
+       "text": "Christ showed thee to be a receiver of widows and the poor, the fervent helper of the afflicted, the advocate of the oppressed, the champion and deliverer of those who praise thee, O our father.",
+       "tier": 1,
+       "src": {
+        "file": "12-30.pdf",
+        "locus": "p5 Stichera of the venerable one 2"
+       },
+       "label": "plain",
+       "saint": "Zoticus",
+       "sourceLabel": "Stichera of the venerable one, in Tone VI",
+       "spec_mel": "On the third day ...",
+       "tone": 6
+      }
+     ],
+     "stichera_glory": {
+      "text": "Strengthened with power and adorned with the grace of Him Who was born in the cave, O Zoticus, with asceticism and abstinence thou didst triumph over the passions and hast received trophies of victory.",
+      "tier": 1,
+      "src": {
+       "file": "12-30.pdf",
+       "locus": "p6 Stichera Glory"
+      },
+      "saint": "Zoticus",
+      "sourceLabel": "Glory ..., in Tone VI",
+      "tone": 6
+     },
+     "stichera_closer": {
+      "text": "The Virgin who gave birth to Thee without seed, O Christ God, laid Thee in the manger as a babe, and the choirs of the incorporeal ones cried out from on high: Glory to the Creator and God of all!",
+      "tier": 1,
+      "src": {
+       "file": "12-30.pdf",
+       "locus": "p6 Stichera Both now"
+      },
+      "type": "of_the_feast",
+      "saint": "feast",
+      "tone": 6,
+      "sourceLabel": "Both now ..., in the same tone"
+     }
+    },
+    "matins": {
+     "order": [
+      "god_is_lord_rubric",
+      "troparia",
+      "sessional_1",
+      "sessional_2",
+      "canon_rubric",
+      "canons",
+      "sessional_ode3",
+      "kontakia_ode6",
+      "exapostilarion",
+      "aposticha_rubric",
+      "aposticha",
+      "aposticha_closer"
+     ],
+     "god_is_lord_rubric": {
+      "text": "On “God is the Lord ...,” the Troparion of the feast, in Tone IV:",
+      "tier": 1,
+      "src": {
+       "file": "12-30.pdf",
+       "locus": "p7 God is the Lord rubric"
+      }
+     },
+     "troparia": [
+      {
+       "text": "Thy Nativity, O Christ our God, * hath shined the light of knowledge upon the world; * for thereby, they that worshipped the stars * were instructed by a star * to worship Thee, the Sun of Righteousness, * and to know Thee, the Dayspring from on high. ** O Lord, glory be to Thee.",
+       "tier": 2,
+       "src": {
+        "file": "12-30.pdf",
+        "locus": "p7 Troparion of the feast at God is the Lord"
+       },
+       "label": "of_the_feast",
+       "saint": "feast",
+       "tone": 4,
+       "sourceLabel": "On “God is the Lord ...,” the Troparion of the feast, in Tone IV",
+       "repeat": 3
+      }
+     ],
+     "sessional_1": [
+      {
+       "text": "The Son Who with the Father and the Spirit is everlasting, Who is the Wisdom and Understanding from before all ages, desired to be born of the Virgin for our sake in the latter times, that He might save the world from the tyranny of the alien foe. Glory be to Thee Who wast born in the flesh! Glory be to Thee Who wast thus well pleased! Glory be to Thee Who hast delivered us by Thy nativity!",
+       "tier": 1,
+       "src": {
+        "file": "12-30.pdf",
+        "locus": "p7 Sessional 1"
+       },
+       "label": "plain",
+       "saint": "feast",
+       "sourceLabel": "After the 1st chanting of the Psalter, the Sessional Hymn, in Tone I",
+       "spec_mel": "When the stone had been sealed ...",
+       "tone": 1
+      },
+      {
+       "text": "Glory ..., Both now ..., The foregoing is repeated.",
+       "tier": 1,
+       "src": {
+        "file": "12-30.pdf",
+        "locus": "p7 Sessional 1 repeat device"
+       },
+       "label": [
+        "glory",
+        "both_now"
+       ]
+      }
+     ],
+     "sessional_2": [
+      {
+       "text": "Let heaven rejoice and let the earth be glad, for the Lamb of God hath been born on earth, granting deliverance to the world. The Word Who is in the bosom of the Father hath issued forth from the Virgin without seed. At Him the magi marveled, beholding God in the flesh; and the shepherds cried aloud: Glory be to Him Who alone is truly God!",
+       "tier": 1,
+       "src": {
+        "file": "12-30.pdf",
+        "locus": "p7 Sessional 2"
+       },
+       "label": "plain",
+       "saint": "feast",
+       "sourceLabel": "After the 2nd chanting of the Psalter, the Sessional Hymn, in Tone VIII",
+       "spec_mel": "That which was commanded ...",
+       "tone": 8
+      },
+      {
+       "text": "O incorrupt and divine Glory, Thou issue forth from the Virgin's womb and preserve inviolate her who gave birth to Thee; Thou didst rest in the manger as upon a throne, and didst show the cave to be a beautiful palace. Shepherds hymned Thee as the King of all, and the star made its journey showing the magi a divine light. Wherefore, we all cry out to Thee: O Master Christ our God, send down remission of sins upon those who with faith celebrate Thy divine nativity!",
+       "tier": 1,
+       "src": {
+        "file": "12-30.pdf",
+        "locus": "p7 Sessional 2, at Glory, Both now"
+       },
+       "label": [
+        "glory",
+        "both_now"
+       ],
+       "saint": "feast",
+       "sourceLabel": "Glory ..., Both now ..., in Tone VIII",
+       "spec_mel": "Of the Wisdom ...",
+       "tone": 8
+      }
+     ],
+     "canon_rubric": {
+      "text": "Canon of the feast, with 6 Troparia; and two canons, one for each of the saints, with a total of 8 Troparia.",
+      "tier": 1,
+      "src": {
+       "file": "12-30.pdf",
+       "locus": "p7 Canon rubric"
+      }
+     },
+     "canons": [
+      {
+       "title": "Canon of the feast, the composition of John the monk, in Tone I:",
+       "composer": "John the Monk",
+       "tone": 1,
+       "odes": {
+        "1": {
+         "irmos": {
+          "text": "The Master saved His people by working a wonder, * making solid the watery waves of the sea of old; * and having willingly been born of the Virgin, * He hath set before us a path leading to heaven. * Let us glorify Him Who is by nature equal to both the Father and mankind.",
+          "tier": 2,
+          "src": {
+           "file": "12-30.pdf",
+           "locus": "p7 Ode 1 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "Thy sacred womb, which was clearly depicted by the bush which burned without being consumed, bore the Word, mingling God with the form of a mortal man and loosing the wretched womb of Eve from the ancient bitter curse. Let us glorify Him, O ye mortals!",
+           "tier": 1,
+           "src": {
+            "file": "12-30.pdf",
+            "locus": "p8 Ode 1 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "The star plainly showed to the magi, Thee the merciful Word, existent before the sun, Who came to bring an end to sin, and wast wrapped in swaddling bands in a meager cave, and rejoicing, they beheld the very Lord Himself, as a man.",
+           "tier": 1,
+           "src": {
+            "file": "12-30.pdf",
+            "locus": "p8 Ode 1 troparion 2"
+           },
+           "label": "plain"
+          }
+         ]
+        },
+        "3": {
+         "irmos": {
+          "text": "Look upon the hymns of Thy servants, O Benefactor, * and humble the vaunted pride of the enemy; * bearing far above sin those who hymn Thee * making them unshakably firm by the foundation of faith, * O Thou good One Who seest all.",
+          "tier": 2,
+          "src": {
+           "file": "12-30.pdf",
+           "locus": "p9 Ode 3 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "Having been deemed worthy to behold the supremely rich Offspring of the most pure Bride, which passeth understanding, the chorus of shepherds bowed down in awe-filled homage; and the ranks of incorporeal beings hymned Christ the King, Who became incarnate without seed.",
+           "tier": 1,
+           "src": {
+            "file": "12-30.pdf",
+            "locus": "p9 Ode 3 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "In His tender compassion, He Who reigneth over the heights of heaven became like us through the unwedded maiden; the Word Who before was immaterial, was later clothed in material flesh, that He might draw to Himself the first-formed man, who had fallen.",
+           "tier": 1,
+           "src": {
+            "file": "12-30.pdf",
+            "locus": "p9 Ode 3 troparion 2"
+           },
+           "label": "plain"
+          }
+         ]
+        },
+        "4": {
+         "irmos": {
+          "text": "The renewal of the human race was hymned of old * and proclaimed beforehand by the prophet Habbakuk, * who having ineffably been deemed worthy to behold in image; * the Word coming forth from the mountain, * the Virgin, as a little Babe, * for the restoration of the people.",
+          "tier": 2,
+          "src": {
+           "file": "12-30.pdf",
+           "locus": "p10 Ode 4 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "Willingly receiving flesh from the Virgin, the Most High hath issued forth as equal to men, to cleanse us of the venom of the serpent's head, leading all from the sunless gates of Hades to life-bearing light, in that He is God.",
+           "tier": 1,
+           "src": {
+            "file": "12-30.pdf",
+            "locus": "p10 Ode 4 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "The nations who of old were overwhelmed by corruption, having escaped the greatest enemy, lift up their hands with hymns of praise, honoring the one Christ as Benefactor, Who hath come to us in His mercy.",
+           "tier": 1,
+           "src": {
+            "file": "12-30.pdf",
+            "locus": "p10 Ode 4 troparion 2"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Having sprouted forth from the root of Jesse, O Virgin, thou didst transcend the laws of human nature, giving birth to the pre-eternal Word of the Father, in that He Himself was well pleased to pass through thy sealed womb in His strange abasement.",
+           "tier": 1,
+           "src": {
+            "file": "12-30.pdf",
+            "locus": "p10 Ode 4 troparion 3"
+           },
+           "label": "plain"
+          }
+         ]
+        },
+        "5": {
+         "irmos": {
+          "text": "O Christ Who art our cleansing, come unto us, * who out of the night of the deeds of gloomy delusion, * valiantly hymn Thee as a Benefactor, * grant-ing us an expeditious path, * ascending upon which we find glory.",
+          "tier": 2,
+          "src": {
+           "file": "12-30.pdf",
+           "locus": "p11 Ode 5 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "By His coming in the flesh the Master hath again cut down the cruel enmity directed against us, that He might destroy the soul-destroying ruler, uniting the world with the immaterial beings, making the Begetter accessible to creation.",
+           "tier": 1,
+           "src": {
+            "file": "12-30.pdf",
+            "locus": "p11 Ode 5 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "The people who of old were darkened have finally seen the light of the radiance of the Most High; and the Son bringeth the nations to the Father as an inheritance, bestowing ineffable grace where sin once flourished exceedingly.",
+           "tier": 1,
+           "src": {
+            "file": "12-30.pdf",
+            "locus": "p11 Ode 5 troparion 2"
+           },
+           "label": "plain"
+          }
+         ]
+        },
+        "6": {
+         "irmos": {
+          "text": "Dwelling in the uttermost depths of the sea, * Jonah besought Thee to come and still the tempest; * and I, pierced by the arrow of the tyrant, * chant unto Thee, O Christ * Thou Destroyer of evil, * do Thou come quickly unto my slothfulness!",
+          "tier": 2,
+          "src": {
+           "file": "12-30.pdf",
+           "locus": "p12 Ode 6 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "God the Word, Who from the beginning was with God, now strengtheneth that which of old was seen to be weakened, that he may preserve that which He Himself shares with us, straightway showing it to be free from the passions.",
+           "tier": 1,
+           "src": {
+            "file": "12-30.pdf",
+            "locus": "p12 Ode 6 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "He Who dwelleth in light, and, contrary to His dignity, hath now been well pleased to dwell in a manger, cometh forth from the loins of Abraham for the sake of us who have fallen into the deep darkness of transgressions, that, for the salvation of mankind, He might raise up His fallen children.",
+           "tier": 1,
+           "src": {
+            "file": "12-30.pdf",
+            "locus": "p12 Ode 6 troparion 2"
+           },
+           "label": "plain"
+          }
+         ]
+        },
+        "7": {
+         "irmos": {
+          "text": "Captured by the love of the King of all, * the children reviled the uncontrollable rage and ungodly blasphemies of the tyrant, * and the great fire submitted to them as they spake unto the Master saying: * Blessed art Thou throughout the ages",
+          "tier": 2,
+          "src": {
+           "file": "12-30.pdf",
+           "locus": "p14 Ode 7 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "The furnace which had been raised to a sevenfold heat savagely burnt the minions, but spared the youths who were wholly consumed with the fear of God; for the flame crowned them when the Lord freely granted them dew for the sake of their piety.",
+           "tier": 1,
+           "src": {
+            "file": "12-30.pdf",
+            "locus": "p14 Ode 7 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "O Christ our Helper, using Thine ineffable incarnation as a bulwark of defense, and having taken on our form, Thou hast put to shame the adversary of mankind, bearing the richness of Thy deification, which we hope for, having fallen from the heights into the darkness of the uttermost depths.",
+           "tier": 1,
+           "src": {
+            "file": "12-30.pdf",
+            "locus": "p14 Ode 7 troparion 2"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Thou hast most mightily cast down sin, which is exalted in evil without restraint, frenzied from the perversion of the world; and those whom it formerly attracted hast Thou saved from its snares today, having become incarnate of Thine own will, O Benefactor.",
+           "tier": 1,
+           "src": {
+            "file": "12-30.pdf",
+            "locus": "p14 Ode 7 troparion 3"
+           },
+           "label": "plain"
+          }
+         ]
+        },
+        "8": {
+         "irmos": {
+          "text": "The children who in the time of the Old Covenant * were cast into the fire, * prefigured the unconsumed womb of the maiden, * which hath supra-naturally given birth yet remaineth sealed; * and both wondrously working as a single miracle * moveth the people to hymn the Grace of each.",
+          "tier": 2,
+          "src": {
+           "file": "12-30.pdf",
+           "locus": "p15 Ode 8 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "Mankind, having fled the destructive delusion of becoming divine, unceasingly hymneth the Word Who hath abased Himself, and like the youths and all creation, with fear and trembling offereth meager praise, being corrupt, but wisely enduring.",
+           "tier": 1,
+           "src": {
+            "file": "12-30.pdf",
+            "locus": "p15 Ode 8 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Thou hast come, O Restoration of the nations, to bring lost human nature back from the hills of the wilderness to the flowered pastures; that Thou mightest extinguish the violent power of the manslayer, having by providence appeared as God and man.",
+           "tier": 1,
+           "src": {
+            "file": "12-30.pdf",
+            "locus": "p15 Ode 8 troparion 2"
+           },
+           "label": "plain"
+          }
+         ]
+        },
+        "9": {
+         "irmos": {
+          "text": "From fear it may be easier, * for us to prefer silence, * for though not fraught with danger, O Virgin, * it is difficult to fashion hymns fittingly wrought for thee. * Yet, O Mother, grant us the power to chant in such a way, * insofar as it is our will.",
+          "tier": 2,
+          "src": {
+           "file": "12-30.pdf",
+           "locus": "p16 Ode 9 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "O pure Mother, having beheld the indistinct images and dim shadows of the Word Who hath newly appeared through the closed gates, but mindful now of His true radiance, we bless thy womb as is meet.",
+           "tier": 1,
+           "src": {
+            "file": "12-30.pdf",
+            "locus": "p16 Ode 9 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Having attained their desire and been deemed worthy to see the advent of God, the people who delight in Christ are now consoled by this, insofar as thou bestowest life-bearing grace to those who worship this glory, O pure Virgin.",
+           "tier": 1,
+           "src": {
+            "file": "12-30.pdf",
+            "locus": "p17 Ode 9 troparion 2"
+           },
+           "label": "plain"
+          }
+         ]
+        }
+       }
+      },
+      {
+       "title": "Canon of the holy martyr Anysia, the composition of Theophanes, in Tone IV:",
+       "composer": "Theophanes",
+       "tone": 4,
+       "odes": {
+        "1": {
+         "irmos": {
+          "text": "Through the deep of the Red Sea, * marched dry shod Israel of old, * and by Moses’ outstretched hands, * raised in the form of a cross, * the power of Amalek was routed in the wilderness.",
+          "tier": 2,
+          "src": {
+           "file": "12-30.pdf",
+           "locus": "p8 Ode 1 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "As thou standest in joy before the Father of lights, O all-praised one, send down light upon me who hymn thy radiant memory, driving away the storm of my passions by thy prayers.",
+           "tier": 1,
+           "src": {
+            "file": "12-30.pdf",
+            "locus": "p8 Ode 1 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "With abstinence, O divinely wise one, thou didst renew the meadow of thy soul, producing the grain of martyrdom for the Husbandman Who preserved thee and breathed strength into thee, O right wondrous virgin martyr.",
+           "tier": 1,
+           "src": {
+            "file": "12-30.pdf",
+            "locus": "p8 Ode 1 troparion 2"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "With thy hands which bestow riches far more precious than corruptible wealth, thou didst receive the richness of life which in nowise passeth away, a treasure which cannot be taken away, and heavenly glory, O martyr.",
+           "tier": 1,
+           "src": {
+            "file": "12-30.pdf",
+            "locus": "p8 Ode 1 troparion 3"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "For us the Creator of all is born of thee today, O thou who knewest not wedlock; and He Who hath wrapped the sea in mist is wrapped in swaddling bands, O Ever-virgin Mother.",
+           "tier": 1,
+           "src": {
+            "file": "12-30.pdf",
+            "locus": "p8 Ode 1 Theotokion"
+           },
+           "label": "theotokion",
+           "sourceLabel": "Theotokion",
+           "label_inline": true
+          }
+         ]
+        },
+        "3": {
+         "irmos": {
+          "text": "Thy Church, O Christ, rejoiceth in Thee crying aloud: * Thou, O Lord, art my strength, * my refuge and foundation.",
+          "tier": 2,
+          "src": {
+           "file": "12-30.pdf",
+           "locus": "p9 Ode 3 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "Thy Creator, desiring thy spiritual beauty, truly betrothed Himself to thee, a goodly and blameless bride, O martyr.",
+           "tier": 1,
+           "src": {
+            "file": "12-30.pdf",
+            "locus": "p9 Ode 3 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Loving the sufferings and death of the Dispassionate One Who died for our sake, O honored martyr, thou didst die a martyr's death.",
+           "tier": 1,
+           "src": {
+            "file": "12-30.pdf",
+            "locus": "p9 Ode 3 troparion 2"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "As a spiritual holocaust, as a sacrifice pure and perfect, did she who loved Thy Cross offer herself to Thee, O God.",
+           "tier": 1,
+           "src": {
+            "file": "12-30.pdf",
+            "locus": "p9 Ode 3 troparion 3"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Thou wast a habitation containing the infinite Creator, O most pure and joyous one, who contained Him in the flesh.",
+           "tier": 1,
+           "src": {
+            "file": "12-30.pdf",
+            "locus": "p9 Ode 3 Theotokion"
+           },
+           "label": "theotokion",
+           "sourceLabel": "Theotokion",
+           "label_inline": true
+          }
+         ]
+        },
+        "4": {
+         "irmos": {
+          "text": "Beholding Thee, the Sun of righteousness, * lifted up upon the Cross, * the Church now standeth arrayed and doth worthily cry aloud: * Glory be to Thy power, O Lord!",
+          "tier": 2,
+          "src": {
+           "file": "12-30.pdf",
+           "locus": "p10 Ode 4 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "Following Thy life-bearing footsteps, O Master Christ, Thy handmaiden, who hymneth Thee, was wounded by a spear in the side and unwaveringly passed through the whirling blades.",
+           "tier": 1,
+           "src": {
+            "file": "12-30.pdf",
+            "locus": "p11 Ode 4 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Shining with the splendors of martyrdom, crowned with a wreath of incorruption, O all-praised martyr Anysia, thou standest, rejoicing, before Christ, thy Bridegroom.",
+           "tier": 1,
+           "src": {
+            "file": "12-30.pdf",
+            "locus": "p11 Ode 4 troparion 2"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Vanquishing with thy martyr's opposition him who caused our first mother Eve to trip, thou didst cast him down, showing him to be impotent, and chanting to Christ: Glory to Thy power, O Lord!",
+           "tier": 1,
+           "src": {
+            "file": "12-30.pdf",
+            "locus": "p11 Ode 4 troparion 3"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "He Who created the immaterial beings is born of thee today as a man in the body, O Mother of God. To Him do we chant: Glory to Thy power, O Lord!",
+           "tier": 1,
+           "src": {
+            "file": "12-30.pdf",
+            "locus": "p11 Ode 4 Theotokion"
+           },
+           "label": "theotokion",
+           "sourceLabel": "Theotokion",
+           "label_inline": true
+          }
+         ]
+        },
+        "5": {
+         "irmos": {
+          "text": "Thou, O Lord, who camest into the world, * art my light, * a holy Light turning from the darkness of ignorance * those who sing Thy praises in faith.",
+          "tier": 2,
+          "src": {
+           "file": "12-30.pdf",
+           "locus": "p12 Ode 5 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "Knowing Thee, O Lord, to be the well-spring of salvation, Thy martyr drained the cup of salvation with a sure heart.",
+           "tier": 1,
+           "src": {
+            "file": "12-30.pdf",
+            "locus": "p12 Ode 5 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "O passion-bearer of the Lord, heifer of Christ, God-pleasing whole-burnt offering, sacrificed to God: pray thou that we be saved.",
+           "tier": 1,
+           "src": {
+            "file": "12-30.pdf",
+            "locus": "p12 Ode 5 troparion 2"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Having most clearly drawn nigh unto the great Light, thou hast become light, illumining those who celebrate thy radiant memory.",
+           "tier": 1,
+           "src": {
+            "file": "12-30.pdf",
+            "locus": "p12 Ode 5 troparion 3"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "We wield thee as an invincible weapon against the enemy, O Bride of God, having acquired thee as the confirmation and hope of our salvation.",
+           "tier": 1,
+           "src": {
+            "file": "12-30.pdf",
+            "locus": "p12 Ode 5 Theotokion"
+           },
+           "label": "theotokion",
+           "sourceLabel": "Theotokion",
+           "label_inline": true
+          }
+         ]
+        },
+        "6": {
+         "irmos": {
+          "text": "The Church crieth out unto Thee O Lord, * ‘I will sacrifice unto Thee with a voice of praise * having been cleansed of the blood of the demons' * by the blood that for mercy's sake flowed from Thy side.",
+          "tier": 2,
+          "src": {
+           "file": "12-30.pdf",
+           "locus": "p13 Ode 6 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "Having received manly intelligence in a woman's body, O martyr, thou didst go forth to do battle with the incorporeal foe, slaying them with the sword of patience.",
+           "tier": 1,
+           "src": {
+            "file": "12-30.pdf",
+            "locus": "p13 Ode 6 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "With floods of blood thou didst dry up the sea of false religion, and didst water the honored Church of Christ, O passion-bearer Anysia, thou boast of virgins.",
+           "tier": 1,
+           "src": {
+            "file": "12-30.pdf",
+            "locus": "p13 Ode 6 troparion 2"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Thou didst pass over the sea of struggles without foundering or sinking; wherefore, thou hast hastened to the tranquil haven, and dost enjoy true serenity, O most glorious one.",
+           "tier": 1,
+           "src": {
+            "file": "12-30.pdf",
+            "locus": "p13 Ode 6 troparion 3"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "He Who created man in His own image, in His great tender compassion hath edified him, clothing Himself wholly in him through thee, O Virgin Mother of God.",
+           "tier": 1,
+           "src": {
+            "file": "12-30.pdf",
+            "locus": "p13 Ode 6 Theotokion"
+           },
+           "label": "theotokion",
+           "sourceLabel": "Theotokion",
+           "label_inline": true
+          }
+         ]
+        },
+        "7": {
+         "irmos": {
+          "text": "Thou didst save the children of Abraham in the fire * and slay the Chaldeans, * who unjustly entrapped the righteous ones. * O supremely hymned Lord, God of our fathers, * blessed art Thou.",
+          "tier": 2,
+          "src": {
+           "file": "12-30.pdf",
+           "locus": "p14 Ode 7 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "The torrents of tortures which flowed forth in no wise shook the house of thy soul, which was made noetically firm by thy confession of Christ, O martyr, who cried aloud: Blessed art Thou O God!",
+           "tier": 1,
+           "src": {
+            "file": "12-30.pdf",
+            "locus": "p14 Ode 7 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Having come to know Christ, the Sun of righteousness, O martyr, thou didst not wish to offer sacrifice wickedly to the sun when commanded to do so by the tyrant; rather, thou didst chant: O God of our fathers, blessed art Thou!",
+           "tier": 1,
+           "src": {
+            "file": "12-30.pdf",
+            "locus": "p14 Ode 7 troparion 2"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Having dyed a purple robe for thyself in thy sacred blood, O martyr, thou didst crown thy head with a wreath of victory; and now thou standest in gladness before God, the immortal King.",
+           "tier": 1,
+           "src": {
+            "file": "12-30.pdf",
+            "locus": "p14 Ode 7 troparion 3"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "He Who wrapped the sky in clouds and the earth in mist, having been born from thy womb, is wrapped in swaddling bands and laid in a manger, O all-immaculate Mother of God, saving those who know thee to be the Theotokos.",
+           "tier": 1,
+           "src": {
+            "file": "12-30.pdf",
+            "locus": "p14 Ode 7 Theotokion"
+           },
+           "label": "theotokion",
+           "sourceLabel": "Theotokion",
+           "label_inline": true
+          }
+         ]
+        },
+        "8": {
+         "irmos": {
+          "text": "Having spread his hands, Daniel closed the lions’ jaws * in their den; * while the zealously pious youths, * girded with virtue, * quenched the power of the fire and cried aloud: * Bless ye the Lord, all ye works of the Lord.",
+          "tier": 2,
+          "src": {
+           "file": "12-30.pdf",
+           "locus": "p15 Ode 8 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "Loving the commands of the Almighty constantly, thou didst distribute thy wealth to the widows, orphans and paupers, and to all in need, O honored virgin, and didst seek the cup of honorable martyrdom; and having drained it, thou didst cause desire to cease.",
+           "tier": 1,
+           "src": {
+            "file": "12-30.pdf",
+            "locus": "p15 Ode 8 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "As a dowry thou didst bring to Christ fasting and tears, the mortification of the passions, the shedding of thy blood and the piercing of thy side; wherefore, He Who ageth not Himself giveth thee a crown, an incorrupt bridal chamber and heavenly glory.",
+           "tier": 1,
+           "src": {
+            "file": "12-30.pdf",
+            "locus": "p15 Ode 8 troparion 2"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Thou dwellest in light with the angels and the ranks of virgins, celebrating with the assemblies of martyrs, gazing upon thy Bridegroom face to face, sharing in radiant glory and crying out: Bless the Lord, all ye works of the Lord!",
+           "tier": 1,
+           "src": {
+            "file": "12-30.pdf",
+            "locus": "p16 Ode 8 troparion 3"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Behold, now a ruler and prince hath manifestly failed from the tribe of Judah, for thou, O all-immaculate one, hast given birth to Christ, the expectation of the nations, for Whom the things of old were stored up. To Him do we chant: Bless the Lord, all ye works of the Lord!",
+           "tier": 1,
+           "src": {
+            "file": "12-30.pdf",
+            "locus": "p16 Ode 8 Theotokion"
+           },
+           "label": "theotokion",
+           "sourceLabel": "Theotokion",
+           "label_inline": true
+          }
+         ]
+        },
+        "9": {
+         "irmos": {
+          "text": "A cornerstone not cut by hand O Virgin, * was cut from thee the unhewn mountain: * even Christ, Who hath joined together the disparate natures; * therefore rejoicing we magnify thee, * O Theotokos.",
+          "tier": 2,
+          "src": {
+           "file": "12-30.pdf",
+           "locus": "p17 Ode 9 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "Those who rendered worship to stones rather than to the Creator, unable to bear thy commitment to God, O glorious one, cut thee asunder with a sword, betrothing divine immortality to thee through death.",
+           "tier": 1,
+           "src": {
+            "file": "12-30.pdf",
+            "locus": "p17 Ode 9 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "The city of Thessalonica boasteth in thy grave-clothes and sufferings, O virgin martyr; and the Church of the firstborn and the righteous is gladdened, possessing thy divine spirit.",
+           "tier": 1,
+           "src": {
+            "file": "12-30.pdf",
+            "locus": "p17 Ode 9 troparion 2"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "With faith the magi brought frankincense, gold and myrrh to Him Who was born in Bethlehem, and the passion-bearer hath brought the outpouring of the blood of her martyrdom, entreating Him on our behalf.",
+           "tier": 1,
+           "src": {
+            "file": "12-30.pdf",
+            "locus": "p17 Ode 9 troparion 3"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "O all-pure Birthgiver of God, thou hast caused a Rod to bud forth from the root of Jesse, having given birth for us today to Christ, the Flower of the Godhead, the uncontainable God Who hath now been swaddled as a babe.",
+           "tier": 1,
+           "src": {
+            "file": "12-30.pdf",
+            "locus": "p17 Ode 9 Theotokion"
+           },
+           "label": "theotokion",
+           "sourceLabel": "Theotokion",
+           "label_inline": true
+          }
+         ]
+        }
+       }
+      },
+      {
+       "title": "Canon of the venerable Melania, the composition of Joseph, in Tone IV:",
+       "composer": "Joseph",
+       "tone": 4,
+       "odes": {
+        "1": {
+         "irmos": {
+          "text": "I shall open my mouth, * and be filled with the Spirit, * and utter discourse to the Queen and Mother; * and be seen radiantly keeping festival, * joyfully praising her wonders.",
+          "tier": 2,
+          "src": {
+           "file": "12-30.pdf",
+           "locus": "p8 Ode 1 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "Illumining me with the radiant supplications of the venerable Melania, cleanse me who am wholly blackened by the darkness of the passions, O Lover of mankind, and breathe discourse into me that I may honor her.",
+           "tier": 1,
+           "src": {
+            "file": "12-30.pdf",
+            "locus": "p8 Ode 1 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Diligently shouldering thy cross, thou didst ardently follow after Him Who endured voluntary crucifixion for thy sake, O all-blessed one, and didst keep His justifications.",
+           "tier": 1,
+           "src": {
+            "file": "12-30.pdf",
+            "locus": "p8 Ode 1 troparion 2"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Thou didst utterly turn away from the violent attachment of thy parents and the pleasures of the flesh, O divinely wise one, desiring the beauty of Christ, thy Lover, alone. Him do all who partake of discourse desire.",
+           "tier": 1,
+           "src": {
+            "file": "12-30.pdf",
+            "locus": "p8 Ode 1 troparion 3"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "He Who is rich maketh Himself poor, enriching with divinity me who before wickedly impoverished myself with intemperance. Behold, He Who is beginningless receiveth a beginning, being born of the divine Virgin maiden.",
+           "tier": 1,
+           "src": {
+            "file": "12-30.pdf",
+            "locus": "p8 Ode 1 Theotokion"
+           },
+           "label": "theotokion",
+           "sourceLabel": "Theotokion",
+           "label_inline": true
+          }
+         ]
+        },
+        "3": {
+         "irmos": {
+          "text": "Not in wisdom, nor in power do we glory, * but we glory in Thee O Christ, * the Hypostatic Wisdom of the Father, * for there is none more holy than Thee, O Lover of mankind.",
+          "tier": 2,
+          "src": {
+           "file": "12-30.pdf",
+           "locus": "p9 Ode 3 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "O glorious one, having withdrawn from base desires, of thine own will thou didst piously give thy desire wholly over to the everlasting things which are to come.",
+           "tier": 1,
+           "src": {
+            "file": "12-30.pdf",
+            "locus": "p9 Ode 3 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Thou didst adorn thy senses with earnest supplications, and didst become wholly radiant through the effulgence of the Spirit, having emulated in thy body the life of the immaterial ones.",
+           "tier": 1,
+           "src": {
+            "file": "12-30.pdf",
+            "locus": "p9 Ode 3 troparion 2"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Whether by thy speech or by thy silence, thou wast an example, the confirmation of the unsure, a model for monastics, O divinely wise Melania. Wherefore, we hymn thee.",
+           "tier": 1,
+           "src": {
+            "file": "12-30.pdf",
+            "locus": "p9 Ode 3 troparion 3"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "He Who clothes the heavens with clouds is swaddled of His own will and desire; and held in the arms of the Virgin, pulling me from the hands of the adversary.",
+           "tier": 1,
+           "src": {
+            "file": "12-30.pdf",
+            "locus": "p10 Ode 3 Theotokion"
+           },
+           "label": "theotokion",
+           "sourceLabel": "Theotokion",
+           "label_inline": true
+          }
+         ]
+        },
+        "4": {
+         "irmos": {
+          "text": "He who sitteth in glory upon the throne of the Godhead, * Jesus the true God, * is come in a swift cloud * and with His sinless hands he hath saved those who cry: * Glory to Thy power, O Christ.",
+          "tier": 2,
+          "src": {
+           "file": "12-30.pdf",
+           "locus": "p11 Ode 4 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "Mortifying the carnal lusts with abstinence, O all-honored one, thou didst have the Life of the living dwelling within thee. And passing on from the earth, thou madest thine abode therein, delighting in the kingdom of heaven.",
+           "tier": 1,
+           "src": {
+            "file": "12-30.pdf",
+            "locus": "p11 Ode 4 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Having distributed myriads of gold pieces to the hungry, truly thou didst never horde them in coffers which mould away forever; rather they have purchased for thee an everlasting sojourn.",
+           "tier": 1,
+           "src": {
+            "file": "12-30.pdf",
+            "locus": "p11 Ode 4 troparion 2"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "The richness of thine almsgiving was like a river watering the heart of each pauper, O glorious one, washing away the dirt of poverty; they are riches which cannot be stolen, and which have won for thee inexhaustible treasure in the heavens.",
+           "tier": 1,
+           "src": {
+            "file": "12-30.pdf",
+            "locus": "p11 Ode 4 troparion 3"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Having submitted to lust like an irrational beast, I have joined the beasts, even though I have been endowed with reason. O thou who hast given birth to the everlasting Word, disdain me not, who am ever perishing.",
+           "tier": 1,
+           "src": {
+            "file": "12-30.pdf",
+            "locus": "p11 Ode 4 Theotokion"
+           },
+           "label": "theotokion",
+           "sourceLabel": "Theotokion",
+           "label_inline": true
+          }
+         ]
+        },
+        "5": {
+         "irmos": {
+          "text": "The wicked will not behold Thy glory, O Christ, * but we who rise early to hymn Thee shall behold Thee, * the Only-Begotten effulgence of Thy Father's divinity, * O Lover of mankind.",
+          "tier": 2,
+          "src": {
+           "file": "12-30.pdf",
+           "locus": "p12 Ode 5 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "Utterly erasing the ugliness of the passions from thy soul, O honored one, with the ink of abstinence thou didst record dispassion and unfeigned love therein.",
+           "tier": 1,
+           "src": {
+            "file": "12-30.pdf",
+            "locus": "p12 Ode 5 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Manifestly like unto a bright mirror, O glorious one, thou didst radiantly receive the gifts of the divine Spirit, illumining the faithful with the splendor of thy life.",
+           "tier": 1,
+           "src": {
+            "file": "12-30.pdf",
+            "locus": "p12 Ode 5 troparion 2"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Having quenched the burning of the passions with abstinence, thou didst set thy soul aflame, shining forth in thy whole life and driving away the darkness of the demons.",
+           "tier": 1,
+           "src": {
+            "file": "12-30.pdf",
+            "locus": "p12 Ode 5 troparion 3"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "The Virgin gave birth in the city of Bethlehem to Emmanuel, Who openeth Eden, which of old was closed to me because of the deception of the serpent and mine ancestors' failure to abstain from eating.",
+           "tier": 1,
+           "src": {
+            "file": "12-30.pdf",
+            "locus": "p12 Ode 5 Theotokion"
+           },
+           "label": "theotokion",
+           "sourceLabel": "Theotokion",
+           "label_inline": true
+          }
+         ]
+        },
+        "6": {
+         "irmos": {
+          "text": "The Church crieth out unto Thee O Lord, * ‘I will sacrifice unto Thee with a voice of praise * having been cleansed of the blood of the demons' * by the blood that for mercy's sake flowed from Thy side.",
+          "tier": 2,
+          "src": {
+           "file": "12-30.pdf",
+           "locus": "p13 Ode 6 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "Thou didst pass through the tempest of life without foundering, steered by the hand of Him Who created all things by his word, O Melania, thereby reaching the harbor of salvation.",
+           "tier": 1,
+           "src": {
+            "file": "12-30.pdf",
+            "locus": "p13 Ode 6 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "All the fiery darts of sin were burned up by the sparks of thine ardent love for the Lord of all, and the malice of the demons hath been utterly destroyed.",
+           "tier": 1,
+           "src": {
+            "file": "12-30.pdf",
+            "locus": "p13 Ode 6 troparion 2"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "With thy mind deified by union with that which is higher, thou wast separated from love of the flesh by the hand of the Almighty; wherefore, thou didst undertake labors of asceticism.",
+           "tier": 1,
+           "src": {
+            "file": "12-30.pdf",
+            "locus": "p13 Ode 6 troparion 3"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "The Lord Who was born of the Virgin deifieth me and, wrapped in swaddling bands, He hath wrought the unbinding of my transgressions. He Who cannot be contained by anything hath been contained in a cave.",
+           "tier": 1,
+           "src": {
+            "file": "12-30.pdf",
+            "locus": "p13 Ode 6 Theotokion"
+           },
+           "label": "theotokion",
+           "sourceLabel": "Theotokion",
+           "label_inline": true
+          }
+         ]
+        },
+        "7": {
+         "irmos": {
+          "text": "Thou didst save the children of Abraham in the fire * and slay the Chaldeans, * who unjustly entrapped the righteous ones. * O supremely hymned Lord, God of our fathers, * blessed art Thou.",
+          "tier": 2,
+          "src": {
+           "file": "12-30.pdf",
+           "locus": "p14 Ode 7 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "Bearing the yoke of Christ with thy husband, O God-bearer, ye renewed your souls with the plough of prayers, and, having cultivated the field of good works, ye delight forever in glory on high.",
+           "tier": 1,
+           "src": {
+            "file": "12-30.pdf",
+            "locus": "p15 Ode 7 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Like the olive-tree of the psalms which was planted in the house of God, thou dost mystically anoint with the oil of thy pangs the hearts and faces of those who praise thy struggles with faith, O venerable one.",
+           "tier": 1,
+           "src": {
+            "file": "12-30.pdf",
+            "locus": "p15 Ode 7 troparion 2"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Having extinguished the furnace of the passions with the dew of abstinence, with the rain of thy prayers thou hast poured forth an abyss of healings, engulfing the onslaughts of the passion of those who honor thee, O Melania.",
+           "tier": 1,
+           "src": {
+            "file": "12-30.pdf",
+            "locus": "p15 Ode 7 troparion 3"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "David called thee a fleece, O pure one, for thou didst receive the Rain of heaven Who drieth up the torrents of iniquity and watereth the minds of the faithful, which have withered up because of sin.",
+           "tier": 1,
+           "src": {
+            "file": "12-30.pdf",
+            "locus": "p15 Ode 7 Theotokion"
+           },
+           "label": "theotokion",
+           "sourceLabel": "Theotokion",
+           "label_inline": true
+          }
+         ]
+        },
+        "8": {
+         "irmos": {
+          "text": "The Offspring of the Theotokos * saved the holy children in the furnace. * He who was then prefigured hath now been born on earth, * and He gathereth all creation to hymn thee: * all ye works praise ye the Lord * and supremely exalt Him throughout all ages.",
+          "tier": 2,
+          "src": {
+           "file": "12-30.pdf",
+           "locus": "p16 Ode 8 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "Having made thy heart and body a temple for the supremely divine Trinity, O right glorious one, thou didst erect divine temples, in which thou hast assembled ranks of virgins and choirs of monastics, who chant together and supremely exalt Christ throughout all ages.",
+           "tier": 1,
+           "src": {
+            "file": "12-30.pdf",
+            "locus": "p16 Ode 8 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Through almsgiving thou didst acquire mercy, and distributing thy wealth, thou gavest it to the poor. Thy righteousness abideth eternally, as doth the reward thou didst win through it, O venerable God-bearer Melania. Wherefore, we honor thee as truly victorious.",
+           "tier": 1,
+           "src": {
+            "file": "12-30.pdf",
+            "locus": "p16 Ode 8 troparion 2"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Shining with understanding, courage, chastity and divine righteousness, O venerable one, thou didst possess that humility which exalted thee to the heights of heaven, and wherewith thou didst cast down the haughty serpent. Wherefore, we honor thee as truly victorious.",
+           "tier": 1,
+           "src": {
+            "file": "12-30.pdf",
+            "locus": "p16 Ode 8 troparion 3"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Waves of the passions beset me and the abyss of despair engulfs me. Rescue me, O all-immaculate Mother, and I shall be saved; for thou hast given birth to the Lord and Savior Who is laid in a manger as a babe, and Whom we supremely exalt throughout all ages.",
+           "tier": 1,
+           "src": {
+            "file": "12-30.pdf",
+            "locus": "p16 Ode 8 Theotokion"
+           },
+           "label": "theotokion",
+           "sourceLabel": "Theotokion",
+           "label_inline": true
+          }
+         ]
+        },
+        "9": {
+         "irmos": {
+          "text": "Eve dwelt under the curse of sin * because of the infirmity of disobedience; * but thou, O Virgin Theotokos, * hast through the Offspring of thy pregnancy * blossomed forth blessing upon the world. * Wherefore, we all magnify thee.",
+          "tier": 2,
+          "src": {
+           "file": "12-30.pdf",
+           "locus": "p17 Ode 9 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "Thou didst manifestly hasten up to the summit of utter perfection, O blessed one, and attain unto the ranks of the incorporeal ones; and having drawn nigh to thy true Desire, thou hast now received a well-spring of good things. Wherefore, we all call thee blessed.",
+           "tier": 1,
+           "src": {
+            "file": "12-30.pdf",
+            "locus": "p17 Ode 9 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Thou dost rejoice with the choirs of fasters, having labored ascetically; and having mortified the passions, thou dost gaze directly upon the beauty of God, which thou hadst first acquired through chastity, O all-blessed Melania.",
+           "tier": 1,
+           "src": {
+            "file": "12-30.pdf",
+            "locus": "p17 Ode 9 troparion 2"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Having trodden the narrow path, thou didst reach the broad expanse of paradise, where the joy of those who keep festival and the tree of life are, be thou ever mindful of us who honor thy repose.",
+           "tier": 1,
+           "src": {
+            "file": "12-30.pdf",
+            "locus": "p17 Ode 9 troparion 3"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "He Who is awesomely borne upon the shoulders of the cherubim sitteth now in the arms of the pure maiden; He is wrapped in swaddling bands, loosing the bonds of our evil deeds; and He Who feedeth every creature is fed milk as a babe.",
+           "tier": 1,
+           "src": {
+            "file": "12-30.pdf",
+            "locus": "p17 Ode 9 Theotokion"
+           },
+           "label": "theotokion",
+           "sourceLabel": "Theotokion",
+           "label_inline": true
+          }
+         ]
+        }
+       }
+      }
+     ],
+     "sessional_ode3": [
+      {
+       "text": "Gaining dominion over the carnal passions, thou didst become a queen through life-creating sufferings, piously dyeing in thy blood a robe of purple for thyself, O honored Anysia. Wherefore, thou hast been revealed to be the immaculate bride of the King of all. Deliver from misfortunes us who celebrate thy glorious memory.",
+       "tier": 1,
+       "src": {
+        "file": "12-30.pdf",
+        "locus": "p10 Ode III sessional, of the martyr"
+       },
+       "label": "plain",
+       "saint": "Anysia",
+       "sourceLabel": "Sessional Hymn of the holy martyr, in Tone IV",
+       "spec_mel": "Having been lifted up upon the Cross ...",
+       "tone": 4
+      },
+      {
+       "text": "Keeping the divine commandments with zeal, thou didst give to the poor, distributing tens of thousands of golden coins; and taking thy cross upon thy shoulders, O Melania, with thy husband thou didst faithfully follow after Christ Who was crucified in the flesh, our only God.",
+       "tier": 1,
+       "src": {
+        "file": "12-30.pdf",
+        "locus": "p10 Ode III sessional, of the venerable one"
+       },
+       "label": "glory",
+       "saint": "Melania",
+       "tone": 4,
+       "sourceLabel": "Glory ..., Sessional Hymn of the venerable one, in the same tone",
+       "spec_mel": "Go thou quickly before ..."
+      },
+      {
+       "text": "All creation now rejoiceth in godliness, for Christ the Lord, the Son of God, is born of the pure Virgin, making the whole human race immortal and lifting the curse of our first mother Eve. Wherefore, we offer hymnody unto Him as to our Benefactor.",
+       "tier": 1,
+       "src": {
+        "file": "12-30.pdf",
+        "locus": "p10 Ode III sessional, of the feast"
+       },
+       "type": "of_the_feast",
+       "saint": "feast",
+       "tone": 4,
+       "label": [
+        "both_now",
+        "of_the_feast"
+       ],
+       "sourceLabel": "Both now ..., Sessional Hymn of the feast, in the same tone"
+      }
+     ],
+     "kontakia_ode6": [
+      {
+       "text": "Today the Virgin giveth birth to Him Who is transcendent in essence; * and the earth offereth a cave to Him Who is unapproachable. * angels with shepherds give glory; * the Magi journey with a star; ** for our sake a young Child is born, Who is the pre-eternal God.",
+       "tier": 2,
+       "src": {
+        "file": "12-30.pdf",
+        "locus": "p13 Kontakion of the feast (after Ode VI)"
+       },
+       "label": "plain",
+       "saint": "feast",
+       "sourceLabel": "Kontakion of the feast, in Tone III",
+       "spec_mel": "Today the Virgin ...",
+       "tone": 3
+      },
+      {
+       "text": "Bethlehem hath opened Eden! We have found Joy in a secret place: come, and let us receive the things of paradise within the cave. There the unwatered Root hath blossomed, bearing forgiveness as its fruit. There an unfailing Wellspring hath been found, from whence David of old longed to drink. There the Virgin hath given birth to the Babe, straightway quenching the thirst of Adam and David. Wherefore, let us hasten to this place where now is born a young Child, the pre-eternal God!",
+       "tier": 1,
+       "src": {
+        "file": "12-30.pdf",
+        "locus": "p13 Ikos of the feast"
+       },
+       "label": "plain",
+       "saint": "feast",
+       "sourceLabel": "Ikos",
+       "label_inline": true
+      }
+     ],
+     "exapostilarion": {
+      "text": "From on high our Savior, the Dayspring of the East hath visited us and we who are in shadowy darkness have truly found Him; for the Lord hath been born from the Virgin.",
+      "tier": 1,
+      "src": {
+       "file": "12-30.pdf",
+       "locus": "p18 Exapostilarion"
+      },
+      "sourceLabel": "Exapostilarion of the feast",
+      "saint": "feast",
+      "repeat": 3
+     },
+     "aposticha_rubric": {
+      "text": "At. the Aposticha, these Stichera of the feast, in Tone VI:",
+      "tier": 1,
+      "src": {
+       "file": "12-30.pdf",
+       "locus": "p18 Matins Aposticha rubric"
+      }
+     },
+     "aposticha": [
+      {
+       "text": "Behold, the Lamb of God, * Who as God taketh away the sin of the world, * lieth as a babe in a manger, * desiring to deliver the reason-endowed * from all the passions of irrationality * and from everlasting retribution. * To Him do we cry out: * Blessed art Thou Who hast been born! ** Glory be to Thee, O our God!",
+       "tier": 2,
+       "src": {
+        "file": "12-30.pdf",
+        "locus": "p18 Matins Aposticha 1"
+       },
+       "label": "plain",
+       "tone": 6,
+       "saint": "feast",
+       "spec_mel": "Go before us, ye angelic hosts .. ,"
+      },
+      {
+       "text": "From the womb before the morning star have I begotten Thee. * The Lord hath sworn and will not repent.",
+       "tier": 2,
+       "src": {
+        "file": "12-30.pdf",
+        "locus": "p18 Matins Aposticha verse 1"
+       },
+       "label": "refrain",
+       "sourceLabel": "Verse",
+       "label_inline": true
+      },
+      {
+       "text": "O Thine ineffable mysteries * which pass understanding! * In His compassion God is born, on earth, * taking to Himself the image of a servant, * that He might rescue * from the slavery of the alien * those who cry to Him with faith: * Blessed art Thou Who hast been born! ** Glory be to Thee, our God!",
+       "tier": 2,
+       "src": {
+        "file": "12-30.pdf",
+        "locus": "p18 Matins Aposticha 2"
+       },
+       "label": "plain",
+       "saint": "feast",
+       "spec_mel": "Go before us, ye angelic hosts .. ,"
+      },
+      {
+       "text": "The Lord said unto my Lord: * Sit Thou at My right hand.",
+       "tier": 2,
+       "src": {
+        "file": "12-30.pdf",
+        "locus": "p18 Matins Aposticha verse 2"
+       },
+       "label": "refrain",
+       "sourceLabel": "Verse",
+       "label_inline": true
+      },
+      {
+       "text": "Let us stand reverently in the house of the Lord * and together hymn with jubilation * His loving-kindness * and His great condescension, * How hath He willed to manifest Himself as a babe * in Bethlehem of Judea? * Let us cry aloud: * Blessed is He Who hath been born! ** Glory be to Thee, O our God!",
+       "tier": 2,
+       "src": {
+        "file": "12-30.pdf",
+        "locus": "p18 Matins Aposticha 3"
+       },
+       "label": "plain",
+       "saint": "feast",
+       "spec_mel": "Go before us, ye angelic hosts .. ,"
+      }
+     ],
+     "aposticha_closer": {
+      "text": "“O Christ the Sun, how is it that I cover Thee with swaddling bands? * How is it that I feed Thee with milk, * Who art the Nourisher of all creation? * How can I hold in mine arms * Thee Who holdest all things? * How can I look without fear * at Thee upon Whom * the many-eyed cherubim dare not gaze?” ** she who knew not wedlock exclaimed, holding Christ.",
+      "tier": 2,
+      "src": {
+       "file": "12-30.pdf",
+       "locus": "p18 Matins Aposticha Glory, Both now"
+      },
+      "type": "of_the_feast",
+      "saint": "feast",
+      "tone": 6,
+      "label": [
+       "glory",
+       "both_now",
+       "of_the_feast"
+      ],
+      "sourceLabel": "Glory ..., Both now ..., in the same melody"
+     }
+    },
+    "liturgy": {
+     "order": [
+      "beatitudes_rubric",
+      "beatitudes",
+      "troparia",
+      "kontakia",
+      "megalynarion_rubric",
+      "megalynarion_refrain",
+      "megalynarion",
+      "communion_verses"
+     ],
+     "beatitudes_rubric": {
+      "text": "On the Beatitudes, 6 Troparia, from ODE VIII of both canons of the feast.",
+      "tier": 1,
+      "src": {
+       "file": "12-30.pdf",
+       "locus": "p19 Beatitudes rubric"
+      }
+     },
+     "beatitudes": [
+      {
+       "text": "The daughter of Babylon carrieth off the captive children of David from Sion to herself; but now she sendeth her own children, the magi bearing gifts, to the God-pleasing daughter of David, who prayeth. Wherefore, chanting, let us sing: Let all creation bless the Lord and exalt Him supremely throughout all ages!",
+       "tier": 1,
+       "src": {
+        "file": "12-30.pdf",
+        "locus": "p19 Beatitude 1"
+       },
+       "label": "plain"
+      },
+      {
+       "text": "The harps refused to play their sad songs, for the children of Sion would not sing in a strange land; but Christ, shining forth in Bethlehem, destroyeth all the delusion of Babylon and her musical instruments. Wherefore, chanting, let us sing: Let all creation bless the Lord and exalt Him supremely throughout all ages!",
+       "tier": 1,
+       "src": {
+        "file": "12-30.pdf",
+        "locus": "p19 Beatitude 2"
+       },
+       "label": "plain"
+      },
+      {
+       "text": "Babylon received the plunder of the kingdom of Sion and its captive riches; but Christ draweth its treasures to His Sion, guiding the star-watching kings by a star. Wherefore, chanting, let us sing: Let all creation bless the Lord and exalt Him supremely throughout all ages!",
+       "tier": 1,
+       "src": {
+        "file": "12-30.pdf",
+        "locus": "p19 Beatitude 3"
+       },
+       "label": "plain"
+      },
+      {
+       "text": "Having escaped the destruction resulting from man's being deceived into becoming divine, like the youths all creation with trembling unceasingly hymneth the Word Who hath abased Himself, and with fear it offereth meager praise, in that it is corrupt, even though it hath endured such with wisdom.",
+       "tier": 1,
+       "src": {
+        "file": "12-30.pdf",
+        "locus": "p19 Beatitude 4"
+       },
+       "label": "plain",
+       "repeat": 2
+      },
+      {
+       "text": "Thou comest, O Restoration of the nations, to bring lost human nature back from the hills of the wilderness to the pasture rife with flowers; that Thou mightest put down the violent power of the slayer of men, having, in Thy forethought, become God as well as man.",
+       "tier": 1,
+       "src": {
+        "file": "12-30.pdf",
+        "locus": "p19 Beatitude 5"
+       },
+       "label": "plain"
+      }
+     ],
+     "troparia": [
+      {
+       "text": "Thy Nativity, O Christ our God, * hath shined the light of knowledge upon the world; * for thereby, they that worshipped the stars * were instructed by a star * to worship Thee, the Sun of Righteousness, * and to know Thee, the Dayspring from on high. ** O Lord, glory be to Thee.",
+       "tier": 2,
+       "src": {
+        "file": "12-30.pdf",
+        "locus": "p19 Troparion of the feast at Liturgy"
+       },
+       "label": "plain",
+       "saint": "feast",
+       "sourceLabel": "Troparion of the feast, in Tone IV",
+       "tone": 4
+      }
+     ],
+     "kontakia": [
+      {
+       "text": "Today the Virgin giveth birth to Him Who is transcendent in essence; * and the earth offereth a cave to Him Who is unapproachable. * angels with shepherds give glory; * the Magi journey with a star; ** for our sake a young Child is born, Who is the pre-eternal God.",
+       "tier": 2,
+       "src": {
+        "file": "12-30.pdf",
+        "locus": "p19 Kontakion of the feast at Liturgy"
+       },
+       "label": "plain",
+       "saint": "feast",
+       "sourceLabel": "Kontakion of the feast, in Tone III",
+       "tone": 3
+      }
+     ],
+     "megalynarion_rubric": {
+      "text": "In place of “Meet it is” we chant the following",
+      "tier": 1,
+      "src": {
+       "file": "12-30.pdf",
+       "locus": "p19 In place of \"Meet it is\""
+      }
+     },
+     "megalynarion_refrain": {
+      "text": "Magnify, O my soul, the most pure Virgin Theotokos, who is more honorable and more glorious than the armies on high!",
+      "tier": 1,
+      "src": {
+       "file": "12-30.pdf",
+       "locus": "p19 Refrain before the festal Irmos"
+      },
+      "label": "refrain",
+      "sourceLabel": "Refrain",
+      "label_inline": true
+     },
+     "megalynarion": {
+      "text": "A strange and most wondrous mystery do I see: * the cave is heaven; * the Virgin the throne of the cherubim; * the manger a room, in which Christ God, * whom nothing can contain, is laid. * Whom we praise and magnify.",
+      "tier": 2,
+      "src": {
+       "file": "12-30.pdf",
+       "locus": "p20 Irmos of Ode IX of Canon I of the feast, at Liturgy"
+      },
+      "sourceLabel": "Katavasia I",
+      "label_inline": true
+     },
+     "communion_verses": [
+      {
+       "text": "The Lord hath sent redemption unto His people.",
+       "tier": 1,
+       "src": {
+        "file": "12-30.pdf",
+        "locus": "p20 Communion Verse of the Feast"
+       },
+       "label": "of_the_feast",
+       "saint": "feast",
+       "sourceLabel": "Communion Verse of the Feast",
+       "label_inline": true
+      }
+     ]
+    }
+   }
+  ]
+ },
  "12-31": {
   "_encoded": [
    "c0.identity",
