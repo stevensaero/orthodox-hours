@@ -5,7 +5,7 @@
 // reason. Built so far: Lord I call — Glory and Both now.
 //   node tools/test_menaion_v2_vespers.mjs [--table]
 import { loadMenaionV2Month } from '../src/data/menaion_v2/index.js';
-import { servicesOf } from '../src/data/menaion_v2/adapter.js';
+import { servicesOf, allServicesOf, servicesOn } from '../src/data/menaion_v2/adapter.js';
 import { resolveLicClosers, resolveLicStichera, resolveAposticha, resolveLitiya, resolveVespersTroparia, resolveVespersReadings } from '../src/lib/vespers-propers.js';
 import { hoursPlan, ocaFor } from '../src/data/menaion_v2/adapter.js';
 import { loadMenaionV2General } from '../src/data/menaion_v2/index.js';
@@ -177,11 +177,11 @@ const skipped = [];
 for (const key of Object.keys(OCA_SLOTS).sort()) {
   const doc = await loadOcaDoc(Object.values(OCA_SLOTS[key])[0].doc);
   const M = await loadMenaionV2Month(key.slice(0, 2));
-  const svc = servicesOf(M[key], key)[0];
   const ms = Date.parse(doc.date + 'T00:00:00Z'); const dow = new Date(ms).getUTCDay();
+  const svc = servicesOn(M, key, dow)[0];   // what is served on the document's own day: a movable Sunday first
   // A day whose Vespers ODS vol. III gives an order of its own that the tool does not assemble
   // (orders.js `notServed.vespers`: the Nativity): there is nothing of ours to compare.
-  const nsOrder = ods3OrderFor(svc.path, dow);
+  const nsOrder = ods3OrderFor(svc.path, dow, key);
   if (nsOrder && nsOrder.notServed && nsOrder.notServed.vespers) { skipped.push(`${key}: Vespers not assembled (${nsOrder.id}: ${nsOrder.notServed.vespers})`); continue; }
   const eveDow = (dow + 6) % 7; const tone = toneOf(ms);
   const got = resolveLicClosers({ c: svc.c, base: svc.path, eveDow, tone, octo });
@@ -202,7 +202,7 @@ for (const key of Object.keys(OCA_SLOTS).sort()) {
   { const oca = await ocaFor(M[key]); const hp = hoursPlan(svc.c, svc.path, { oca, general }).hours['1st_hour'];
     const own = { saint: hp.troparia.find((x) => x.role !== 'feast' || svc.c.kind === 'feast'), feast: svc.c.kind === 'feast' ? null : hp.troparia.find((x) => x.role === 'feast') };
     // With the vol. III order of the date where there is one, as the tool calls it.
-    const tr = resolveVespersTroparia({ c: svc.c, base: svc.path, eveDow, tone, octo, own, order: ods3OrderFor(svc.path, dow) }); const wt = ocaTroparia(doc);
+    const tr = resolveVespersTroparia({ c: svc.c, base: svc.path, eveDow, tone, octo, own, order: ods3OrderFor(svc.path, dow, key) }); const wt = ocaTroparia(doc);
     const kk = (x) => (x.kind === 'feast' && svc.c.kind === 'feast' ? 'saint' : x.kind);
     const mineT = tr.items.map((x) => `T${x.tone}${kk(x)[0]}`).join(' '); const theirsT = wt.map((x) => `T${x.tone}${x.kind[0]}`).join(' ');
     if (tr.items.some((x) => !x.node?.text)) fail(`${key} troparia: a place with no hymn (${tr.items.filter((x) => !x.node?.text).map((x) => x.kind + ' T' + x.tone).join(', ')})`);
@@ -281,7 +281,7 @@ for (const key of Object.keys(OCA_SLOTS).sort()) {
       // The evening this day's Vespers is sung on in 2026, and its tone: what a reader of the tool sees this year.
       const ms = Date.UTC(2026, Number(mm) - 1, Number(key.slice(3))); const eve2026 = (new Date(ms).getUTCDay() + 6) % 7; const tone2026 = toneOf(ms);
       const printedIds = stemOf[key] ? new Set(ocaTexts(await loadOcaDoc(stemOf[key])).map((t) => t.id)) : null;
-      for (const svc of servicesOf(M[key], key)) for (let eveDow = 0; eveDow < 7; eveDow++) for (let tone = 1; tone <= 8; tone++) {
+      for (const svc of allServicesOf(M[key], key)) for (let eveDow = 0; eveDow < 7; eveDow++) for (let tone = 1; tone <= 8; tone++) {
         const base = { c: svc.c, base: svc.path, eveDow, tone, octo };
         const plain = itemsOf(base), over = itemsOf({ ...base, oca });
         if (plain.length !== over.length) { fail(`${svc.path} eve ${eveDow} tone ${tone}: Prefer OCA changed HOW MANY hymns there are (${plain.length} -> ${over.length})`); continue; }

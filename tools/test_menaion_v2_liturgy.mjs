@@ -13,7 +13,7 @@
 //     A page that prints fewer is listed in KNOWN with the page checked.
 //   node tools/test_menaion_v2_liturgy.mjs [--table]
 import { loadMenaionV2Month, loadMenaionV2General } from '../src/data/menaion_v2/index.js';
-import { servicesOf, entrancePlan, ocaFor } from '../src/data/menaion_v2/adapter.js';
+import { servicesOn, allServicesOf, entrancePlan, ocaFor } from '../src/data/menaion_v2/adapter.js';
 import { resolveEntrance, resolveBeatitudes } from '../src/lib/liturgy-entrance.js';
 import { loadOcaDoc, ocaTexts } from '../src/data/oca_hymns/index.js';
 import { OCA_SLOTS } from '../src/data/oca_hymns/slots.js';
@@ -67,7 +67,9 @@ const data = {}; for (const mm of ['09', '10', '11', '12']) data[mm] = await loa
 let checked = 0; const unmatched = [];
 for (const [key, slots] of Object.entries(OCA_SLOTS)) {
   const day = data[key.slice(0, 2)]?.[key]; if (!day) continue;
-  const svc = servicesOf(day, key)[0]; const c = svc.c; const own = c.kind === 'feast';
+  // What is served on the day in 2026: a movable Sunday first (12-26A on 27 December).
+  const dow26 = new Date(Date.UTC(2026, Number(key.slice(0, 2)) - 1, Number(key.slice(3, 5)))).getUTCDay();
+  const svc = servicesOn(data[key.slice(0, 2)], key, dow26)[0]; const c = svc.c; const own = c.kind === 'feast';
   const doc = await loadOcaDoc(Object.values(slots)[0].doc);
   const oca = ocaTexts(doc).filter((t) => /Divine Liturgy|^Entrance Verse$|^\(?After the Entrance\)?$/i.test(t.section ?? '')   // a feast's own Liturgy text heads the entrance hymns "Entrance Verse" (12-25); a text of Vespers and Liturgy together heads them "(After the Entrance)" (12-26)
     && /^(Troparion|Kontakion)$/.test(t.label ?? '') && !/or this/i.test(t.head)
@@ -79,7 +81,7 @@ for (const [key, slots] of Object.entries(OCA_SLOTS)) {
   const ld = ldFor(key, c);
   for (const preferOca of [true, false]) {
     // The vol. III order of the date is given as the tool gives it (hours-tool.jsx, v2Entrance).
-    const plan = entrancePlan(c, svc.path, { oca: preferOca ? await ocaFor(day) : null, general, order: ods3OrderFor(svc.path, ld.dow) });
+    const plan = entrancePlan(c, svc.path, { oca: preferOca ? await ocaFor(data[svc.path.slice(0, 2)][svc.path.slice(0, 5)]) : null, general, order: ods3OrderFor(svc.path, ld.dow, key) });
     const r = resolveEntrance({ liturgicalData: ld, menaion: plan, sources });
     const ours = seq(r.elements).map((x) => ({ kind: kindOf(x.slot, own), tone: Number((x.e.toneNote ?? '').replace('Tone ', '')) || null, unresolved: !!x.e.unresolved, source: x.e.source }));
     const a = ours.map((x) => x.kind).join(' '); const b = oca.map((x) => x.kind).join(' ');
@@ -100,7 +102,7 @@ for (const [key, slots] of Object.entries(OCA_SLOTS)) {
 
 // ── 2. Beatitudes: every rubric reads, and the count agrees ──────────────────
 let rubrics = 0;
-for (const mm of Object.keys(data)) for (const key of Object.keys(data[mm]).sort()) for (const svc of servicesOf(data[mm][key], key)) {
+for (const mm of Object.keys(data)) for (const key of Object.keys(data[mm]).sort()) for (const svc of allServicesOf(data[mm][key], key)) {
   const plan = entrancePlan(svc.c, svc.path, { general }); const b = plan.beatitudes;
   if (!b.rubric) { if (b.items.length) fail(`${svc.path}: Beatitude troparia with no rubric`); continue; }
   rubrics++;

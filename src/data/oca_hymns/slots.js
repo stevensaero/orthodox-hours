@@ -98,6 +98,11 @@ export const OCA_SLOTS = {
   // Saturday 26 December 2026: the Synaxis. The troparion is the feast's, the kontakion the Synaxis's.
   '12-26': at('2026-1226-texts-tt', {
     feast_troparion: 'Tone 4 Troparion (Feast)', kontakion: 'Tone 6 Kontakion (Synaxis of the Theotokos)' }),
+  // Sunday 27 December 2026: the Sunday after the Nativity, the Righteous Ones (file 12-26A, a
+  // movable Sunday stored as 12-26.c1 and served on this day; Q-0019).
+  '12-27': at('2026-1227-texts-tt', {
+    troparion: 'Tone 2 Troparion (Righteous Ones)', kontakion: 'Tone 3 Kontakion (Righteous Ones)',
+    feast_troparion: 'Tone 4 Troparion (Feast)', feast_kontakion: 'Tone 3 Kontakion (Feast)' }),
 };
 
 // A date the Menaion holds, with an OCA service text, that has nothing to place: the
@@ -112,9 +117,5 @@ export const OCA_NO_SLOTS = {
   // Thursday 24 December 2026: the OCA's two texts are the Royal Hours and the Vesperal
   // Liturgy of the feast. File 12-24 prints Vespers (of the evening before), Compline and
   // Matins; nothing of them is in those texts. The tool has no Royal Hours (ruled 24 Dec 2026).
-  // Sunday 27 December 2026: the OCA text is the Sunday after the Nativity (the Righteous Ones:
-  // Joseph, David and James) with the resurrection and the feast. It has nothing of St. Stephen
-  // or St. Theodore (12-27.c0). The Sunday's own service is file 12-26A, movable, not built (Q-0019).
-  '12-27': 'The OCA text of 2026 is the Sunday after the Nativity; it has no hymn of St. Stephen or St. Theodore the Branded.',
   '12-24': 'The OCA texts of 2026 are the Royal Hours and the Vesperal Liturgy of the Nativity; file 12-24 holds Vespers, Compline and Matins only.',
 };
