@@ -112,6 +112,24 @@ const CASES = [
   ['2026-12-03', '3rd_hour', ['O come, let us worship', 'Celebrating the memory of Thy prophet Zephaniah'], ['not yet encoded']],   // Thursday
   ['2026-12-03', 'vespers', ['Now lettest Thou Thy servant depart in peace', 'When at the dreadful tribunal', 'O all-wise father John'], ['not yet encoded']],   // Thursday evening opens 4 December: 3 of St. Barbara, 3 of St. John
   // ── December 19 and 31 (encoded 24 Dec 2026). 20 to 30 December are not encoded yet.
+  // THE AFTERFEAST OF THE NATIVITY, 26 to 30 December 2026 (12-26 to 12-30). The Sunday after the Nativity
+  // (27 Dec 2026; file 12-26A) is not built yet (Q-0019): that Sunday shows the resurrection and St. Stephen.
+  ['2026-12-26', '1st_hour', ['O come, let us worship', 'Thy Nativity, O Christ our God', 'He Who was born of the Father without mother'], ['not yet encoded'], { prefer_oca: '0' }],   // Saturday, the Synaxis: its kontakion at every Hour (ods3-1226-tue-sat)
+  ['2026-12-26', '3rd_hour', ['Thy Nativity, O Christ our God', 'He Who was born of the Father without mother'], ['not yet encoded'], { prefer_oca: '0' }],
+  ['2026-12-26', 'liturgy', ['Blessed is the Kingdom', 'Troparion 8 of 8', 'O Son of God, Who wast born of the Virgin, save us'], ['Entrance verse clause', 'not yet encoded'], { prefer_oca: '0' }],
+  ['2026-12-25', 'vespers', ['Now lettest Thou Thy servant depart in peace', 'Come, let us rejoice in the Lord', 'A most glorious mystery is wrought today', 'What God is as great as our God'], ['O God, my helper art Thou', 'not yet encoded'], { prefer_oca: '0' }],   // Friday evening opens the Synaxis: 6 stichera of the feast and the Great Prokeimenon the page prints
+  ['2026-12-27', '3rd_hour', ['O come, let us worship', 'Thou didst fight the good fight'], ['not yet encoded'], { prefer_oca: '0' }],   // Sunday, the afterfeast and St. Stephen
+  ['2026-12-27', 'liturgy', ['Blessed is the Kingdom'], ['not yet encoded'], { prefer_oca: '0' }],
+  ['2026-12-26', 'vespers', ['Now lettest Thou Thy servant depart in peace'], ['not yet encoded'], { prefer_oca: '0' }],   // Saturday evening opens Sunday 27 December
+  ['2026-12-28', '3rd_hour', ['O come, let us worship', 'Thy Nativity, O Christ our God', 'O spiritual athletes of the Lord'], ['not yet encoded'], { prefer_oca: '0' }],   // Monday, the afterfeast and the Martyrs of Nicomedia
+  ['2026-12-28', 'liturgy', ['Blessed is the Kingdom', 'O Son of God, Who wast born of the Virgin, save us'], ['Entrance verse clause', 'not yet encoded'], { prefer_oca: '0' }],
+  ['2026-12-27', 'vespers', ['Now lettest Thou Thy servant depart in peace', 'Enlivened by strength'], ['not yet encoded'], { prefer_oca: '0' }],   // Sunday evening opens 28 December
+  ['2026-12-29', '1st_hour', ['O come, let us worship', 'Thy Nativity, O Christ our God', 'Through the pangs of Thy saints'], ['not yet encoded'], { prefer_oca: '0' }],   // Tuesday, the afterfeast, the Holy Innocents and St. Marcellus
+  ['2026-12-29', 'liturgy', ['Blessed is the Kingdom', 'O Son of God, Who wast born of the Virgin, save us'], ['Entrance verse clause', 'not yet encoded'], { prefer_oca: '0' }],
+  ['2026-12-28', 'vespers', ['Now lettest Thou Thy servant depart in peace', 'The iniquitous one'], ['not yet encoded'], { prefer_oca: '0' }],   // Monday evening opens 29 December
+  ['2026-12-30', '3rd_hour', ['O come, let us worship', 'Thy Nativity, O Christ our God', 'Today the Virgin giveth birth'], ['not yet encoded'], { prefer_oca: '0' }],   // Wednesday, the afterfeast, St. Anysia and St. Melania: the feast's hymns alone are printed
+  ['2026-12-30', 'liturgy', ['Blessed is the Kingdom', 'O Son of God, Who wast born of the Virgin, save us'], ['Entrance verse clause', 'not yet encoded'], { prefer_oca: '0' }],
+  ['2026-12-29', 'vespers', ['Now lettest Thou Thy servant depart in peace', 'Made radiant by the splendor of virginity'], ['not yet encoded'], { prefer_oca: '0' }],   // Tuesday evening opens 30 December
   // THE NATIVITY OF CHRIST, Friday 25 Dec 2026 (12-25). The Hours and the Liturgy read the feast's own
   // hymns, entry verse, "As many as have been baptized" and the hymn in place of "It is truly meet".
   // The festal antiphons are captured but NOT assembled yet: the page says so openly ('Festal Antiphons').

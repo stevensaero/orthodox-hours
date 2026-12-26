@@ -198,6 +198,26 @@ export const ODS3_ORDERS = {
       troparia: ['feast'] },
     notServed: { hours: 'royal_hours', typica: 'royal_hours', liturgy: 'vesperal_liturgy' },
   },
+  // 26 December, the Synaxis of the Theotokos (12-26.pdf), Tuesday through Saturday: "a
+  // doxology-rank service". The service is the feast's; the kontakion at every Hour and after
+  // the Entrance is the Synaxis's ('saint:Synaxis of the Theotokos', as the page tags it).
+  // NOT ENTERED: `ods3-1226-mon` (pp. 98-101), which adds the Saints of the Sunday after the
+  // Nativity (file 12-26A, movable, not built: Q-0019); until then a Monday follows this order.
+  // The Great Prokeimenon at Vespers has no word in this vocabulary; the page prints it.
+  'ods3-1226-tue-sat': {
+    service: '12-26.c0', day: 'weekday', pages: [101, 104], rank: 'doxology',
+    vespers: { page: 102,
+      lic: [['feast', 6]], licGlory: null, licBothNow: 'feast',
+      entrance: true, readings: [],
+      aposticha: { from: 'menaion', count: 3, glory: null, bothNow: 'feast' },
+      troparia: ['feast'] },
+    hours: { page: 103, troparia: each(['feast']), kontakion: each('saint:Synaxis of the Theotokos') },
+    liturgy: { page: 103,
+      beatitudes: [['menaion', 0, 8]],
+      entrance: ['feast_troparion', 'GN:saint_kontakion'],
+      prokeimenon: ['saint'], alleluia: ['saint'], communion: ['feast'],
+      epistle: ['day', 'saint'], gospel: ['day', 'saint'] },
+  },
   // 25 December, the Nativity of Christ (12-25.pdf), any day. ONLY its Vespers is marked here: the
   // Vespers of the feast (eight lessons with their troparia, Epistle, Gospel, no Aposticha;
   // joined to the Liturgy of St. Basil on a weekday) is not assembled, and the tool says so. The

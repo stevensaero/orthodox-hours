@@ -1,5 +1,5 @@
 # Orthodox Hours Tool — Project Notes
-**Tool version: v0.61.0** | **Tone Trainer: v0.26.0** | Last synced: December 25, 2026
+**Tool version: v0.61.1** | **Tone Trainer: v0.26.0** | Last synced: December 25, 2026
 
 **`bulletin_layout_spec.md` (repo root) is the reference for the layout engine.**
 How line counts are computed, how columns and pages are packed, how the budget
@@ -41,6 +41,38 @@ branches in `hours-tool.jsx`). In short: add the recaptured Pentecostarion to th
 matcher's pool; capture the Paschal-season OCA texts (none on hand); put its services
 through the SAME Prefer-OCA overlay; key the by-day comparison from Pascha; give its
 viewer the toggle and badge.
+
+### v0.61.1 — 12-26 to 12-30 (the afterfeast of the Nativity); the page's Great Prokeimenon at Vespers (25 Dec 2026)
+
+- **Five files, all `unaccounted: []`.** 12-26 Synaxis (`afterfeast`, `doxology`, 2G1, order
+  `ods3-1226-tue-sat`); 12-27 Stephen + Theodore the Branded; 12-28 Martyrs of Nicomedia; 12-29
+  Holy Innocents + Marcellus; 12-30 Anysia + Melania (Zoticus' canon at Compline). 27 to 30 are
+  `six_stichera` (the 14 Nov ruling: 3+3, no doxology). No vol. III entry for 27 to 30 on a
+  weekday (index checked). December now holds 12-01 to 12-31 except the lettered files left out
+  by ruling (12-24A, 12-25A) and the three movable Sundays (12-11B, 12-18B, 12-26A).
+- **12-26 keeps each printed site of the troparion and kontakion in its own list** (the sites
+  differ by an asterisk). New rows: `saturday_prokeimenon`, `great_prokeimenon_closing_rubric`
+  (vespers), `hours_rubric` (matins), `entrance_clause_rubric` / `entrance_clause` /
+  `entrance_clause_note` / `trisagion_rubric` (liturgy), `stichera_glory` (compline).
+- **WIRED: Vespers reads `great_prokeimenon` from the page** (`pageGreatProk` in
+  `assembleVespers`): not on a Saturday evening, not when the page is the feast itself. Friday
+  25 Dec 2026 evening now gives "What God is as great as our God" (vol. III p. 102 agrees).
+- **FOUND, NOT CHANGED, FOR BILL:** the old hard-coded rule (`greatFeastProk`, gated on
+  `season === "great_feast"`) fires one evening EARLY, because Vespers is given the NEXT day's
+  data. Measured: Transfiguration, Wed 5 Aug 2026 evening gives the Great Prokeimenon and Thu
+  6 Aug evening gives the daily one; Theophany the same (5 and 6 Jan 2027). The Great
+  Prokeimenon belongs to the evening OF the feast. Fix is a one-line change of which day's
+  data the gate reads; held for Bill's word because it changes five feasts at once.
+- **OCA:** slots for 12-26 (feast troparion, Synaxis kontakion). 12-27 is in `OCA_NO_SLOTS`:
+  the 2026 text is the Sunday after the Nativity and has no hymn of 12-27.c0. Intake on the
+  whole folder (71 texts): exit 0; Vespers 185 places on 22 dates, Liturgy 132 hymns on 23
+  dates, 0 errors, no new known difference.
+- **Test faults fixed, not data:** the Liturgy comparison now gives `entrancePlan` the vol. III
+  order as the tool does, and reads the OCA heading "(After the Entrance)".
+- Sic rows: 8 for 26 to 30 Dec, each confirmed with `pdftotext -layout`. 16 mount cases.
+- **OWED next:** the movable Sundays (Q-0019): 12-26A first (Sunday 27 Dec 2026 shows St.
+  Stephen without it), then 12-11B, 12-18B; then `ods3-1226-mon`, `ods3-1224-sun`, the
+  combined order.
 
 ### v0.61.0 — 12-25 (THE NATIVITY) captured and wired; Q-0024 OPEN (25 Dec 2026)
 

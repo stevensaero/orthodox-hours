@@ -3286,12 +3286,20 @@ function assembleVespers(liturgicalData, menaionEntry, pentEntry, paroemias, rea
       feastPeriod && feastPeriod.feast && feastPeriod.feast.greatProkeimenon)
     ? feastPeriod.feast.greatProkeimenon
     : null;
+  // The Menaion's own page prints a Great Prokeimenon for this Vespers (26 December, the
+  // evening of the Nativity: "Entrance, and Great Prokeimenon", ODS vol. III p. 102): it is
+  // read from the page. Never on a Saturday evening, as the page itself says.
+  const v2Vsp = menaionV2 && (menaionV2.c.vespers || menaionV2.c.great_vespers);
+  const v2Gp = v2Vsp && Array.isArray(v2Vsp.great_prokeimenon) ? v2Vsp.great_prokeimenon.filter(n => n && n.text) : [];
+  const pageGreatProk = (dow !== 6 && v2Gp.length && !(menaionV2.c.kind === 'feast'))
+    ? { tone: v2Gp[0].tone, text: v2Gp[0].text, verses: v2Gp.slice(1).map(n => n.text), path: menaionV2.path + '.' + (menaionV2.c.vespers ? 'vespers' : 'great_vespers') + '.great_prokeimenon[0]' }
+    : null;
   const vespProk = (isPentecostarion && pentEntry && pentEntry.vespers_prokeimenon)
     ? pentEntry.vespers_prokeimenon
-    : (greatFeastProk || weeklyProk);
+    : (pageGreatProk || greatFeastProk || weeklyProk);
   // Track prokeimenon source for the explainer badge
   const prokSource = (isPentecostarion && pentEntry && pentEntry.vespers_prokeimenon) ? 'pentecostarion'
-    : greatFeastProk ? 'great_feast_of_the_lord'
+    : (pageGreatProk || greatFeastProk) ? 'great_feast_of_the_lord'
     : dow === 6 ? 'saturday_great'
     : 'weekly';
   // Troparion / kontakion — same resolution as assembleHour
@@ -4121,6 +4129,7 @@ function assembleVespers(liturgicalData, menaionEntry, pentEntry, paroemias, rea
     prokDow: dow,
     prokRank: rank,
     source:(isPentecostarion && pentEntry && pentEntry.vespers_prokeimenon) ? "Pentecostarion"
+      : pageGreatProk ? "Menaion · the Great Prokeimenon printed for this Vespers"
       : greatFeastProk ? "Feast of the Lord · " + ((feastPeriod && feastPeriod.feast && feastPeriod.feast.name) || "feast")
       : "Octoechos — daily prokeimena (shared table)",
     ...(vespProk && vespProk.path ? { srcPath: vespProk.path } : {}),
@@ -8609,6 +8618,24 @@ function OrdinaryBeginning({ liturgicalData, open, setOpen, readerMode, collapsi
 // Clickable version badge in the header. Expands inline to show release notes.
 
 const RELEASE_NOTES = [
+  {
+    version: "v0.61.1",
+    date: "December 2026",
+    summary: "The afterfeast of the Nativity: 26 to 30 December",
+    items: [
+      "Five more days are captured from the Menaion: the Synaxis of the Most Holy Theotokos (26 December), " +
+        "the Protomartyr Stephen and St. Theodore the Branded (27), the Martyrs of Nicomedia (28), the Holy " +
+        "Innocents and St. Marcellus (29), and the Martyr Anysia and St. Melania (30). Each carries the " +
+        "hymns of the afterfeast with those of its saints.",
+      "Vespers on the evening of the Nativity now sings the Great Prokeimenon the Menaion prints for it " +
+        "(\"What God is as great as our God?\"), read from the page. On a Saturday evening the Saturday " +
+        "prokeimenon stays, as the book directs.",
+      "The Synaxis on a weekday follows the order of The Order of Divine Services, vol. III: the troparion " +
+        "of the feast and the kontakion of the Synaxis at the Hours and the Liturgy.",
+      "Still owed and said on the page: the Sunday after the Nativity (27 December 2026 is that Sunday) " +
+        "and the Synaxis on a Monday wait for the movable Sundays to be built.",
+    ],
+  },
   {
     version: "v0.61.0",
     date: "December 2026",
