@@ -223,6 +223,27 @@ export const ODS3_ORDERS = {
       prokeimenon: ['saint'], alleluia: ['saint'], communion: ['feast'],
       epistle: ['day', 'saint'], gospel: ['day', 'saint'] },
   },
+  // The Sunday of the Holy Forefathers (12-11B.pdf, a MOVABLE Sunday stored as 12-11.c2; Q-0019),
+  // falling on 11 to 17 December. No rank is stated. The saints of the fixed date are
+  // transferred to Little Compline. NOT ENTERED: `ods3-1211x1217-sun-combined` (pp. 66-69, the
+  // Sunday combined with a polyeleos-rank commemoration) and `ods3-1217-sun` (pp. 69-, with the
+  // Prophet Daniel and the Three Youths): they join two printed services, which the tool does
+  // not yet do. Until then the Sunday stands alone and the saint of the date is a choice.
+  'ods3-1211x1217-sun': {
+    service: '12-11.c2', day: 'sunday', dates: ['12-11', '12-17'], pages: [64, 66], rank: null,
+    vespers: { page: 64,
+      lic: [['resurrection', 6], ['saint', 4]], licGlory: 'saint', licBothNow: 'dogmatikon:week',
+      entrance: true, readings: [],
+      litiya: { stichera: [['temple', 1]], glory: 'doxasticon:1', bothNow: 'theotokion:1' },
+      aposticha: { from: 'octoechos', count: 4, glory: 'saint', bothNow: 'theotokion:3' },
+      troparia: ['sunday', 'GN:saint'] },
+    hours: { page: 66, troparia: each(['sunday', 'saint']), kontakion: each('saint') },
+    liturgy: { page: 66,
+      beatitudes: [['resurrection', 6], ['menaion', 0, 4]],
+      entrance: ['sunday_troparion', 'saint_troparion', 'GN:saint_kontakion'],
+      prokeimenon: ['saint'], alleluia: ['saint'], communion: ['day', 'saint'],
+      epistle: ['saint'], gospel: ['saint'] },
+  },
   // The Sunday after the Nativity (12-26A.pdf, a MOVABLE Sunday stored as 12-26.c1; Q-0019),
   // falling on 26 to 30 December. No rank is stated ("not stated by the editor"). The saints
   // of the fixed date are transferred to Little Compline. At the Beatitudes the four of the

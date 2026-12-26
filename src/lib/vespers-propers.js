@@ -222,6 +222,11 @@ function _resolveLicStichera({ c, base, eveDow, tone, octo }) {
       rule = `§${c.rank === 'simple' ? '1B' : { six_stichera: '1C', doxology: '1C', polyeleos: '1D' }[c.rank] ?? '1E'}: four of the resurrection and six from the Menaion, ${plan.map((x) => x.length).join(' and ')}.`;
     }
     else { plan = groups.map((g, i) => fit(g.items, i === groups.length - 1 ? 7 - sums.slice(0, -1).reduce((a, b) => a + Math.min(b, 3), 0) : Math.min(sums[i], 3))); rule = '§1F2: three of the resurrection, three, and four of the saint.'; }
+  } else if (c.movable) {
+    // A movable Sunday carries no rank (encoding_rule_v2.md 1.7): its page is a Sunday's own
+    // and prints the stichera it sings. They are sung as printed; the resurrection has the rest.
+    plan = [fit(groups[0].items, sums[0])];
+    rule = `${10 - sums[0]} of the resurrection and the ${sums[0]} the page prints for this Sunday.`;
   } else {
     const n = SUNDAY_MENAION[c.rank] ?? 3;
     plan = [fit(groups[0].items, n)];
@@ -337,10 +342,12 @@ function _resolveLitiya({ c, base, eveDow = null, order = null }) {
     return { rubric: null, stichera, glory: null, combined: true, composed: '§1F1',
       bothNow: { kind: 'feast', source: 'menaion', tone: closer.tone ?? null, node: { ...closer, path: `${base}.matins.aposticha_closer` }, basis: 'rule' } };
   }
-  if (v.litiya == null) return null;
+  // A page that prints only the Glory and the Both now of the Litiya (12-11B: "the Sticheron of
+  // the temple, and Glory ..."): the stichera are the temple's own, which the parish supplies.
+  if (v.litiya == null && !isText(v.litiya_glory)) return null;
   // Two stored shapes: the list itself, or { rubric, stichera } where the rubric sits inside.
-  const nested = !Array.isArray(v.litiya) && Array.isArray(v.litiya.stichera);
-  const list = nested ? v.litiya.stichera : [].concat(v.litiya);
+  const nested = v.litiya != null && !Array.isArray(v.litiya) && Array.isArray(v.litiya.stichera);
+  const list = nested ? v.litiya.stichera : [].concat(v.litiya ?? []);
   const rubric = nested ? v.litiya.rubric : v.litiya_rubric;
   let lastTone = rubricTone(rubric);
   const stichera = list.filter(isText).map((n, i) => {
@@ -405,6 +412,10 @@ function _resolveVespersTroparia({ c, base, eveDow, tone, octo, own = {}, order 
   if (saturday) {
     const sunday = { lead: null, kind: 'sunday', source: 'octoechos', tone, node: octo.resTroparion(tone) };
     if (theotokosFeast && feast) return { items: [sunday, item(feast, 'gloryBothNow', 'feast')], rule: `${cite ?? '§1E'}, a feast of the Theotokos: the Sunday troparion; Glory, Both now, the troparion of the feast.`, notes };
+    // A movable Sunday's page is Saturday evening's own: where it heads its troparion "Glory ...,
+    // Both now ...", that is how it is sung, with no theotokion after it (12-11B; ODS vol. III p. 64).
+    if (c.movable && !feast && saints.length === 1 && saints[0].labels.includes('glory') && saints[0].labels.includes('both_now'))
+      return { items: [sunday, item(saints[0], 'gloryBothNow', 'saint')], rule: 'Saturday evening: the Sunday troparion; Glory, Both now, the troparion of the Sunday\'s commemoration, as the page heads it.', notes };
     const items = [sunday];
     if (saints[0]) items.push(item(saints[0], 'glory', 'saint'));
     if (saints.length > 1) notes.push('Three troparia are never sung at Vespers before the theotokion: the second saint\'s is left out (Fekula §1B, note 9).');
