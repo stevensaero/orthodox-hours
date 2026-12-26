@@ -66,13 +66,14 @@ export const OCA_SLOTS = {
   // The OCA text is of the Conception alone; it has nothing of the icon "Unexpected Joy"
   // (12-09.c1), the Menaion's second service of the date.
   '12-09': at('2026-1209-texts-tt', { troparion: 'Tone 4 Troparion', kontakion: 'Tone 4 Kontakion' }),
-  // Sunday 13 December 2026: the Sunday of the Forefathers with St. Herman. The slots are
-  // St. Herman's (12-13.c0). The OCA's troparion is Tone 7 and its kontakion Tone 3; the St.
-  // Sergius Menaion's are Tone 4 and Tone 8: different hymns. The Forefathers' troparion
-  // (Tone 2) and kontakion (Tone 6) have nothing of ours to stand beside until 12-11B is
-  // encoded (Q-0019).
+  // Sunday 13 December 2026: the Sunday of the Forefathers with St. Herman. The day's own
+  // slots are the Forefathers' (12-11B, a movable Sunday stored as 12-11.c2 and first on this
+  // day; Q-0019); St. Herman's are the further commemoration (12-13.c0). The OCA's troparion of
+  // St. Herman is Tone 7 and its kontakion Tone 3; the St. Sergius Menaion's are Tone 4 and
+  // Tone 8: different hymns (Q-0021).
   '12-13': at('2026-1213-texts-tt', {
-    troparion: 'Tone 7 Troparion (St. Herman)', kontakion: 'Tone 3 Kontakion (St. Herman)' }),
+    troparion: 'Tone 2 Troparion (Forefathers)', kontakion: 'Tone 6 Kontakion (Forefathers)',
+    troparion_2: 'Tone 7 Troparion (St. Herman)', kontakion_2: 'Tone 3 Kontakion (St. Herman)' }),
   // Monday 21 December 2026: the forefeast with the Virgin-martyr Juliana (12-21.c0); nothing
   // of St. Peter of Kiev (12-21.c1). The OCA's kontakion of St. Juliana is Tone 1; the
   // Menaion's is Tone 3: different hymns. The troparion of the forefeast is printed twice in
