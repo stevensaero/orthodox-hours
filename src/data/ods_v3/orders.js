@@ -336,6 +336,33 @@ export const ODS3_ORDERS = {
     service: '12-25.c0', day: 'any', pages: [95, 98], rank: null,
     notServed: { vespers: 'festal_vespers' },
   },
+  // 7 January, the Synaxis of the Forerunner (01-07.pdf), Monday to Saturday (pp. 140-142): "a
+  // doxology-rank service". The Beatitudes are entered as the page prints them (two of Ode III
+  // of Canon I, each twice, and four of the forerunner); the book takes two from each canon of
+  // the feast. NOT ENTERED: the prokeimenon and Alleluia OF THE FEAST, which the book appoints
+  // before the forerunner's and this page does not print.
+  'ods3-0107-wkd': {
+    service: '01-07.c0', day: 'weekday', pages: [140, 142], rank: 'doxology',
+    vespers: { page: 140,
+      lic: [['feast', 3], ['saint', 3]], licGlory: 'saint', licBothNow: 'feast',
+      entrance: true, readings: [],
+      aposticha: { from: 'menaion', count: 3, glory: 'saint', bothNow: 'feast' },
+      troparia: ['saint', 'GN:feast'] },
+    hours: { page: 141, troparia: each(['feast', 'saint']), kontakion: pairs('feast', 'saint') },
+    liturgy: { page: 142,
+      beatitudes: [['menaion', 0, 8]],
+      entrance: ['feast_troparion', 'saint_troparion', 'G:saint_kontakion', 'N:feast_kontakion'],
+      prokeimenon: ['saint'], alleluia: ['saint'], communion: ['feast', 'saint'],
+      epistle: ['day', 'saint'], gospel: ['day', 'saint'] },
+  },
+  // 7 January on a Sunday (pp. 137-140). Entered: the Hours. NOT ENTERED: Vespers, whose four
+  // stichera of the feast and whose Litiya are those of the eve of 6 January (another page:
+  // 01-06), and the Liturgy, whose prokeimenon, Epistle, Alleluia and Gospel are those of the
+  // Sunday after Theophany. Until then they come out by the general rule.
+  'ods3-0107-sun': {
+    service: '01-07.c0', day: 'sunday', pages: [137, 140], rank: 'doxology',
+    hours: { page: 139, troparia: pairs(['sunday', 'feast'], ['sunday', 'saint']), kontakion: pairs('feast', 'saint') },
+  },
   // 6 January, Theophany (01-06.pdf), any day. As at the Nativity, ONLY its Vespers is marked:
   // the Vespers of the feast (thirteen lessons with their troparia, Epistle, Gospel, the Great
   // Blessing of Waters; joined to the Liturgy of St. Basil on a weekday) is not assembled, and

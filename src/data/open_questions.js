@@ -464,6 +464,20 @@ export default [
     resolution: 'RULED BY BILL, 25 Dec 2026 (he approved the three recommendations put to him): (1) on a weekday Eve the Hours and the Typica are not assembled; a notice says the Royal Hours are served and the tool does not hold them. (2) The Liturgy is not assembled either; a notice says the Liturgy of St. Basil is joined to the Great Vespers of the feast. (3) The vol. III orders may carry a Saturday order of their own and an order with no Hours. Built in v0.60.10: orders.js `notServed` and `day: saturday`; ods3-1224-mon-fri and ods3-1224-sat entered. STILL OWED, not open: the Liturgy of a Saturday Eve (its Beatitudes are drawn from the canon odes), ods3-1224-sun (waits on 12-18B, Q-0019), and the Vesperal Liturgy itself.',
   },
   {
+    id: 'Q-0028', source: 'menaion', subject: 'printed_text',
+    title: '7 January, the Vespers Aposticha of the feast: Tone VI in the Menaion, Tone 4 in the OCA text',
+    path: '01-07.c0.vespers.aposticha', status: 'open', opened: '2026-12-27',
+    question: '01-07.pdf heads the three stichera of the Vespers Aposticha "in Tone VI", to the special melody "Thou hast given a sign". The OCA text of 7 January 2027 prints the same three stichera, to the same special melody, under "Tone 4". Which tone is right for the tool to show?',
+    printed: '01-07.pdf p2: "On the Aposticha, these Stichera, in Tone VI:" / "Spec. Mel.: “Thou hast given a sign ...”:". The same melody is named with Tone VI at the Vespers Aposticha of 3 and 5 January (01-03.pdf, 01-05.pdf).',
+    consulted: {
+      fekula: 'ODS vol. III ods3-0107-wkd (p. 140): "3 stichera of the feast with their psalm verses"; it names no tone.',
+      oca: 'The OCA text for 7 January 2027: "Tone 4 (for the Feast) (Thou hast given a sign)", the same three stichera in its own translation. It is the record of that day in that year.',
+      web: 'Not searched.',
+    },
+    provisional: 'The tool shows Tone 6, as the Menaion prints. One known difference in the Vespers comparison (01-07 aposticha stichera). Not settled by taking the OCA text.',
+    impact: 'The tone shown, and the Tone Trainer pointing, for three stichera at Vespers on 7 January.',
+  },
+  {
     id: 'Q-0027', source: 'menaion', subject: 'combination',
     title: 'A double commemoration on a Sunday in a forefeast: the second saint, and where the stichera of the forefeast come from',
     path: '01-03.c0.vespers.lic', status: 'answered', opened: '2026-12-26',

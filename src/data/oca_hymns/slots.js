@@ -23,6 +23,11 @@ const at = (doc, slots) => Object.fromEntries(Object.entries(slots).map(([k, v])
   [k, Array.isArray(v) ? { doc, head: v[0], replaces: v[1] } : { doc, head: v }]));
 
 export const OCA_SLOTS = {
+  // Thursday 7 January 2027: the Synaxis of the Forerunner in the afterfeast of Theophany (01-07.c0).
+  '01-07': at('2027-0107-texts-tt', {
+    troparion: 'Tone 2 Troparion (Forerunner)', kontakion: 'Tone 6 Kontakion (Forerunner)',
+    feast_troparion: 'Tone 1 Troparion (Feast)', feast_kontakion: 'Tone 4 Kontakion (Feast)',
+  }),
   // 6 January 2027, Theophany: the OCA has four texts (the Great Blessing of Waters, Great
   // Compline, Matins, the Liturgy). The slots are read from the Liturgy text.
   '01-06': at('2027-0106-texts-divlit-tt', { troparion: 'Tone 1 Troparion', kontakion: 'Tone 4 Kontakion' }),
