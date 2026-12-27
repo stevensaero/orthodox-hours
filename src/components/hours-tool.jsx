@@ -8656,6 +8656,20 @@ function OrdinaryBeginning({ liturgicalData, open, setOpen, readerMode, collapsi
 
 const RELEASE_NOTES = [
   {
+    version: "v0.64.2",
+    date: "December 2026",
+    summary: "3 and 4 January in the forefeast of Theophany",
+    items: [
+      "3 January (the Prophet Malachi and the Martyr Gordius) and 4 January (the Synaxis of the Seventy " +
+        "Apostles and the Venerable Theoctistus) are in the tool, each with the hymns of the forefeast " +
+        "of Theophany.",
+      "A rubric line printed among the troparia and kontakia of the Liturgy (\"Troparion of the Temple\") " +
+        "is no longer taken for a hymn.",
+      "Open question Q-0027: when two saints share a Sunday in a forefeast, whether the second is set " +
+        "aside and where the stichera of the forefeast are taken from.",
+    ],
+  },
+  {
     version: "v0.64.1",
     date: "December 2026",
     summary: "2 January: St. Seraphim of Sarov, and the forefeast of Theophany with St. Juliana",

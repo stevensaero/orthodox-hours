@@ -1,5 +1,5 @@
 # Orthodox Hours Tool — Project Notes
-**Tool version: v0.64.1** | **Tone Trainer: v0.26.0** | Last synced: December 26, 2026
+**Tool version: v0.64.2** | **Tone Trainer: v0.26.0** | Last synced: December 26, 2026
 
 **`bulletin_layout_spec.md` (repo root) is the reference for the layout engine.**
 How line counts are computed, how columns and pages are packed, how the budget
@@ -42,6 +42,38 @@ matcher's pool; capture the Paschal-season OCA texts (none on hand); put its ser
 through the SAME Prefer-OCA overlay; key the by-day comparison from Pascha; give its
 viewer the toggle and badge.
 
+### v0.64.2 — 01-03 (Prophet Malachi, Martyr Gordius) and 01-04 (the Seventy, St. Theoctistus) (26 Dec 2026)
+
+- **01-03** is `01-03.c0`, `forefeast` / `theophany`, **`simple`** by the waterfall step 6: a DOUBLE
+  COMMEMORATION (3 + 3 stichera of two saints, none of the forefeast at Lord I have cried, no
+  doxology; the Beatitudes rubric takes all six from the forefeast). The 14 Nov ruling (3 of the
+  forefeast + 3 of a saint is `six_stichera`) is NOT this case. 2G1. Two Triodia at Compline
+  (`canon`, `canon_2`); three canons at Matins. The martyr's kontakion differs by a word between
+  Matins and Liturgy; each site kept.
+- **01-04** is `01-04.c0`, `six_stichera` (3 of the apostles + 3 of the venerable one; the
+  Beatitudes rubric takes 4 from Ode VI of the apostles, the six-stichera mark of 2G1; the
+  apostles have the kontakion after Ode VI and the exapostilarion). 2G1. A full canon at
+  Compline; its Ode VII heading is printed with doubled letters. The apostles' troparion is in
+  one wording at Vespers and Matins and another at Liturgy; each site kept.
+  BILL HAS NOT RULED on 01-04's rank word: it is two saints' 3 + 3 like 01-03, ranked higher on
+  the Beatitudes rubric. Raised in the session report.
+- No vol. III entry for 3 or 4 January, and none for a "Sunday before Theophany" on 2 to 4
+  January. The St. Sergius set has no such file either. The OCA text of Sunday 3 Jan 2027
+  appoints "Sunday Before" readings (2 Tim 4:5-8; Mark 1:1-8): a lectionary matter, not built.
+- 21 and 22 pages, every line accounted; 95 recurrence rows; 5 sic rows.
+- **FIX (adapter `entrancePlan`):** a rubric-labelled item in `liturgy.troparia` / `kontakia`
+  ("Troparion of the Temple: (Theotokos or Saint)") was counted as a hymn. It is left out now.
+- **OCA:** slots for 01-03 (kontakion of the prophet; the forefeast) and 01-04. Intake exit 0.
+  **Q-0027 (open)**, four known differences on Sunday 3 Jan 2027: the OCA sings 4 of the
+  Resurrection, 3 of the forefeast "from the Aposticha", 3 of Malachi, takes the Litiya from the
+  Matins Aposticha, and has no hymn of Gordius. ODS ch. 1 1F1 (p. 24) sets the second saint of
+  a double commemoration aside on a Sunday in a forefeast and sings three "of the feast", but
+  does not say where from when the page prints none at Lord I have cried. The tool renders the
+  page (4 + 3 + 3, Litiya from the Vespers Aposticha, Gordius kept). A RULE is proposed to Bill;
+  nothing is built.
+- **NEXT:** 01-05 (the Eve; vol. III mon-fri / sat / sun), 01-06, 01-07; then the reading-only
+  mechanism and its four files (rule 1.9).
+
 ### v0.64.1 — 01-02 (St. Seraphim of Sarov) and 01-02A (the forefeast, St. Juliana of Lazarevo) (26 Dec 2026)
 
 - **Two separate services** (the 15 Nov ruling). 01-02 is `01-02.c0`, `oca_primary` (the OCA
@@ -51,8 +83,8 @@ viewer the toggle and badge.
   line accounted; 107 recurrence rows; 9 sic rows.
 - 01-02A's three lessons print NO reference; identified as the three 01-02.pdf prints with
   theirs. The forefeast hymns of the two files are the same hymns in two printings.
-- **OCA, Saturday 2 Jan 2027:** slots entered (St. Seraphim; the forefeast). See the intake
-  result in the session report.
+- **OCA, Saturday 2 Jan 2027:** slots entered (St. Seraphim; the forefeast). Intake exit 0;
+  three known differences at Both now (lic, litiya, aposticha), Q-0026 (open).
 - At the Liturgy a vigil in a forefeast waits on the temple (Fekula 2G2): with no parish
   dedication set the entrance hymns show the "select your parish dedication" notice. Not new.
 - **NEXT:** 01-03, 01-04, 01-05, 01-06, 01-07; then the reading-only mechanism and its four

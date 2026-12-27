@@ -210,6 +210,15 @@ const CASES = [
   ['2027-01-02', '3rd_hour', ['Shining forth with divine grace'], ['not yet encoded', 'From thy youth didst thou love Christ'], { prefer_oca: '0' }, 1],
   ['2027-01-02', 'typica', ['Bless the Lord, O my soul'], ['not yet encoded'], { prefer_oca: '0' }],
   ['2027-01-02', 'liturgy', ['Blessed is the Kingdom', 'Troparion 8 of 8', 'temple dedication not set', 'Galatians 5:22-6:2', 'Luke 6:17-23'], ['not yet encoded'], { prefer_oca: '0' }],   // a vigil in a forefeast: Fekula 2G2 orders the entrance hymns by the temple, which this run does not set
+  // 3 and 4 January 2027 (v0.64.2). Sunday 3 January: the Prophet Malachi and the Martyr Gordius in the forefeast.
+  ['2027-01-03', '3rd_hour', ['O come, let us worship', 'In his suffering, O Lord'], ['not yet encoded'], { prefer_oca: '0' }],
+  ['2027-01-03', 'liturgy', ['Blessed is the Kingdom', 'Troparion 10 of 10', 'temple dedication not set'], ['not yet encoded', 'Troparion of the Temple: (Theotokos'], { prefer_oca: '0' }],   // a Sunday in a forefeast: Fekula 1F1 orders the entrance hymns by the temple
+  ['2027-01-02', 'vespers', ['Beholding the sayings', 'Seeing the vaunted darkness of deception', 'Make ready, O Zebulon'], ['not yet encoded'], { prefer_oca: '0' }],   // Saturday evening opens Sunday 3 January
+  ['2027-01-04', '3rd_hour', ['O holy apostles', 'Make ready, O Zebulon', 'Today the Lord crieth out to John'], ['not yet encoded'], { prefer_oca: '0' }],
+  ['2027-01-04', 'liturgy', ['Blessed is the Kingdom', 'Troparion 8 of 8', 'O ye apostles, manifest as animate clouds', 'temple dedication not set', 'Luke 10:1-15'], ['not yet encoded'], { prefer_oca: '0' }],
+  ['2027-01-04', 'liturgy', ['beseech the merciful God', 'Today the Lord crieth out to John', 'In hymns, O ye faithful'], ['temple dedication not set', 'not yet encoded'], { prefer_oca: '0', parish_dedication: 'holy_trinity' }],
+  ['2027-01-03', 'liturgy', ['Make ready, O Zebulon', 'Enriched by the gift of prophecy'], ['temple dedication not set', 'Troparion of the Temple: (Theotokos'], { prefer_oca: '0', parish_dedication: 'holy_trinity' }],
+  ['2027-01-03', 'vespers', ['O ye faithful, with sacred hymns', 'When thou didst wound thy soul', 'Why dost Thou incline Thy holy head', 'Make ready, O Zebulon'], ['not yet encoded'], { prefer_oca: '0' }],   // Sunday evening opens 4 January
   ['2027-01-01', 'vespers', ['Now lettest Thou Thy servant depart in peace', 'Let us piously sound forth beforehand', 'O most glorious wonder! A struggler for piety', 'The Christ of truth cometh to the Jordan', 'Wisdom of Solomon 3:1-9'], ['not yet encoded'], { prefer_oca: '0' }],   // Friday evening opens St. Seraphim
   // Sunday 13 December 2026 is the SUNDAY OF THE HOLY FOREFATHERS (12-11B, a movable Sunday stored as 12-11.c2; order ods3-1211x1217-sun): first on its Sunday; St. Herman (vigil) and the Martyr Eustratius are the other choices.
   ['2026-12-13', '3rd_hour', ['Multiple services available', 'The holy Forefathers', 'Movable Sunday', 'By faith didst Thou justify the forefathers', 'O thrice-blessed ones, who did not honor an image'], ['not yet encoded', 'O venerable Herman'], { prefer_oca: '0' }],
