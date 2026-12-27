@@ -1,5 +1,5 @@
 # Orthodox Hours Tool — Project Notes
-**Tool version: v0.64.3** | **Tone Trainer: v0.26.0** | Last synced: December 26, 2026
+**Tool version: v0.64.4** | **Tone Trainer: v0.26.0** | Last synced: December 26, 2026
 
 **`bulletin_layout_spec.md` (repo root) is the reference for the layout engine.**
 How line counts are computed, how columns and pages are packed, how the budget
@@ -41,6 +41,27 @@ branches in `hours-tool.jsx`). In short: add the recaptured Pentecostarion to th
 matcher's pool; capture the Paschal-season OCA texts (none on hand); put its services
 through the SAME Prefer-OCA overlay; key the by-day comparison from Pascha; give its
 viewer the toggle and badge.
+
+### v0.64.4 — 01-05, the Eve of Theophany (26 Dec 2026)
+
+- **01-05** is `01-05.c0`, `forefeast` / `theophany`, `simple` (a double commemoration: the
+  Martyrs Theopemptus and Theonas, the Venerable Syncletica; waterfall step 6), 2G1. The SAME
+  SHAPE as 12-24: Vespers, Compline (a full canon, Tone VI), Matins; NO Liturgy printed. 19
+  pages, every line accounted; 16 recurrence rows; 2 sic rows (a troparion ending in a comma; a
+  CYRILLIC "О" opening the irmos of Ode IX of the martyrs, stored as printed, flagged to Bill).
+- **Orders (vol. III):** `ods3-0105-mon-fri` (Vespers; `notServed`: Royal Hours, Vesperal
+  Liturgy), `ods3-0105-sat` (Vespers; Hours), `ods3-0105-sun` (Hours). New order words
+  `'feast:ode3'` / `'feast:ode6'`: the kontakion of the feast the page prints after that ode
+  (the Eve has two). The Sunday entry transfers the Venerable Syncletica and takes the forefeast
+  stichera from the Vespers Aposticha and the Litiya from the Matins Aposticha: it CONFIRMS rule
+  1.10, and the Sunday Vespers comes out by that rule, not by an entered order.
+- **OWED:** the Liturgy of `ods3-0105-sat` and `ods3-0105-sun` (Beatitudes from the canon of the
+  forefeast; the readings of the Saturday / Sunday before Theophany), with `ods3-1224-sat`'s.
+- **OCA:** slot for 01-05 from the Vespers text of 2027 (the troparion of the forefeast). Vespers
+  comparison 0 errors; the Liturgy test now skips a date whose slotted text holds no Liturgy.
+  The OCA's Royal Hours and Vesperal Liturgy texts of 5 Jan 2027 wait on 01-05A and 01-06.
+- **NEXT:** 01-06 (Theophany, 36 pages; `ods3-0106-any`), 01-07 (`ods3-0107-sun` / `-wkd`); then
+  the reading-only mechanism and its four files (rule 1.9).
 
 ### v0.64.3 — Q-0027 RULED AND BUILT: two saints on a Sunday in a forefeast (26 Dec 2026)
 

@@ -210,6 +210,14 @@ const CASES = [
   ['2027-01-02', '3rd_hour', ['Shining forth with divine grace'], ['not yet encoded', 'From thy youth didst thou love Christ'], { prefer_oca: '0' }, 1],
   ['2027-01-02', 'typica', ['Bless the Lord, O my soul'], ['not yet encoded'], { prefer_oca: '0' }],
   ['2027-01-02', 'liturgy', ['Blessed is the Kingdom', 'Troparion 8 of 8', 'temple dedication not set', 'Galatians 5:22-6:2', 'Luke 6:17-23'], ['not yet encoded'], { prefer_oca: '0' }],   // a vigil in a forefeast: Fekula 2G2 orders the entrance hymns by the temple, which this run does not set
+  // 5 January, the Eve of Theophany (v0.64.4). Tuesday 2027: ods3-0105-mon-fri. Saturday 2030 and Sunday 2031: the Hours by their orders.
+  ['2027-01-04', 'vespers', ['Now lettest Thou Thy servant depart in peace', 'Let us hymn', 'Having truly desired the glory of the fathers', 'Make ready, O River Jordan', 'At one time the River Jordan'], ['not yet encoded'], { prefer_oca: '0' }],
+  ['2027-01-05', '3rd_hour', ['Royal Hours are served'], ['O come, let us worship', 'not yet encoded'], { prefer_oca: '0' }],
+  ['2027-01-05', 'liturgy', ['is joined to the Great Vespers'], ['Blessed is the Kingdom', 'not yet encoded'], { prefer_oca: '0' }],
+  ['2030-01-05', '1st_hour', ['At one time the River Jordan', 'O Christ, Who in Thy compassion'], ['not yet encoded', 'In the streams of the Jordan'], { prefer_oca: '0' }],
+  ['2030-01-05', '3rd_hour', ['At one time the River Jordan', 'In the streams of the Jordan'], ['not yet encoded', 'O Christ, Who in Thy compassion'], { prefer_oca: '0' }],
+  ['2031-01-05', '6th_hour', ['At one time the River Jordan', 'In the streams of the Jordan'], ['not yet encoded'], { prefer_oca: '0' }],
+  ['2031-01-04', 'vespers', ['Let us hymn', 'O earth, and ye that are above the earth', 'Behold! the King', 'Make ready, O River Jordan'], ['not yet encoded', 'Having truly desired the glory of the fathers'], { prefer_oca: '0' }],   // Saturday evening before a Sunday Eve: the Venerable Syncletica set aside (rule 1.10; ods3-0105-sun)
   // 3 and 4 January 2027 (v0.64.2). Sunday 3 January: the Prophet Malachi and the Martyr Gordius in the forefeast.
   // Q-0027 (ruled 26 Dec 2026): on a Sunday in a forefeast the second saint of a double commemoration is set aside.
   ['2027-01-03', '3rd_hour', ['O come, let us worship', 'Make ready, O Zebulon'], ['not yet encoded', 'In his suffering, O Lord'], { prefer_oca: '0' }],

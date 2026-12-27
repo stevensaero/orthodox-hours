@@ -8656,6 +8656,19 @@ function OrdinaryBeginning({ liturgicalData, open, setOpen, readerMode, collapsi
 
 const RELEASE_NOTES = [
   {
+    version: "v0.64.4",
+    date: "December 2026",
+    summary: "5 January, the Eve of Theophany",
+    items: [
+      "The Eve of Theophany is in the tool: Vespers, Compline and Matins of the forefeast with the " +
+        "Martyrs Theopemptus and Theonas and the Venerable Syncletica, as the Menaion prints them.",
+      "The day follows Fekula's own orders (ODS vol. III). Monday to Friday the Royal Hours are served " +
+        "and the Liturgy is joined to the Vespers of the feast, so the Hours, Typica and Liturgy say so. " +
+        "On a Saturday or Sunday the Hours are read, with the two kontakia of the forefeast by turns.",
+      "Not yet: the Liturgy of the Eve on a Saturday or Sunday, and the Royal Hours themselves.",
+    ],
+  },
+  {
     version: "v0.64.3",
     date: "December 2026",
     summary: "Two saints on a Sunday in a forefeast: the second is set aside",
