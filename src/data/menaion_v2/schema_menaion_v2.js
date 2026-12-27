@@ -55,6 +55,10 @@ export const RANKS = [
 //   compline 2 (08-05, 08-07 — Transfiguration cycle only)
 export const SERVICES = [
   'little_vespers', 'great_vespers', 'vespers', 'compline', 'matins', 'liturgy',
+  // 01-06 (ruled by Bill, 27 Dec 2026): THE GREAT BLESSING OF WATERS, printed in full between
+  // the Vespers of the feast and Great Compline. A part of its own, for the reading view; no
+  // service of the tool uses it.
+  'blessing_of_waters',
 ];
 
 // ── Canon odes (§5.6) ────────────────────────────────────────────────────────
@@ -82,6 +86,10 @@ export const LABELS = [
   // Attested 14 Nov 2026, 11-21.pdf: Ode IX prints RUBRICS inside the ode, between
   // its refrains and troparia. A rubric in an item list is labeled as one.
   'rubric',
+  // Attested 27 Dec 2026, 01-06.pdf: a line a named speaker says in a rite ("Priest:",
+  // "Deacon:", "Choir:", "People:"), or a prayer printed in it. The speaker, where one is
+  // printed, is the node's inline `sourceLabel`. Stored as printed; never matched or pointed.
+  'dialogue',
 ];
 
 // ── Typed closers (§5.8) ─────────────────────────────────────────────────────
@@ -214,7 +222,7 @@ export const SOURCE_FILES = [...AUGUST_DATES, ...SEPTEMBER_DATES, ...OCTOBER_DAT
 // page of a claimed file must be cited by at least one locus. Written by
 // tools/encoding/menaion_v2/build_month.py from the PDFs themselves.
 export const DAILY_PAGE_COUNTS = {
-  '01-01.pdf': 24, '01-02.pdf': 27, '01-02A.pdf': 19, '01-03.pdf': 21, '01-04.pdf': 22, '01-05.pdf': 19,
+  '01-01.pdf': 24, '01-02.pdf': 27, '01-02A.pdf': 19, '01-03.pdf': 21, '01-04.pdf': 22, '01-05.pdf': 19, '01-06.pdf': 36,
   '09-05.pdf': 9, '09-05A.pdf': 19, '09-06.pdf': 15, '09-07.pdf': 15, '09-08.pdf': 20, '09-08A.pdf': 16, '09-27.pdf': 6, '10-04.pdf': 8, '10-04A.pdf': 6,
   '11-14.pdf': 14, '11-14A.pdf': 16, '11-15.pdf': 10,
   '11-16.pdf': 16, '11-17.pdf': 10, '11-18.pdf': 11, '11-19.pdf': 10,
@@ -431,7 +439,7 @@ export const FIELD_KINDS = [
 // `great_vespers`. A date-level claim could not distinguish c0's Great Vespers
 // from c1's, which is the entire point of the commemoration axis (§5.2).
 export const CLAIMABLE = ['identity', ...SERVICES];
-export const CLAIM_RE = /^c(\d+)\.(identity|little_vespers|great_vespers|vespers|compline|matins|liturgy)$/;
+export const CLAIM_RE = /^c(\d+)\.(identity|little_vespers|great_vespers|vespers|compline|matins|liturgy|blessing_of_waters)$/;
 
 // ── Canon contract (§7.6) ────────────────────────────────────────────────────
 // One shape. Per ode: `irmos` (full text node OR incipit_ref device) plus a
@@ -741,7 +749,9 @@ export const DAILY_KEYS = {
     ['epistle', 'reading', 'Epistle of the Liturgy joined to Vespers (12-25)'],
     ['alleluia', 'text', 'Alleluia of the Liturgy joined to Vespers (12-25)'],
     ['alleluia_verses', 'labeled_items', 'Alleluia verses (12-25)'],
+    ['gospel_dialogue', 'labeled_items', 'The dialogue printed before the Gospel of the Liturgy joined to Vespers (01-06)'],
     ['gospel', 'reading', 'Gospel of the Liturgy joined to Vespers (12-25)'],
+    ['gospel_response', 'text', 'The response printed after that Gospel (01-06)'],
     ['liturgy_closing_rubric', 'rubric', '"Then, the rest of the Liturgy of Saint Basil" (12-25)'],
     ['communion_verse', 'text', 'Communion verse of the Liturgy joined to Vespers (12-25)'],
     ['after_dismissal_rubric', 'rubric', 'Rubric after the dismissal: the candle, the Troparion and Kontakion of the feast (12-25)'],
@@ -775,6 +785,19 @@ export const DAILY_KEYS = {
     ['lic_closer_alternate_rubric', 'rubric', 'Alternative closer rubric ("But if it be Friday evening")'],
     ['troparia', 'labeled_items', 'Troparia printed at the end of Vespers, where the service has more than one'],
   ],
+  blessing_of_waters: [   // 01-06: the Great Blessing of Waters
+    ['rubric', 'rubric', 'Opening rubric of the Great Blessing of Waters'],
+    ['troparia', 'labeled_items', 'Troparia sung as the table is censed'],
+    ['troparia_closer', 'closer', 'Glory, Both now of those troparia'],
+    ['readings', 'readings', 'The three lessons of the rite'],
+    ['prokeimenon_rubric', 'rubric', 'Prokeimenon rubric'],
+    ['prokeimenon', 'text', 'Prokeimenon of the rite'],
+    ['prokeimenon_verse', 'text', 'Prokeimenon verse'],
+    ['epistle', 'reading', 'Epistle of the rite'],
+    ['alleluia', 'text', 'Alleluia of the rite'],
+    ['gospel', 'reading', 'Gospel of the rite'],
+    ['rite', 'labeled_items', 'The rite after the Gospel, in print order: the litany, the prayers, the troparion, the sticheron, Psalm 33; rubrics and speakers as printed'],
+  ],
   compline: [   // 11-27: a second saint's canon appointed at Compline, with stichera after it
     ['stichera_glory', 'text', 'Glory after the stichera at Compline, where it has a hymn of its own (12-30)'],
     // 12-25: GREAT COMPLINE of the Nativity (the vigil): troparion, kontakion, Litiya, Aposticha.
@@ -790,6 +813,7 @@ export const DAILY_KEYS = {
     ['troparion_rubric', 'rubric', 'Rubric before the troparion that ends Great Compline'],
     ['dismissal_troparion', 'text', 'Troparion of the feast at the end of Great Compline, with its repeat'],
     ['after_ode6_rubric', 'rubric', 'After Ode VI: "Lord, have mercy. (Thrice)"'],
+    ['psalm33', 'labeled_items', 'Psalm 33 as printed at the end of Great Compline (01-06)'],
     // 12-20 to 12-24: the Triodia of the forefeast of the Nativity. `canon` is the Triodion
     // (the odes it has); `canon_2` a Diodion or second canon printed with it.
     ['canon_2', 'canon', 'A second canon at Compline, interleaved in print (the Diodion of 12-20)'],
@@ -869,6 +893,7 @@ export const DAILY_KEYS = {
     ['gospels', 'readings', 'Gospels, where the Liturgy prints more than one (11-25)'],
     ['epistle_rubric', 'rubric', 'Epistle rubric'],
     ['megalynarion_rubric', 'rubric', 'Rubric for what is chanted instead of "It is truly meet"'],
+    ['kontakion', 'text', 'Kontakion of the feast as printed at Liturgy, where that site differs from the others (01-06: the pointing)'],
     ['megalynarion_refrain', 'text', 'Refrain chanted before the festal Irmos at Liturgy'],
     ['megalynarion_closing_rubric', 'rubric', 'Rubric closing the festal megalynarion (until the leave-taking)'],
     ['gospel_rubric', 'rubric', 'Gospel rubric'],
@@ -887,7 +912,7 @@ const DAILY_ROWS = [
     label: 'Rubric printed between the title and the first service ("Be it known", 11-15)' },
   ...['vespers', 'great_vespers', 'little_vespers'].flatMap(sv => DAILY_KEYS.vespers_like.map(([k, kind, label]) =>
     ({ path: `<c>.${sv}.${k}`, kind, service: sv, required: false, tag: 'month-specific', label }))),
-  ...['matins', 'liturgy', 'compline'].flatMap(sv => DAILY_KEYS[sv].map(([k, kind, label]) =>
+  ...['matins', 'liturgy', 'compline', 'blessing_of_waters'].flatMap(sv => DAILY_KEYS[sv].map(([k, kind, label]) =>
     ({ path: `<c>.${sv}.${k}`, kind, service: sv, required: false, tag: 'month-specific', label }))),
 ];
 FIELD_MANIFEST.push(...DAILY_ROWS);

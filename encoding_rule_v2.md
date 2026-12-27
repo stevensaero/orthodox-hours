@@ -503,6 +503,26 @@ is `simple`. Nothing is stored differently. When it falls on a Sunday:
 This is a rule of the tool in every year. It was measured against the OCA text of Sunday 3
 January 2027, which it now matches at Vespers and at the Liturgy; that text is not its source.
 
+### 1.11 A RITE PRINTED IN A SERVICE FILE: THE GREAT BLESSING OF WATERS (ruled by Bill, 27 Dec 2026)
+
+01-06.pdf prints the Great Blessing of Waters in full between the Vespers of the feast and Great
+Compline. It is captured as A PART OF ITS OWN, `blessing_of_waters`, beside `great_vespers`,
+`compline`, `matins` and `liturgy`:
+
+- Its hymns, lessons, prokeimenon, Epistle, Alleluia and Gospel are stored as anywhere else.
+- What follows the Gospel is ONE list, `rite`, in print order: rubrics (label `rubric`), the
+  litany, the prayers, the troparion, the sticheron and Psalm 33.
+- A line a named speaker says ("Priest:", "Deacon:", "Choir:", "People:"), and a prayer of the
+  rite, carries the label **`dialogue`**. The speaker, where printed, is the node's inline
+  `sourceLabel`. A `dialogue` node is stored as printed and is never matched or pointed.
+- The part is for the reading view. No resolver reads it, and no service of the tool uses it.
+- A lesson of the rite whose reference is neither printed nor given by ODS carries
+  `citation_basis: 'identified'` and a note saying the reference is the encoder's and not from a
+  project source. It stays on the worklist until Bill confirms it.
+
+The same label serves the dialogue printed round the Gospel in the Vespers of the feast
+(`great_vespers.gospel_dialogue`, `gospel_response`).
+
 ### 1.4 ODS vol. III ORDERS OVERRIDE THE GENERAL RULE (ruled by Bill, 14 Nov 2026)
 
 Vol. III prints, for 77 entries, the whole order of the day's services. Where it
