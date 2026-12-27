@@ -460,7 +460,9 @@ export function entrancePlan(c, base, opts = {}) {
   const h = hymnsOf(c, base); const l = c.liturgy ?? {}; const notes = [];
   const title = [].concat(c.title ?? []).map((t) => t.text ?? t).join(' ');
   const feastDay = FEAST_KINDS.includes(c.kind) || feastWithSaint(c);
-  const texts = (key) => (l[key] ?? []).map((n, i) => (isText(n) ? { ...n, path: `${base}.liturgy.${key}[${i}]` } : null)).filter(Boolean);
+  // A rubric printed among the hymns ("Troparion of the Temple: (Theotokos or Saint)", 01-03)
+  // is not a hymn of the list; it keeps its stored index.
+  const texts = (key) => (l[key] ?? []).map((n, i) => (isText(n) && ![].concat(n.label ?? []).includes('rubric') ? { ...n, path: `${base}.liturgy.${key}[${i}]` } : null)).filter(Boolean);
   const isAlt = (n) => /^Or this/i.test(n.sourceLabel ?? '');
   const onePerSaint = (list) => { const seen = new Set(); return list.filter((n) => !n.saint || (!seen.has(n.saint) && seen.add(n.saint))); };
 
