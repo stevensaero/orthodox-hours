@@ -395,6 +395,10 @@ export function resolveEntrance({ liturgicalData: ld = {}, menaion = null, pentE
     }
     let h = hymn(slot);
     const list = Array.isArray(h) ? h : (h ? [h] : []);
+    // The second saint of a double commemoration is set aside on a Sunday in a forefeast or
+    // afterfeast (ODS ch. 1 section 1F1; adapter.js sundayService). Where the troparion the page
+    // prints was that saint's, none is owed: the first saint has none and the feast's is sung.
+    if (!list.length && slot === "saint_troparion" && menaion && menaion.setAside && menaion.setAside.length) return;
     if (!list.length) {
       unresolved = true;
       els.push({ id: `lit-tk-${i}-${slot}`, type: "movable", label: (lead ? lead + " " : "") + slotLabel(slot), text: missingText(slot, saintName, temple, feast), unresolved: true,

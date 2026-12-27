@@ -484,6 +484,25 @@ the Hours tool. This REPLACES the ruling of 24 Dec 2026 that left 12-24A and 12-
 they are to be captured the same way. **Owed, none built yet:** the mechanism (a service
 kept out of `servicesOf` and `servicesOn`) and the four files.
 
+### 1.10 A DOUBLE COMMEMORATION ON A SUNDAY IN A FOREFEAST OR AFTERFEAST (Q-0027, ruled by Bill, 26 Dec 2026)
+
+A day in a feast period that prints stichera for two saints at "Lord, I have cried" (01-03: the
+Prophet Malachi and the Martyr Gordius) is a double commemoration; by 1.1 step 6 its rank word
+is `simple`. Nothing is stored differently. When it falls on a Sunday:
+
+- **The second saint is set aside** (ODS 2nd ed. ch. 1 section 1F1, p. 24). The first saint is
+  the one whose stichera stand first. `sundayService(c)` in `adapter.js` is the Sunday view of
+  the service: every hymn tagged with the second saint is left out of its list (a gap keeps the
+  stored index of the others), and the view carries `set_aside: [names]`. `servicesOn` gives the
+  view on a Sunday; on any other day the service is whole.
+- **Where the page prints no stichera of the feast at "Lord, I have cried"**, the three "of the
+  feast" are the stichera of the Vespers Aposticha, and the Litiya then takes the stichera of the
+  Matins Aposticha (its Glory, Both now is the Matins Aposticha's, as before).
+- No troparion is supplied where the only one printed was the second saint's: the feast's is sung.
+
+This is a rule of the tool in every year. It was measured against the OCA text of Sunday 3
+January 2027, which it now matches at Vespers and at the Liturgy; that text is not its source.
+
 ### 1.4 ODS vol. III ORDERS OVERRIDE THE GENERAL RULE (ruled by Bill, 14 Nov 2026)
 
 Vol. III prints, for 77 entries, the whole order of the day's services. Where it

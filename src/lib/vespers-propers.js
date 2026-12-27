@@ -184,6 +184,16 @@ function _resolveLicStichera({ c, base, eveDow, tone, octo }) {
     return { text: n.text, tone: lastTone, spec_mel: n.spec_mel ?? lastMel, source: 'Menaion', path: `${base}.${vname}.lic[${i}]`,
       group: feastTag(n) || (c.kind === 'feast' && !c.carries_saint) ? 'feast' : 'saint', who: n.saint ?? null, times: n.repeat ?? 1 };
   });
+  // A double commemoration on a Sunday in a forefeast or afterfeast whose second saint is set
+  // aside (adapter.js sundayService; Q-0027): where the page prints no stichera of the feast
+  // here, the three "of the feast" (section 1F1) are those of the Vespers Aposticha.
+  if (saturday && c.set_aside?.length && !printed.some((p) => p.group === 'feast')) {
+    let t = null;
+    const feast = (Array.isArray(v.aposticha) ? v.aposticha : []).map((n, i) => ({ n, i }))
+      .filter(({ n }) => isText(n) && !([].concat(n.label ?? []).includes('refrain')) && feastTag(n))
+      .map(({ n, i }) => { if (n.tone != null) t = n.tone; return { text: n.text, tone: t, spec_mel: n.spec_mel ?? null, source: 'Menaion', path: `${base}.${vname}.aposticha[${i}]`, group: 'feast', who: n.saint ?? null, times: 1 }; }).slice(0, 3);
+    if (feast.length) { printed.unshift(...feast); notes.push('The page prints no stichera of the feast at "Lord, I have cried": the three of the feast are taken from the Vespers Aposticha, and the second saint of the day is set aside (ODS ch. 1 section 1F1; ruled 26 Dec 2026).'); }
+  }
   const asPrinted = printed.flatMap((it) => Array.from({ length: it.times }, (_, j) => ({ ...it, nth: j + 1, of: it.times })));
   const fromOcto = (list, k) => (list ?? []).slice(0, k).map((n) => ({ text: n.text, tone: n.tone ?? tone, source: 'Octoechos', group: 'resurrection', node: n, nth: 1, of: 1 }));
   const done = (stichera, rule) => ({ count: stichera.length, stichera, rule, notes });
@@ -343,9 +353,14 @@ function _resolveLitiya({ c, base, eveDow = null, order = null, companion = null
   if (v.litiya == null && eveDow === 6 && ['forefeast', 'afterfeast'].includes(c.kind) && c.fekula_section === '2G1') {
     const ofFeast = (n) => ['feast', 'forefeast'].includes(n.saint) || [].concat(n.label ?? []).includes('of_the_feast');
     let t = null;
-    const stichera = (Array.isArray(v.aposticha) ? v.aposticha : []).map((n, i) => ({ n, i }))
+    // Where the Vespers Aposticha was sung at "Lord, I have cried" (a double commemoration with
+    // its second saint set aside and no stichera of the feast printed there; Q-0027, ruled 26 Dec
+    // 2026), the Litiya takes the stichera of the Matins Aposticha.
+    const fromMatins = !!c.set_aside?.length && !(v.lic ?? []).some((n) => isText(n) && ofFeast(n)) && Array.isArray(c.matins?.aposticha);
+    const [sname, src] = fromMatins ? ['matins', c.matins.aposticha] : [vname, Array.isArray(v.aposticha) ? v.aposticha : []];
+    const stichera = src.map((n, i) => ({ n, i }))
       .filter(({ n }) => isText(n) && !([].concat(n.label ?? []).includes('refrain')) && ofFeast(n))
-      .map(({ n, i }) => { if (n.tone != null) t = n.tone; return { text: n.text, tone: t, spec_mel: n.spec_mel ?? null, path: `${base}.${vname}.aposticha[${i}]` }; });
+      .map(({ n, i }) => { if (n.tone != null) t = n.tone; return { text: n.text, tone: t, spec_mel: n.spec_mel ?? null, path: `${base}.${sname}.aposticha[${i}]` }; });
     const closer = c.matins?.aposticha_closer;
     if (!stichera.length || !isText(closer) || closer.type !== 'of_the_feast') return null;
     return { rubric: null, stichera, glory: null, combined: true, composed: '§1F1',

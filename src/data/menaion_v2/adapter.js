@@ -121,15 +121,41 @@ export function datedService(c, key) {
   for (const kw of c.kind_when ?? []) if (inWhen(kw.when, key)) { view.kind = kw.kind; if (kw.feast_ref) view.feast_ref = kw.feast_ref; }
   byKey.set(key, view); return view;
 }
+// A DOUBLE COMMEMORATION ON A SUNDAY IN A FOREFEAST OR AFTERFEAST (ruled by Bill 26 Dec 2026,
+// Q-0027; ODS 2nd ed. ch. 1 section 1F1, p. 24: "the hymns for the second saint are set aside").
+// The second saint is the one whose stichera stand second at "Lord, I have cried". The Sunday
+// view leaves that saint's hymns out of every list (a gap keeps each other hymn at its stored
+// index) and carries `set_aside: [names]`, which the Vespers resolver reads. Sung on any other
+// day, and stored, the service is whole.
+const _sunday = new WeakMap();
+const ASIDE = Object.freeze({ set_aside: true });
+export function sundayService(c) {
+  if (!c || c.movable || !['forefeast', 'afterfeast'].includes(c.kind)) return c;
+  if (_sunday.has(c)) return _sunday.get(c);
+  const who = [];
+  for (const n of (c.great_vespers ?? c.vespers ?? {}).lic ?? [])
+    if (isText(n) && n.saint && !ofFeast(n) && !who.includes(n.saint)) who.push(n.saint);
+  const aside = who.slice(1);
+  let view = c;
+  if (aside.length) {
+    const walk = (v) => {
+      if (Array.isArray(v)) return v.map((x) => (isText(x) && aside.includes(x.saint) ? ASIDE : walk(x)));
+      if (v && typeof v === 'object' && !isText(v)) { const o = {}; for (const [k, x] of Object.entries(v)) o[k] = walk(x); return o; }
+      return v;
+    };
+    view = { ...walk(c), set_aside: aside };
+  }
+  _sunday.set(c, view); return view;
+}
 export const movableServes = (m, key, dow) => !!m && dow === m.weekday && key >= m.from && key <= m.to;
 export function servicesOn(month, key, dow) {
   const movable = [];
   for (const k of Object.keys(month ?? {}).sort())
     for (const s of allServicesOf(month[k], k)) if (movableServes(s.c.movable, key, dow)) movable.push({ ...s, c: datedService(s.c, key) });
   // The day's own first service stands beside a movable Sunday: `companion` (companionFeast).
-  const fixed = servicesOf(month?.[key], key);
+  const fixed = servicesOf(month?.[key], key).map((s) => (dow === 0 ? { ...s, c: sundayService(s.c) } : s));
   if (movable.length) return [...movable.map((s) => ({ ...s, companion: fixed[0] ? { c: fixed[0].c, path: fixed[0].path } : null })), ...fixed];
-  return [...movable, ...servicesOf(month?.[key], key)];
+  return [...movable, ...fixed];
 }
 
 const vespersOf = (c) => (c.great_vespers ? ['great_vespers', c.great_vespers] : ['vespers', c.vespers ?? {}]);
@@ -503,12 +529,15 @@ export function entrancePlan(c, base, opts = {}) {
   // its mate (ruled 15 Nov 2026: hymn by hymn, never by what the OCA appoints for the date).
   const troparia = saintTrops.map((n) => slot(n, own));
   const kontakia = saintKonts.map((n) => slot(n, own));
-  if (!troparia.length) { const t = generalHymn(c, h, general, 'troparion', own, notes); if (t) troparia.push(t); }
+  // Where the only troparion printed is the set-aside saint's (sundayService), none is supplied
+  // from the General Menaion: the first saint has none, and the feast's is sung (section 2G1, note).
+  if (!troparia.length && !c.set_aside?.length) { const t = generalHymn(c, h, general, 'troparion', own, notes); if (t) troparia.push(t); }
   if (!kontakia.length) { const k = generalHymn(c, h, general, 'kontakion', own, notes); if (k) kontakia.push(k); }
   if (alternates.length) notes.push(`${alternates.length === 1 ? 'An alternative troparion is' : 'Alternative troparia are'} printed ("Or this Troparion"); the first printed is shown.`);
   const beatitudes = beatitudesOf(c, base);
   // A feast carrying a saint is not a feast that owns its Liturgy: the resolver is told so.
   return { section: c.fekula_section, rank: c.rank, kind: feastWithSaint(c) ? 'feast_with_saint' : c.kind, saintName: title, name: c.name ?? null,
+    setAside: c.set_aside ?? null,   // sundayService: the second saint of a double commemoration, set aside on a Sunday in a feast period
     lordsFeast: c.rank === 'great_feast' && !/THEOTOKOS/i.test(title),
     feast: { troparion: slot(feastTrop, 'feast'), kontakion: slot(feastKont, 'feast') },
     saints: { troparia, kontakia }, alternates,
