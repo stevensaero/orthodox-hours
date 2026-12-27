@@ -15,6 +15,9 @@ NAMES = {'01': 'january', '02': 'february', '03': 'march', '04': 'april', '05': 
 # date -> map modules, in commemoration order (c0, c1, ...). A lettered variant
 # file is a further commemoration of the SAME date (spec 4), never its own key.
 DATES = {
+    '01': {
+    '01-01': ['d_01_01'],
+    },
     # OVERLAP DATES, encoded for the V1/V2 comparison (menaion_v2_wirein_spec.md 5).
     '09': {
         '09-05': ['d_09_05', 'd_09_05A'],

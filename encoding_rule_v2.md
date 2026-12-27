@@ -458,6 +458,32 @@ Sunday before the Nativity, 18 to 24 December), 12-26A (the Sunday after the Nat
   `servicesOn` puts beside the Sunday as `companion` (`companionFeast`; in an order,
   `feastOdesOfDay`). Nothing is taken from it that the Sunday's own page prints.
 
+### 1.8 A FEAST DAY CARRYING A SAINT (ruled by Bill, 26 Dec 2026)
+
+Where the Menaion prints ONE service of a feast of the Lord and a saint together (01-01: the
+Circumcision and St. Basil the Great), the entry is `kind: 'feast'` with `feast_ref` and
+`carries_saint: '<the saint, as the hymns are tagged>'`.
+
+- Every hymn is tagged `saint='feast'` or the saint. Each printed site of a troparion or
+  kontakion is stored in the list of its own service; no entry-level hymn.
+- The resolvers read such a day BY ITS TAGS, like a day in a feast period (`feastWithSaint`
+  in the adapter); only a feast that owns its whole page (`feastAlone`, 12-25) has every
+  hymn taken as the feast's.
+- Rank is by the 1.1 waterfall as for any service (01-01 prints a Little Vespers: Vigil, 2F).
+  Its vol. III order drives the Hours and the Liturgy.
+- At the vigil, Vespers gives the saint's troparion twice and the feast's once from the
+  page's own Vespers (vol. III p. 114), not "O Theotokos and Virgin".
+- Two prokeimena, Epistles, Alleluias and Gospels go in `prokeimena`, `epistles`,
+  `alleluias`, `gospels`; a reading's locus says "for the feast" or "for the saint".
+
+### 1.9 FILES CAPTURED FOR THE READING VIEW ONLY (ruled by Bill, 26 Dec 2026)
+
+A file that is none of the tool's services (an Akathist: 01-01A; the Royal Hours: 01-05A,
+12-24A) is CAPTURED, every line, and shown in the Menaion reading view; it is NOT wired into
+the Hours tool. This REPLACES the ruling of 24 Dec 2026 that left 12-24A and 12-25A out:
+they are to be captured the same way. **Owed, none built yet:** the mechanism (a service
+kept out of `servicesOf` and `servicesOn`) and the four files.
+
 ### 1.4 ODS vol. III ORDERS OVERRIDE THE GENERAL RULE (ruled by Bill, 14 Nov 2026)
 
 Vol. III prints, for 77 entries, the whole order of the day's services. Where it

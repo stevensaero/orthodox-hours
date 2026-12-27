@@ -4,6 +4,7 @@
 // encoding session: node tools/build_temple_index.mjs (npm run gate checks it).
 
 export const TEMPLE_INDEX = [
+  {"id":"m-01-01","label":"Our father among the saints Basil the Great, Archbishop of Caesarea…","fullLabel":"Our father among the saints Basil the Great, Archbishop of Caesarea in Cappadocia","category":"Encoded commemorations · January","source":"menaion","dataKey":"01-01","arrayIndex":0,"type":"lord","hasKontakion":true},
   {"id":"m-09-05","label":"The holy Prophet Zacharias","fullLabel":"The holy Prophet Zacharias","category":"Encoded commemorations · September","source":"menaion","dataKey":"09-05","arrayIndex":0,"type":"saint","hasKontakion":true},
   {"id":"m-09-05-1","label":"The holy Prophet Zacharias and the holy and righteous Elizabeth","fullLabel":"The holy Prophet Zacharias and the holy and righteous Elizabeth","category":"Encoded commemorations · September","source":"menaion","dataKey":"09-05","arrayIndex":1,"type":"saint","hasKontakion":true},
   {"id":"m-09-06","label":"The holy Archangel Michael and the holy Martyr Eudoxius and those…","fullLabel":"The holy Archangel Michael and the holy Martyr Eudoxius and those with him","category":"Encoded commemorations · September","source":"menaion","dataKey":"09-06","arrayIndex":0,"type":"saint","hasKontakion":true},

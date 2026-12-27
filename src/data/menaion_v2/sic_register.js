@@ -5,6 +5,15 @@
 // sic still byte-matches the stored text at its locus, so silently correcting one
 // is a hard failure rather than an invisible improvement.
 export default [
+  // ── 01-01, the Circumcision and St. Basil (26 Dec 2026). Each confirmed with pdftotext -layout.
+  { path: '01-01.c0.matins.god_is_lord_rubric', file: '01-01.pdf', locus: 'p8 God is the Lord rubric',
+    verbatim: 'God, is the Lord', note: 'A stray comma after "God".' },
+  { path: '01-01.c0.matins.sessional_2[2]', file: '01-01.pdf', locus: 'p9 Sessional 2, Both now, of the feast',
+    verbatim: 'hath now taketh form', note: '"hath now taketh" for "hath now taken" or "now taketh".' },
+  { path: '01-01.c0.matins.canons[1].odes.3.closing[0]', file: '01-01.pdf', locus: 'p12 Ode 3 Katavasia I',
+    verbatim: 'save Thee, O Lord', note: 'The katavasia ends without its full stop.' },
+  { path: '01-01.c0.matins.praises[3]', file: '01-01.pdf', locus: 'p21 Praises 4',
+    verbatim: 'exist; By speaking', note: 'Capital "By" after a semicolon.' },
   // ── 12-18B, the Sunday before the Nativity (25 Dec 2026). Each confirmed with pdftotext -layout.
   { path: '12-18.c2.matins.canons[0].odes.3.irmos', file: '12-18B.pdf', locus: 'p9 Ode 3 irmos',
     verbatim: 'O Lord!!', note: 'A doubled exclamation mark.' },

@@ -25,6 +25,7 @@ export const MONTH_LABELS = {
 
 // One line per encoded month. Add a month here and nowhere else.
 export const MONTH_LOADERS = {
+  '01': () => import('./january.js').then(m => m.default),
   // '08': () => import('./august.js').then(m => m.default),
   '09': () => import('./september.js').then(m => m.default),
   '10': () => import('./october.js').then(m => m.default),

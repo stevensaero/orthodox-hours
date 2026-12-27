@@ -200,13 +200,21 @@ const DECEMBER_DATES = [
   '12-21','12-21A','12-22','12-23','12-23A','12-24','12-24A','12-25','12-25A','12-26',
   '12-26A','12-27','12-28','12-29','12-30','12-31',
 ];
-export const SOURCE_FILES = [...AUGUST_DATES, ...SEPTEMBER_DATES, ...OCTOBER_DATES, ...NOVEMBER_DATES, ...DECEMBER_DATES].map(d => `${d}.pdf`);
+// January: enumerated from the folder listing of 26 Dec 2026 (44 files).
+const JANUARY_DATES = [
+  '01-01', '01-01A', '01-02', '01-02A', '01-03', '01-04', '01-05', '01-05A', '01-06', '01-07', '01-08',
+  '01-08A', '01-09', '01-09A', '01-10', '01-10A', '01-11', '01-12', '01-12A', '01-13', '01-14', '01-15',
+  '01-16', '01-17', '01-18', '01-19', '01-19A', '01-20', '01-21', '01-21A', '01-21B', '01-22', '01-22A',
+  '01-23', '01-24', '01-24A', '01-25', '01-26', '01-27', '01-28', '01-28A', '01-29', '01-30', '01-31',
+];
+export const SOURCE_FILES = [...AUGUST_DATES, ...SEPTEMBER_DATES, ...OCTOBER_DATES, ...NOVEMBER_DATES, ...DECEMBER_DATES, ...JANUARY_DATES].map(d => `${d}.pdf`);
 
 // Real page counts of the DAILY files that are encoded. The page-coverage
 // tripwire (7.4) runs on daily entries exactly as on the General Menaion: every
 // page of a claimed file must be cited by at least one locus. Written by
 // tools/encoding/menaion_v2/build_month.py from the PDFs themselves.
 export const DAILY_PAGE_COUNTS = {
+  '01-01.pdf': 24,
   '09-05.pdf': 9, '09-05A.pdf': 19, '09-06.pdf': 15, '09-07.pdf': 15, '09-08.pdf': 20, '09-08A.pdf': 16, '09-27.pdf': 6, '10-04.pdf': 8, '10-04A.pdf': 6,
   '11-14.pdf': 14, '11-14A.pdf': 16, '11-15.pdf': 10,
   '11-16.pdf': 16, '11-17.pdf': 10, '11-18.pdf': 11, '11-19.pdf': 10,
@@ -457,6 +465,7 @@ export const ENTRY_TOP = {
     'kind', 'title', 'feast_ref', 'day_of', 'rank', 'fekula_section',
     'oca_primary', 'source_file', 'note',
     'movable',                   // HAND-ENTERED (Q-0019, ruled 24 Dec 2026): a MOVABLE SUNDAY printed in the Menaion. { from, to: 'MM-DD' (the window, inclusive), weekday: 0 }. Stored under the date the book prints it; served only on the day of its weekday inside the window, and first there. Such a service has rank null.
+    'carries_saint',             // HAND-ENTERED (ruled by Bill, 26 Dec 2026): a FEAST day that carries a saint in ONE printed service (01-01: the Circumcision and St. Basil). The saint's name as the hymns are tagged. Every hymn is tagged `feast` or the saint, and the feast logic honors the tags instead of taking the whole page as the feast's.
     'kind_when',                 // HAND-ENTERED, a movable Sunday the page divides by date (12-18B): [{ when: [from, to], kind, feast_ref }], the kind the service has on those dates (the forefeast from 20 December).
     'printed_under',             // HAND-ENTERED: the MM-DD the book prints the service under, where the OCA keeps it on another day and it is built into that day (12-12C St. Herman, served 12-13; Q-0018)
     'name',                      // HAND-ENTERED (ruling 12): how the dismissal names the day's saints; null on a feast of the Theotokos or of an icon
@@ -816,6 +825,7 @@ export const DAILY_KEYS = {
     ['megalynarion_verse_rubric', 'rubric', 'Selected Psalm verse rubric'],
     ['megalynarion_verse', 'text', 'Selected Psalm verse'],
     ['megalynarion_closing_rubric', 'rubric', 'Rubric closing the selected verses'],
+    ['megalynarion_alternate', 'labeled_items', 'A second magnification with its own selected verses and rubrics, sung "if the church be dedicated to" the feast (01-01)'],
     ['prokeimenon_verse', 'text', 'Prokeimenon verse'],
     ['gospel_rubric', 'rubric', '"Let every breath" rubric'],
     ['canon_rubric', 'rubric', 'Canon rubric'],
