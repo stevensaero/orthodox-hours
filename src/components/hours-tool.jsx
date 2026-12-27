@@ -8656,6 +8656,18 @@ function OrdinaryBeginning({ liturgicalData, open, setOpen, readerMode, collapsi
 
 const RELEASE_NOTES = [
   {
+    version: "v0.64.1",
+    date: "December 2026",
+    summary: "2 January: St. Seraphim of Sarov, and the forefeast of Theophany with St. Juliana",
+    items: [
+      "2 January is in the tool, as the two services the Menaion prints for it: St. Seraphim of Sarov in " +
+        "the forefeast of Theophany (the commemoration the OCA keeps, shown first), and the forefeast " +
+        "with the Righteous Juliana of Lazarevo as the other choice.",
+      "St. Seraphim's is a vigil-rank service and St. Juliana's a polyeleos-rank one, each with the hymns " +
+        "of the forefeast beside the saint's.",
+    ],
+  },
+  {
     version: "v0.64.0",
     date: "December 2026",
     summary: "January begins: the Circumcision of the Lord and St. Basil the Great",

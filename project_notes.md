@@ -1,5 +1,5 @@
 # Orthodox Hours Tool — Project Notes
-**Tool version: v0.64.0** | **Tone Trainer: v0.26.0** | Last synced: December 26, 2026
+**Tool version: v0.64.1** | **Tone Trainer: v0.26.0** | Last synced: December 26, 2026
 
 **`bulletin_layout_spec.md` (repo root) is the reference for the layout engine.**
 How line counts are computed, how columns and pages are packed, how the budget
@@ -41,6 +41,22 @@ branches in `hours-tool.jsx`). In short: add the recaptured Pentecostarion to th
 matcher's pool; capture the Paschal-season OCA texts (none on hand); put its services
 through the SAME Prefer-OCA overlay; key the by-day comparison from Pascha; give its
 viewer the toggle and badge.
+
+### v0.64.1 — 01-02 (St. Seraphim of Sarov) and 01-02A (the forefeast, St. Juliana of Lazarevo) (26 Dec 2026)
+
+- **Two separate services** (the 15 Nov ruling). 01-02 is `01-02.c0`, `oca_primary` (the OCA
+  keeps St. Seraphim), `forefeast` / `theophany`, Vigil by the waterfall (a Little Vespers is
+  printed), 2G2. 01-02A is `01-02.c1`, Polyeleos (no Little Vespers; Polyeleos, magnification
+  and Gospel), 2G2. No vol. III entry for 2 January. 27 and 19 pages, both built with every
+  line accounted; 107 recurrence rows; 9 sic rows.
+- 01-02A's three lessons print NO reference; identified as the three 01-02.pdf prints with
+  theirs. The forefeast hymns of the two files are the same hymns in two printings.
+- **OCA, Saturday 2 Jan 2027:** slots entered (St. Seraphim; the forefeast). See the intake
+  result in the session report.
+- At the Liturgy a vigil in a forefeast waits on the temple (Fekula 2G2): with no parish
+  dedication set the entrance hymns show the "select your parish dedication" notice. Not new.
+- **NEXT:** 01-03, 01-04, 01-05, 01-06, 01-07; then the reading-only mechanism and its four
+  files (rule 1.9).
 
 ### v0.64.0 — JANUARY BEGINS: 01-01, the Circumcision and St. Basil, a feast day carrying a saint (26 Dec 2026)
 
