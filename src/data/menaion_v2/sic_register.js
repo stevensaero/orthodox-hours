@@ -5,6 +5,17 @@
 // sic still byte-matches the stored text at its locus, so silently correcting one
 // is a hard failure rather than an invisible improvement.
 export default [
+  // ── 01-07 (27 Dec 2026). Each confirmed with pdftotext -layout.
+  { path: '01-07.c0.matins.canons[0].odes.3.items[0]', file: '01-07.pdf', locus: 'p6 Ode 3 troparion 1',
+    verbatim: 'none is as holy', note: '"There is none is as holy as our God": a doubled "is"; the same at the Beatitudes (p18).' },
+  { path: '01-07.c0.liturgy.beatitudes[0]', file: '01-07.pdf', locus: 'p18 Beatitude 1',
+    verbatim: 'none is as holy', note: 'A doubled "is", as in Ode III (p6).' },
+  { path: '01-07.c0.matins.canons[2].odes.1.items[4]', file: '01-07.pdf', locus: 'p6 Ode 1 Theotokion',
+    verbatim: 'the Word Within', note: 'A capital "W" in "Within".' },
+  { path: '01-07.c0.matins.canons[2].odes.9.irmos', file: '01-07.pdf', locus: 'p15 Ode 9 irmos',
+    verbatim: 'wherefore hymn thee', note: 'No subject ("wherefore hymn thee with faith").' },
+  { path: '01-07.c0.matins.canons[2].odes.9.items[3]', file: '01-07.pdf', locus: 'p16 Ode 9 Forerunner 3',
+    verbatim: 'angelic “choirs', note: 'A stray opening quotation mark before "choirs".' },
   // ── 01-06 (27 Dec 2026). Confirmed with pdftotext -layout: six sites.
   { path: '01-06.c0.troparion', file: '01-06.pdf', locus: 'p22 God is the Lord',
     verbatim: 'When Thou, wast baptized', note: 'A comma after "Thou" at six of the seven print sites of the troparion (pp. 17, 21, 22, 33, 35, 35). The seventh, at the opening of Great Compline (p19), is another wording and has no comma.' },
