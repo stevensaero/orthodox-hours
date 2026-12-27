@@ -214,7 +214,7 @@ export const SOURCE_FILES = [...AUGUST_DATES, ...SEPTEMBER_DATES, ...OCTOBER_DAT
 // page of a claimed file must be cited by at least one locus. Written by
 // tools/encoding/menaion_v2/build_month.py from the PDFs themselves.
 export const DAILY_PAGE_COUNTS = {
-  '01-01.pdf': 24, '01-02.pdf': 27, '01-02A.pdf': 19,
+  '01-01.pdf': 24, '01-02.pdf': 27, '01-02A.pdf': 19, '01-03.pdf': 21, '01-04.pdf': 22,
   '09-05.pdf': 9, '09-05A.pdf': 19, '09-06.pdf': 15, '09-07.pdf': 15, '09-08.pdf': 20, '09-08A.pdf': 16, '09-27.pdf': 6, '10-04.pdf': 8, '10-04A.pdf': 6,
   '11-14.pdf': 14, '11-14A.pdf': 16, '11-15.pdf': 10,
   '11-16.pdf': 16, '11-17.pdf': 10, '11-18.pdf': 11, '11-19.pdf': 10,

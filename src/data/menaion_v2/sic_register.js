@@ -5,6 +5,17 @@
 // sic still byte-matches the stored text at its locus, so silently correcting one
 // is a hard failure rather than an invisible improvement.
 export default [
+  // ── 01-03 and 01-04 (26 Dec 2026). Each confirmed with pdftotext -layout.
+  { path: '01-03.c0.compline.canon.odes.3.items[1]', file: '01-03.pdf', locus: 'p3 Triodion I Ode 3 troparion 2',
+    verbatim: 'through baptism', note: 'The troparion ends with no full stop.' },
+  { path: '01-04.c0.vespers.troparia[0]', file: '01-04.pdf', locus: 'p2 Troparion of the holy apostles at Vespers',
+    verbatim: 'unto our souls', note: 'The troparion ends with no full stop; the same at Matins. The Liturgy prints another wording, with its full stop.' },
+  { path: '01-04.c0.matins.troparia[1]', file: '01-04.pdf', locus: 'p6 Troparion of the holy apostles at God is the Lord',
+    verbatim: 'unto our souls', note: 'The troparion ends with no full stop; the same at Vespers.' },
+  { path: '01-04.c0.vespers.lic[2]', file: '01-04.pdf', locus: 'p1 LIC (apostles) 3',
+    verbatim: 'Achaius', note: 'The name is printed "Achaius" here and "Achaicus" in Ode IX of the canon of the apostles.' },
+  { path: '01-04.c0.matins.canons[1].odes.1.items[3]', file: '01-04.pdf', locus: 'p7 Ode 1 troparion 4',
+    verbatim: 'Amplius', note: 'The name is printed "Amplius" here and "Amplias" at "Lord, I have cried".' },
   // ── 01-02 and 01-02A (26 Dec 2026). Each confirmed with pdftotext -layout.
   { path: '01-02.c0.little_vespers.lic_closer', file: '01-02.pdf', locus: 'p1 Little Vespers LIC Theotokion',
     verbatim: 'those that asketh grace', note: '"asketh" (singular) with "those".' },
