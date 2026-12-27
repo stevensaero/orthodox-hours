@@ -14290,6 +14290,4040 @@ const JANUARY = {
     }
    }
   ]
+ },
+ "01-06": {
+  "_encoded": [
+   "c0.identity",
+   "c0.great_vespers",
+   "c0.blessing_of_waters",
+   "c0.compline",
+   "c0.matins",
+   "c0.liturgy"
+  ],
+  "commemorations": [
+   {
+    "kind": "feast",
+    "feast_ref": "theophany",
+    "name": null,
+    "title": {
+     "text": "THE HOLY THEOPHANY OF OUR LORD, GOD & SAVIOR JESUS CHRIST",
+     "tier": 1,
+     "src": {
+      "file": "01-06.pdf",
+      "locus": "p1 title"
+     },
+     "sourceLabel": "THE 6th DAY OF THE MONTH OF JANUARY"
+    },
+    "rank": "great_feast",
+    "fekula_section": "2F",
+    "oca_primary": true,
+    "source_file": "01-06.pdf",
+    "note": "GREAT FEAST OF THE LORD. The order of the day is ODS vol. III ods3-0106-any (pp. 133-136), which states no rank; `great_feast` is the word for a feast of the Twelve. THE FILE PRINTS NO LITTLE VESPERS. GREAT VESPERS here is the Vespers of the Eve: 8 stichera (four, each Twice), the Entrance with the Gospel, thirteen lessons with a troparion, verses and refrains after the third and the sixth (`readings`, `readings_troparia_1`, `readings_2`, `readings_troparia_2`, `readings_3`), then the prokeimenon, Epistle, Alleluia, Gospel (with the dialogue printed before and after it) and communion verse of the Liturgy of St. Basil joined to it. The lessons print no references; they are the ones ODS vol. III appoints (identified, not collated). THE GREAT BLESSING OF WATERS (pp. 10-18) is a part of its own, `blessing_of_waters` (ruled by Bill, 27 Dec 2026): troparia, three lessons, prokeimenon, Epistle, Alleluia, Gospel, then `rite`, one list in print order of the litany, the prayers, the troparion, the sticheron and Psalm 33, each line a speaker says labelled `dialogue` with the speaker as its printed label. Its lessons print no references and ODS gives none: the references there are the encoder's, on the worklist, NOT from a project source. No service of the tool uses the rite. GREAT COMPLINE is stored in `compline`: troparion, kontakion, five Litiya stichera, the Aposticha, the troparion Thrice, and Psalm 33 as far as it is printed; no service of the tool uses it. The troparion at the opening of Great Compline (p19) is in ANOTHER WORDING than the six other sites and is stored there as printed; the six print \"When Thou, wast baptized\", with a comma. MATINS: Polyeleos and a Magnification; after Psalm 50 its own Glory and Both now; two canons, of Cosmas and of John of Damascus, in Tone II; a double katavasia; a sessional hymn after Ode III (ODS calls it a hypakoe); the kontakion and ikos after Ode VI; at Ode IX no Magnificat but refrains for two choirs, stored in the odes where they are printed; Katavasia II reads \"O most pure Bride\" where the irmos has \"O all-pure Bride\". LITURGY: three antiphons (`antiphons`), an entry verse, \"As many as have been baptized\", and in place of \"It is truly meet\" the first refrain with the irmos of Ode IX of CANON I (ODS vol. III names the irmos of Canon II there, as at the Nativity: Q-0024).",
+    "troparion": {
+     "text": "When Thou, wast baptized in the Jordan, O Lord, * the worship of the Trinity was made manifest; * for the voice of the Father bare witness to Thee, * calling Thee His beloved Son. * And the Spirit in the form of a dove * confirmed the certainty of the word. * O Christ our God, Who hast appeared ** and enlightened the world, glory be to Thee.",
+     "tier": 2,
+     "src": {
+      "file": "01-06.pdf",
+      "locus": "p22 Troparion of the feast"
+     },
+     "sourceLabel": "On “God is the Lord ...,” the Troparion of the feast, in Tone I",
+     "tone": 1,
+     "verified_sites": [
+      {
+       "locus": "p17 the Great Blessing of Waters",
+       "tone": 1
+      },
+      {
+       "locus": "p21 end of Great Compline",
+       "tone": 1,
+       "repeat": 3
+      },
+      {
+       "locus": "p22 God is the Lord",
+       "tone": 1,
+       "repeat": 3
+      },
+      {
+       "locus": "p33 after the Great Doxology",
+       "tone": 1
+      },
+      {
+       "locus": "p35 Third Antiphon",
+       "tone": 1
+      },
+      {
+       "locus": "p35 after the entry verse",
+       "tone": 1
+      }
+     ]
+    },
+    "kontakion": {
+     "text": "Thou hast appeared today to the whole world, * and Thy light, O Lord, hath been signed upon us * who with understanding hymn Thee. * Thou hast come, Thou hast appeared, * the Light unapproachable.",
+     "tier": 2,
+     "src": {
+      "file": "01-06.pdf",
+      "locus": "p27 Kontakion of the feast"
+     },
+     "verified_sites": [
+      {
+       "locus": "p28 after Ode VI",
+       "tone": 4
+      }
+     ],
+     "sourceLabel": "Kontakion of the feast, in Tone IV",
+     "tone": 4
+    },
+    "ikos": {
+     "text": "Upon Galilee of the nations, upon the land of Zebulon and the land of Naphthali, as the prophet said, a great Light hath shone, even Christ. A radiant darkness hath dawned upon those who sat in darkness, shining forth from Bethlehem. The Lord born of Mary, the Sun of righteousness, shineth forth with splendor upon the whole world. Come, therefore, all ye naked children of Adam, and let us clothe ourselves in Him, that we may be warmed; for He Who covereth the naked and enlighteneth those in darkness, hath come. He hath appeared, the Light unapproachable!",
+     "tier": 1,
+     "src": {
+      "file": "01-06.pdf",
+      "locus": "p27-p28 Ikos"
+     },
+     "sourceLabel": "Ikos",
+     "label_inline": true
+    },
+    "great_vespers": {
+     "order": [
+      "rubric",
+      "lic_rubric",
+      "lic",
+      "lic_closer",
+      "entrance_rubric",
+      "readings",
+      "readings_troparia_1",
+      "readings_resume_rubric",
+      "readings_2",
+      "readings_troparia_2",
+      "readings_3",
+      "liturgy_rubric",
+      "prokeimenon",
+      "prokeimenon_verse",
+      "epistle",
+      "alleluia",
+      "alleluia_verses",
+      "gospel_dialogue",
+      "gospel",
+      "gospel_response",
+      "liturgy_closing_rubric",
+      "communion_verse",
+      "closing_rubric"
+     ],
+     "rubric": {
+      "text": "At the fifth hour of the day (i.e. 11 o’clock in the morning), the great bell is tolled, and afterward all the heavy bells. And having assembled in church, we begin vespers and chant the usual psalm. There followeth the great litany, and after the litany, if it be Saturday evening, we chant “Blessed is the man ...,” the entire Kathisma, but if it be Sunday evening, we chant only the first antiphon; yet if it be any other day of the week, we do not chant it at all, but proceed immediately to sing “Lord, I have cried ...,” in Tone II.",
+      "tier": 1,
+      "src": {
+       "file": "01-06.pdf",
+       "locus": "p1 The beginning of Vespers; the kathisma"
+      }
+     },
+     "lic_rubric": {
+      "text": "At this time the priest performeth proskomedia, and the deacon censeth the whole church, as usual, while we chant the 8 Stichera of the feast, the composition of John the Monk:",
+      "tier": 1,
+      "src": {
+       "file": "01-06.pdf",
+       "locus": "p1 LIC rubric"
+      }
+     },
+     "lic": [
+      {
+       "text": "The forerunner, beholding our Enlightener, Who illumineth every man, coming to be baptized, rejoiceth in soul and trembleth. He pointeth to Him with his hand and saith to the people: “This is He Who delivereth Israel, Who freeth us from corruption! O sinless Christ our God, glory be to Thee!”",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p1 LIC 1"
+       },
+       "composer": "John the Monk",
+       "repeat": 2,
+       "sourceLabel": "In Tone II",
+       "tone": 2
+      },
+      {
+       "text": "When our Redeemer was baptized by His servant and borne witness to by the coming of the Holy Spirit, the angelic armies, looking on, were stricken with awe; and a voice was borne down from the Father in heaven saying: “He Whom the forerunner baptized with his hand is My beloved Son, in Whom I have been well-pleased!” O Christ our God, glory be to Thee!",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p1 LIC 2"
+       },
+       "repeat": 2
+      },
+      {
+       "text": "The currents of the Jordan received Thee, the Well-spring, and the Comforter descended upon Thee in the form of a dove. Thou Who bowed down the heavens dost bow Thy head, and clay crieth out to the Potter: “What dost Thou command me to do, O Thou Who art greater than all, It is I who must needs be baptized of Thee! O sinless Christ our God, glory be to Thee!”",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p1 LIC 3"
+       },
+       "repeat": 2
+      },
+      {
+       "text": "Desiring to save mankind who had become lost, Thou didst deign to clothe Thyself in the guise of a servant; for it was fitting that Thou, our Master and God assume our form: for when Thou wast baptized in the flesh, O Redeemer, Thou didst grant forgiveness unto us. Wherefore, we cry out to Thee: O Christ our God, glory be to Thee!",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p1 LIC 4"
+       },
+       "repeat": 2
+      }
+     ],
+     "lic_closer": {
+      "text": "Thou didst bow Thy head before the Forerunner, and didst crush the heads of the serpents. Having come to the streams, thou didst illumine all things, that they may glorify Thee, O Savior, the Enlightener of our souls.",
+      "tier": 1,
+      "src": {
+       "file": "01-06.pdf",
+       "locus": "p1 LIC Glory, Both now"
+      },
+      "type": "of_the_feast",
+      "composer": "Byzantius",
+      "sourceLabel": "Glory ..., Both now ..., the composition of Byzantius, in Tone II",
+      "tone": 2
+     },
+     "entrance_rubric": {
+      "text": "Entrance with the Gospel. Prokeimenon of the day. And these readings:",
+      "tier": 1,
+      "src": {
+       "file": "01-06.pdf",
+       "locus": "p2 Entrance with the Gospel. Prokeimenon of the day. And these readings"
+      }
+     },
+     "readings": [
+      {
+       "heading": "A READING FROM GENESIS",
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p2 Lesson 1"
+       },
+       "citation": {
+        "book": "Genesis",
+        "chapter": 1,
+        "verses": "1-13"
+       },
+       "citation_basis": "identified",
+       "provenance_note": "No reference is printed in the Menaion. The reference is the one ODS vol. III appoints for this lesson (ods3-0106-any, p. 133); the printed body was not collated against it verse by verse."
+      },
+      {
+       "heading": "A READING FROM EXODUS",
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p2 Lesson 2"
+       },
+       "citation": {
+        "book": "Exodus",
+        "chapter": 14,
+        "verses": "15-18, 21-23, 27-29"
+       },
+       "citation_basis": "identified",
+       "provenance_note": "No reference is printed in the Menaion. The reference is the one ODS vol. III appoints for this lesson (ods3-0106-any, p. 133); the printed body was not collated against it verse by verse."
+      },
+      {
+       "heading": "A READING FROM EXODUS",
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p3 Lesson 3"
+       },
+       "citation": {
+        "book": "Exodus",
+        "chapter": 15,
+        "verses": "15:22-16:1"
+       },
+       "citation_basis": "identified",
+       "provenance_note": "No reference is printed in the Menaion. The reference is the one ODS vol. III appoints for this lesson (ods3-0106-any, p. 133); the printed body was not collated against it verse by verse."
+      }
+     ],
+     "readings_troparia_1": [
+      {
+       "text": "Then we rise to our feet, and the reader lifteth up his voice and chanteth this Troparion, in Tone V:",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p3 After the third lesson: the reader chanteth this Troparion, in Tone V"
+       },
+       "label": "rubric"
+      },
+      {
+       "text": "O Thou Who hast created the world, * Thou hast appeared in the world, * that Thou mightest enlighten those in darkness. ** O Lover of mankind, glory be to Thee!",
+       "tier": 2,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p3 Troparion after the third lesson"
+       },
+       "label": "plain",
+       "tone": 5
+      },
+      {
+       "text": "God be gracious unto us and bless us, and cause His face to shine upon us and have mercy on us, that we may know upon the earth Thy way, among the nations Thy salvation.",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p3 Verse 1"
+       },
+       "label": "refrain",
+       "sourceLabel": "Verse",
+       "label_inline": true
+      },
+      {
+       "text": "That Thou mightest enlighten those in darkness, ** O Lover of mankind, glory be to Thee!",
+       "tier": 2,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p3 Refrain: the end of the Troparion"
+       },
+       "label": "plain"
+      },
+      {
+       "text": "Let the peoples give Thee praise, O God, let all the peoples praise Thee. Let the nations be glad and rejoice, for Thou shalt judge peoples with righteousness; and nations shalt Thou guide upon the earth.",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p3 Verse 2"
+       },
+       "label": "refrain",
+       "sourceLabel": "Verse",
+       "label_inline": true
+      },
+      {
+       "text": "That Thou mightest enlighten those in darkness, ** O Lover of mankind, glory be to Thee!",
+       "tier": 2,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p3 Refrain"
+       },
+       "label": "plain"
+      },
+      {
+       "text": "Let the peoples give Thee praise, O God, let all the peoples praise Thee; the earth hath yielded her fruit. Let God, our God, bless us; let God bless us, and let all the ends of the earth fear Him.",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p3 Verse 3"
+       },
+       "label": "refrain",
+       "sourceLabel": "Verse",
+       "label_inline": true
+      },
+      {
+       "text": "That Thou mightest enlighten those in darkness, ** O Lover of mankind, glory be to Thee!",
+       "tier": 2,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p3 Refrain"
+       },
+       "label": "plain"
+      },
+      {
+       "text": "Glory ..., Both now ..., and the reader chanteth the Troparion in its entirety:",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p4 Glory, Both now, and the reader chanteth the Troparion in its entirety"
+       },
+       "label": "rubric"
+      },
+      {
+       "text": "O Thou Who hast created the world, * Thou hast appeared in the world, * that Thou mightest enlighten those in darkness. ** O Lover of mankind, glory be to Thee!",
+       "tier": 2,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p4 The Troparion in its entirety"
+       },
+       "label": "plain",
+       "tone": 5
+      }
+     ],
+     "readings_resume_rubric": {
+      "text": "And we resume the readings:",
+      "tier": 1,
+      "src": {
+       "file": "01-06.pdf",
+       "locus": "p4 And we resume the readings"
+      }
+     },
+     "readings_2": [
+      {
+       "heading": "A READING FROM JOSHUA",
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p4 Lesson 4"
+       },
+       "citation": {
+        "book": "Joshua",
+        "chapter": 3,
+        "verses": "7-8, 15-17"
+       },
+       "citation_basis": "identified",
+       "provenance_note": "No reference is printed in the Menaion. The reference is the one ODS vol. III appoints for this lesson (ods3-0106-any, p. 133); the printed body was not collated against it verse by verse."
+      },
+      {
+       "heading": "A READING FROM THE FOURTH BOOK OF KINGS",
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p4 Lesson 5"
+       },
+       "citation": {
+        "book": "4 Kings",
+        "chapter": 2,
+        "verses": "6-14"
+       },
+       "citation_basis": "identified",
+       "provenance_note": "No reference is printed in the Menaion. The reference is the one ODS vol. III appoints for this lesson (ods3-0106-any, p. 133); the printed body was not collated against it verse by verse."
+      },
+      {
+       "heading": "A READING FROM THE FOURTH BOOK OF KINGS",
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p5 Lesson 6"
+       },
+       "citation": {
+        "book": "4 Kings",
+        "chapter": 5,
+        "verses": "9-14"
+       },
+       "citation_basis": "identified",
+       "provenance_note": "No reference is printed in the Menaion. The reference is the one ODS vol. III appoints for this lesson (ods3-0106-any, p. 133); the printed body was not collated against it verse by verse."
+      }
+     ],
+     "readings_troparia_2": [
+      {
+       "text": "Then the reader chanteth this Troparion, in Tone VI:",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p5 After the sixth lesson: the reader chanteth this Troparion, in Tone VI"
+       },
+       "label": "rubric"
+      },
+      {
+       "text": "To sinners and publicans hast Thou revealed Thyself, * in the magnitude of Thy mercy, O our Savior; * for where should Thy light shine save upon those who sit in darkness? ** Glory be to Thee!",
+       "tier": 2,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p5 Troparion after the sixth lesson"
+       },
+       "label": "plain",
+       "tone": 6
+      },
+      {
+       "text": "The Lord is King, He is clothed with majesty; the Lord is clothed with strength and He hath girt Himself. For He established the world which shall not be shaken, Thy throne is prepared of old; Thou art from everlasting.",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p5 Verse 1"
+       },
+       "label": "refrain",
+       "sourceLabel": "Verse",
+       "label_inline": true
+      },
+      {
+       "text": "For where should Thy light shine save upon those who sit in darkness? ** Glory be to Thee!",
+       "tier": 2,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p5 Refrain: the end of the Troparion"
+       },
+       "label": "plain"
+      },
+      {
+       "text": "The rivers have lifted up, O Lord, the rivers have lifted up their voices. The rivers will lift up their waves, at the voices of many waters.",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p5 Verse 2"
+       },
+       "label": "refrain",
+       "sourceLabel": "Verse",
+       "label_inline": true
+      },
+      {
+       "text": "For where should Thy light shine save upon those who sit in darkness? ** Glory be to Thee!",
+       "tier": 2,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p5 Refrain"
+       },
+       "label": "plain"
+      },
+      {
+       "text": "Wonderful are the surgings of the sea, wonderful on high is the Lord. Thy testimonies are made very sure. Holiness becometh Thy house, O Lord, unto length of days.",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p5 Verse 3"
+       },
+       "label": "refrain",
+       "sourceLabel": "Verse",
+       "label_inline": true
+      },
+      {
+       "text": "For where should Thy light shine save upon those who sit in darkness? ** Glory be to Thee!",
+       "tier": 2,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p5 Refrain"
+       },
+       "label": "plain"
+      },
+      {
+       "text": "Glory ..., Both now ..., and the reader chanteth the Troparion again, in its entirety:",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p5 Glory, Both now, and the reader chanteth the Troparion again, in its entirety"
+       },
+       "label": "rubric"
+      },
+      {
+       "text": "To sinners and publicans hast Thou revealed Thyself, * in the magnitude of Thy mercy, O our Savior; * for where should Thy light shine save upon those who sit in darkness? ** Glory be to Thee!",
+       "tier": 2,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p5 The Troparion in its entirety"
+       },
+       "label": "plain",
+       "tone": 6
+      }
+     ],
+     "readings_3": [
+      {
+       "heading": "A READING FROM THE PROPHECY OF ISAIAH",
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p5 Lesson 7"
+       },
+       "citation": {
+        "book": "Isaiah",
+        "chapter": 1,
+        "verses": "16-20"
+       },
+       "citation_basis": "identified",
+       "provenance_note": "No reference is printed in the Menaion. The reference is the one ODS vol. III appoints for this lesson (ods3-0106-any, p. 133); the printed body was not collated against it verse by verse."
+      },
+      {
+       "heading": "A READING FROM GENESIS",
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p6 Lesson 8"
+       },
+       "citation": {
+        "book": "Genesis",
+        "chapter": 32,
+        "verses": "1-10"
+       },
+       "citation_basis": "identified",
+       "provenance_note": "No reference is printed in the Menaion. The reference is the one ODS vol. III appoints for this lesson (ods3-0106-any, p. 133); the printed body was not collated against it verse by verse."
+      },
+      {
+       "heading": "A READING FROM EXODUS",
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p6 Lesson 9"
+       },
+       "citation": {
+        "book": "Exodus",
+        "chapter": 2,
+        "verses": "5-10"
+       },
+       "citation_basis": "identified",
+       "provenance_note": "No reference is printed in the Menaion. The reference is the one ODS vol. III appoints for this lesson (ods3-0106-any, p. 133); the printed body was not collated against it verse by verse."
+      },
+      {
+       "heading": "A READING FROM JUDGES",
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p6 Lesson 10"
+       },
+       "citation": {
+        "book": "Judges",
+        "chapter": 6,
+        "verses": "36-40"
+       },
+       "citation_basis": "identified",
+       "provenance_note": "No reference is printed in the Menaion. The reference is the one ODS vol. III appoints for this lesson (ods3-0106-any, p. 133); the printed body was not collated against it verse by verse."
+      },
+      {
+       "heading": "A READING FROM THE THIRD BOOK OF KINGS",
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p7 Lesson 11"
+       },
+       "citation": {
+        "book": "3 Kings",
+        "chapter": 18,
+        "verses": "30-39"
+       },
+       "citation_basis": "identified",
+       "provenance_note": "No reference is printed in the Menaion. The reference is the one ODS vol. III appoints for this lesson (ods3-0106-any, p. 133); the printed body was not collated against it verse by verse."
+      },
+      {
+       "heading": "A READING FROM THE FOURTH BOOK OF KINGS",
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p7 Lesson 12"
+       },
+       "citation": {
+        "book": "4 Kings",
+        "chapter": 2,
+        "verses": "19-22"
+       },
+       "citation_basis": "identified",
+       "provenance_note": "No reference is printed in the Menaion. The reference is the one ODS vol. III appoints for this lesson (ods3-0106-any, p. 133); the printed body was not collated against it verse by verse."
+      },
+      {
+       "heading": "A READING FROM THE PROPHECY OF ISAIAH",
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p7 Lesson 13"
+       },
+       "citation": {
+        "book": "Isaiah",
+        "chapter": 49,
+        "verses": "8-15"
+       },
+       "citation_basis": "identified",
+       "provenance_note": "No reference is printed in the Menaion. The reference is the one ODS vol. III appoints for this lesson (ods3-0106-any, p. 133); the printed body was not collated against it verse by verse."
+      }
+     ],
+     "liturgy_rubric": {
+      "text": "Then followeth the small Litany, and the Trisagion.",
+      "tier": 1,
+      "src": {
+       "file": "01-06.pdf",
+       "locus": "p8 The small Litany; the Trisagion"
+      }
+     },
+     "prokeimenon": {
+      "text": "The Lord is my light and my Savior; * whom then shall I fear?",
+      "tier": 2,
+      "src": {
+       "file": "01-06.pdf",
+       "locus": "p8 Prokeimenon"
+      },
+      "tone": 3,
+      "sourceLabel": "Prokeimenon, in Tone III",
+      "label_inline": true
+     },
+     "prokeimenon_verse": {
+      "text": "The Lord is the defender of my life; of whom then shall I be afraid?",
+      "tier": 1,
+      "src": {
+       "file": "01-06.pdf",
+       "locus": "p8 Prokeimenon verse"
+      },
+      "label": "refrain",
+      "sourceLabel": "Verse",
+      "label_inline": true
+     },
+     "epistle": {
+      "heading": "EPISTLE TO THE CORINTHIANS,",
+      "src": {
+       "file": "01-06.pdf",
+       "locus": "p8 Epistle"
+      },
+      "citation_verbatim": "§ 143 (I COR. 9: 19-27)",
+      "citation": {
+       "book": "1 Corinthians",
+       "chapter": 9,
+       "verses": "19-27",
+       "pericope_number": 143
+      },
+      "citation_basis": "printed"
+     },
+     "alleluia": {
+      "text": "My heart hath poured forth a good word; I speak of my works to the king; my tongue is the pen of a swiftly writing scribe.",
+      "tier": 1,
+      "src": {
+       "file": "01-06.pdf",
+       "locus": "p8 Alleluia"
+      },
+      "tone": 6,
+      "sourceLabel": "Alleluia, in Tone VI",
+      "label_inline": true
+     },
+     "alleluia_verses": [
+      {
+       "text": "Comely art Thou in beauty more than the sons of men; grace hath been poured forth on Thy lips, wherefore God hath blessed Thee forever.",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p8 Alleluia verse"
+       },
+       "label": "refrain",
+       "sourceLabel": "Verse",
+       "label_inline": true
+      }
+     ],
+     "gospel_dialogue": [
+      {
+       "text": "Wisdom, upright! Let us hear the Holy Gospel.",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p8 Wisdom, upright"
+       },
+       "label": "dialogue",
+       "sourceLabel": "Deacon",
+       "label_inline": true
+      },
+      {
+       "text": "Peace be unto all.",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p8 Peace be unto all"
+       },
+       "label": "dialogue",
+       "sourceLabel": "Priest",
+       "label_inline": true
+      },
+      {
+       "text": "And to thy spirit.",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p8 And to thy spirit"
+       },
+       "label": "dialogue",
+       "sourceLabel": "People",
+       "label_inline": true
+      },
+      {
+       "text": "The reading is from the Holy Gospel according to St. Luke, §9",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p8 The reading is from the Holy Gospel"
+       },
+       "label": "dialogue",
+       "sourceLabel": "Priest",
+       "label_inline": true
+      },
+      {
+       "text": "Glory to Thee, O Lord, glory to Thee!",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p8 Glory to Thee, O Lord"
+       },
+       "label": "dialogue",
+       "sourceLabel": "People",
+       "label_inline": true
+      }
+     ],
+     "gospel": {
+      "heading": "GOSPEL ACCORDING TO LUKE,",
+      "src": {
+       "file": "01-06.pdf",
+       "locus": "p8 Gospel"
+      },
+      "citation_verbatim": "§ 9 (LK. 3: 1-18)",
+      "citation": {
+       "book": "Luke",
+       "chapter": 3,
+       "verses": "1-18",
+       "pericope_number": 9
+      },
+      "citation_basis": "printed"
+     },
+     "gospel_response": {
+      "text": "Glory to Thee, O Lord, glory to Thee!",
+      "tier": 1,
+      "src": {
+       "file": "01-06.pdf",
+       "locus": "p9 Glory to Thee, O Lord, after the Gospel"
+      },
+      "label": "dialogue",
+      "sourceLabel": "People",
+      "label_inline": true
+     },
+     "liturgy_closing_rubric": {
+      "text": "Then followeth the divine Liturgy of Saint Basil the Great. Instead of “It is truly meet ...,” we chant “In thee all creation doth rejoice ...”",
+      "tier": 1,
+      "src": {
+       "file": "01-06.pdf",
+       "locus": "p9 The Liturgy of Saint Basil; In thee all creation doth rejoice"
+      }
+     },
+     "communion_verse": {
+      "text": "Praise the Lord from the heavens, praise Him in the highest.",
+      "tier": 1,
+      "src": {
+       "file": "01-06.pdf",
+       "locus": "p9 Communion Verse"
+      },
+      "sourceLabel": "Communion Verse",
+      "label_inline": true
+     },
+     "closing_rubric": {
+      "text": "After the Prayer beyond the Ambo, we straightway go forth, through the beautiful doors, to the sacred font in the exo-narthex, or to a spring of water, where the superior or the senior priest performeth the Great Blessing of Water, the text of which is set forth in the Euchologion.",
+      "tier": 1,
+      "src": {
+       "file": "01-06.pdf",
+       "locus": "p9 After the Prayer beyond the Ambo: to the font, for the Great Blessing of Water"
+      }
+     }
+    },
+    "blessing_of_waters": {
+     "order": [
+      "rubric",
+      "troparia",
+      "troparia_closer",
+      "readings",
+      "prokeimenon_rubric",
+      "prokeimenon",
+      "prokeimenon_verse",
+      "epistle",
+      "alleluia",
+      "gospel",
+      "rite"
+     ],
+     "rubric": {
+      "text": "After the prayer behind the ambo, a table is prepared for the great blessing of the waters. As the priest censeth the table, the Choir singeth these Troparia:",
+      "tier": 1,
+      "src": {
+       "file": "01-06.pdf",
+       "locus": "p10 A table is prepared; the Choir singeth these Troparia"
+      }
+     },
+     "troparia": [
+      {
+       "text": "The voice of the Lord, which is upon the waters, crieth out, saying: * Come ye all, and receive the Spirit of wisdom, * the Spirit of understanding, * the Spirit of the fear of God: ** Christ Who hath appeared!",
+       "tier": 2,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p10 Troparion 1: The voice of the Lord"
+       },
+       "label": "plain",
+       "repeat": 3,
+       "sourceLabel": "Tone VIII",
+       "tone": 8
+      },
+      {
+       "text": "Today the nature of the waters is sanctified. * Jordan is parted, and turneth back its streams, ** beholding the Master baptized.",
+       "tier": 2,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p10 Troparion 2: Today the nature of the waters"
+       },
+       "label": "plain",
+       "repeat": 2
+      },
+      {
+       "text": "Thou didst come to the river as a man, * O Christ our King, * and dost hasten to receive the baptism of a servant * at the hand of the Forerunner * for the sake of our sins, ** O good One Who lovest mankind.",
+       "tier": 2,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p10 Troparion 3: Thou didst come to the river as a man"
+       },
+       "label": "plain",
+       "repeat": 2
+      }
+     ],
+     "troparia_closer": {
+      "text": "O Lord Who knowest not sin, * having assumed the appearance of a servant * Thou didst come unto the voice of one crying in the wilderness, * “Prepare ye the way of the Lord”, * asking baptism of him. * The waters saw Thee, and were afraid, * The Forerunner was seized with trembling, and cried aloud, saying: * “How can a lamp illumine the light? * How can a slave lay his hand upon his Master? * Sanctify me and the waters, ** O Savior Who takest away the sin of the world!”",
+      "tier": 2,
+      "src": {
+       "file": "01-06.pdf",
+       "locus": "p10 Glory, Both now: O Lord Who knowest not sin"
+      },
+      "type": "in_the_same_melody",
+      "tone": 8,
+      "sourceLabel": "Glory ..., Both now ..., in the same tone"
+     },
+     "readings": [
+      {
+       "heading": "A READING FROM THE PROPHECY OF ISAIAH",
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p10 Lesson 1"
+       },
+       "citation": {
+        "book": "Isaiah",
+        "chapter": 35,
+        "verses": "1-10"
+       },
+       "citation_basis": "identified",
+       "provenance_note": "No reference is printed in the Menaion, and ODS vol. III gives none for the rite (ods3-0106-any, p. 134, sends to the Menaion or the Euchologion). The reference is the common appointment of the rite, supplied by the encoder and NOT taken from a project source; the printed body was not collated against it."
+      },
+      {
+       "heading": "A READING FROM THE PROPHECY OF ISAIAH",
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p11 Lesson 2"
+       },
+       "citation": {
+        "book": "Isaiah",
+        "chapter": 55,
+        "verses": "1-13"
+       },
+       "citation_basis": "identified",
+       "provenance_note": "No reference is printed in the Menaion, and ODS vol. III gives none for the rite (ods3-0106-any, p. 134, sends to the Menaion or the Euchologion). The reference is the common appointment of the rite, supplied by the encoder and NOT taken from a project source; the printed body was not collated against it."
+      },
+      {
+       "heading": "A READING FROM THE PROPHECY OF ISAIAH",
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p11 Lesson 3"
+       },
+       "citation": {
+        "book": "Isaiah",
+        "chapter": 12,
+        "verses": "3-6"
+       },
+       "citation_basis": "identified",
+       "provenance_note": "No reference is printed in the Menaion, and ODS vol. III gives none for the rite (ods3-0106-any, p. 134, sends to the Menaion or the Euchologion). The reference is the common appointment of the rite, supplied by the encoder and NOT taken from a project source; the printed body was not collated against it."
+      }
+     ],
+     "prokeimenon_rubric": {
+      "text": "The Prokeimenon in Tone III:",
+      "tier": 1,
+      "src": {
+       "file": "01-06.pdf",
+       "locus": "p11 The Prokeimenon in Tone III"
+      }
+     },
+     "prokeimenon": {
+      "text": "The Lord is my light and my Savior. * Whom then shall I fear.",
+      "tier": 2,
+      "src": {
+       "file": "01-06.pdf",
+       "locus": "p11 Prokeimenon"
+      },
+      "tone": 3,
+      "sourceLabel": "Prokeimenon",
+      "label_inline": true
+     },
+     "prokeimenon_verse": {
+      "text": "The Lord is the defender of my life. Of whom then shall I be afraid?",
+      "tier": 1,
+      "src": {
+       "file": "01-06.pdf",
+       "locus": "p11 Prokeimenon verse"
+      },
+      "label": "refrain",
+      "sourceLabel": "Verse",
+      "label_inline": true
+     },
+     "epistle": {
+      "heading": "1st EPISTLE OF ST. PAUL TO THE CORINTHIANS",
+      "src": {
+       "file": "01-06.pdf",
+       "locus": "p12 Epistle"
+      },
+      "citation": {
+       "book": "1 Corinthians",
+       "chapter": 10,
+       "verses": "1-4"
+      },
+      "citation_basis": "identified",
+      "provenance_note": "No reference is printed in the Menaion, and ODS vol. III gives none for the rite (ods3-0106-any, p. 134, sends to the Menaion or the Euchologion). The reference is the common appointment of the rite, supplied by the encoder and NOT taken from a project source; the printed body was not collated against it."
+     },
+     "alleluia": {
+      "text": "The voice of the Lord is upon the waters; the God of glory hath thundered, the Lord is upon the many waters.",
+      "tier": 1,
+      "src": {
+       "file": "01-06.pdf",
+       "locus": "p12 Alleluia"
+      },
+      "tone": 4,
+      "sourceLabel": "Alleluia in Tone IV",
+      "label_inline": true
+     },
+     "gospel": {
+      "heading": "GOSPEL ACCORDING TO ST. MARK",
+      "src": {
+       "file": "01-06.pdf",
+       "locus": "p12 Gospel"
+      },
+      "citation": {
+       "book": "Mark",
+       "chapter": 1,
+       "verses": "9-11"
+      },
+      "citation_basis": "identified",
+      "provenance_note": "No reference is printed in the Menaion, and ODS vol. III gives none for the rite (ods3-0106-any, p. 134, sends to the Menaion or the Euchologion). The reference is the common appointment of the rite, supplied by the encoder and NOT taken from a project source; the printed body was not collated against it."
+     },
+     "rite": [
+      {
+       "text": "The augmented Litany of Peace:",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p12 The augmented Litany of Peace"
+       },
+       "label": "rubric"
+      },
+      {
+       "text": "In peace let us pray to the Lord.",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p12 Litany, line 451"
+       },
+       "label": "dialogue",
+       "sourceLabel": "Priest/Deacon",
+       "label_inline": true
+      },
+      {
+       "text": "Lord, have mercy.",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p12 Litany, line 452"
+       },
+       "label": "dialogue",
+       "sourceLabel": "Choir",
+       "label_inline": true
+      },
+      {
+       "text": "For the peace from above, and the salvation of our souls, let us pray to the Lord.",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p12 Litany, line 453"
+       },
+       "label": "dialogue",
+       "sourceLabel": "Priest/Deacon",
+       "label_inline": true
+      },
+      {
+       "text": "Lord, have mercy.",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p12 Litany, line 455"
+       },
+       "label": "dialogue",
+       "sourceLabel": "Choir",
+       "label_inline": true
+      },
+      {
+       "text": "For the peace of the whole world, the good estate of the holy churches of God, and the union of all, let us pray to the Lord.",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p12 Litany, line 456"
+       },
+       "label": "dialogue",
+       "sourceLabel": "Priest/Deacon",
+       "label_inline": true
+      },
+      {
+       "text": "Lord, have mercy.",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p12 Litany, line 458"
+       },
+       "label": "dialogue",
+       "sourceLabel": "Choir",
+       "label_inline": true
+      },
+      {
+       "text": "For this holy temple, and for them that with faith, reverence, and the fear of God enter herein, let us pray to the Lord",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p12 Litany, line 459"
+       },
+       "label": "dialogue",
+       "sourceLabel": "Priest/Deacon",
+       "label_inline": true
+      },
+      {
+       "text": "Lord, have mercy.",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p12 Litany, line 461"
+       },
+       "label": "dialogue",
+       "sourceLabel": "Choir",
+       "label_inline": true
+      },
+      {
+       "text": "For our Very Most Reverend Metropolitan N., First hierarch of the ... Church; for our lord the Most Reverend (Archbishop or Bishop N.); for the venerable priesthood, the deaconate in Christ, for all the clergy and people, let us pray to the Lord.",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p12 Litany, line 462"
+       },
+       "label": "dialogue",
+       "sourceLabel": "Priest/Deacon",
+       "label_inline": true
+      },
+      {
+       "text": "Lord, have mercy.",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p12 Litany, line 466"
+       },
+       "label": "dialogue",
+       "sourceLabel": "Choir",
+       "label_inline": true
+      },
+      {
+       "text": "For this land, its authorities and armed forces, let us pray to the Lord.",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p12 Litany, line 467"
+       },
+       "label": "dialogue",
+       "sourceLabel": "Priest/Deacon",
+       "label_inline": true
+      },
+      {
+       "text": "Lord, have mercy.",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p12 Litany, line 469"
+       },
+       "label": "dialogue",
+       "sourceLabel": "Choir",
+       "label_inline": true
+      },
+      {
+       "text": "For the God-preserved Russian land and its Orthodox people both in the homeland and in the Diaspora, and for their salvation, let us pray to the Lord.",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p12 Litany, line 470"
+       },
+       "label": "dialogue",
+       "sourceLabel": "Priest/Deacon",
+       "label_inline": true
+      },
+      {
+       "text": "Lord, have mercy.",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p13 Litany, line 474"
+       },
+       "label": "dialogue",
+       "sourceLabel": "Choir",
+       "label_inline": true
+      },
+      {
+       "text": "That He may deliver His people from enemies both visible and invisible, and confirm in us oneness of mind, brotherly love and piety, let us pray to the Lord.",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p13 Litany, line 475"
+       },
+       "label": "dialogue",
+       "sourceLabel": "Priest/Deacon",
+       "label_inline": true
+      },
+      {
+       "text": "Lord, have mercy.",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p13 Litany, line 478"
+       },
+       "label": "dialogue",
+       "sourceLabel": "Choir",
+       "label_inline": true
+      },
+      {
+       "text": "For this city (or this town, or this holy monastery), for every city and country, and the faithful that dwell therein, let us pray to the Lord.",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p13 Litany, line 479"
+       },
+       "label": "dialogue",
+       "sourceLabel": "Priest/Deacon",
+       "label_inline": true
+      },
+      {
+       "text": "Lord, have mercy.",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p13 Litany, line 481"
+       },
+       "label": "dialogue",
+       "sourceLabel": "Choir",
+       "label_inline": true
+      },
+      {
+       "text": "For seasonable weather, abundance of the fruits of the earth, and peaceful times, let us pray to the Lord.",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p13 Litany, line 482"
+       },
+       "label": "dialogue",
+       "sourceLabel": "Priest/Deacon",
+       "label_inline": true
+      },
+      {
+       "text": "Lord, have mercy.",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p13 Litany, line 484"
+       },
+       "label": "dialogue",
+       "sourceLabel": "Choir",
+       "label_inline": true
+      },
+      {
+       "text": "For travelers by sea, land and air; for the sick, the suffering, the imprisoned, and for their salvation, let us pray to the Lord.",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p13 Litany, line 485"
+       },
+       "label": "dialogue",
+       "sourceLabel": "Priest/Deacon",
+       "label_inline": true
+      },
+      {
+       "text": "Lord, have mercy.",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p13 Litany, line 487"
+       },
+       "label": "dialogue",
+       "sourceLabel": "Choir",
+       "label_inline": true
+      },
+      {
+       "text": "That these waters may be sanctified by the power, effectual operation and descent of the Holy Spirit, let us pray to the Lord.",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p13 Litany, line 488"
+       },
+       "label": "dialogue",
+       "sourceLabel": "Priest/Deacon",
+       "label_inline": true
+      },
+      {
+       "text": "Lord, have mercy.",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p13 Litany, line 490"
+       },
+       "label": "dialogue",
+       "sourceLabel": "Choir",
+       "label_inline": true
+      },
+      {
+       "text": "That there may descend upon these waters the cleansing operation of the super-substantial Trinity, let us pray to the Lord.",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p13 Litany, line 491"
+       },
+       "label": "dialogue",
+       "sourceLabel": "Priest/Deacon",
+       "label_inline": true
+      },
+      {
+       "text": "Lord, have mercy.",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p13 Litany, line 493"
+       },
+       "label": "dialogue",
+       "sourceLabel": "Choir",
+       "label_inline": true
+      },
+      {
+       "text": "That He will endue them with the grace of redemption, the blessing of Jordan, the might, and operation, and descent of the Holy Spirit, let us pray to the Lord.",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p13 Litany, line 494"
+       },
+       "label": "dialogue",
+       "sourceLabel": "Priest/Deacon",
+       "label_inline": true
+      },
+      {
+       "text": "Lord, have mercy.",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p13 Litany, line 497"
+       },
+       "label": "dialogue",
+       "sourceLabel": "Choir",
+       "label_inline": true
+      },
+      {
+       "text": "That Satan may speedily be crushed under our feet, and that every evil counsel directed against us may be set at naught, let us pray to the Lord.",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p13 Litany, line 498"
+       },
+       "label": "dialogue",
+       "sourceLabel": "Priest/Deacon",
+       "label_inline": true
+      },
+      {
+       "text": "Lord, have mercy.",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p13 Litany, line 501"
+       },
+       "label": "dialogue",
+       "sourceLabel": "Choir",
+       "label_inline": true
+      },
+      {
+       "text": "That the Lord our God will free us from every attack and temptation of the enemy, and make us worthy of the good things He hath promised, let us pray to the Lord.",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p13 Litany, line 502"
+       },
+       "label": "dialogue",
+       "sourceLabel": "Priest/Deacon",
+       "label_inline": true
+      },
+      {
+       "text": "Lord, have mercy.",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p13 Litany, line 505"
+       },
+       "label": "dialogue",
+       "sourceLabel": "Choir",
+       "label_inline": true
+      },
+      {
+       "text": "That He will illumine us with the light of understanding and of piety, through the descent of the Holy Spirit, let us pray to the Lord.",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p13 Litany, line 506"
+       },
+       "label": "dialogue",
+       "sourceLabel": "Priest/Deacon",
+       "label_inline": true
+      },
+      {
+       "text": "Lord, have mercy.",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p13 Litany, line 508"
+       },
+       "label": "dialogue",
+       "sourceLabel": "Choir",
+       "label_inline": true
+      },
+      {
+       "text": "That the Lord God may send down the blessing of Jordan, and sanctify these waters, let us pray to the Lord.",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p14 Litany, line 510"
+       },
+       "label": "dialogue",
+       "sourceLabel": "Priest/Deacon",
+       "label_inline": true
+      },
+      {
+       "text": "Lord, have mercy.",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p14 Litany, line 512"
+       },
+       "label": "dialogue",
+       "sourceLabel": "Choir",
+       "label_inline": true
+      },
+      {
+       "text": "That this water may be unto the bestowing of sanctification, unto the forgiveness of sins, unto the healing of soul and body, and unto every expedient service, let us pray to the Lord.",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p14 Litany, line 513"
+       },
+       "label": "dialogue",
+       "sourceLabel": "Priest/Deacon",
+       "label_inline": true
+      },
+      {
+       "text": "Lord, have mercy.",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p14 Litany, line 516"
+       },
+       "label": "dialogue",
+       "sourceLabel": "Choir",
+       "label_inline": true
+      },
+      {
+       "text": "That this water may be a fountain welling forth unto life eternal, let us pray to the Lord.",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p14 Litany, line 517"
+       },
+       "label": "dialogue",
+       "sourceLabel": "Priest/Deacon",
+       "label_inline": true
+      },
+      {
+       "text": "Lord, have mercy.",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p14 Litany, line 519"
+       },
+       "label": "dialogue",
+       "sourceLabel": "Choir",
+       "label_inline": true
+      },
+      {
+       "text": "That it may manifest itself effectual unto the averting of every machination of our foes, both visible and invisible, let us pray to the Lord.",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p14 Litany, line 520"
+       },
+       "label": "dialogue",
+       "sourceLabel": "Priest/Deacon",
+       "label_inline": true
+      },
+      {
+       "text": "Lord, have mercy.",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p14 Litany, line 522"
+       },
+       "label": "dialogue",
+       "sourceLabel": "Choir",
+       "label_inline": true
+      },
+      {
+       "text": "For those who shall draw of it and take it unto the sanctification of their homes, let us pray to the Lord.",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p14 Litany, line 523"
+       },
+       "label": "dialogue",
+       "sourceLabel": "Priest/Deacon",
+       "label_inline": true
+      },
+      {
+       "text": "Lord, have mercy.",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p14 Litany, line 525"
+       },
+       "label": "dialogue",
+       "sourceLabel": "Choir",
+       "label_inline": true
+      },
+      {
+       "text": "That it may be for the purification of the souls and bodies for all who, with faith, shall draw and partake of it, let us pray to the Lord.",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p14 Litany, line 526"
+       },
+       "label": "dialogue",
+       "sourceLabel": "Priest/Deacon",
+       "label_inline": true
+      },
+      {
+       "text": "Lord, have mercy.",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p14 Litany, line 528"
+       },
+       "label": "dialogue",
+       "sourceLabel": "Choir",
+       "label_inline": true
+      },
+      {
+       "text": "That He will graciously enable us to perfect sanctification by participation in these waters, through the invisible manifestation of the Holy Spirit, let us pray to the Lord.",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p14 Litany, line 529"
+       },
+       "label": "dialogue",
+       "sourceLabel": "Priest/Deacon",
+       "label_inline": true
+      },
+      {
+       "text": "Lord, have mercy.",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p14 Litany, line 532"
+       },
+       "label": "dialogue",
+       "sourceLabel": "Choir",
+       "label_inline": true
+      },
+      {
+       "text": "That the Lord God may hearken to the voice of the entreaty of us sinners, and have mercy upon us, let us pray to the Lord.",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p14 Litany, line 533"
+       },
+       "label": "dialogue",
+       "sourceLabel": "Priest/Deacon",
+       "label_inline": true
+      },
+      {
+       "text": "Lord, have mercy.",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p14 Litany, line 535"
+       },
+       "label": "dialogue",
+       "sourceLabel": "Choir",
+       "label_inline": true
+      },
+      {
+       "text": "That we may be delivered from all tribulation, wrath, and necessity, let us pray to the Lord.",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p14 Litany, line 536"
+       },
+       "label": "dialogue",
+       "sourceLabel": "Priest/Deacon",
+       "label_inline": true
+      },
+      {
+       "text": "Lord, have mercy.",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p14 Litany, line 538"
+       },
+       "label": "dialogue",
+       "sourceLabel": "Choir",
+       "label_inline": true
+      },
+      {
+       "text": "Help us, save us, have mercy on us, and keep us, O God, by Thy grace.",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p14 Litany, line 539"
+       },
+       "label": "dialogue",
+       "sourceLabel": "Priest/Deacon",
+       "label_inline": true
+      },
+      {
+       "text": "Lord, have mercy.",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p14 Litany, line 541"
+       },
+       "label": "dialogue",
+       "sourceLabel": "Choir",
+       "label_inline": true
+      },
+      {
+       "text": "Calling to remembrance our most holy, most pure, most blessed, glorious Lady Theotokos and Ever-Virgin Mary with all the saints, let us commit ourselves and one another and all our life unto Christ our God.",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p14 Litany, line 542"
+       },
+       "label": "dialogue",
+       "sourceLabel": "Priest/Deacon",
+       "label_inline": true
+      },
+      {
+       "text": "Lord, have mercy.",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p15 Litany, line 546"
+       },
+       "label": "dialogue",
+       "sourceLabel": "Choir",
+       "label_inline": true
+      },
+      {
+       "text": "While these petitions are being intoned, the Priest readeth this prayer quietly:",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p15 While the petitions are intoned, the Priest readeth this prayer quietly"
+       },
+       "label": "rubric"
+      },
+      {
+       "text": "O Lord Jesus Christ, the only-begotten Son, Who art in the bosom of the Father, the true God, Source of life and immortality, Light of Light, Who camest into the world to enlighten it! Enlighten our mind with Thy Holy Spirit, and accept us who offer unto Thee magnification and thanksgiving for Thy marvelous and mighty works, which are from all eternity; as, also, for Thy saving providence in these latter ages, in which Thou hast clothed Thyself in our frail and lowly substance, and condescended to the stature of a servant, Who yet art the King of all, and didst receive baptism in the Jordan at the hands of a servant: that Thou, O Sinless One, having sanctified the nature of water, mightest make for us a way which should be unto a new birth, through water and the Spirit, and mightest restore unto us our primal freedom. Celebrating the memory of that divine mystery, we entreat Thee, O Master Who lovest mankind, sprinkle us, Thine unworthy servants, according to Thy divine promise, with pure water, the gift of Thy loving-kindness, that the petition of us sinners over this water may be well-pleasing to Thy goodness; and may Thy blessing be given unto us and all Thy faithful people through it, unto the glory of Thy holy and adorable Name.",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p15 Prayer: O Lord Jesus Christ, the only-begotten Son"
+       },
+       "label": "dialogue"
+      },
+      {
+       "text": "For unto Thee is due all glory, honor and worship, together with Thy Father who is from everlasting, and Thy most holy, and good and, life-giving Spirit, both now and ever, and unto the ages of ages. Amen",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p15 Secretly: For unto Thee is due"
+       },
+       "label": "dialogue",
+       "sourceLabel": "Secretly",
+       "label_inline": true
+      },
+      {
+       "text": "When the Deacon hath completed the litany, the Priest beginneth this prayer aloud:",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p15 When the Deacon hath completed the litany, the Priest beginneth this prayer aloud"
+       },
+       "label": "rubric"
+      },
+      {
+       "text": "Great art Thou, O Lord, and marvelous are Thy works; and there is no word which sufficeth to hymn Thy wonders. (Thrice.)",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p15 Great art Thou, O Lord"
+       },
+       "label": "dialogue",
+       "sourceLabel": "Priest",
+       "label_inline": true
+      },
+      {
+       "text": "For Thou, by Thy will, from nothingness hast brought all things into being; by Thy majesty Thou dost uphold all creation, and by Thy providence Thou dost direct the world. When Thou hadst framed the universe out of the four elements, Thou didst crown the cycle of the year with the four seasons. All the reason-endowed powers tremble. The Sun singeth Thy praises, and the Moon glorifieth Thee; the Stars, also, stand before Thy presence. The Light obeyeth Thee. The deeps shudder with awe before Thee; the water-springs do thy bidding. Thou hast spread out the heavens like a curtain. Thou hast establish the earth upon the waters. With sand hast Thou walled in the sea. Thou hadst shed abroad the air for breathing. The angelic powers serve Thee. The Archangelic hosts adore Thee. The many-eyed cherubim and the six-winged seraphim, as they stand round about and do fly, veil their faces with awe before Thine unapproachable glory. For Thou, the God which cannot be circumscribed, who art from everlasting and ineffable, and didst come down upon earth, taking on the form of a servant and being made in the likeness of men. For Thou couldst not endure, O Master, because of Thy loving-kindness of Thy mercy, to behold the children of men tormented by the devil; but thou didst come, and didst save us. We confess Thy grace, we proclaim Thy mercy, we conceal not Thy gracious deeds. Thou hast set at liberty the generations of our race, by Thy birth Thou hadst sanctified the Virgin’s womb. All creation singeth praises unto Thee, Who didst reveal Thyself; for Thou, our God, didst manifest thyself upon earth, and didst dwell among men. Thou didst hallow, also, the streams of Jordan, in that thou didst send down from heaven Thy Holy Spirit, and didst crush the heads of the serpents which lurked there.",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p15-p16 For Thou, by Thy will"
+       },
+       "label": "dialogue",
+       "sourceLabel": "The Priest Continues",
+       "label_inline": true
+      },
+      {
+       "text": "Then the Priest saith the following verse thrice, each time blessing the water with his hand:",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p16 The Priest saith the following verse thrice, blessing the water"
+       },
+       "label": "rubric"
+      },
+      {
+       "text": "Wherefore do Thou, O King Who lovest mankind, come down now also through the descent of Thy Holy Spirit, and sanctify this water. (Thrice.)",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p16 Wherefore do Thou, O King"
+       },
+       "label": "dialogue",
+       "sourceLabel": "Priest",
+       "label_inline": true
+      },
+      {
+       "text": "And impart unto it the grace of redemption, the blessing of Jordan. Make it a fountain of immortality, a gift of sanctification, the forgiveness of sins, the healing of infirmities, the destruction of the demons, unapproachable by hostile powers, filled with angelic might. And may it be unto all those who shall draw it, and shall partake of it unto the purification of their souls and bodies, unto the healing of their passions, unto the sanctification of their homes, and unto every expedient service. For Thou art our God, Who through water and the Spirit hast renewed our nature which had fallen into decay through sin. For Thou art our God, Who with water didst drown sin in the days of Noah. For Thou art our God, Who by the sea, through Moses, freed the Hebrew people from slavery to Pharaoh. For Thou art our God, Who smote the rock in the wilderness, so that waters gushed forth, and torrents welled forth, and Who satisfied Thy thirsty people. For Thou art our God, Who by water and fire, through Elijah, didst set Israel free from the errors of Baal.",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p16 And impart unto it the grace of redemption"
+       },
+       "label": "dialogue",
+       "sourceLabel": "The Priest Continues",
+       "label_inline": true
+      },
+      {
+       "text": "Do Thou Thyself, O Master, sanctify now also this water by Thy Holy Spirit. (Thrice.)",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p16 Do Thou Thyself, O Master, sanctify"
+       },
+       "label": "dialogue",
+       "sourceLabel": "Priest",
+       "label_inline": true
+      },
+      {
+       "text": "Grant also unto all who shall be sprinkled therewith, and shall partake thereof, and shall anoint themselves therewith, sanctification, blessing, purification and bodily health.",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p16 Grant also unto all who shall be sprinkled"
+       },
+       "label": "dialogue"
+      },
+      {
+       "text": "O Lord, save our civil authorities; have mercy upon the Most Holy Synod, and keep them in peace beneath Thy shelter. Subdue under them from every enemy and adversary; grant all their petitions which are unto salvation, and life eternal, that with the elements, and men, and angels, and with all things visible and invisible, they may magnify Thy most holy Name, together with the Father, and the Holy Spirit, always now and ever, and unto the ages of ages.",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p16 O Lord, save our civil authorities"
+       },
+       "label": "dialogue"
+      },
+      {
+       "text": "Amen.",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p16 Amen"
+       },
+       "label": "dialogue",
+       "sourceLabel": "Choir",
+       "label_inline": true
+      },
+      {
+       "text": "Peace be unto all.",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p16 Peace be unto all"
+       },
+       "label": "dialogue",
+       "sourceLabel": "Priest",
+       "label_inline": true
+      },
+      {
+       "text": "And to thy spirit.",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p17 And to thy spirit"
+       },
+       "label": "dialogue",
+       "sourceLabel": "Choir",
+       "label_inline": true
+      },
+      {
+       "text": "Bow your heads unto the Lord.",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p17 Bow your heads"
+       },
+       "label": "dialogue",
+       "sourceLabel": "Deacon",
+       "label_inline": true
+      },
+      {
+       "text": "To thee, O Lord.",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p17 To thee, O Lord"
+       },
+       "label": "dialogue",
+       "sourceLabel": "Choir",
+       "label_inline": true
+      },
+      {
+       "text": "And the Priest, bowing his head, saith this prayer:",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p17 And the Priest, bowing his head, saith this prayer"
+       },
+       "label": "rubric"
+      },
+      {
+       "text": "Incline Thine ear, O Lord, and hear us, O Thou Who wast graciously pleased to be baptized in the Jordan and didst sanctify the waters. Bless us all, who by the bowing of our necks do outwardly signify our humility of mind; and vouchsafe that we may be filled with Thy sanctification, through our partaking of this water, and through sprinkling therewith. And may it be unto us, O Lord, for the health of souls and bodies.",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p17 Incline Thine ear, O Lord"
+       },
+       "label": "dialogue"
+      },
+      {
+       "text": "For Thou art the sanctification of our souls and bodies, and unto Thee we send up glory, thanksgiving and worship, together with Thy Father, Who is from everlasting, and Thy most holy, and good, and life-giving Spirit, both now and ever and unto the ages of ages.",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p17 For Thou art the sanctification"
+       },
+       "label": "dialogue",
+       "sourceLabel": "Exclamation",
+       "label_inline": true
+      },
+      {
+       "text": "Amen.",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p17 Amen"
+       },
+       "label": "dialogue",
+       "sourceLabel": "Choir",
+       "label_inline": true
+      },
+      {
+       "text": "And straightway, blessing the water by making the sign of the Cross in it with the holy cross, the Priest plungeth it directly into the water, holding it with both hands, while this Troparion is chanted:",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p17 The Priest plungeth the cross into the water, while this Troparion is chanted"
+       },
+       "label": "rubric"
+      },
+      {
+       "text": "When Thou, wast baptized in the Jordan, O Lord, * the worship of the Trinity was made manifest; * for the voice of the Father bare witness to Thee, * calling Thee His beloved Son. * And the Spirit in the form of a dove * confirmed the certainty of the word. * O Christ our God, Who hast appeared ** and enlightened the world, glory be to Thee.",
+       "tier": 2,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p17 Troparion of the Feast at the blessing"
+       },
+       "label": "plain",
+       "sourceLabel": "Troparion of the Feast in Tone I",
+       "tone": 1
+      },
+      {
+       "text": "As the Choir chanteth this, the Priest signeth the water a second time with the Cross. And when they chant this again, the Priest signeth the water a third time.",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p17 The Priest signeth the water a second and a third time"
+       },
+       "label": "rubric"
+      },
+      {
+       "text": "Then, taking some of the water in a bowl, the Priest turneth to face the west, holding the cross in his left hand, and in his right hand a sprinkler. Then the senior priest approacheth first, and kisseth the precious cross, and useth the sprinkler to sign his face with holy water. Then the rest of the clergy approach in order, and all the faithful. The Troparion, “When Thou wast baptized in the Jordan, O Lord ...,” is chanted many times, until all have been sanctified by sprinkling with the holy water.",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p17 The sprinkling; the Troparion is chanted many times"
+       },
+       "label": "rubric"
+      },
+      {
+       "text": "O ye faithful, let us hymn the magnitude of God’s benefactions toward us; * for having become man for the sake of our transgressions, * He Who alone is pure and incorrupt, * Who sanctifieth me and the waters, * and crusheth the heads of the serpents in the water, * is purified in the Jordan with our purification. * Wherefore, let us draw forth water with gladness, O brethren; * for the grace of the Spirit is invisibly imparted * to those who draw it forth with faith, ** by Christ God, the Savior of our souls.",
+       "tier": 2,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p18 Sticheron: O ye faithful, let us hymn"
+       },
+       "label": "plain",
+       "tone": 6,
+       "sourceLabel": "When everyone hath been blessed, we sing this Sticheron in Tone VI"
+      },
+      {
+       "text": "Blessed be the name of the Lord from henceforth and for evermore. (Thrice)",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p18 Blessed be the name of the Lord"
+       },
+       "label": "dialogue"
+      },
+      {
+       "text": "Glory ..., Both now ...,",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p18 Glory, Both now"
+       },
+       "label": "rubric"
+      },
+      {
+       "text": "Note: This may be sung, or simply read.",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p18 Note: This may be sung, or simply read"
+       },
+       "label": "rubric"
+      },
+      {
+       "text": "I will bless the Lord at all times, * His praise shall continually be in my mouth. * In the Lord shall my soul be praised; * let the meek hear and be glad.",
+       "tier": 2,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p18 Psalm 33, verse group 1"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "O magnify the Lord with me, * and let us exalt His name together. * I sought the Lord, and He heard me, * and delivered me from all my tribulations.",
+       "tier": 2,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p18 Psalm 33, verse group 2"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Come unto Him, and be enlightened, * and your faces shall not be ashamed. * This poor man cried, and the Lord heard him, * and saved him out of all his tribulations.",
+       "tier": 2,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p18 Psalm 33, verse group 3"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "The angel of the Lord will encamp round about them that fear Him, * and will deliver them. * O taste and see that the Lord is good; * blessed is the man that hopeth in Him.",
+       "tier": 2,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p18 Psalm 33, verse group 4"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "O fear the Lord, all ye His saints; * for there is no want to them that fear Him. * Rich men have turned poor and gone hungry; * but they that seek the Lord shall not be deprived of any good thing.",
+       "tier": 2,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p18 Psalm 33, verse group 5"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Come ye children, hearken unto me; * I will teach you the fear of the Lord. * What man is there that desireth life, * who loveth to see good days?",
+       "tier": 2,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p18 Psalm 33, verse group 6"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Keep thy tongue from evil, * and thy lips from speaking guile. * Turn away from evil, and do good; * seek peace, and pursue it.",
+       "tier": 2,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p18 Psalm 33, verse group 7"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "The eyes of the Lord are upon the righteous, * and His ears are opened unto their supplication. * The face of the Lord is against them that do evil, * utterly to destroy the remembrance of them from the earth.",
+       "tier": 2,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p18 Psalm 33, verse group 8"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "The righteous cried, and the Lord heard them, * and He delivered them out of all their tribulations. * The Lord is nigh unto them that are of a contrite heart, * and He will save the humble of spirit. *",
+       "tier": 2,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p18 Psalm 33, verse group 9"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Many are the tribulations of the righteous, * and the Lord shall deliver them out of them all. * The Lord keepeth all their bones, * not one of them shall be broken.",
+       "tier": 2,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p18 Psalm 33, verse group 10"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "The death of sinners is evil, * and they that hate the righteous shall do wrong. * The Lord will redeem the souls of His servants, * and none of them will do wrong that hope in Him.",
+       "tier": 2,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p18 Psalm 33, verse group 11"
+       },
+       "label": "refrain"
+      }
+     ]
+    },
+    "compline": {
+     "order": [
+      "frame_rubric",
+      "troparion",
+      "kontakion_rubric",
+      "kontakion",
+      "litiya_rubric",
+      "litiya",
+      "litiya_glory",
+      "litiya_closer",
+      "aposticha_rubric",
+      "aposticha",
+      "aposticha_closer",
+      "troparion_rubric",
+      "dismissal_troparion",
+      "closing_rubric",
+      "psalm33"
+     ],
+     "frame_rubric": {
+      "text": "At the tenth hour of the night (i.e., 4 o’clock in the morning), the great bell is rung to announce the service, whereupon all the bells are rung. The priest and deacon, having put on their sacerdotal vestments, begin the service as is done for all the feasts of the Lord. Deacon: Bless, master. Priest: Blessed is our God ..., And as the priest censeth, we begin reading Great Compline from the beginning: Glory to Thee, our God. glory to Thee! O heavenly King ..., Trisagion, and the rest. We chant “God is with us! ...” in hymnody. In place of the usual Troparia. “Enlighten mine eyes ...,” we chant the Troparion of the feast, in Tone I:",
+      "tier": 1,
+      "src": {
+       "file": "01-06.pdf",
+       "locus": "p19 Great Compline: when it is served and how it begins"
+      }
+     },
+     "troparion": {
+      "text": "When Thou wast baptized in the Jordan, O Lord, * the worship of the Trinity was made manifest: * for the voice of the Father bare witness unto Thee * calling Thee His beloved Son; * and the Spirit in the guise of a dove * confirmed the certainty of His words. * O Christ God, Who hast appeared ** and enlightened the world, glory be to Thee!",
+      "tier": 2,
+      "src": {
+       "file": "01-06.pdf",
+       "locus": "p19 Troparion of the feast at Great Compline"
+      },
+      "tone": 1
+     },
+     "kontakion_rubric": {
+      "text": "Instead of “Have mercy on us. O Lord ...,” we chant the Kontakion of the feast, in Tone IV:",
+      "tier": 1,
+      "src": {
+       "file": "01-06.pdf",
+       "locus": "p19 Instead of \"Have mercy on us, O Lord\", the Kontakion, in Tone IV"
+      }
+     },
+     "kontakion": {
+      "text": "Thou hast appeared today to the whole world, * and Thy light, O Lord, hath been signed upon us * who with understanding hymn Thee. * Thou hast come, Thou hast appeared, ** the Light unapproachable.",
+      "tier": 2,
+      "src": {
+       "file": "01-06.pdf",
+       "locus": "p19 Kontakion of the feast at Great Compline"
+      },
+      "tone": 4
+     },
+     "litiya_rubric": {
+      "text": "After “Glory to God in the highest ...,” the Litiya is performed as usual, at which we chant these Stichera, the composition of Cosmas the monk:",
+      "tier": 1,
+      "src": {
+       "file": "01-06.pdf",
+       "locus": "p19 After the Doxology, the Litiya"
+      }
+     },
+     "litiya": [
+      {
+       "text": "He that hath adorned Himself with light as it were with a garment hath deigned for our sake to become like as we are; and today He is covered with the streams of the Jordan, though He hath no need to be purified by them, but that, through the cleansing He receiveth, He might Himself bestow regeneration upon us. Oh, the wonder! Without fire Christ God, the Savior of our souls, casteth anew, and without shattering He hath fashioned, and He saveth those who are enlightened in Him.",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p19 Litiya 1"
+       },
+       "label": "plain",
+       "composer": "Cosmas the Monk",
+       "sourceLabel": "In Tone IV",
+       "tone": 4
+      },
+      {
+       "text": "Beholding Thee, Who in the Spirit and in fire doth purge away the sin of the world, coming to Him, the Baptist cried out in awe and trembling, saying: “I dare not touch Thy most pure head! Do Thou sanctify me by Thy divine epiphany, O Master Who alone lovest mankind!",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p19 Litiya 2"
+       },
+       "label": "plain"
+      },
+      {
+       "text": "Come ye, let us emulate the wise virgins! Come ye, let us greet the Master Who hath appeared unto us! For He hath come to John like a Bridegroom. The Jordan, seeing Thee, was afraid and halted. And John cried out: “I dare not touch the head of the Immortal One!” The Spirit descended in the form of a dove, to sanctify the water. And a voice was heard from heaven, saying: “This is my Son Who hath come into the world to save the human race!” O Lord, glory be to Thee!",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p19 Litiya 3"
+       },
+       "label": "plain"
+      },
+      {
+       "text": "Christ is baptized. He cometh up out of the waters and leadeth the world up with Himself, and He beholdeth the heavens opening, which Adam closed to himself and to those with him. And the Spirit beareth witness to His divinity, for He maketh haste to come to His like. And a voice is heard from heaven; for the Savior of our souls is borne witness to from thence.",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p20 Litiya 4"
+       },
+       "label": "plain"
+      },
+      {
+       "text": "The hand of the Baptist trembled when it touched Thy most pure head. the River Jordan turned back, not daring to minister unto Thee; for if it was in awe of Joshua son of Nun, how could it not have been stricken with awe by its own Creator? O our Savior Who alone lovest mankind, Thou hast fulfilled all Thy dispensation, that Thou mayest save the world by Thine epiphany.",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p20 Litiya 5"
+       },
+       "label": "plain"
+      }
+     ],
+     "litiya_glory": {
+      "text": "Desiring to fulfill that which Thou hast established from before time, O Lord, Thou didst accept ministers of Thy mystery from among all creatures: Gabriel from among the angels, the Virgin from among men, the star from among the heavens, and the Jordan from among the waters, wherein Thou didst destroy the iniquity of the world. O our Savior, glory be to Thee!",
+      "tier": 1,
+      "src": {
+       "file": "01-06.pdf",
+       "locus": "p20 Litiya Glory"
+      },
+      "composer": "John the Monk",
+      "sourceLabel": "Glory ..., the composition of John the Monk, in Tone VIII",
+      "tone": 8
+     },
+     "litiya_closer": {
+      "text": "Today creation is enlightened! Today all things are glad, those of heaven and those on earth! angels and men mingle together! For where the King arriveth, there doth order prevail. Wherefore, let us all hasten to the Jordan and see how John baptizeth the sinless head which no man hath fashioned. And, chanting the cry of the angel, let us exclaim together: The grace of God hath appeared, saving all mankind, illumining and granting mercy unto the faithful!",
+      "tier": 1,
+      "src": {
+       "file": "01-06.pdf",
+       "locus": "p20 Litiya Both now"
+      },
+      "type": "of_the_feast",
+      "composer": "Anatolius",
+      "sourceLabel": "Both now ..., the composition of Anatolius, in Tone VIII",
+      "tone": 8
+     },
+     "aposticha_rubric": {
+      "text": "On the Aposticha, these Stichera, the composition of Anatolius, in Tone II:",
+      "tier": 1,
+      "src": {
+       "file": "01-06.pdf",
+       "locus": "p20 Aposticha rubric"
+      }
+     },
+     "aposticha": [
+      {
+       "text": "Seeing Thee coming to him at the River Jordan, John said: “O Christ God, wherefore hast Thou come to Thy servant? O Lord, since Thou art free of defilement, in whose name shall I baptize Thee? The Father? But Thou bearest Him within Thee. The Son? But Thou Thyself art Him incarnate. The Holy Spirit? Thou knowest how to give Him to the mouths of the faithful. O God Who hast made Thyself manifest, have mercy upon us!”",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p20 Aposticha 1"
+       },
+       "label": "plain",
+       "tone": 2,
+       "composer": "Anatolius"
+      },
+      {
+       "text": "The sea beheld and fled, * Jordan turned back.",
+       "tier": 2,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p20 Aposticha verse 1"
+       },
+       "label": "refrain",
+       "sourceLabel": "Verse",
+       "label_inline": true
+      },
+      {
+       "text": "The waters saw Thee, O God, the waters saw Thee and were afraid; for the cherubim are unable to gaze upon Thy glory, and the seraphim cannot bear to look upon Thee; yet, standing before Thee in fear, the cherubim bear Thee up and the seraphim glorify Thy power. With them, O compassionate One, we declare Thy praise, saying: O God Who hast revealed Thyself, have mercy upon us!",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p20 Aposticha 2"
+       },
+       "label": "plain"
+      },
+      {
+       "text": "What aileth thee, O sea, that thou fleddest? * And thou Jordan, that thou didst turn back?",
+       "tier": 2,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p20 Aposticha verse 2"
+       },
+       "label": "refrain",
+       "sourceLabel": "Verse",
+       "label_inline": true
+      },
+      {
+       "text": "Today the Creator of heaven and earth approacheth the Jordan in the flesh; the Sinless One asketh baptism, that He may cleanse the world of the delusion of the enemy. And the Master of all is baptized by a servant, and through water granteth cleansing unto the human race. To Him let us cry aloud: O our God Who hast appeared, glory be to Thee!",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p21 Aposticha 3"
+       },
+       "label": "plain"
+      }
+     ],
+     "aposticha_closer": {
+      "text": "Beholding the Sun Who shone forth from the Virgin asking for baptism in the Jordan, the radiant luminary who shone forth from the barren woman cried out to Him with fear and joy: “Do Thou sanctify me by Thy divine epiphany, O Master!”",
+      "tier": 1,
+      "src": {
+       "file": "01-06.pdf",
+       "locus": "p21 Aposticha Glory, Both now"
+      },
+      "type": "of_the_feast",
+      "composer": "Theophanes",
+      "sourceLabel": "Glory ..., Both now ..., the composition of Theophanes, in Tone VI",
+      "tone": 6
+     },
+     "troparion_rubric": {
+      "text": "Then, “Now lettest Thou Thy servant...,” and Trisagion through Our Father ...",
+      "tier": 1,
+      "src": {
+       "file": "01-06.pdf",
+       "locus": "p21 Now lettest Thou Thy servant; Trisagion through Our Father"
+      }
+     },
+     "dismissal_troparion": {
+      "text": "When Thou, wast baptized in the Jordan, O Lord, * the worship of the Trinity was made manifest; * for the voice of the Father bare witness to Thee, * calling Thee His beloved Son. * And the Spirit in the form of a dove * confirmed the certainty of the word. * O Christ our God, Who hast appeared ** and enlightened the world, glory be to Thee.",
+      "tier": 2,
+      "src": {
+       "file": "01-06.pdf",
+       "locus": "p21 Troparion of the feast, Thrice"
+      },
+      "repeat": 3,
+      "sourceLabel": "Troparion of the feast, in Tone I",
+      "tone": 1
+     },
+     "closing_rubric": {
+      "text": "And the Blessing of the Loaves, as usual. Then, “Blessed be the name of the Lord from henceforth and forevermore!” (Thrice). And Psalm 33:",
+      "tier": 1,
+      "src": {
+       "file": "01-06.pdf",
+       "locus": "p21 The Blessing of the Loaves; Blessed be the name of the Lord; and Psalm 33"
+      }
+     },
+     "psalm33": [
+      {
+       "text": "I will bless the Lord at all times, * His praise shall continually be in my mouth. * In the Lord shall my soul be praised; * let the meek hear and be glad.",
+       "tier": 2,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p21 Psalm 33, verse group 1"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "O magnify the Lord with me, * and let us exalt His name together. * I sought the Lord, and He heard me, * and delivered me from all my tribulations.",
+       "tier": 2,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p21 Psalm 33, verse group 2"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Come unto Him, and be enlightened, * and your faces shall not be ashamed. * This poor man cried, and the Lord heard him, * and saved him out of all his tribulations.",
+       "tier": 2,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p21 Psalm 33, verse group 3"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "The angel of the Lord will encamp round about them that fear Him, * and will deliver them. * O taste and see that the Lord is good; * blessed is the man that hopeth in Him.",
+       "tier": 2,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p21 Psalm 33, verse group 4"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "O fear the Lord, all ye His saints; * for there is no want to them that fear Him. * Rich men have turned poor and gone hungry; * but they that seek the Lord shall not be deprived of any good thing.",
+       "tier": 2,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p21 Psalm 33, verse group 5"
+       },
+       "label": "refrain"
+      }
+     ]
+    },
+    "matins": {
+     "order": [
+      "troparion",
+      "sessional_1",
+      "sessional_2",
+      "megalynarion_rubric",
+      "megalynarion",
+      "megalynarion_verse_rubric",
+      "megalynarion_verse",
+      "megalynarion_closing_rubric",
+      "sessional_polyeleos",
+      "anabathmoi_rubric",
+      "prokeimenon",
+      "prokeimenon_verse",
+      "gospel_rubric",
+      "gospel",
+      "psalm50_rubric",
+      "psalm50_glory",
+      "psalm50_both_now",
+      "psalm50_verse_rubric",
+      "psalm50_sticheron",
+      "canon_rubric",
+      "canons",
+      "sessional_ode3",
+      "kontakion",
+      "ikos",
+      "exapostilarion",
+      "praises_rubric",
+      "praises",
+      "praises_glory",
+      "praises_closer",
+      "great_doxology_rubric",
+      "closing_rubric"
+     ],
+     "sessional_1": [
+      {
+       "text": "When Thou didst appear in the Jordan and wast baptized by the forerunner, O Christ our Savior, Thou wast borne witness to as the beloved Son; wherefore, Thou wast revealed as co-beginningless with the Father, and the Holy Spirit descended upon Thee. And, enlightened by Him, we cry aloud: Glory to God in Trinity!",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p22 Sessional 1"
+       },
+       "label": "plain",
+       "sourceLabel": "After the 1st chanting of the Psalter, the Sessional Hymn, in Tone III",
+       "spec_mel": "Awed by the beauty of thy virginity ...",
+       "tone": 3
+      },
+      {
+       "text": "Thou didst sanctify the streams of the Jordan and didst crush the might of sin, O Christ our God; Thou didst bow Thy head beneath the hand of the forerunner and hast saved the human race from deception. Wherefore, we entreat Thee: Save Thou our souls!",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p22 Sessional 1, at Glory, Both now"
+       },
+       "label": [
+        "glory",
+        "both_now"
+       ],
+       "sourceLabel": "Glory ..., Both now ..., Another Sessional Hymn, in Tone IV",
+       "spec_mel": "Go thou quickly before ...",
+       "tone": 4
+      }
+     ],
+     "sessional_2": [
+      {
+       "text": "Thou hast wrapped Thyself in the streams of the Jordan, O Thou Who dost most gloriously clothe Thyself in light, and Thou hast restored therein the nature of Adam, which had been corrupted by evil disobedience, O Word of God. Wherefore, we all praise and glorify Thy holy Epiphany.",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p22 Sessional 2"
+       },
+       "label": "plain",
+       "sourceLabel": "After the 2nd chanting of the Psalter, the Sessional Hymn, in Tone V",
+       "spec_mel": "The co-beginningless Word ...",
+       "tone": 5
+      },
+      {
+       "text": "Wherefore didst thou marvel, O River Jordan, seeing the Invisible One naked? “I beheld and trembled,” it said, “for how could I have desired not to be filled with awe of Him and withdraw?” The angels were filled with fear, beholding Him; heaven was affrighted, and the earth quaked; the sea, and all things visible and invisible, were troubled. Christ appeared in the Jordan, to sanctify the waters.",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p22 Sessional 2, at Glory, Both now"
+       },
+       "label": [
+        "glory",
+        "both_now"
+       ],
+       "sourceLabel": "Glory ..., Both now ..., Another Sessional Hymn, in Tone IV",
+       "spec_mel": "Joseph marveled ...",
+       "tone": 4
+      }
+     ],
+     "megalynarion_rubric": {
+      "text": "Polyeleos, and this magnification:",
+      "tier": 1,
+      "src": {
+       "file": "01-06.pdf",
+       "locus": "p22 magnification rubric"
+      }
+     },
+     "megalynarion": {
+      "text": "We magnify Thee, O Christ Bestower of life, Who for our sake wast baptized by John in the flesh, in the waters of the Jordan.",
+      "tier": 1,
+      "src": {
+       "file": "01-06.pdf",
+       "locus": "p22 Magnification"
+      },
+      "label_inline": true
+     },
+     "megalynarion_verse_rubric": {
+      "text": "Selected Psalm verses:",
+      "tier": 1,
+      "src": {
+       "file": "01-06.pdf",
+       "locus": "p22 Selected Psalm verses"
+      }
+     },
+     "megalynarion_verse": {
+      "text": "God be gracious unto us and bless us, and shine the light of Thy countenance upon us, and have mercy upon us.",
+      "tier": 1,
+      "src": {
+       "file": "01-06.pdf",
+       "locus": "p22 Selected Psalm verse"
+      },
+      "label": "refrain",
+      "sourceLabel": "A",
+      "label_inline": true
+     },
+     "megalynarion_closing_rubric": {
+      "text": "Glory ..., Both now ..., Alleluia ..., glory to Thee, O God! (Thrice)",
+      "tier": 1,
+      "src": {
+       "file": "01-06.pdf",
+       "locus": "p22 Glory, Both now, Alleluia, glory to Thee, O God (Thrice)"
+      }
+     },
+     "sessional_polyeleos": [
+      {
+       "text": "Come, O ye faithful, let us behold where Christ was baptized, that after Him we may follow to the River Jordan to the voice of one crying in the wilderness, and there may see the Creator of Adam touched by the hand of His servant, in His ineffable tender compassion; and may cry aloud to Him: Thou hast come and revealed Thyself, to sanctify the waters in the Jordan!",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p23 Polyeleos sessional"
+       },
+       "label": "plain",
+       "sourceLabel": "After the Polyeleos, the Sessional Hymn, in Tone IV",
+       "spec_mel": "Joseph marveled ...",
+       "tone": 4
+      },
+      {
+       "text": "Glory ..., Both now ..., the foregoing is repeated.",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p23 Polyeleos sessional repeat device"
+       },
+       "label": [
+        "glory",
+        "both_now"
+       ]
+      }
+     ],
+     "anabathmoi_rubric": {
+      "text": "Song of Ascents, the first antiphon of Tone IV.",
+      "tier": 1,
+      "src": {
+       "file": "01-06.pdf",
+       "locus": "p23 Song of Ascents rubric"
+      }
+     },
+     "prokeimenon": {
+      "text": "The sea beheld and fled, * Jordan turned back.",
+      "tier": 2,
+      "src": {
+       "file": "01-06.pdf",
+       "locus": "p23 Prokeimenon"
+      },
+      "sourceLabel": "Prokeimenon, in Tone IV",
+      "label_inline": true,
+      "tone": 4
+     },
+     "prokeimenon_verse": {
+      "text": "What aileth thee, O sea, that thou fleddest? and thou Jordan, that thou didst turn back?",
+      "tier": 1,
+      "src": {
+       "file": "01-06.pdf",
+       "locus": "p23 Prokeimenon verse"
+      },
+      "label": "refrain",
+      "sourceLabel": "Verse",
+      "label_inline": true
+     },
+     "gospel_rubric": {
+      "text": "Let every breath praise the Lord.",
+      "tier": 1,
+      "src": {
+       "file": "01-06.pdf",
+       "locus": "p23 Let every breath"
+      }
+     },
+     "gospel": {
+      "heading": "GOSPEL ACCORDING TO ST. MARK,",
+      "src": {
+       "file": "01-06.pdf",
+       "locus": "p23 Matins Gospel"
+      },
+      "citation_verbatim": "§ 2 (MK. 1: 9-11)",
+      "citation": {
+       "book": "Mark",
+       "chapter": 1,
+       "verses": "9-11",
+       "pericope_number": 2
+      },
+      "citation_basis": "printed"
+     },
+     "psalm50_rubric": {
+      "text": "After Psalm 50:",
+      "tier": 1,
+      "src": {
+       "file": "01-06.pdf",
+       "locus": "p23 After Psalm 50"
+      }
+     },
+     "psalm50_glory": {
+      "text": "Let all things rejoice today, for Christ hath been baptized in the Jordan!",
+      "tier": 1,
+      "src": {
+       "file": "01-06.pdf",
+       "locus": "p23 After Psalm 50, Glory"
+      },
+      "label": "glory",
+      "sourceLabel": "Glory ...,",
+      "label_inline": true
+     },
+     "psalm50_both_now": {
+      "text": "Let all things rejoice today, for Christ hath been baptized in the Jordan!",
+      "tier": 1,
+      "src": {
+       "file": "01-06.pdf",
+       "locus": "p23 After Psalm 50, Both now"
+      },
+      "label": "both_now",
+      "sourceLabel": "Both now ...,",
+      "label_inline": true
+     },
+     "psalm50_verse_rubric": {
+      "text": "And after “Have mercy on us, O God, have mercy on us ...,”",
+      "tier": 1,
+      "src": {
+       "file": "01-06.pdf",
+       "locus": "p23 Have mercy on us O God"
+      }
+     },
+     "psalm50_sticheron": {
+      "text": "God the Word appeared in the flesh unto the race of mankind and stood forth to be baptized in the Jordan. And the forerunner said to Him: “How can I stretch forth my hand and touch the head of Thee Who holdest all things? Even though Thou art Mary’s Child, yet do I know Thee to be the pre-eternal God, Who art hymned by the seraphim and goest about on the earth. A servant knoweth not how to baptize his master. O unapproachable Lord, glory be to Thee!”",
+      "tier": 1,
+      "src": {
+       "file": "01-06.pdf",
+       "locus": "p23 After Psalm 50 sticheron"
+      },
+      "sourceLabel": "We chant this Sticheron, in Tone VI",
+      "tone": 6
+     },
+     "canon_rubric": {
+      "text": "Two canons, the Irmoi of both of which are chanted twice, the Troparia repeated to make up 12, after which the first choir chanteth the Irmos of Canon I, and the second choir chanteth the Irmos of Canon II.",
+      "tier": 1,
+      "src": {
+       "file": "01-06.pdf",
+       "locus": "p23 Canon rubric"
+      }
+     },
+     "canons": [
+      {
+       "title": "Canon I of the Feast, the acrostic whereof is: “Baptism is the cleansing of mortals’ sins”, the composition of Cosmas the Monk, in Tone II:",
+       "composer": "Cosmas the Monk",
+       "tone": 2,
+       "acrostic": "Baptism is the cleansing of mortals’ sins",
+       "odes": {
+        "1": {
+         "irmos": {
+          "text": "The Lord mighty in battle * uncovered the foundation of the deep * and led His servants on dry ground; * but He covered their adversaries with the waters, * for He hath been glorified.",
+          "tier": 2,
+          "src": {
+           "file": "01-06.pdf",
+           "locus": "p24 Ode 1 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "The Lord, the King of the ages, restoreth corrupted Adam with the streams of the Jordan and crusheth the heads of the serpents who make their nest therein, for He hath been glorified.",
+           "tier": 1,
+           "src": {
+            "file": "01-06.pdf",
+            "locus": "p24 Ode 1 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "The Lord Who became incarnate of the Virgin, clothing material flesh in the immaterial fire of the Godhead, doth wrap Himself in the water of the Jordan, for He hath been glorified.",
+           "tier": 1,
+           "src": {
+            "file": "01-06.pdf",
+            "locus": "p24 Ode 1 troparion 2"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "He Who washeth away the defilement of men, cleanseth Himself for them in the Jordan desiring to make Himself like unto them yet remaining as He was before, the Lord Who enlighteneth those in darkness, for He hath been glorified.",
+           "tier": 1,
+           "src": {
+            "file": "01-06.pdf",
+            "locus": "p24 Ode 1 troparion 3"
+           },
+           "label": "plain"
+          }
+         ]
+        },
+        "3": {
+         "irmos": {
+          "text": "The Lord who granteth strength unto our kings, * and exalteth the horn of His anointed, * is born of a Virgin and cometh unto baptism. * Therefore let us, the faithful, cry aloud: * None is as holy as our God.",
+          "tier": 2,
+          "src": {
+           "file": "01-06.pdf",
+           "locus": "p24 Ode 3 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "O Church of Christ, who of old wast barren and grievously childless, be glad today; for by water and the Spirit children have been born unto thee, who cry out with faith: There is none as holy as our God!",
+           "tier": 1,
+           "src": {
+            "file": "01-06.pdf",
+            "locus": "p24 Ode 3 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "In the wilderness the forerunner crieth out with aloud voice: “Prepare ye the ways of Christ and make straight the paths of our God, crying out with faith: There is none as holy as our God!”",
+           "tier": 1,
+           "src": {
+            "file": "01-06.pdf",
+            "locus": "p24 Ode 3 troparion 2"
+           },
+           "label": "plain"
+          }
+         ]
+        },
+        "4": {
+         "irmos": {
+          "text": "I heard, O Lord, Thy voice, * which Thou didst call the voice of one crying in the wilderness, * for Thou didst thunder over the multitude of waters, * bearing witness to Thy Son. * And, wholly filled with the Spirit which had descended, * He cried aloud: * Thou art Christ, the Wisdom and Power of God!",
+          "tier": 2,
+          "src": {
+           "file": "01-06.pdf",
+           "locus": "p25 Ode 4 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "“Who hath ever seen the sun cleansed which is most bright by nature?” the herald crieth out. “Am I then to wash with water Thee, the Effulgence of glory, the Image of the ever-existent Father? Am I, who am grass, to touch Thy divinity? For Thou art Christ, the Wisdom and Power of God!”",
+           "tier": 1,
+           "src": {
+            "file": "01-06.pdf",
+            "locus": "p25 Ode 4 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "“When he happened upon Thee, Moses showed the divine reverence he felt, for he understood that it was Thee Who spake out of the bush; and he straightway averted his face. How, then, can I gaze directly at Thee? How can I touch Thee with my hand? For Thou art Christ, the Wisdom and Power of God!”",
+           "tier": 1,
+           "src": {
+            "file": "01-06.pdf",
+            "locus": "p25 Ode 4 troparion 2"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "“Wisely doing what is spiritual, and being honored with speech, yet am I in awe before inanimate things. For if I baptize Thee, the mountain which smoked with fire, the sea which parted in twain and this Jordan which turned back will be mine accusers. For Thou art Christ, the Wisdom and Power of God!”",
+           "tier": 1,
+           "src": {
+            "file": "01-06.pdf",
+            "locus": "p25 Ode 4 troparion 3"
+           },
+           "label": "plain"
+          }
+         ]
+        },
+        "5": {
+         "irmos": {
+          "text": "Jesus, the Prince of Life, * hath come to set loose from condemnation * Adam the first-formed man; * and though as God He needeth no cleansing, * yet for the sake of fallen man He is cleansed in the Jordan. * In its streams He slew the enmity * and bestoweth the peace that passeth all understanding.",
+          "tier": 2,
+          "src": {
+           "file": "01-06.pdf",
+           "locus": "p26 Ode 5 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "When countless people went down to be baptized of John, Thou Thyself didst stand in their midst. And he announced to those present: “Who hath told you, O rebellious ones, to avoid the impending wrath? Bring forth fruits worthy of Christ; for He standeth before you, granting peace.”",
+           "tier": 1,
+           "src": {
+            "file": "01-06.pdf",
+            "locus": "p26 Ode 5 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Standing in their midst, the Creator and Fashioner alone trieth the hearts of all; and taking his winnowing-fan in His hand, He doth all-wisely separate the harvest of the whole world, letting the chaff fall away, granting eternal life to the fruitful.",
+           "tier": 1,
+           "src": {
+            "file": "01-06.pdf",
+            "locus": "p26 Ode 5 troparion 2"
+           },
+           "label": "plain"
+          }
+         ]
+        },
+        "6": {
+         "irmos": {
+          "text": "The Voice of the Word, the Candlestick of the Light, * the Morning Star and Forerunner of the Sun, * cried in the wilderness to all the peoples: * ‘Repent and be cleansed beforehand. * For lo, Christ is at hand, * Who delivereth the world from corruption.",
+          "tier": 2,
+          "src": {
+           "file": "01-06.pdf",
+           "locus": "p27 Ode 6 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "Christ, Who was begotten incorruptibly of God the Father, hath become incarnate of the Virgin without defilement. The forerunner teacheth that it is not possible to loose the sandals, the bond between the Word and us, of Him Who delivereth mortals from deception.",
+           "tier": 1,
+           "src": {
+            "file": "01-06.pdf",
+            "locus": "p27 Ode 6 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Christ shall baptize His enemies, who do not acknowledge Him as God, with the uttermost fire; but He shall restore with the water of grace those who accept His divinity, delivering them from their transgressions.",
+           "tier": 1,
+           "src": {
+            "file": "01-06.pdf",
+            "locus": "p27 Ode 6 troparion 2"
+           },
+           "label": "plain"
+          }
+         ]
+        },
+        "7": {
+         "irmos": {
+          "text": "The breath of the wind heavy with dew * and the descent of the angel of God * preserved the Holy children from all harm, * as they walked in the fiery furnace. * Refreshed with dew in the flames, * they sang in thanksgiving: * ‘Blessed and supremely praised art Thou, * O Lord God of our fathers.’",
+          "tier": 2,
+          "src": {
+           "file": "01-06.pdf",
+           "locus": "p28 Ode 7 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "As in heaven, with trembling and wonder the angelic hosts stood before Thee in the Jordan, gazing at the extent of God’s condescension; for the God of our fathers, Who holdeth the firmament of the waters above, stood, incarnate as a man, in the waters.",
+           "tier": 1,
+           "src": {
+            "file": "01-06.pdf",
+            "locus": "p28 Ode 7 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "The cloud and the sea of old prefigured the wonder of divine baptism, for the ancient people of the law were baptized therein when they fled Egypt. The sea was an image of the water, and the cloud was an image of the Spirit, whereby we are made perfect. And we cry out: Blessed art Thou, O Lord God, forever!",
+           "tier": 1,
+           "src": {
+            "file": "01-06.pdf",
+            "locus": "p28 Ode 7 troparion 2"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "O all ye faithful, in Him have we received perfection; and, theologizing continually with the angels let us glorify the Father, the Son and the Holy Spirit. For, lo! the consubstantial Trinity of Hypostases is the one God. To Him do we chant: Blessed art Thou, O Lord God, forever!",
+           "tier": 1,
+           "src": {
+            "file": "01-06.pdf",
+            "locus": "p28 Ode 7 troparion 3"
+           },
+           "label": "plain"
+          }
+         ]
+        },
+        "8": {
+         "irmos": {
+          "text": "The Babylonian furnace, as it poured forth dew, * foreshadowed a marvelous mystery: * how the Jordan should receive in its streams the immaterial fire, * and should encompass the Creator, * when He was baptized in the flesh. * Him do ye peoples bless and supremely exalt throughout all ages.",
+          "tier": 2,
+          "src": {
+           "file": "01-06.pdf",
+           "locus": "p29 Ode 8 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "“Put aside all fear,” the Redeemer said to the forerunner; “Obey Me, in that I am good, and touch Me, for this have I become by nature. Submit to My commands and baptize Me Who am come down.” Him do the people bless and supremely exalt throughout all ages.",
+           "tier": 1,
+           "src": {
+            "file": "01-06.pdf",
+            "locus": "p29 Ode 8 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "When the Baptist heard the words of the Master, he stretched forth his hand with trembling, and as he touched the head of his Creator he cried out to Him Who was being baptized: “Sanctify me, for Thou art my God, Whom the people bless and supremely exalt throughout all ages!”",
+           "tier": 1,
+           "src": {
+            "file": "01-06.pdf",
+            "locus": "p29 Ode 8 troparion 2"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "The Trinity was revealed in the Jordan, for the Father, the all-divine Essence Himself, announced: “This One Who is baptized is my beloved Son!” And the Spirit came upon Him Who was like unto Him, Whom the people bless and supremely exalt throughout all ages.",
+           "tier": 1,
+           "src": {
+            "file": "01-06.pdf",
+            "locus": "p29 Ode 8 troparion 3"
+           },
+           "label": "plain"
+          }
+         ]
+        },
+        "9": {
+         "preface": [
+          {
+           "text": "At ODE IX the brethren again light the candles. We do not chant the Magnificat, but sing instead the refrains of the feast:",
+           "tier": 1,
+           "src": {
+            "file": "01-06.pdf",
+            "locus": "p29 Ode 9 preface rubric"
+           },
+           "label": "rubric"
+          },
+          {
+           "text": "Magnify, O my soul, the most pure Virgin Theotokos, who is more honorable than the armies on high.",
+           "tier": 1,
+           "src": {
+            "file": "01-06.pdf",
+            "locus": "p29 Ode 9 preface refrain"
+           },
+           "label": "refrain",
+           "sourceLabel": "Refrain",
+           "label_inline": true
+          }
+         ],
+         "irmos": {
+          "text": "Every tongue is at a loss to praise thee as is due: * even a spirit from the world above is filled with dizziness, * when it seeketh to sing thy praises, O Theotokos. * But since thou art good, accept our faith: * Thou knowest well our love inspired by God, * for thou art the Protector of Christians and we magnify thee.",
+          "tier": 2,
+          "src": {
+           "file": "01-06.pdf",
+           "locus": "p30 Ode 9 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "Then the second choir chanteth the same refrain and Irmos.",
+           "tier": 1,
+           "src": {
+            "file": "01-06.pdf",
+            "locus": "p30 Ode 9 Canon I rubric"
+           },
+           "label": "rubric"
+          },
+          {
+           "text": "Magnify, O my soul, Him Who asketh baptism of the forerunner.",
+           "tier": 1,
+           "src": {
+            "file": "01-06.pdf",
+            "locus": "p30 Ode 9 Canon I refrain"
+           },
+           "label": "refrain",
+           "sourceLabel": "Refrain",
+           "label_inline": true
+          },
+          {
+           "text": "O David, come thou in spirit to the enlightened and chant, saying: “Approach God now with faith and be illumined! Lowly Adam cried out in his fall, and the Lord heard him, and, coming to the streams of the Jordan, He restored the corrupted one.”",
+           "tier": 1,
+           "src": {
+            "file": "01-06.pdf",
+            "locus": "p30 Ode 9 Canon I 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Magnify, O my soul, Him Who came to be baptized in the Jordan.",
+           "tier": 1,
+           "src": {
+            "file": "01-06.pdf",
+            "locus": "p30 Ode 9 Canon I refrain"
+           },
+           "label": "refrain",
+           "sourceLabel": "Refrain",
+           "label_inline": true
+          },
+          {
+           "text": "O David, come thou in spirit to the enlightened and chant, saying: “Approach God now with faith and be illumined! Lowly Adam cried out in his fall, and the Lord heard him, and, coming to the streams of the Jordan, He restored the corrupted one.”",
+           "tier": 1,
+           "src": {
+            "file": "01-06.pdf",
+            "locus": "p30 Ode 9 Canon I 2"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Magnify, O my soul, Him to Whom the Father’s voice bore witness.",
+           "tier": 1,
+           "src": {
+            "file": "01-06.pdf",
+            "locus": "p30 Ode 9 Canon I refrain"
+           },
+           "label": "refrain",
+           "sourceLabel": "Refrain",
+           "label_inline": true
+          },
+          {
+           "text": "Isaiah saith: “Change your ways and cleanse yourselves; leave off your wickedness in the face of the Lord! Ye who thirst, go to the living Water; for Christ sprinkleth with water those who have recourse to Him with faith, renewing them, and He baptizeth with the Spirit unto life which ageth not.”",
+           "tier": 1,
+           "src": {
+            "file": "01-06.pdf",
+            "locus": "p30 Ode 9 Canon I 3"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Magnify, O my soul, the One of the Trinity Who bowed His head and received baptism.",
+           "tier": 1,
+           "src": {
+            "file": "01-06.pdf",
+            "locus": "p30 Ode 9 Canon I refrain"
+           },
+           "label": "refrain",
+           "sourceLabel": "Refrain",
+           "label_inline": true
+          },
+          {
+           "text": "Isaiah saith: “Change your ways and cleanse yourselves; leave off your wickedness in the face of the Lord! Ye who thirst, go to the living Water; for Christ sprinkleth with water those who have recourse to Him with faith, renewing them, and He baptizeth with the Spirit unto life which ageth not.”",
+           "tier": 1,
+           "src": {
+            "file": "01-06.pdf",
+            "locus": "p30 Ode 9 Canon I 4"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "O prophet, come unto Me! Stretch forth thy hand, and baptize Me!",
+           "tier": 1,
+           "src": {
+            "file": "01-06.pdf",
+            "locus": "p30 Ode 9 Canon I refrain"
+           },
+           "label": "refrain",
+           "sourceLabel": "Refrain",
+           "label_inline": true
+          },
+          {
+           "text": "By grace and the seal are we preserved, O ye faithful; for as of old the blood-smeared lintels permitted the Hebrews to escape the destroyer, so shall the laver of regeneration be for us a divine exodus. And henceforth we shall see the never-waning light of the Trinity.",
+           "tier": 1,
+           "src": {
+            "file": "01-06.pdf",
+            "locus": "p30 Ode 9 Canon I 5"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "O prophet, suffer it to be so now, and baptize Me Who so desire; for I have come to fulfill all righteousness.",
+           "tier": 1,
+           "src": {
+            "file": "01-06.pdf",
+            "locus": "p30 Ode 9 Canon I refrain"
+           },
+           "label": "refrain",
+           "sourceLabel": "Refrain",
+           "label_inline": true
+          },
+          {
+           "text": "By grace and the seal are we preserved, O ye faithful; for as of old the blood-smeared lintels permitted the Hebrews to escape the destroyer, so shall the laver of regeneration be for us a divine exodus. And henceforth we shall see the never-waning light of the Trinity.",
+           "tier": 1,
+           "src": {
+            "file": "01-06.pdf",
+            "locus": "p30 Ode 9 Canon I 6"
+           },
+           "label": "plain"
+          }
+         ]
+        }
+       }
+      },
+      {
+       "title": "Canon II of the Feast, in Tone II, the composition of St. John of Damascus:",
+       "composer": "John of Damascus",
+       "tone": 2,
+       "odes": {
+        "1": {
+         "irmos": {
+          "text": "Israel traversed the stormy depths of the sea, * which had straightway become as dry land; * but the dark waters engulfed the chief captains of Egypt * in a watery grave, * by the mighty power of the right hand of the Master.",
+          "tier": 2,
+          "src": {
+           "file": "01-06.pdf",
+           "locus": "p24 Ode 1 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "When the Light of the radiant Dawn shone forth upon mortal mankind, coming forth from the wilderness to the waters of the Jordan Thou O King of the Sun, didst bow Thy neck before him that Thou mightest ransom our forefather from the minions of darkness and cleanse creation of all defilement.",
+           "tier": 1,
+           "src": {
+            "file": "01-06.pdf",
+            "locus": "p24 Ode 1 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "O beginningless Word, Thou hast buried mankind with Thyself in the stream, and Thou dost lead him forth new again, that had been corrupted by deception; and the mighty voice of the Father testifieth to Thee ineffably, saying: This is My beloved Son, the Child Who is equal to Me by nature.",
+           "tier": 1,
+           "src": {
+            "file": "01-06.pdf",
+            "locus": "p24 Ode 1 troparion 2"
+           },
+           "label": "plain"
+          }
+         ]
+        },
+        "3": {
+         "irmos": {
+          "text": "From the ancient snares have we all been set loose, * and the teeth of the lions have been smashed asunder. * Let us then rejoice with great joy * and open wide our mouths, * weaving with words a sweet hymn to the Word, * Who delighteth in bestowing gifts upon us.",
+          "tier": 2,
+          "src": {
+           "file": "01-06.pdf",
+           "locus": "p25 Ode 3 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "He who once assumed the form of a malignant serpent and planted death in the garden of creation, is now cast into darkness by Christ’s coming in the flesh; and by assailing the Master, the Dawn which hath shone forth upon us, he hath crushed his own hateful head.",
+           "tier": 1,
+           "src": {
+            "file": "01-06.pdf",
+            "locus": "p25 Ode 3 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "The Master draweth to Himself the divinely fashioned nature of mankind, which had been overcome by the tyranny of greed; and He restoreth mortals, granting them a new birth, and accomplishing thereby a mighty work; for He is come to cleanse our nature.",
+           "tier": 1,
+           "src": {
+            "file": "01-06.pdf",
+            "locus": "p25 Ode 3 troparion 2"
+           },
+           "label": "plain"
+          }
+         ]
+        },
+        "4": {
+         "irmos": {
+          "text": "Purified by the fire of a mystical vision, * the prophet praiseth the restoration of mankind; * and, filled with the inspiration of the Spirit, * he lifteth up his voice to reveal the incarnation of the ineffable Word, * by Whom the dominion of the mighty hath been abolished.",
+          "tier": 2,
+          "src": {
+           "file": "01-06.pdf",
+           "locus": "p26 Ode 4 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "O most radiant Word, Who hast been sent forth by the Father, Thou comest to repel utterly the night of evil darkness and to uproot the sins of men, and by Thy baptism to draw forth children of light from the streams of the Jordan, O good One.",
+           "tier": 1,
+           "src": {
+            "file": "01-06.pdf",
+            "locus": "p26 Ode 4 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "When he saw in very truth the Word Who had been foretold, the herald bore witness of Him to creation, and cried, plainly saying, This is He Who was before me, yet cometh after. Though like us in form, He hath shone forth with divine power to take away our hateful sin!",
+           "tier": 1,
+           "src": {
+            "file": "01-06.pdf",
+            "locus": "p26 Ode 4 troparion 2"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "That He might bring His own back to the life-giving pastures of paradise, the Word of God falleth upon the lairs of the dragons, and destroying their manifold snares, he assaileth him who hath bruised all mankind, and, imprisoning him, delivereth creation.",
+           "tier": 1,
+           "src": {
+            "file": "01-06.pdf",
+            "locus": "p26 Ode 4 troparion 3"
+           },
+           "label": "plain"
+          }
+         ]
+        },
+        "5": {
+         "irmos": {
+          "text": "Washed clean of the poison of the dark and defiled enemy * by the cleansing of the Spirit, * we have set out upon a new path * which leadeth to unapproachable joy, * to which only they whom God hath reconciled with himself * can draw near.",
+          "tier": 2,
+          "src": {
+           "file": "01-06.pdf",
+           "locus": "p26 Ode 5 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "The Creator, beholding him whom He had formed of dust bound by inescapable bonds in the darkness of sin, raised him up and laid him on His shoulders; and now, in the midst of abundant waters, He washeth him clean from the ancient shame of Adam’s sinful inclination.",
+           "tier": 1,
+           "src": {
+            "file": "01-06.pdf",
+            "locus": "p26 Ode 5 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "With piety let us eagerly make haste to the most pure wellsprings of the stream of salvation, and, gazing upon the Word Who hath come forth from the incorrupt Virgin, let us drink the pure water which quencheth our holy thirst, gently healing the infirmity of the world.",
+           "tier": 1,
+           "src": {
+            "file": "01-06.pdf",
+            "locus": "p27 Ode 5 troparion 2"
+           },
+           "label": "plain"
+          }
+         ]
+        },
+        "6": {
+         "irmos": {
+          "text": "With a supremely blessed voice * the Father revealed His Beloved One, * Whom He had begotten from the womb. * Verily, saith He, this is the splendid Son, * of the same nature as Myself, * and He hath come forth from the human race. * He is My living Word, * Who by My providence hath become a man.",
+          "tier": 2,
+          "src": {
+           "file": "01-06.pdf",
+           "locus": "p27 Ode 6 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "The prophet, mysteriously swallowed up for the space of three nights in the belly of the sea monster, came forth again, making manifest beforehand to all our regeneration in the last times, and our deliverance from the dragon that slayeth mankind.",
+           "tier": 1,
+           "src": {
+            "file": "01-06.pdf",
+            "locus": "p27 Ode 6 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "When the shining vaults of heaven were opened, he who knew the Scriptures beheld the Spirit, Who proceedeth from the Father and abideth in the most pure Word, descending in ineffable manner in the form of a dove; and he commanded the multitudes to hasten to the Master.",
+           "tier": 1,
+           "src": {
+            "file": "01-06.pdf",
+            "locus": "p27 Ode 6 troparion 2"
+           },
+           "label": "plain"
+          }
+         ]
+        },
+        "7": {
+         "irmos": {
+          "text": "He Who burnt the heads of the dragons in the waters, * cooled the lofty flame * that encircled the pious youths in the furnace; * He it is that doth wash away all the unbearable gloom of sin * by the dew of the Spirit.",
+          "tier": 2,
+          "src": {
+           "file": "01-06.pdf",
+           "locus": "p28 Ode 7 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "The fierce Assyrian flame that prefigured Thee hast Thou quenched, transforming it into dew. And now, O Christ, Thou hast clothed Thyself in water as in flame, and Thou burnest up the harmful malice hidden in its depths, which calleth men to fall with stumbling step.",
+           "tier": 1,
+           "src": {
+            "file": "01-06.pdf",
+            "locus": "p28 Ode 7 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "When the Jordan was parted of old, the people of Israel passed clean over it on dry ground, prefiguring Thee, O most powerful Lord, Who now bearest up creation in the waters without touching it, leading it to a better and imperishable path.",
+           "tier": 1,
+           "src": {
+            "file": "01-06.pdf",
+            "locus": "p28 Ode 7 troparion 2"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "We know that in the beginning Thou didst, in Thy mercy, bring the waters of the flood upon the earth to destroy every living creature that Thou hadst made. And now, O Christ, Who workest wonders strange and most great, Thou hast drowned sin in the waters of Thy compassion, unto the salvation of mortal men.",
+           "tier": 1,
+           "src": {
+            "file": "01-06.pdf",
+            "locus": "p28 Ode 7 troparion 3"
+           },
+           "label": "plain"
+          }
+         ]
+        },
+        "8": {
+         "irmos": {
+          "text": "Creation hath found itself set free, * and those who previously sat in darkness are now sons of light; * alone the prince of darkness moaneth, * wherefore let His inheritance * which was formerly in misery * now bless Him Who hath accomplished this.",
+          "tier": 2,
+          "src": {
+           "file": "01-06.pdf",
+           "locus": "p29 Ode 8 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "The three godly children, sprinkled with dew in the midst of the fire, plainly prefigured how the transcendent Nature, which is resplendent with most radiant rays of threefold holiness, doth, through human nature, mercifully consume all pernicious falsehood with the fire of dew.",
+           "tier": 1,
+           "src": {
+            "file": "01-06.pdf",
+            "locus": "p29 Ode 8 troparion 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Let the whole of earthly creation be clothed in white, for this day it is raised up from its fall to heaven; and, washed and most splendidly cleansed in the flowing waters by the Word, by Whom all things are preserved, it hath escaped its former sins.",
+           "tier": 1,
+           "src": {
+            "file": "01-06.pdf",
+            "locus": "p29 Ode 8 troparion 2"
+           },
+           "label": "plain"
+          }
+         ]
+        },
+        "9": {
+         "preface": [
+          {
+           "text": "Then the first choir chanteth the refrain of Canon II:",
+           "tier": 1,
+           "src": {
+            "file": "01-06.pdf",
+            "locus": "p30 Ode 9 Canon II preface rubric"
+           },
+           "label": "rubric"
+          },
+          {
+           "text": "Today the Master boweth His head beneath the hand of the forerunner.",
+           "tier": 1,
+           "src": {
+            "file": "01-06.pdf",
+            "locus": "p31 Ode 9 Canon II preface refrain"
+           },
+           "label": "refrain",
+           "sourceLabel": "Refrain",
+           "label_inline": true
+          }
+         ],
+         "irmos": {
+          "text": "The wonders of thy birthgiving pass all understanding, * O all-pure Bride, blessed Mother! * Through thee we have received the most perfect salvation, * wherefore we praise our Benefactor as is meet and right, * bearing a hymn of thanksgiving unto Him as a gift.",
+          "tier": 2,
+          "src": {
+           "file": "01-06.pdf",
+           "locus": "p31 Ode 9 irmos"
+          },
+          "sourceLabel": "Irmos",
+          "label_inline": true
+         },
+         "items": [
+          {
+           "text": "And the second choir likewise chanteth the refrain and the Irmos, whereupon the remaining refrains are alternated with the Troparia, as indicated.",
+           "tier": 1,
+           "src": {
+            "file": "01-06.pdf",
+            "locus": "p31 Ode 9 Canon II rubric"
+           },
+           "label": "rubric"
+          },
+          {
+           "text": "Today John doth baptize the Master in the streams of the Jordan.",
+           "tier": 1,
+           "src": {
+            "file": "01-06.pdf",
+            "locus": "p31 Ode 9 Canon II refrain"
+           },
+           "label": "refrain",
+           "sourceLabel": "Refrain",
+           "label_inline": true
+          },
+          {
+           "text": "That which was revealed to Moses in the bush we see here fulfilled in wondrous manner; for as it bore fire, yet was not consumed, so hath the Virgin been preserved, who gaveth birth unto the Benefactor Who bringeth us light, and the streams of the Jordan suffered no harm when they received Him.",
+           "tier": 1,
+           "src": {
+            "file": "01-06.pdf",
+            "locus": "p31 Ode 9 Canon II 1"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Today the Master burieth the sin of man in the waters.",
+           "tier": 1,
+           "src": {
+            "file": "01-06.pdf",
+            "locus": "p31 Ode 9 Canon II refrain"
+           },
+           "label": "refrain",
+           "sourceLabel": "Refrain",
+           "label_inline": true
+          },
+          {
+           "text": "That which was revealed to Moses in the bush we see here fulfilled in wondrous manner; for as it bore fire, yet was not consumed, so hath the Virgin been preserved, who gaveth birth unto the Benefactor Who bringeth us light, and the streams of the Jordan suffered no harm when they received Him.",
+           "tier": 1,
+           "src": {
+            "file": "01-06.pdf",
+            "locus": "p31 Ode 9 Canon II 2"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Today the Master is borne witness to from on high as the beloved Son.",
+           "tier": 1,
+           "src": {
+            "file": "01-06.pdf",
+            "locus": "p31 Ode 9 Canon II refrain"
+           },
+           "label": "refrain",
+           "sourceLabel": "Refrain",
+           "label_inline": true
+          },
+          {
+           "text": "O beginningless King, through the communion of the Spirit dost Thou anoint and make perfect the nature of mankind, and cleansing it in the pure streams of baptism, putting the arrogant might of darkness to shame, Thou now dost raise it up to eternal life.",
+           "tier": 1,
+           "src": {
+            "file": "01-06.pdf",
+            "locus": "p31 Ode 9 Canon II 3"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Today the Master hath come to sanctify the nature of water.",
+           "tier": 1,
+           "src": {
+            "file": "01-06.pdf",
+            "locus": "p31 Ode 9 Canon II refrain"
+           },
+           "label": "refrain",
+           "sourceLabel": "Refrain",
+           "label_inline": true
+          },
+          {
+           "text": "O beginningless King, through the communion of the Spirit dost Thou anoint and make perfect the nature of mankind, and cleansing it in the pure streams of baptism, putting the arrogant might of darkness to shame, Thou now dost raise it up to eternal life.",
+           "tier": 1,
+           "src": {
+            "file": "01-06.pdf",
+            "locus": "p31 Ode 9 Canon II 4"
+           },
+           "label": "plain"
+          },
+          {
+           "text": "Today the Master receiveth baptism at the hand of the forerunner.",
+           "tier": 1,
+           "src": {
+            "file": "01-06.pdf",
+            "locus": "p31 Ode 9 Canon II refrain"
+           },
+           "label": "refrain",
+           "sourceLabel": "Refrain",
+           "label_inline": true
+          },
+          {
+           "text": "O beginningless King, through the communion of the Spirit dost Thou anoint and make perfect the nature of mankind, and cleansing it in the pure streams of baptism, putting the arrogant might of darkness to shame, Thou now dost raise it up to eternal life.",
+           "tier": 1,
+           "src": {
+            "file": "01-06.pdf",
+            "locus": "p31 Ode 9 Canon II 5"
+           },
+           "label": "plain"
+          }
+         ],
+         "closing": [
+          {
+           "text": "Then both choirs, going down together, chant the first refrain of the feast and the Irmos of Canon I:",
+           "tier": 1,
+           "src": {
+            "file": "01-06.pdf",
+            "locus": "p31 Ode 9 closing rubric"
+           },
+           "label": "rubric"
+          },
+          {
+           "text": "Magnify, O my soul, the most pure Virgin Theotokos, who is more honorable than the armies on high.",
+           "tier": 1,
+           "src": {
+            "file": "01-06.pdf",
+            "locus": "p31 Ode 9 closing refrain"
+           },
+           "label": "refrain",
+           "sourceLabel": "Refrain",
+           "label_inline": true
+          },
+          {
+           "text": "Every tongue is at a loss to praise thee as is due: * even a spirit from the world above is filled with dizziness, * when it seeketh to sing thy praises, O Theotokos. * But since thou art good, accept our faith: * Thou knowest well our love inspired by God, * for thou art the Protector of Christians and we magnify thee.",
+           "tier": 2,
+           "src": {
+            "file": "01-06.pdf",
+            "locus": "p32 Katavasia I"
+           },
+           "label": "plain",
+           "sourceLabel": "Katavasia I",
+           "label_inline": true
+          },
+          {
+           "text": "Followed by the refrain and Irmos of Canon II:",
+           "tier": 1,
+           "src": {
+            "file": "01-06.pdf",
+            "locus": "p32 Ode 9 closing, Canon II rubric"
+           },
+           "label": "rubric"
+          },
+          {
+           "text": "Today the Master boweth His head beneath the hand of the forerunner.",
+           "tier": 1,
+           "src": {
+            "file": "01-06.pdf",
+            "locus": "p32 Ode 9 closing, Canon II refrain"
+           },
+           "label": "refrain",
+           "sourceLabel": "Refrain",
+           "label_inline": true
+          }
+         ],
+         "katavasia": {
+          "text": "The wonders of thy birthgiving pass all understanding, * O most pure Bride, blessed Mother! * Through thee we have received the most perfect salvation, * wherefore we praise our Benefactor as is meet and right, * bearing a hymn of thanksgiving unto Him as a gift.",
+          "tier": 2,
+          "src": {
+           "file": "01-06.pdf",
+           "locus": "p32 Katavasia II"
+          },
+          "sourceLabel": "Katavasia II",
+          "label_inline": true
+         },
+         "katavasia_rubric": {
+          "text": "And all make a prostration.",
+          "tier": 1,
+          "src": {
+           "file": "01-06.pdf",
+           "locus": "p32 And all make a prostration"
+          }
+         }
+        }
+       }
+      }
+     ],
+     "sessional_ode3": [
+      {
+       "text": "When Thou didst illumine all by Thine epiphany, the salty sea of unbelief fled, and the Jordan, which flowed down, turned back, bearing us up to the heavens. Yet by the height of Thy divine commandments, O Christ God, and through the supplications of the Theotokos, have mercy upon us.",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p25 Ode III sessional"
+       },
+       "label": "plain",
+       "sourceLabel": "Sessional Hymn, in Tone V",
+       "tone": 5
+      }
+     ],
+     "exapostilarion": {
+      "text": "The Savior appeared, grace and truth, in the streams of the Jordan, and He illumined those sleeping in darkness and shadow, for He, the immutable Light, hath come and appeared.",
+      "tier": 1,
+      "src": {
+       "file": "01-06.pdf",
+       "locus": "p32 Exapostilarion"
+      },
+      "sourceLabel": "Exapostilarion: Spec. Mel.: “Thou hast visited us ...”:",
+      "repeat": 3
+     },
+     "praises_rubric": {
+      "text": "On the Praises, 4 Stichera, the composition of Patriarch Germanus, in Tone I:",
+      "tier": 1,
+      "src": {
+       "file": "01-06.pdf",
+       "locus": "p32 Praises rubric"
+      }
+     },
+     "praises": [
+      {
+       "text": "Christ our Savior, the Light of Light, hath shone forth upon the world, manifesting Himself as God. Let us worship Him, O ye people!",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p32 Praises 1"
+       },
+       "label": "plain",
+       "tone": 1,
+       "composer": "Patriarch Germanus"
+      },
+      {
+       "text": "How can we who are servants honor the Master as is meet? For He hath restored us all in the waters.",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p32 Praises 2"
+       },
+       "label": "plain"
+      },
+      {
+       "text": "Baptized in the Jordan, touched by Thy servant’s hand, O our Savior, Thou didst sanctify the waters, healing the sufferings of the world. Great is the mystery of Thine epiphany! O Lord Who lovest mankind, glory be to Thee!",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p32 Praises 3"
+       },
+       "label": "plain"
+      },
+      {
+       "text": "The true Light hath appeared granting enlightenment to all. Christ is baptized with us, Who is above all in purity. He draweth sanctification into the water and becometh the cleansing of our souls, which is at once earthly and transcendeth the heavens. Salvation is accomplished through the laver, and the Spirit cometh through water. Through immersion is our ascent to God made. Wondrous are Thy works, O Lord! Glory be to Thee!",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p32 Praises 4"
+       },
+       "label": "plain"
+      }
+     ],
+     "praises_glory": {
+      "text": "Thou didst clothe Thyself in the waters of the Jordan, O Savior Who art clothed in light as with a garment; and Thou Who hast measured heaven by Thy span didst bow Thy head before the forerunner, that Thou mightest turn the world away from falsehood and save it, in that Thou lovest mankind.",
+      "tier": 1,
+      "src": {
+       "file": "01-06.pdf",
+       "locus": "p32 Praises Glory"
+      },
+      "composer": "Anatolius",
+      "sourceLabel": "Glory ..., the composition of Anatolius, in Tone VI",
+      "tone": 6
+     },
+     "praises_closer": {
+      "text": "Today Christ hath come to be baptized in the Jordan! Today John toucheth the head of the Master! The hosts of heaven were in awe, beholding this most glorious mystery; the sea saw and fled, the Jordan, seeing it, turned back. But we, illumined, cry out: Glory to God Who hath appeared, was seen on earth and hath illumined the world!",
+      "tier": 1,
+      "src": {
+       "file": "01-06.pdf",
+       "locus": "p33 Praises Both now"
+      },
+      "type": "of_the_feast",
+      "composer": "Anatolius",
+      "sourceLabel": "Both now ..., the composition of Anatolius, in Tone II",
+      "tone": 2
+     },
+     "great_doxology_rubric": {
+      "text": "Great Doxology. Troparion of the feast, in Tone I:",
+      "tier": 1,
+      "src": {
+       "file": "01-06.pdf",
+       "locus": "p33 Great Doxology. Troparion of the feast, in Tone I"
+      }
+     },
+     "closing_rubric": {
+      "text": "Litanies. Dismissal. First Hour.",
+      "tier": 1,
+      "src": {
+       "file": "01-06.pdf",
+       "locus": "p33 Litanies. Dismissal. First Hour"
+      }
+     }
+    },
+    "liturgy": {
+     "order": [
+      "antiphons",
+      "entrance_verse",
+      "troparion",
+      "kontakion",
+      "trisagion_replacement",
+      "trisagion_replacement_closing",
+      "prokeimenon",
+      "prokeimenon_verse",
+      "epistle",
+      "alleluia",
+      "alleluia_verse",
+      "gospel",
+      "megalynarion_rubric",
+      "megalynarion_refrain",
+      "megalynarion",
+      "communion_verse",
+      "closing_rubric"
+     ],
+     "antiphons": {
+      "first": [
+       {
+        "text": "When Israel went out of Egypt, the house of Jacob from among a barbarous people.",
+        "tier": 1,
+        "src": {
+         "file": "01-06.pdf",
+         "locus": "p34 Antiphon 1 verse 1"
+        },
+        "label": "refrain",
+        "sourceLabel": "Verse",
+        "label_inline": true
+       },
+       {
+        "text": "Through the prayers of the Theotokos, O Savior, save us!",
+        "tier": 1,
+        "src": {
+         "file": "01-06.pdf",
+         "locus": "p34 Antiphon 1 refrain"
+        },
+        "label": "refrain",
+        "sourceLabel": "Refrain",
+        "label_inline": true
+       },
+       {
+        "text": "Judea became His sanctuary, Israel His dominion.",
+        "tier": 1,
+        "src": {
+         "file": "01-06.pdf",
+         "locus": "p34 Antiphon 1 verse 2"
+        },
+        "label": "refrain",
+        "sourceLabel": "Verse",
+        "label_inline": true
+       },
+       {
+        "text": "Through the prayers of the Theotokos, O Savior, save us!",
+        "tier": 1,
+        "src": {
+         "file": "01-06.pdf",
+         "locus": "p34 Antiphon 1 refrain"
+        },
+        "label": "refrain",
+        "sourceLabel": "Refrain",
+        "label_inline": true
+       },
+       {
+        "text": "The sea beheld and fled, Jordan turned back.",
+        "tier": 1,
+        "src": {
+         "file": "01-06.pdf",
+         "locus": "p34 Antiphon 1 verse 3"
+        },
+        "label": "refrain",
+        "sourceLabel": "Verse",
+        "label_inline": true
+       },
+       {
+        "text": "Through the prayers of the Theotokos, O Savior, save us!",
+        "tier": 1,
+        "src": {
+         "file": "01-06.pdf",
+         "locus": "p34 Antiphon 1 refrain"
+        },
+        "label": "refrain",
+        "sourceLabel": "Refrain",
+        "label_inline": true
+       },
+       {
+        "text": "What aileth thee, O sea, that thou fleddest? And thou Jordan, that thou didst turn back?",
+        "tier": 1,
+        "src": {
+         "file": "01-06.pdf",
+         "locus": "p34 Antiphon 1 verse 4"
+        },
+        "label": "refrain",
+        "sourceLabel": "Verse",
+        "label_inline": true
+       },
+       {
+        "text": "Through the prayers of the Theotokos, O Savior, save us!",
+        "tier": 1,
+        "src": {
+         "file": "01-06.pdf",
+         "locus": "p34 Antiphon 1 refrain"
+        },
+        "label": "refrain",
+        "sourceLabel": "Refrain",
+        "label_inline": true
+       },
+       {
+        "text": "Glory ..., Both now ...,",
+        "tier": 1,
+        "src": {
+         "file": "01-06.pdf",
+         "locus": "p34 Glory, Both now"
+        },
+        "label": "rubric"
+       },
+       {
+        "text": "Through the prayers of the Theotokos, O Savior, save us!",
+        "tier": 1,
+        "src": {
+         "file": "01-06.pdf",
+         "locus": "p34 Antiphon 1 refrain"
+        },
+        "label": "refrain",
+        "sourceLabel": "Refrain",
+        "label_inline": true
+       }
+      ],
+      "second": [
+       {
+        "text": "I am filled with love, for the Lord will hear the voice of my supplication.",
+        "tier": 1,
+        "src": {
+         "file": "01-06.pdf",
+         "locus": "p34 Antiphon 2 verse 1"
+        },
+        "label": "refrain",
+        "sourceLabel": "Verse",
+        "label_inline": true
+       },
+       {
+        "text": "O Son of God Who wast baptized in the Jordan, save us who chant unto Thee: Alleluia!",
+        "tier": 1,
+        "src": {
+         "file": "01-06.pdf",
+         "locus": "p34 Antiphon 2 refrain"
+        },
+        "label": "refrain",
+        "sourceLabel": "Refrain",
+        "label_inline": true
+       },
+       {
+        "text": "For He hath inclined His ear unto me, and in my days will I call upon Him.",
+        "tier": 1,
+        "src": {
+         "file": "01-06.pdf",
+         "locus": "p34 Antiphon 2 verse 2"
+        },
+        "label": "refrain",
+        "sourceLabel": "Verse",
+        "label_inline": true
+       },
+       {
+        "text": "O Son of God Who wast baptized in the Jordan, save us who chant unto Thee: Alleluia!",
+        "tier": 1,
+        "src": {
+         "file": "01-06.pdf",
+         "locus": "p34 Antiphon 2 refrain"
+        },
+        "label": "refrain",
+        "sourceLabel": "Refrain",
+        "label_inline": true
+       },
+       {
+        "text": "The pangs of death have encompassed me, the perils of Hades have found me.",
+        "tier": 1,
+        "src": {
+         "file": "01-06.pdf",
+         "locus": "p34 Antiphon 2 verse 3"
+        },
+        "label": "refrain",
+        "sourceLabel": "Verse",
+        "label_inline": true
+       },
+       {
+        "text": "O Son of God Who wast baptized in the Jordan, save us who chant unto Thee: Alleluia!",
+        "tier": 1,
+        "src": {
+         "file": "01-06.pdf",
+         "locus": "p34 Antiphon 2 refrain"
+        },
+        "label": "refrain",
+        "sourceLabel": "Refrain",
+        "label_inline": true
+       },
+       {
+        "text": "Merciful is the Lord and righteous, and our God hath mercy.",
+        "tier": 1,
+        "src": {
+         "file": "01-06.pdf",
+         "locus": "p34 Antiphon 2 verse 4"
+        },
+        "label": "refrain",
+        "sourceLabel": "Verse",
+        "label_inline": true
+       },
+       {
+        "text": "O Son of God Who wast baptized in the Jordan, save us who chant unto Thee: Alleluia!",
+        "tier": 1,
+        "src": {
+         "file": "01-06.pdf",
+         "locus": "p34 Antiphon 2 refrain"
+        },
+        "label": "refrain",
+        "sourceLabel": "Refrain",
+        "label_inline": true
+       },
+       {
+        "text": "Glory..., Both now ..., Amen.",
+        "tier": 1,
+        "src": {
+         "file": "01-06.pdf",
+         "locus": "p34 Glory, Both now, Amen"
+        },
+        "label": "rubric"
+       },
+       {
+        "text": "O only-begotten Son and Word of God, Who art immortal, yet didst deign for our salvation to be incarnate of the Holy Theotokos and Ever-Virgin Mary, and without change didst become a man, and was crucified, O Christ God, trampling down death by death. Thou Who art one of the Holy Trinity, glorified with the Father and the Holy Spirit, save us.",
+        "tier": 1,
+        "src": {
+         "file": "01-06.pdf",
+         "locus": "p34 O only-begotten Son"
+        },
+        "label": "plain"
+       }
+      ],
+      "third": [
+       {
+        "text": "O give thanks unto the Lord, for He is good, for His mercy endureth forever.",
+        "tier": 1,
+        "src": {
+         "file": "01-06.pdf",
+         "locus": "p35 Antiphon 3 verse 1"
+        },
+        "label": "refrain",
+        "sourceLabel": "Verse",
+        "label_inline": true
+       },
+       {
+        "text": "When Thou, wast baptized in the Jordan, O Lord, * the worship of the Trinity was made manifest; * for the voice of the Father bare witness to Thee, * calling Thee His beloved Son. * And the Spirit in the form of a dove * confirmed the certainty of the word. * O Christ our God, Who hast appeared ** and enlightened the world, glory be to Thee.",
+        "tier": 2,
+        "src": {
+         "file": "01-06.pdf",
+         "locus": "p35 Antiphon 3: the Troparion"
+        },
+        "label": "plain"
+       },
+       {
+        "text": "Let the house of Israel now say that He is good, for His mercy endureth forever.",
+        "tier": 1,
+        "src": {
+         "file": "01-06.pdf",
+         "locus": "p35 Antiphon 3 verse 2"
+        },
+        "label": "refrain",
+        "sourceLabel": "Verse",
+        "label_inline": true
+       },
+       {
+        "text": "When Thou wast baptized in the Jordan, O Lord ...",
+        "tier": 1,
+        "src": {
+         "file": "01-06.pdf",
+         "locus": "p35 The Troparion, by its first words"
+        },
+        "label": "rubric"
+       },
+       {
+        "text": "Let the house of Aaron now say that He is good, for His mercy endureth forever.",
+        "tier": 1,
+        "src": {
+         "file": "01-06.pdf",
+         "locus": "p35 Antiphon 3 verse 3"
+        },
+        "label": "refrain",
+        "sourceLabel": "Verse",
+        "label_inline": true
+       },
+       {
+        "text": "When Thou wast baptized in the Jordan, O Lord ...",
+        "tier": 1,
+        "src": {
+         "file": "01-06.pdf",
+         "locus": "p35 The Troparion, by its first words"
+        },
+        "label": "rubric"
+       },
+       {
+        "text": "Let all that fear the Lord now say that He is good, for His mercy endureth forever.",
+        "tier": 1,
+        "src": {
+         "file": "01-06.pdf",
+         "locus": "p35 Antiphon 3 verse 4"
+        },
+        "label": "refrain",
+        "sourceLabel": "Verse",
+        "label_inline": true
+       },
+       {
+        "text": "When Thou wast baptized in the Jordan, O Lord ...",
+        "tier": 1,
+        "src": {
+         "file": "01-06.pdf",
+         "locus": "p35 The Troparion, by its first words"
+        },
+        "label": "rubric"
+       }
+      ]
+     },
+     "entrance_verse": {
+      "text": "Blessed is he that cometh in the name of the Lord. We have blessed you out of the house of the Lord.",
+      "tier": 1,
+      "src": {
+       "file": "01-06.pdf",
+       "locus": "p35 Entry verse (Introit)"
+      },
+      "sourceLabel": "Introit",
+      "label_inline": true
+     },
+     "kontakion": {
+      "text": "Thou hast appeared today to the whole world, * and Thy light, O Lord, hath been signed upon us * who with understanding hymn Thee. * Thou hast come, Thou hast appeared, the Light unapproachable.",
+      "tier": 2,
+      "src": {
+       "file": "01-06.pdf",
+       "locus": "p35 Kontakion of the feast at Liturgy"
+      },
+      "sourceLabel": "Glory ..., Both now ..., Kontakion of the feast, in Tone IV",
+      "tone": 4
+     },
+     "trisagion_replacement": {
+      "text": "As many as have been baptized into Christ have put on Christ. Alleluia.",
+      "tier": 1,
+      "src": {
+       "file": "01-06.pdf",
+       "locus": "p35 As many as have been baptized"
+      },
+      "sourceLabel": "Instead of the Trisagion",
+      "label_inline": true,
+      "repeat": 3
+     },
+     "trisagion_replacement_closing": [
+      {
+       "text": "Have put on Christ. Alleluia.",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p35 Glory, Both now: Have put on Christ"
+       },
+       "label": [
+        "glory",
+        "both_now"
+       ],
+       "sourceLabel": "Glory..., Both now ..., Amen.",
+       "label_inline": true
+      },
+      {
+       "text": "As many as have been baptized into Christ have put on Christ. Alleluia.",
+       "tier": 1,
+       "src": {
+        "file": "01-06.pdf",
+        "locus": "p35 As many as have been baptized, once more"
+       },
+       "label": "plain"
+      }
+     ],
+     "prokeimenon": {
+      "text": "Blessed is he that cometh in the name of the Lord. * God is the Lord and hath appeared unto us.",
+      "tier": 2,
+      "src": {
+       "file": "01-06.pdf",
+       "locus": "p35 Liturgy Prokeimenon"
+      },
+      "tone": 4,
+      "sourceLabel": "Prokeimenon, in Tone IV",
+      "label_inline": true
+     },
+     "prokeimenon_verse": {
+      "text": "O give thanks unto the Lord, for He is good, for His mercy endureth forever.",
+      "tier": 1,
+      "src": {
+       "file": "01-06.pdf",
+       "locus": "p35-p36 Liturgy Prokeimenon verse"
+      },
+      "label": "refrain",
+      "sourceLabel": "Verse",
+      "label_inline": true
+     },
+     "epistle": {
+      "heading": "EPISTLE TO TITUS,",
+      "src": {
+       "file": "01-06.pdf",
+       "locus": "p36 Epistle"
+      },
+      "citation_verbatim": "§ 302 (TIT. 2:11-14; 3: 4-7)",
+      "citation": {
+       "book": "Titus",
+       "chapter": 2,
+       "verses": "2:11-14; 3:4-7",
+       "pericope_number": 302
+      },
+      "citation_basis": "printed"
+     },
+     "alleluia": {
+      "text": "Bring unto the Lord, ye sons of God, bring unto the Lord the sons of rams, bring unto the Lord glory and honour.",
+      "tier": 1,
+      "src": {
+       "file": "01-06.pdf",
+       "locus": "p36 Alleluia"
+      },
+      "tone": 4,
+      "sourceLabel": "Alleluia, in Tone IV",
+      "label_inline": true
+     },
+     "alleluia_verse": {
+      "text": "The voice of the Lord is upon the waters, the God of glory hath thundered, the Lord is upon the many waters.",
+      "tier": 1,
+      "src": {
+       "file": "01-06.pdf",
+       "locus": "p36 Alleluia verse"
+      },
+      "label": "refrain",
+      "sourceLabel": "Verse",
+      "label_inline": true
+     },
+     "gospel": {
+      "heading": "GOSPEL ACCORDING TO MATTHEW,",
+      "src": {
+       "file": "01-06.pdf",
+       "locus": "p36 Gospel"
+      },
+      "citation_verbatim": "§ 6 (MT. 3: 13-17)",
+      "citation": {
+       "book": "Matthew",
+       "chapter": 3,
+       "verses": "13-17",
+       "pericope_number": 6
+      },
+      "citation_basis": "printed"
+     },
+     "megalynarion_rubric": {
+      "text": "Instead of “It is truly meet ...,” we chant the Refrain and Irmos of ODE IX:",
+      "tier": 1,
+      "src": {
+       "file": "01-06.pdf",
+       "locus": "p36 Instead of \"It is truly meet\": the Refrain and Irmos of Ode IX"
+      }
+     },
+     "megalynarion_refrain": {
+      "text": "Magnify, O my soul, the most pure Virgin Theotokos, who is more honorable than the armies on high.",
+      "tier": 1,
+      "src": {
+       "file": "01-06.pdf",
+       "locus": "p36 Refrain before the festal Irmos"
+      },
+      "label": "refrain",
+      "sourceLabel": "Refrain",
+      "label_inline": true
+     },
+     "megalynarion": {
+      "text": "Every tongue is at a loss to praise thee as is due: * even a spirit from the world above is filled with dizziness, * when it seeketh to sing thy praises, O Theotokos. * But since thou art good, accept our faith: * Thou knowest well our love inspired by God, * for thou art the Protector of Christians and we magnify thee.",
+      "tier": 2,
+      "src": {
+       "file": "01-06.pdf",
+       "locus": "p36 Irmos of Ode IX of Canon I, at Liturgy"
+      },
+      "sourceLabel": "Irmos",
+      "label_inline": true
+     },
+     "communion_verse": {
+      "text": "The grace of God that bringeth all men to salvation hath appeared.",
+      "tier": 1,
+      "src": {
+       "file": "01-06.pdf",
+       "locus": "p36 Communion Verse"
+      },
+      "sourceLabel": "Communion Verse",
+      "label_inline": true
+     },
+     "closing_rubric": {
+      "text": "At the festal meal monastics eat fish, cheese and eggs, and drink wine, and layfolk eat meat, even if the feast fall on a Wednesday or a Friday.",
+      "tier": 1,
+      "src": {
+       "file": "01-06.pdf",
+       "locus": "p36 At the festal meal"
+      }
+     }
+    }
+   }
+  ]
  }
 };
 

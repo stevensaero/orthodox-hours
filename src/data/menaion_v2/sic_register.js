@@ -5,6 +5,9 @@
 // sic still byte-matches the stored text at its locus, so silently correcting one
 // is a hard failure rather than an invisible improvement.
 export default [
+  // ── 01-06 (27 Dec 2026). Confirmed with pdftotext -layout: six sites.
+  { path: '01-06.c0.troparion', file: '01-06.pdf', locus: 'p22 God is the Lord',
+    verbatim: 'When Thou, wast baptized', note: 'A comma after "Thou" at six of the seven print sites of the troparion (pp. 17, 21, 22, 33, 35, 35). The seventh, at the opening of Great Compline (p19), is another wording and has no comma.' },
   // ── 01-05 (26 Dec 2026). Each confirmed with pdftotext -layout.
   { path: '01-05.c0.matins.canons[1].odes.1.items[1]', file: '01-05.pdf', locus: 'p8 Ode 1 troparion 2',
     verbatim: 'vanquished the enemy,', note: 'The troparion ends with a comma.' },

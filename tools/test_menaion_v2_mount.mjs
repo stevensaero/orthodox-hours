@@ -144,6 +144,11 @@ await visit('https://example.org/orthodox-hours/menaion-v2?comm=11-15&date=2026-
 await visit('https://example.org/orthodox-hours/octoechos-v2#tone2.troparion', 'Octoechos Tone 2: review line and marks', null, { octo: true, wait: 900,
   must: ['Help us improve this tool. Review items for this page:', '? OCA match'],
   href: /^\/orthodox-hours\/oca-matches\?ids=o[0-9a-f]{10}(,o[0-9a-f]{10})*&on=m[0-9a-f]+(,m[0-9a-f]+)*&of=Tone%202%20of%20the%20Octoechos&from=tool$/ });
+// 01-06 (27 Dec 2026): the Great Blessing of Waters is a part of its own, shown here and used by no service.
+// Its heading, a hymn, a line of the litany with its speaker, a prayer, and the dialogue round the Gospel at Vespers.
+await visit('https://example.org/orthodox-hours/menaion-v2?comm=01-06&date=2027-01-06', '01-06: the Great Blessing of Waters', null, { wait: 900, preferOca: false,
+  must: ['The Great Blessing of Waters', 'The voice of the Lord, which is upon the waters', 'Priest/Deacon', 'That these waters may be sanctified',
+    'Great art Thou, O Lord, and marvelous are Thy works', 'O ye faithful, let us hymn the magnitude', 'Wisdom, upright! Let us hear the Holy Gospel', 'At Compline'] });
 // No year given: the calendar year stands in.
 { const now = new Date().getFullYear() === 2026;
   await visit('https://example.org/orthodox-hours/menaion-v2?comm=11-15', '11-15, no year given', null, { wait: 400,
