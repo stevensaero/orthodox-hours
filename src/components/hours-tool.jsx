@@ -6252,17 +6252,24 @@ function assemblePostCommunion(liturgicalData, menaionEntry, pentEntry, readerMo
 // A service ODS vol. III replaces with another (orders.js `notServed`): the notice shown in
 // its place. The wording is the tool's own.
 const HOUR_KEYS_NOT_SERVED = ['1st_hour', '3rd_hour', '6th_hour', '9th_hour'];
+// The feast an order belongs to, read from the service it names: the two feasts whose Eve has
+// Royal Hours and a Vespers of its own. Each says what its own Vespers holds.
+const NOT_SERVED_FEAST = (order) => (String(order && order.service).startsWith('01-')
+  ? { name: 'Theophany', eve: 'the Eve of Theophany', lessons: 'thirteen', viewer: '6 January',
+      after: 'On Saturday and Sunday evening it ends after the Gospel with the litanies. The Great Blessing of Waters follows it.' }
+  : { name: 'the Nativity of Christ', eve: 'the Eve of the Nativity', lessons: 'eight', viewer: '25 December',
+      after: 'On Saturday and Sunday evening it ends after the Gospel with the litanies and the dismissal.' });
 const NOT_SERVED_NOTICE = {
-  royal_hours: (label) => `${label} is not served in its ordinary form today. On the Eve of the Nativity, Monday through Friday, ` +
+  royal_hours: (label, f) => `${label} is not served in its ordinary form today. On ${f.eve}, Monday through Friday, ` +
     'the Royal Hours are served: the First, Third, Sixth and Ninth Hours and the Typica together, each Hour with its own ' +
     'psalms, stichera, prophecy, Epistle and Gospel. This tool does not hold the Royal Hours; follow the Menaion or the ' +
     'service text of your diocese.',
-  festal_vespers: () => 'The Vespers of the Nativity of Christ has an order of its own, which this tool does not yet assemble: ' +
-    'eight stichera of the feast, the Entrance with the Gospel, eight Old Testament readings with a troparion and verses ' +
+  festal_vespers: (label, f) => `The Vespers of ${f.name} has an order of its own, which this tool does not yet assemble: ` +
+    `eight stichera of the feast, the Entrance with the Gospel, ${f.lessons} Old Testament readings with a troparion and verses ` +
     'after the third and the sixth, then the Epistle and the Gospel. Monday through Friday it is joined to the Liturgy of ' +
-    'St. Basil the Great; on Saturday and Sunday evening it ends after the Gospel with the litanies and the dismissal. ' +
-    'There are no Aposticha. All its texts are in the Menaion viewer under 25 December.',
-  vesperal_liturgy: () => 'No Liturgy is served in the morning today. On the Eve of the Nativity, Monday through Friday, the ' +
+    `St. Basil the Great. ${f.after} ` +
+    `There are no Aposticha. All its texts are in the Menaion viewer under ${f.viewer}.`,
+  vesperal_liturgy: (label, f) => `No Liturgy is served in the morning today. On ${f.eve}, Monday through Friday, the ` +
     'Liturgy of St. Basil the Great is joined to the Great Vespers of the feast, served after the Royal Hours: Vespers with ' +
     'its Old Testament readings, then the Epistle, the Gospel and the rest of the Liturgy. This tool does not yet assemble ' +
     'that service.',
@@ -8655,6 +8662,20 @@ function OrdinaryBeginning({ liturgicalData, open, setOpen, readerMode, collapsi
 // Clickable version badge in the header. Expands inline to show release notes.
 
 const RELEASE_NOTES = [
+  {
+    version: "v0.64.5",
+    date: "December 2026",
+    summary: "6 January, the Holy Theophany",
+    items: [
+      "Theophany is in the tool: the Hours, Typica and Liturgy of the feast, with its entry verse, " +
+        "\"As many as have been baptized\" and the refrain and irmos in place of \"It is truly meet\".",
+      "The Great Blessing of Waters can be read in the Menaion viewer under 6 January, with the " +
+        "Vespers of the feast and its thirteen lessons, Great Compline and Matins.",
+      "Fixed: on the Eve of Theophany the notices about the Royal Hours and the Liturgy said " +
+        "\"the Eve of the Nativity\". Each notice now names its own feast.",
+      "Not yet: the Vespers of the feast and the festal antiphons are shown in the viewer but not assembled.",
+    ],
+  },
   {
     version: "v0.64.4",
     date: "December 2026",
@@ -16883,7 +16904,7 @@ export default function App() {
     const nsOrder = nsSvc ? ods3OrderFor(nsSvc.path, nsDate.getDay(), `${String(nsDate.getMonth() + 1).padStart(2, "0")}-${String(nsDate.getDate()).padStart(2, "0")}`) : null;
     const nsWhat = nsOrder && nsOrder.notServed ? nsOrder.notServed[nsPart] : null;
     if (nsWhat && NOT_SERVED_NOTICE[nsWhat]) {
-      return [{ id: 'not-served-notice', type: 'informational', text: NOT_SERVED_NOTICE[nsWhat](currentService.label),
+      return [{ id: 'not-served-notice', type: 'informational', text: NOT_SERVED_NOTICE[nsWhat](currentService.label, NOT_SERVED_FEAST(nsOrder)),
         fekula: { section: 'ODS vol. III', note: ods3Cite(nsOrder) } }];
     }
     let els;

@@ -120,7 +120,7 @@ const CASES = [
   // The Great Prokeimenon of a fixed feast of the Lord is sung on the evening OF the feast, not on its eve (v0.61.2).
   ['2026-08-05', 'vespers', ['Prokeimenon'], ['But our God is in the heavens'], {}],
   ['2026-08-06', 'vespers', ['The Great Prokeimenon in Tone 7', 'But our God is in the heavens'], [], {}],
-  ['2027-01-05', 'vespers', ['Prokeimenon'], ['But our God is in the heavens'], {}],
+  ['2027-01-05', 'vespers', ['The Vespers of Theophany has an order of its own', 'thirteen Old Testament readings', 'Great Blessing of Waters', 'under 6 January'], ['But our God is in the heavens', 'Vespers of the Nativity', 'eight Old Testament', 'Now lettest Thou Thy servant'], {}],   // the evening of the Eve: ods3-0106-any
   ['2027-01-06', 'vespers', ['The Great Prokeimenon in Tone 7', 'But our God is in the heavens'], [], {}],
   ['2026-12-25', 'vespers', ['Now lettest Thou Thy servant depart in peace', 'Come, let us rejoice in the Lord', 'A most glorious mystery is wrought today', 'What God is as great as our God'], ['O God, my helper art Thou', 'not yet encoded'], { prefer_oca: '0' }],   // Friday evening opens the Synaxis: 6 stichera of the feast and the Great Prokeimenon the page prints
   // Sunday 27 December 2026 is the SUNDAY AFTER THE NATIVITY (12-26A, a movable Sunday stored as 12-26.c1; Q-0019): first on its Sunday, St. Stephen the second choice; its order is ods3-1226x1230-sun.
@@ -210,10 +210,15 @@ const CASES = [
   ['2027-01-02', '3rd_hour', ['Shining forth with divine grace'], ['not yet encoded', 'From thy youth didst thou love Christ'], { prefer_oca: '0' }, 1],
   ['2027-01-02', 'typica', ['Bless the Lord, O my soul'], ['not yet encoded'], { prefer_oca: '0' }],
   ['2027-01-02', 'liturgy', ['Blessed is the Kingdom', 'Troparion 8 of 8', 'temple dedication not set', 'Galatians 5:22-6:2', 'Luke 6:17-23'], ['not yet encoded'], { prefer_oca: '0' }],   // a vigil in a forefeast: Fekula 2G2 orders the entrance hymns by the temple, which this run does not set
+  // 6 January, Theophany (v0.64.5).
+  ['2027-01-06', '3rd_hour', ['O come, let us worship', 'wast baptized in the Jordan', 'Thou hast appeared today to the whole world'], ['not yet encoded'], { prefer_oca: '0' }],
+  ['2027-01-06', 'liturgy', ['Blessed is the Kingdom', 'Blessed is he that cometh in the name of the Lord', 'As many as have been baptized into Christ', 'Magnify, O my soul, the most pure Virgin Theotokos', 'Every tongue is at a loss', 'Festal Antiphons', 'Matthew 3:13-17'], ['Entrance verse clause'], { prefer_oca: '0' }],   // the festal antiphons are not assembled yet, as at the Nativity
+  ['2027-01-06', 'typica', ['Kontakion of the Feast', 'Thou hast appeared today'], ['Kontakion for the Departed', 'not yet encoded']],
+  ['2026-12-24', 'vespers', ['The Vespers of the Nativity of Christ has an order of its own', 'eight Old Testament readings', 'under 25 December'], ['Theophany', 'Blessing of Waters']],   // the notice names its own feast
   // 5 January, the Eve of Theophany (v0.64.4). Tuesday 2027: ods3-0105-mon-fri. Saturday 2030 and Sunday 2031: the Hours by their orders.
   ['2027-01-04', 'vespers', ['Now lettest Thou Thy servant depart in peace', 'Let us hymn', 'Having truly desired the glory of the fathers', 'Make ready, O River Jordan', 'At one time the River Jordan'], ['not yet encoded'], { prefer_oca: '0' }],
-  ['2027-01-05', '3rd_hour', ['Royal Hours are served'], ['O come, let us worship', 'not yet encoded'], { prefer_oca: '0' }],
-  ['2027-01-05', 'liturgy', ['is joined to the Great Vespers'], ['Blessed is the Kingdom', 'not yet encoded'], { prefer_oca: '0' }],
+  ['2027-01-05', '3rd_hour', ['Royal Hours are served', 'On the Eve of Theophany'], ['O come, let us worship', 'not yet encoded', 'Nativity'], { prefer_oca: '0' }],
+  ['2027-01-05', 'liturgy', ['is joined to the Great Vespers', 'On the Eve of Theophany'], ['Blessed is the Kingdom', 'not yet encoded', 'Nativity'], { prefer_oca: '0' }],
   ['2030-01-05', '1st_hour', ['At one time the River Jordan', 'O Christ, Who in Thy compassion'], ['not yet encoded', 'In the streams of the Jordan'], { prefer_oca: '0' }],
   ['2030-01-05', '3rd_hour', ['At one time the River Jordan', 'In the streams of the Jordan'], ['not yet encoded', 'O Christ, Who in Thy compassion'], { prefer_oca: '0' }],
   ['2031-01-05', '6th_hour', ['At one time the River Jordan', 'In the streams of the Jordan'], ['not yet encoded'], { prefer_oca: '0' }],

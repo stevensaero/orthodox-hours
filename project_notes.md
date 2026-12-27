@@ -1,5 +1,5 @@
 # Orthodox Hours Tool — Project Notes
-**Tool version: v0.64.4** | **Tone Trainer: v0.26.0** | Last synced: December 26, 2026
+**Tool version: v0.64.5** | **Tone Trainer: v0.26.0** | Last synced: December 26, 2026
 
 **`bulletin_layout_spec.md` (repo root) is the reference for the layout engine.**
 How line counts are computed, how columns and pages are packed, how the budget
@@ -41,6 +41,37 @@ branches in `hours-tool.jsx`). In short: add the recaptured Pentecostarion to th
 matcher's pool; capture the Paschal-season OCA texts (none on hand); put its services
 through the SAME Prefer-OCA overlay; key the by-day comparison from Pascha; give its
 viewer the toggle and badge.
+
+### v0.64.5 — 01-06, the Holy Theophany; a new part, `blessing_of_waters` (27 Dec 2026)
+
+- **01-06** is `01-06.c0`, `feast` / `theophany`, `great_feast`, 2F; the same shape as 12-25,
+  plus the rite. 36 pages, 1349 lines, every line accounted (317 are reading bodies). 92
+  recurrence rows; 1 sic row ("When Thou, wast baptized": a comma at six of the troparion's
+  seven sites; the seventh, at the opening of Great Compline, is another wording, kept there).
+  The kontakion is stored at each of its three sites (the pointing differs at the Liturgy).
+  Katavasia II reads "O most pure Bride" where the irmos has "O all-pure Bride"; both kept.
+- **RULING (Bill, 27 Dec 2026): THE GREAT BLESSING OF WATERS is a part of its own**, for the
+  reading view only. Schema: `SERVICES` + `blessing_of_waters` (CLAIM_RE, presentation order and
+  heading); label **`dialogue`** (a line a named speaker says, or a prayer of a rite; the
+  speaker is the node's inline `sourceLabel`; never matched or pointed); rows for the rite, for
+  `great_vespers.gospel_dialogue` / `gospel_response`, `compline.psalm33`, `liturgy.kontakion`.
+  The rite after its Gospel is ONE list, `rite`, in print order. No resolver reads the part.
+- **Readings:** the thirteen lessons of Vespers print no references; theirs are vol. III's
+  (identified, not collated). THE FIVE READINGS OF THE RITE print none and vol. III gives none:
+  the references stored (Isaiah 35:1-10; 55:1-13; 12:3-6; 1 Cor 10:1-4; Mark 1:9-11) are the
+  ENCODER'S, NOT FROM A PROJECT SOURCE; they are on the worklist and say so in their notes.
+  Bill to confirm or supply a source.
+- **Order:** `ods3-0106-any`, as `ods3-1225-any`: `notServed: { vespers: 'festal_vespers' }`.
+  The Hours and the Liturgy of the feast come out by the general rule (owed as an order).
+- **FIX:** the not-served notices (Royal Hours, Vesperal Liturgy, festal Vespers) were worded
+  for the Nativity and showed "the Eve of the Nativity" on 5 January (v0.64.4 shipped so).
+  `NOT_SERVED_FEAST(order)` now names the feast from the order's service.
+- **OCA:** slot for 01-06 from the Liturgy text of 2027. Liturgy comparison 0 errors. The OCA's
+  Blessing of Waters, Great Compline, Matins, Royal Hours and Vesperal Liturgy texts are
+  captured and not compared (no resolver for those services).
+- **NOT DONE:** the festal antiphons and the Vespers of the feast are not assembled (as at the
+  Nativity); Q-0024 applies here too (which irmos stands for "It is truly meet").
+- **NEXT:** 01-07 (`ods3-0107-sun` / `-wkd`); then the reading-only files (rule 1.9).
 
 ### v0.64.4 — 01-05, the Eve of Theophany (26 Dec 2026)
 
