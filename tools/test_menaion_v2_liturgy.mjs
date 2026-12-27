@@ -83,6 +83,8 @@ for (const [key, slots] of Object.entries(OCA_SLOTS)) {
     // "As many as have been baptized" stands under the kontakion's heading in the OCA's text of a feast; it is the Trisagion's place, not an entrance hymn.
     && !/^As many as have been baptized/i.test(t.text ?? ''))
     .map((t) => ({ kind: (t.label === 'Troparion' ? 'T' : 'K') + ':' + (/Resurrection/i.test(t.subject ?? '') ? 'res' : /^(Fore|After)?feast$/i.test(t.subject ?? '') || feastHeads.includes(t.head) ? 'feast' : 'saint'), tone: t.tone, head: t.head }));
+  // A document with no Liturgy in it (5 January 2027: the OCA's Vespers of the Eve) has nothing to compare here.
+  if (!oca.length) { console.log(`  NOT COMPARED  ${key}: the OCA text slotted for this date holds no Liturgy (${Object.values(slots)[0].doc})`); continue; }
   const ld = ldFor(key, c, docYear);
   for (const preferOca of [true, false]) {
     // The vol. III order of the date is given as the tool gives it (hours-tool.jsx, v2Entrance).

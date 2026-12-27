@@ -23,6 +23,9 @@ const at = (doc, slots) => Object.fromEntries(Object.entries(slots).map(([k, v])
   [k, Array.isArray(v) ? { doc, head: v[0], replaces: v[1] } : { doc, head: v }]));
 
 export const OCA_SLOTS = {
+  // Tuesday 5 January 2027, the Eve of Theophany (01-05.c0): the OCA's Vespers text, sung on the
+  // evening of 4 January. Its Royal Hours and Vesperal Liturgy texts wait on 01-05A and 01-06.
+  '01-05': at('2027-0105-texts-vespers-tt', { feast_troparion: 'Tone 4 Troparion of the Forefeast' }),
   // Monday 4 January 2027: the Synaxis of the Seventy in the forefeast of Theophany (01-04.c0).
   '01-04': at('2027-0104-texts-tt', {
     troparion: 'Tone 3 Troparion (Apostles)', kontakion: 'Tone 2 Kontakion (Apostles)',
