@@ -121,7 +121,7 @@ const CASES = [
   ['2026-08-05', 'vespers', ['Prokeimenon'], ['But our God is in the heavens'], {}],
   ['2026-08-06', 'vespers', ['The Great Prokeimenon in Tone 7', 'But our God is in the heavens'], [], {}],
   ['2027-01-05', 'vespers', ['The Vespers of Theophany has an order of its own', 'thirteen Old Testament readings', 'Great Blessing of Waters', 'under 6 January'], ['But our God is in the heavens', 'Vespers of the Nativity', 'eight Old Testament', 'Now lettest Thou Thy servant'], {}],   // the evening of the Eve: ods3-0106-any
-  ['2027-01-06', 'vespers', ['The Great Prokeimenon in Tone 7', 'But our God is in the heavens'], [], {}],
+  ['2027-01-06', 'vespers', ['The Great Prokeimenon in Tone 7', 'Our God is in heaven and on earth'], ['But our God is in the heavens'], {}],   // 01-07 is encoded: the page's own Great Prokeimenon, not the table's wording
   ['2026-12-25', 'vespers', ['Now lettest Thou Thy servant depart in peace', 'Come, let us rejoice in the Lord', 'A most glorious mystery is wrought today', 'What God is as great as our God'], ['O God, my helper art Thou', 'not yet encoded'], { prefer_oca: '0' }],   // Friday evening opens the Synaxis: 6 stichera of the feast and the Great Prokeimenon the page prints
   // Sunday 27 December 2026 is the SUNDAY AFTER THE NATIVITY (12-26A, a movable Sunday stored as 12-26.c1; Q-0019): first on its Sunday, St. Stephen the second choice; its order is ods3-1226x1230-sun.
   ['2026-12-27', '1st_hour', ['Multiple services available', 'Joseph the Betrothed', 'Thy Nativity, O Christ our God', 'Today the Virgin giveth birth'], ['not yet encoded', 'O Joseph, proclaim the glad tidings'], { prefer_oca: '0' }],
@@ -210,6 +210,11 @@ const CASES = [
   ['2027-01-02', '3rd_hour', ['Shining forth with divine grace'], ['not yet encoded', 'From thy youth didst thou love Christ'], { prefer_oca: '0' }, 1],
   ['2027-01-02', 'typica', ['Bless the Lord, O my soul'], ['not yet encoded'], { prefer_oca: '0' }],
   ['2027-01-02', 'liturgy', ['Blessed is the Kingdom', 'Troparion 8 of 8', 'temple dedication not set', 'Galatians 5:22-6:2', 'Luke 6:17-23'], ['not yet encoded'], { prefer_oca: '0' }],   // a vigil in a forefeast: Fekula 2G2 orders the entrance hymns by the temple, which this run does not set
+  // 7 January, the Synaxis of the Forerunner (v0.64.6): ods3-0107-wkd on a Thursday.
+  ['2027-01-06', 'vespers', ['Our God is in heaven and on earth', 'The forerunner, beholding our Enlightener', 'Beholding Thee coming to him', 'O beacon in the flesh', 'The memory of the righteous is celebrated', 'Now lettest Thou Thy servant'], ['not yet encoded'], { prefer_oca: '0' }],
+  ['2027-01-07', '1st_hour', ['wast baptized in the Jordan', 'The memory of the righteous is celebrated', 'Thou hast appeared today to the whole world'], ['not yet encoded', 'Stricken with awe by Thy coming'], { prefer_oca: '0' }],
+  ['2027-01-07', '3rd_hour', ['wast baptized in the Jordan', 'The memory of the righteous is celebrated', 'Stricken with awe by Thy coming'], ['not yet encoded', 'Thou hast appeared today to the whole world'], { prefer_oca: '0' }],
+  ['2027-01-07', 'liturgy', ['Blessed is the Kingdom', 'Troparion 8 of 8', 'counted worthy', 'Stricken with awe by Thy coming', 'Thou hast appeared today to the whole world', 'Acts 19:1-8', 'John 1:29-34', 'Every tongue is at a loss'], ['not yet encoded', 'temple dedication not set'], { prefer_oca: '0' }],
   // 6 January, Theophany (v0.64.5).
   ['2027-01-06', '3rd_hour', ['O come, let us worship', 'wast baptized in the Jordan', 'Thou hast appeared today to the whole world'], ['not yet encoded'], { prefer_oca: '0' }],
   ['2027-01-06', 'liturgy', ['Blessed is the Kingdom', 'Blessed is he that cometh in the name of the Lord', 'As many as have been baptized into Christ', 'Magnify, O my soul, the most pure Virgin Theotokos', 'Every tongue is at a loss', 'Festal Antiphons', 'Matthew 3:13-17'], ['Entrance verse clause'], { prefer_oca: '0' }],   // the festal antiphons are not assembled yet, as at the Nativity

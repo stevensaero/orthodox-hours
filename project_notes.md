@@ -1,5 +1,5 @@
 # Orthodox Hours Tool — Project Notes
-**Tool version: v0.64.5** | **Tone Trainer: v0.26.0** | Last synced: December 26, 2026
+**Tool version: v0.64.6** | **Tone Trainer: v0.26.0** | Last synced: December 26, 2026
 
 **`bulletin_layout_spec.md` (repo root) is the reference for the layout engine.**
 How line counts are computed, how columns and pages are packed, how the budget
@@ -41,6 +41,25 @@ branches in `hours-tool.jsx`). In short: add the recaptured Pentecostarion to th
 matcher's pool; capture the Paschal-season OCA texts (none on hand); put its services
 through the SAME Prefer-OCA overlay; key the by-day comparison from Pascha; give its
 viewer the toggle and badge.
+
+### v0.64.6 — 01-07, the Synaxis of the Forerunner (27 Dec 2026)
+
+- **01-07** is `01-07.c0`, `afterfeast` / `theophany`, `doxology` (vol. III states it), 2G1; the
+  shape of 12-26. 20 pages, 758 lines, every line accounted; 77 recurrence rows; 5 sic rows.
+  The forerunner's troparion reads "deemed worthy" at Vespers and God is the Lord, "counted
+  worthy" after the Doxology and at Liturgy: each site kept. In Ode IX of Canon I one troparion
+  is printed twice under two refrains: kept. "AT COMPLINE" / "AT NOCTURNES" are rubrics only.
+- **Orders:** `ods3-0107-wkd` (Vespers, Hours, Liturgy; the Beatitudes as the page prints; the
+  prokeimenon and Alleluia OF THE FEAST are NOT entered: the page does not print them) and
+  `ods3-0107-sun` (the Hours only). OWED for the Sunday: Vespers (four stichera of the feast and
+  the Litiya from 01-06, another page) and the Liturgy (the Sunday after Theophany's readings).
+- **OCA:** slots for 01-07. Intake exit 0. **Q-0028 (open):** the Vespers Aposticha is "in Tone
+  VI" in the Menaion, Tone 4 in the OCA text of 2027, the same stichera and melody; one known
+  difference; the tool shows Tone 6.
+- The evening of 6 January now reads the Great Prokeimenon from the page ("Our God is in heaven
+  and on earth"), not the table's wording; the older mount case was corrected to say so.
+- **NEXT:** the reading-view-only files (rule 1.9: 01-01A, 01-05A, 12-24A, 12-25A), a plan to
+  Bill first; then 8 January onward (the St. Sergius files are in the folder for all of January).
 
 ### v0.64.5 — 01-06, the Holy Theophany; a new part, `blessing_of_waters` (27 Dec 2026)
 

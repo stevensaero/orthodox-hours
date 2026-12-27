@@ -8663,6 +8663,19 @@ function OrdinaryBeginning({ liturgicalData, open, setOpen, readerMode, collapsi
 
 const RELEASE_NOTES = [
   {
+    version: "v0.64.6",
+    date: "December 2026",
+    summary: "7 January, the Synaxis of the Forerunner",
+    items: [
+      "The Synaxis of the holy Forerunner John is in the tool, in the afterfeast of Theophany: Vespers " +
+        "with the Entrance and the Great Prokeimenon, the Hours, the Typica and the Liturgy.",
+      "Monday to Saturday the day follows Fekula's own order (ODS vol. III): at the Hours the kontakion " +
+        "of the feast and of the Forerunner by turns.",
+      "Open question Q-0028: the Menaion heads the Vespers Aposticha \"in Tone VI\" and the OCA text " +
+        "prints the same stichera in Tone 4. The tool shows the Menaion's tone.",
+    ],
+  },
+  {
     version: "v0.64.5",
     date: "December 2026",
     summary: "6 January, the Holy Theophany",
