@@ -18,6 +18,12 @@ const labels = (n) => [].concat(n?.label ?? []);
 const ofFeast = (n) => labels(n).includes('of_the_feast') || ['feast', 'forefeast'].includes(n?.saint);
 const isIkos = (n) => n?.sourceLabel === 'Ikos';
 const FEAST_KINDS = ['forefeast', 'afterfeast', 'apodosis'];
+// A FEAST DAY CARRYING A SAINT (ruled by Bill, 26 Dec 2026; 01-01, the Circumcision and St.
+// Basil): `kind: 'feast'` with `carries_saint`. Its hymns are tagged `feast` or the saint, so
+// it is read like a day in a feast period (by the tags), not like a feast that owns its whole
+// page. `feastAlone` is the feast that does own its page (12-25).
+export const feastWithSaint = (c) => !!c && c.kind === 'feast' && !!c.carries_saint;
+export const feastAlone = (c) => !!c && c.kind === 'feast' && !c.carries_saint;
 
 // How the dismissal names a service: its hand-entered `name` (ruling 12; null on a
 // feast, where no saint is added) and its rank, which decides Great or Little.
@@ -217,7 +223,7 @@ function generalHymn(c, h, general, field, role, notes) {
 export function hoursPlan(c, base, opts = {}) {
   const { oca = null, sunday = false, general = null } = opts;
   const h = hymnsOf(c, base); const notes = [];
-  const feastDay = FEAST_KINDS.includes(c.kind);
+  const feastDay = FEAST_KINDS.includes(c.kind) || feastWithSaint(c);
   const section = c.fekula_section;
   const title = [].concat(c.title ?? []).map((t) => t.text ?? t).join(' ');
   const feastTrop = h.troparia.find(ofFeast) ?? null;
@@ -225,7 +231,7 @@ export function hoursPlan(c, base, opts = {}) {
   const pick = (list, feast) => list.find((n) => ofFeast(n) === feast) ?? null;
   const feastKont = pick(h.ode6, true) ?? pick(h.ode3, true) ?? (c.movable ? companionFeast(opts.companion)?.kontakion ?? null : null);
   const saintOde3 = pick(h.ode3, false); const saintOde6 = pick(h.ode6, false);
-  const own = c.kind === 'feast' ? 'feast' : 'saint';
+  const own = feastAlone(c) ? 'feast' : 'saint';
 
   const slot = (node, role) => {
     if (!node) return null;
@@ -328,7 +334,7 @@ export function hoursPlan(c, base, opts = {}) {
       if (who === 'sunday') return SUNDAY;
       const list = what === 'troparion' ? h.troparia : [...h.ode6, ...h.ode3];
       // A movable Sunday in a forefeast takes the kontakion of the forefeast from the service of the day (companionFeast).
-      if (who === 'feast') return slot(c.kind === 'feast' ? list[0] : list.find(ofFeast) ?? (c.movable && what === 'kontakion' ? companionFeast(opts.companion)?.kontakion ?? null : null), 'feast');
+      if (who === 'feast') return slot(feastAlone(c) ? list[0] : list.find(ofFeast) ?? (c.movable && what === 'kontakion' ? companionFeast(opts.companion)?.kontakion ?? null : null), 'feast');
       if (who === 'saint') return slot(list.find((n) => !ofFeast(n)), 'saint') ?? generalHymn(c, h, general, what, 'saint', notes);
       const tagged = list.find((n) => (n.saint ?? '').includes(who.replace(/^saint:/, '')));
       return tagged ? { role: 'saint', source: 'menaion', node: tagged } : null;
@@ -368,7 +374,7 @@ export function liturgyPlan(c, base) {
   const isVerse = (n) => labels(n).includes('refrain') || n.sourceLabel === 'Verse';
   const hymns = (single, verse, list) => {
     const out = [];
-    const push = (n, path) => out.push({ tone: n.tone ?? null, text: n.text, stichoi: [], feast: ofFeast(n) || c.kind === 'feast', who: n.saint ?? null, path: `${base}.liturgy.${path}` });
+    const push = (n, path) => out.push({ tone: n.tone ?? null, text: n.text, stichoi: [], feast: ofFeast(n) || feastAlone(c), who: n.saint ?? null, path: `${base}.liturgy.${path}` });
     if (isText(l[single])) { push(l[single], single); if (isText(l[verse])) out[0].stichoi.push(l[verse].text); }
     // A hymn tagged `resurrection` is the Sunday's own, printed on a movable Sunday's page as a
     // reminder (12-26A, Communion Verse I): the Octoechos gives it, so it is not the service's.
@@ -380,7 +386,7 @@ export function liturgyPlan(c, base) {
     return { ref, pericope: cit.pericope_number ?? null, heading: r.heading ?? null, basis: r.citation_basis ?? 'printed',
       // Whose reading: the page's own heading over it ("FOR THE FEAST:"), as the capture records it.
       // On the feast's own page (kind 'feast') every reading is the feast's, as every hymn is.
-      feast: ofFeast(r) || c.kind === 'feast' || /for the (fore)?feast/i.test(`${r.note ?? ''} ${r.src?.locus ?? ''}`),
+      feast: ofFeast(r) || feastAlone(c) || /for the (fore)?feast/i.test(`${r.note ?? ''} ${r.src?.locus ?? ''}`),
       // "Book c:v (§n)" is the form the lectionary helpers read.
       display: ref + (cit.pericope_number != null ? ` (§${cit.pericope_number})` : '') };
   });
@@ -428,7 +434,7 @@ export function beatitudesOf(c, base) {
   // "10 or 12 Troparia: Consult the Typicon for details" (12-18B): the rubric names no parts
   // and the page prints its own troparia under it. They are one part, as printed.
   if (!parts.length && items.length && /Consult the Typicon/i.test(rubric ?? '')) parts.push({ n: items.length, from: 'menaion', ode: null, of: null, feast: false });
-  for (const g of parts) if (g.from === 'menaion') { g.items = items.slice(k, k + g.n); k += g.n; if (c.kind === 'feast') g.feast = true; }
+  for (const g of parts) if (g.from === 'menaion') { g.items = items.slice(k, k + g.n); k += g.n; if (feastAlone(c)) g.feast = true; }
   const appointed = parts.filter((g) => g.from === 'menaion').reduce((a, g) => a + g.n, 0);
   const complete = !!rubric && parts.length > 0 && appointed === items.length;
   const note = !rubric ? null : !parts.length ? 'The Beatitudes rubric could not be read into parts.'
@@ -453,7 +459,7 @@ export function entrancePlan(c, base, opts = {}) {
   const { general = null, oca = null } = opts;
   const h = hymnsOf(c, base); const l = c.liturgy ?? {}; const notes = [];
   const title = [].concat(c.title ?? []).map((t) => t.text ?? t).join(' ');
-  const feastDay = FEAST_KINDS.includes(c.kind);
+  const feastDay = FEAST_KINDS.includes(c.kind) || feastWithSaint(c);
   const texts = (key) => (l[key] ?? []).map((n, i) => (isText(n) ? { ...n, path: `${base}.liturgy.${key}[${i}]` } : null)).filter(Boolean);
   const isAlt = (n) => /^Or this/i.test(n.sourceLabel ?? '');
   const onePerSaint = (list) => { const seen = new Set(); return list.filter((n) => !n.saint || (!seen.has(n.saint) && seen.add(n.saint))); };
@@ -490,7 +496,7 @@ export function entrancePlan(c, base, opts = {}) {
     const o = ocaMate(oca, node);
     return o ? { role, source: 'oca', node: { ...o, type: node.type ?? null, saint: node.saint ?? null, path: node.path ?? null }, menaion: node } : { role, source: 'menaion', node };   // `path`: the place in our book it stands in
   };
-  const own = c.kind === 'feast' ? 'feast' : 'saint';
+  const own = feastAlone(c) ? 'feast' : 'saint';
   // Each hymn the page gives is shown in the OCA's words where the register holds
   // its mate (ruled 15 Nov 2026: hymn by hymn, never by what the OCA appoints for the date).
   const troparia = saintTrops.map((n) => slot(n, own));
@@ -499,7 +505,8 @@ export function entrancePlan(c, base, opts = {}) {
   if (!kontakia.length) { const k = generalHymn(c, h, general, 'kontakion', own, notes); if (k) kontakia.push(k); }
   if (alternates.length) notes.push(`${alternates.length === 1 ? 'An alternative troparion is' : 'Alternative troparia are'} printed ("Or this Troparion"); the first printed is shown.`);
   const beatitudes = beatitudesOf(c, base);
-  return { section: c.fekula_section, rank: c.rank, kind: c.kind, saintName: title, name: c.name ?? null,
+  // A feast carrying a saint is not a feast that owns its Liturgy: the resolver is told so.
+  return { section: c.fekula_section, rank: c.rank, kind: feastWithSaint(c) ? 'feast_with_saint' : c.kind, saintName: title, name: c.name ?? null,
     lordsFeast: c.rank === 'great_feast' && !/THEOTOKOS/i.test(title),
     feast: { troparion: slot(feastTrop, 'feast'), kontakion: slot(feastKont, 'feast') },
     saints: { troparia, kontakia }, alternates,

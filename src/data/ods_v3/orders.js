@@ -224,6 +224,26 @@ export const ODS3_ORDERS = {
       prokeimenon: ['saint'], alleluia: ['saint'], communion: ['feast'],
       epistle: ['day', 'saint'], gospel: ['day', 'saint'] },
   },
+  // 1 January, the Circumcision of the Lord and St. Basil the Great (01-01.pdf, a feast day
+  // carrying a saint), on a weekday (pp. 114-117). No rank is stated. The Liturgy is St.
+  // Basil's. NOT ENTERED: what the book adds on a Monday or Tuesday (the prokeimenon, Epistle,
+  // Alleluia and Gospel of the Sunday before Theophany) and on a Saturday (the Epistle and
+  // Gospel of the Saturday before Theophany); and `ods3-0101-sun`.
+  'ods3-0101-wkd': {
+    service: '01-01.c0', day: 'weekday', pages: [114, 117], rank: null,
+    vespers: { page: 114,
+      lic: [['feast', 4], ['saint', 4]], licGlory: 'saint', licBothNow: 'feast',
+      entrance: true, readings: ['Genesis 17:1-7, 9-12, 14', 'Proverbs 8:22-30', 'Proverbs 10:31-32, 11:1-12'],
+      litiya: { stichera: [['temple', 1], ['saint', 3]], glory: 'doxasticon:6', bothNow: 'feast' },
+      aposticha: { from: 'menaion', count: 3, glory: 'saint', bothNow: 'feast' },
+      troparia: ['saint', 'GN:feast'] },
+    hours: { page: 115, troparia: each(['feast', 'saint']), kontakion: pairs('feast', 'saint') },
+    liturgy: { page: 115,
+      beatitudes: [['menaion', 0, 8]],
+      entrance: ['feast_troparion', 'saint_troparion', 'G:saint_kontakion', 'N:feast_kontakion'],
+      prokeimenon: ['feast', 'saint'], alleluia: ['feast', 'saint'], communion: ['feast', 'saint'],
+      epistle: ['feast', 'saint'], gospel: ['feast', 'saint'] },
+  },
   // The Sunday of the Holy Forefathers (12-11B.pdf, a MOVABLE Sunday stored as 12-11.c2; Q-0019),
   // falling on 11 to 17 December. No rank is stated. The saints of the fixed date are
   // transferred to Little Compline. NOT ENTERED: `ods3-1211x1217-sun-combined` (pp. 66-69, the

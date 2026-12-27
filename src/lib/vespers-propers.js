@@ -182,7 +182,7 @@ function _resolveLicStichera({ c, base, eveDow, tone, octo }) {
   const printed = (v.lic ?? []).map((n, i) => ({ n, i })).filter(({ n }) => isText(n)).map(({ n, i }) => {
     if (n.tone != null) { lastTone = n.tone; lastMel = n.spec_mel ?? null; }
     return { text: n.text, tone: lastTone, spec_mel: n.spec_mel ?? lastMel, source: 'Menaion', path: `${base}.${vname}.lic[${i}]`,
-      group: feastTag(n) || c.kind === 'feast' ? 'feast' : 'saint', who: n.saint ?? null, times: n.repeat ?? 1 };
+      group: feastTag(n) || (c.kind === 'feast' && !c.carries_saint) ? 'feast' : 'saint', who: n.saint ?? null, times: n.repeat ?? 1 };
   });
   const asPrinted = printed.flatMap((it) => Array.from({ length: it.times }, (_, j) => ({ ...it, nth: j + 1, of: it.times })));
   const fromOcto = (list, k) => (list ?? []).slice(0, k).map((n) => ({ text: n.text, tone: n.tone ?? tone, source: 'Octoechos', group: 'resurrection', node: n, nth: 1, of: 1 }));
@@ -203,7 +203,8 @@ function _resolveLicStichera({ c, base, eveDow, tone, octo }) {
   for (const it of printed) { const g = groups[groups.length - 1]; if (g && g.key === it.group + '|' + it.who) g.items.push(it); else groups.push({ key: it.group + '|' + it.who, group: it.group, items: [it] }); }
   const sums = groups.map((g) => g.items.reduce((a, it) => a + it.times, 0));
   let plan; let rule;
-  const feastDay = ['forefeast', 'afterfeast', 'apodosis'].includes(c.kind);
+  // A feast day carrying a saint (01-01) is read by its tags, like a day in a feast period.
+  const feastDay = ['forefeast', 'afterfeast', 'apodosis'].includes(c.kind) || (c.kind === 'feast' && !!c.carries_saint);
   if (!groups.length) { plan = []; rule = 'Ten stichera, all of the resurrection: the Menaion prints none for this date.'; }
   else if (c.fekula_section === '2G3' || (c.kind === 'apodosis' && groups.length === 1)) {
     plan = [fit(groups.flatMap((g) => g.items), 6)]; rule = '§1F3: four of the resurrection and six of the feast.';
@@ -325,7 +326,7 @@ function _resolveLitiya({ c, base, eveDow = null, order = null, companion = null
   const comp = order?.vespers?.litiya?.compose;
   if (comp && v.litiya == null) {
     // On the feast's own page every sticheron is the feast's.
-    const ofFeast = (n) => c.kind === 'feast' || ['feast', 'forefeast'].includes(n.saint) || [].concat(n.label ?? []).includes('of_the_feast');
+    const ofFeast = (n) => (c.kind === 'feast' && !c.carries_saint) || ['feast', 'forefeast'].includes(n.saint) || [].concat(n.label ?? []).includes('of_the_feast');
     let t = null;
     const stichera = (Array.isArray(v.aposticha) ? v.aposticha : []).map((n, i) => ({ n, i }))
       .filter(({ n }) => isText(n) && !([].concat(n.label ?? []).includes('refrain')) && ofFeast(n))
