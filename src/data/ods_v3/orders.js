@@ -350,6 +350,41 @@ export const ODS3_ORDERS = {
       troparia: ['feast'] },
     hours: { page: 87, troparia: each(['feast']), kontakion: each('feast') },
   },
+  // 5 January, the Eve of Theophany with the Martyrs Theopemptus and Theonas and the Venerable
+  // Syncletica (01-05.pdf). The book prints no rank. Monday to Friday the Royal Hours are served
+  // and the Liturgy of St. Basil is joined to the Great Vespers of the feast: the order has
+  // Vespers alone, and names what stands in the place of the Hours, the Typica and the Liturgy.
+  'ods3-0105-mon-fri': {
+    service: '01-05.c0', day: 'weekday', pages: [121, 122], rank: null,
+    vespers: { page: 121,
+      lic: [['saint', 3], ['saint', 3]], licGlory: null, licBothNow: 'feast',
+      entrance: false, readings: [],
+      aposticha: { from: 'menaion', count: 3, glory: null, bothNow: 'feast' },
+      troparia: ['feast'] },
+    notServed: { hours: 'royal_hours', typica: 'royal_hours', liturgy: 'vesperal_liturgy' },
+  },
+  // Saturday: the Royal Hours are moved to Friday and the Hours are read as usual, with the two
+  // kontakia of the forefeast by turns ('feast:ode3', 'feast:ode6': the kontakion the page prints
+  // after that ode). NOT ENTERED: the Liturgy (pp. 124-125), whose Beatitudes are drawn from
+  // Odes III and VI of the canon of the forefeast and whose readings are those of the Saturday
+  // before Theophany; owed with `ods3-1224-sat`'s.
+  'ods3-0105-sat': {
+    service: '01-05.c0', day: 'saturday', pages: [122, 125], rank: null,
+    vespers: { page: 122,
+      lic: [['saint', 3], ['saint', 3]], licGlory: null, licBothNow: 'feast',
+      entrance: false, readings: [],
+      aposticha: { from: 'menaion', count: 3, glory: null, bothNow: 'feast' },
+      troparia: ['feast'] },
+    hours: { page: 124, troparia: each(['feast']), kontakion: pairs('feast:ode3', 'feast:ode6') },
+  },
+  // Sunday: the canon and stichera of the Venerable Syncletica are transferred (the second saint
+  // set aside: encoding_rule_v2.md 1.10, which gives this Vespers by rule: four of the
+  // resurrection, three of the forefeast from the Vespers Aposticha, three of the martyrs; the
+  // Litiya from the Matins Aposticha). Entered: the Hours. NOT ENTERED: the Liturgy (pp. 119-121).
+  'ods3-0105-sun': {
+    service: '01-05.c0', day: 'sunday', pages: [118, 121], rank: null,
+    hours: { page: 119, troparia: each(['sunday', 'feast']), kontakion: byHour('feast:ode3', 'sunday', 'feast:ode6', 'sunday') },
+  },
 };
 
 // The order for one Menaion V2 service on one day, or null. `dow`: 0 = Sunday.

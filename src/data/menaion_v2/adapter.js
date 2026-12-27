@@ -360,6 +360,10 @@ export function hoursPlan(c, base, opts = {}) {
       if (who === 'sunday') return SUNDAY;
       const list = what === 'troparion' ? h.troparia : [...h.ode6, ...h.ode3];
       // A movable Sunday in a forefeast takes the kontakion of the forefeast from the service of the day (companionFeast).
+      // 'feast:ode3' / 'feast:ode6': the kontakion of the feast the page prints after that ode,
+      // where it prints two (5 January, ODS vol. III p. 124).
+      const byOde = /^feast:ode([36])$/.exec(who);
+      if (byOde) return what === 'kontakion' ? slot((byOde[1] === '3' ? h.ode3 : h.ode6).find(ofFeast) ?? null, 'feast') : null;
       if (who === 'feast') return slot(feastAlone(c) ? list[0] : list.find(ofFeast) ?? (c.movable && what === 'kontakion' ? companionFeast(opts.companion)?.kontakion ?? null : null), 'feast');
       if (who === 'saint') return slot(list.find((n) => !ofFeast(n)), 'saint') ?? generalHymn(c, h, general, what, 'saint', notes);
       const tagged = list.find((n) => (n.saint ?? '').includes(who.replace(/^saint:/, '')));
@@ -375,7 +379,7 @@ export function hoursPlan(c, base, opts = {}) {
     if (unbound.length) notes.push(`${cite} appoints hymns this page does not print (${unbound.join('; ')}); the general rule is kept.`);
     else {
       const changed = HOURS.filter((hr) => key(bound[hr]) !== key(hours[hr]));
-      const say = (who) => who.replace(/^saint:/, '').replace('sunday', 'of the resurrection').replace(/^feast$/, 'of the feast').replace(/^saint$/, 'of the saints');
+      const say = (who) => who.replace(/^saint:/, '').replace('sunday', 'of the resurrection').replace(/^feast:ode([36])$/, (_, n) => `of the feast (after Ode ${n === '3' ? 'III' : 'VI'})`).replace(/^feast$/, 'of the feast').replace(/^saint$/, 'of the saints');
       const same = (f) => HOURS.every((hr) => JSON.stringify(f(hr)) === JSON.stringify(f(HOURS[0])));
       const tWords = same((hr) => o.troparia[hr]) ? o.troparia[HOURS[0]].map(say).join(', then ') : HOURS.map((hr) => `${hr.replace('_hour', '')}: ${o.troparia[hr].map(say).join(', ')}`).join('; ');
       const kWords = same((hr) => o.kontakion[hr]) ? say(o.kontakion[HOURS[0]]) : HOURS.map((hr) => `${hr.replace('_hour', '')} ${say(o.kontakion[hr])}`).join(', ');

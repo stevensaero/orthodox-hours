@@ -148,7 +148,8 @@ for (const [id, o] of Object.entries(ODS3_ORDERS)) {
         const got = w.hours[hr]; const want = o.hours;
         if (got.troparia.length !== want.troparia[hr].length) fail(`${id}: ${hr} has ${got.troparia.length} troparia, the order ${want.troparia[hr].length}`);
         const kw = want.kontakion[hr]; const k = got.kontakion;
-        const ok = kw === 'sunday' ? k.role === 'sunday' : kw === 'feast' ? k.role === 'feast' : kw === 'saint' ? k.role === 'saint' : (k.node?.saint ?? '').includes(kw.slice(6));
+        const byOde = /^feast:ode([36])$/.exec(kw);
+        const ok = byOde ? k.role === 'feast' && (k.node?.path ?? '').includes(`kontakia_ode${byOde[1]}`) : kw === 'sunday' ? k.role === 'sunday' : kw === 'feast' ? k.role === 'feast' : kw === 'saint' ? k.role === 'saint' : (k.node?.saint ?? '').includes(kw.slice(6));
         if (!ok) fail(`${id}: ${hr} kontakion is not ${kw}`);
       }
       report.push(`Hours: ${w.ods3.changed.length ? 'CHANGES ' + w.ods3.changed.join(', ') + ' (general rule §' + g.cited + ')' : 'the general rule (§' + g.cited + ') already agrees'}`);
