@@ -21,6 +21,22 @@
 // positions store their own copy (§2.3, no dereferencing); these rows are what
 // make the duplication a checked fact rather than an invitation to collapse it.
 export default [
+  { a: '01-01.c0.matins.canons[0].odes.1.irmos', b: '01-05.c0.matins.canons[2].odes.1.irmos', relation: 'identical', note: 'Printed twice in the daily book; each position stores its own copy (2.3).' },
+  { a: '01-01.c0.matins.canons[0].odes.3.irmos', b: '01-05.c0.matins.canons[2].odes.3.irmos', relation: 'identical', note: 'Printed twice in the daily book; each position stores its own copy (2.3).' },
+  { a: '01-01.c0.matins.canons[0].odes.5.irmos', b: '01-05.c0.matins.canons[2].odes.5.irmos', relation: 'identical', note: 'Printed twice in the daily book; each position stores its own copy (2.3).' },
+  { a: '01-02.c0.liturgy.kontakia[1]', b: '01-05.c0.matins.kontakia_ode6[0]', relation: 'identical', note: 'Printed twice in the daily book; each position stores its own copy (2.3).' },
+  { a: '01-02.c0.matins.canons[0].odes.8.irmos', b: '01-05.c0.matins.canons[2].odes.8.irmos', relation: 'identical', note: 'Printed twice in the daily book; each position stores its own copy (2.3).' },
+  { a: '01-02.c1.matins.kontakia_ode3[1]', b: '01-05.c0.matins.kontakia_ode6[1]', relation: 'identical', note: 'Printed twice in the daily book; each position stores its own copy (2.3).' },
+  { a: '01-03.c0.matins.aposticha[1]', b: '01-05.c0.matins.aposticha[1]', relation: 'identical', note: 'Printed twice in the daily book; each position stores its own copy (2.3).' },
+  { a: '01-03.c0.matins.aposticha[1]', b: '01-05.c0.vespers.aposticha[1]', relation: 'identical', note: 'Printed twice in the daily book; each position stores its own copy (2.3).' },
+  { a: '01-03.c0.vespers.aposticha[3]', b: '01-05.c0.matins.aposticha[3]', relation: 'identical', note: 'Printed twice in the daily book; each position stores its own copy (2.3).' },
+  { a: '01-03.c0.vespers.aposticha[3]', b: '01-05.c0.vespers.aposticha[3]', relation: 'identical', note: 'Printed twice in the daily book; each position stores its own copy (2.3).' },
+  { a: '01-04.c0.matins.canons[2].odes.6.irmos', b: '01-05.c0.matins.canons[2].odes.6.irmos', relation: 'identical', note: 'Printed twice in the daily book; each position stores its own copy (2.3).' },
+  { a: '01-04.c0.matins.canons[2].odes.7.irmos', b: '01-05.c0.matins.canons[2].odes.7.irmos', relation: 'identical', note: 'Printed twice in the daily book; each position stores its own copy (2.3).' },
+  { a: '01-05.c0.compline.canon.odes.7.irmos', b: '12-18.c2.matins.canons[0].odes.7.irmos', relation: 'identical', note: 'Printed twice in the daily book; each position stores its own copy (2.3).' },
+  { a: '01-05.c0.matins.canons[0].odes.1.irmos', b: '12-10.c0.matins.canons[0].odes.1.irmos', relation: 'identical', note: 'Printed twice in the daily book; each position stores its own copy (2.3).' },
+  { a: '01-05.c0.matins.canons[1].odes.6.irmos', b: '12-16.c0.matins.canons[0].odes.6.irmos', relation: 'identical', note: 'Printed twice in the daily book; each position stores its own copy (2.3).' },
+  { a: '01-05.c0.matins.troparia[0]', b: '01-05.c0.vespers.troparia[0]', relation: 'identical', note: 'Printed twice in the daily book; each position stores its own copy (2.3).' },
   { a: '01-02.c0.great_vespers.lic_closer', b: '01-04.c0.vespers.aposticha_closer', relation: 'identical', note: 'Printed twice in the daily book; each position stores its own copy (2.3).' },
   { a: '01-02.c0.great_vespers.troparia[1]', b: '01-03.c0.liturgy.troparia[0]', relation: 'identical', note: 'Printed twice in the daily book; each position stores its own copy (2.3).' },
   { a: '01-02.c0.great_vespers.troparia[1]', b: '01-03.c0.matins.troparia[0]', relation: 'identical', note: 'Printed twice in the daily book; each position stores its own copy (2.3).' },

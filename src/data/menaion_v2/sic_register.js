@@ -5,6 +5,11 @@
 // sic still byte-matches the stored text at its locus, so silently correcting one
 // is a hard failure rather than an invisible improvement.
 export default [
+  // ── 01-05 (26 Dec 2026). Each confirmed with pdftotext -layout.
+  { path: '01-05.c0.matins.canons[1].odes.1.items[1]', file: '01-05.pdf', locus: 'p8 Ode 1 troparion 2',
+    verbatim: 'vanquished the enemy,', note: 'The troparion ends with a comma.' },
+  { path: '01-05.c0.matins.canons[1].odes.9.irmos', file: '01-05.pdf', locus: 'p17 Ode 9 irmos',
+    verbatim: 'О ye faithful', note: 'The opening "O" is the Cyrillic letter (U+041E), not the Latin one. Stored as printed.' },
   // ── 01-03 and 01-04 (26 Dec 2026). Each confirmed with pdftotext -layout.
   { path: '01-03.c0.compline.canon.odes.3.items[1]', file: '01-03.pdf', locus: 'p3 Triodion I Ode 3 troparion 2',
     verbatim: 'through baptism', note: 'The troparion ends with no full stop.' },
