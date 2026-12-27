@@ -199,6 +199,12 @@ const CASES = [
   // ── December 13-15 (encoded 16 Nov 2026). St. Herman (printed under 12 December) is the
   // first service of the 13th, where the OCA keeps him (Q-0018, ruled). 13 December 2026 is
   // a Sunday: the Sunday of the Forefathers is NOT encoded yet (12-11B, Q-0019).
+  // 1 January 2027 (Friday): the Circumcision of the Lord and St. Basil the Great, a feast day carrying a saint (01-01; order ods3-0101-wkd).
+  ['2027-01-01', '1st_hour', ['O Jesus, Thou Who art seated', 'Thy sound hath gone forth', 'In suffering circumcision'], ['not yet encoded'], { prefer_oca: '0' }],
+  ['2027-01-01', '3rd_hour', ['O come, let us worship', 'O Jesus, Thou Who art seated', 'Thy sound hath gone forth', 'Thou hast been shown to be'], ['not yet encoded', 'In suffering circumcision'], { prefer_oca: '0' }],
+  ['2027-01-01', 'typica', ['Bless the Lord, O my soul'], ['not yet encoded'], { prefer_oca: '0' }],
+  ['2027-01-01', 'liturgy', ['Blessed is the Kingdom', 'Troparion 8 of 8', 'O Jesus, Thou Who art seated', 'Thy sound hath gone forth', 'Thou hast been shown to be', 'In suffering circumcision', 'Save, O Lord, Thy people', 'Colossians 2:8-12', 'Luke 6:17-23', 'ods3-0101-wkd'], ['not yet encoded'], { prefer_oca: '0' }],
+  ['2026-12-31', 'vespers', ['Now lettest Thou Thy servant depart in peace', 'The Savior, having descended unto the race of mankind', 'O father, thou royal priesthood', 'Genesis 17', 'O all-blessed Basil', 'Thy sound hath gone forth', 'O Jesus, Thou Who art seated'], ['not yet encoded'], { prefer_oca: '0' }],   // Thursday evening opens the feast
   // Sunday 13 December 2026 is the SUNDAY OF THE HOLY FOREFATHERS (12-11B, a movable Sunday stored as 12-11.c2; order ods3-1211x1217-sun): first on its Sunday; St. Herman (vigil) and the Martyr Eustratius are the other choices.
   ['2026-12-13', '3rd_hour', ['Multiple services available', 'The holy Forefathers', 'Movable Sunday', 'By faith didst Thou justify the forefathers', 'O thrice-blessed ones, who did not honor an image'], ['not yet encoded', 'O venerable Herman'], { prefer_oca: '0' }],
   ['2026-12-13', '3rd_hour', ['O come, let us worship', 'O venerable Herman'], ['not yet encoded', 'By faith didst Thou justify the forefathers'], { prefer_oca: '0' }, 1],   // the second choice: St. Herman of Alaska, vigil

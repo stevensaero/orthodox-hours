@@ -1,5 +1,5 @@
 # Orthodox Hours Tool — Project Notes
-**Tool version: v0.63.0** | **Tone Trainer: v0.26.0** | Last synced: December 25, 2026
+**Tool version: v0.64.0** | **Tone Trainer: v0.26.0** | Last synced: December 26, 2026
 
 **`bulletin_layout_spec.md` (repo root) is the reference for the layout engine.**
 How line counts are computed, how columns and pages are packed, how the budget
@@ -41,6 +41,36 @@ branches in `hours-tool.jsx`). In short: add the recaptured Pentecostarion to th
 matcher's pool; capture the Paschal-season OCA texts (none on hand); put its services
 through the SAME Prefer-OCA overlay; key the by-day comparison from Pascha; give its
 viewer the toggle and badge.
+
+### v0.64.0 — JANUARY BEGINS: 01-01, the Circumcision and St. Basil, a feast day carrying a saint (26 Dec 2026)
+
+- **THREE RULINGS BY BILL, 26 Dec 2026:**
+  1. 1 January is stored as a FEAST DAY CARRYING A SAINT (rule 1.8): `kind: 'feast'`,
+     `carries_saint`, every hymn tagged, the feast logic honoring the tags.
+  2. The Akathist to St. Basil (01-01A) is CAPTURED FOR THE READING VIEW ONLY, not wired.
+  3. The Royal Hours of Theophany (01-05A) the same. **And the 24 Dec ruling is changed to
+     match: 12-24A and 12-25A are to be captured for the reading view too** (rule 1.9).
+     NONE of the four is built yet; the reading-only mechanism is owed first.
+- **January is set up:** `january.js`, its loader, `JANUARY_DATES` (44 files, from the folder
+  listing), the month in the Vespers and Liturgy comparisons. All 44 PDFs are in the project
+  folder; 01-01 to 01-07 are staged and extracted (`/tmp/x/`).
+- **01-01:** 24 pages, `unaccounted: []`; Vigil by the waterfall (a Little Vespers is
+  printed), 2F; order `ods3-0101-wkd` (pp. 114-117). 45 recurrence rows, 4 sic rows. Three
+  lessons with NO printed reference, identified by hand (the OCA text of 2027 names the same
+  three). Two katavasias of Theophany after each ode (`closing` + `katavasia` in the
+  hierarch's canon). New row: `megalynarion_alternate`.
+- **Code:** `feastWithSaint` / `feastAlone` (adapter; the same test in vespers-propers); the
+  entrance plan reports `kind: 'feast_with_saint'`; the vigil troparia of such a day at
+  Vespers (saint twice, feast once, from the page).
+- **OCA, Friday 1 Jan 2027:** slots entered. Vespers and Liturgy agree with the OCA text, 0
+  errors, no known difference added. The Liturgy comparison now takes its weekday from the
+  year of the OCA document (it assumed 2026).
+- **NOT ENTERED:** `ods3-0101-sun`; the Monday/Tuesday and Saturday readings of
+  `ods3-0101-wkd`. **Seen, not changed:** a word hyphenated at a line end is stored with its
+  hyphen ("hier-arch", "riv-ers"), as in every file so far.
+- **NEXT:** 01-02 (St. Seraphim, 27 pages), 01-02A (forefeast, St. Juliana), 01-03, 01-04,
+  01-05, 01-06 (Theophany, 36 pages), 01-07; vol. III has entries for 5, 6 and 7 January
+  only. Then the reading-only mechanism and its four files.
 
 ### v0.63.0 — 12-18B, the Sunday before the Nativity: ONE service the page divides by date (25 Dec 2026)
 

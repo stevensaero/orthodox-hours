@@ -4629,6 +4629,20 @@ function assembleVespers(liturgicalData, menaionEntry, pentEntry, paroemias, rea
       text:"After the Trisagion and Our Father, we chant the dismissal troparia per the Vigil formula.",
       source:"HTM Vespers"});
 
+    // A FEAST DAY CARRYING A SAINT (01-01, the Circumcision and St. Basil): the page prints
+    // both troparia at Vespers, and ODS vol. III (p. 114) appoints the saint's twice and the
+    // feast's once. Read from the page's own Vespers; no "O Theotokos and Virgin".
+    const fwsTrop = (menaionV2 && menaionV2.c.kind === "feast" && menaionV2.c.carries_saint && v2Vsp && Array.isArray(v2Vsp.troparia))
+      ? v2Vsp.troparia.map((n, i) => ({ n, i })).filter(({ n }) => isText2(n)) : [];
+    const fwsSaint = fwsTrop.find(({ n }) => n.saint !== "feast"), fwsFeast = fwsTrop.find(({ n }) => n.saint === "feast");
+    if (fwsSaint && fwsFeast) {
+      const vsKey = menaionV2.c.vespers ? "vespers" : "great_vespers";
+      const el = ({ n, i }, id, label, note) => ({ id, type: "movable", label: label + (n.tone ? " · Tone " + n.tone : ""), rubric: "",
+        text: v2Shown(n), srcPath: menaionV2.path + "." + vsKey + ".troparia[" + i + "]", source: "Menaion",
+        fekula: { section: fekulaSection, note } });
+      elements.push(el(fwsSaint, "v-trop-vigil-saint", "Troparion of the saint (twice)", "A feast of the Lord with a saint, at the vigil: the troparion of the saint twice, then that of the feast once. ODS 3rd ed. vol. III, p. 114 (ods3-0101-wkd)."));
+      elements.push(el(fwsFeast, "v-trop-vigil-feast", "Troparion of the feast (once)", "The troparion of the feast, once, after the saint's twice. ODS 3rd ed. vol. III, p. 114 (ods3-0101-wkd)."));
+    } else
     if (isGreatFeastOfLordForVigil) {
       // Twelve Great Feasts of the Lord: troparion ×3, then Blessing of Loaves
       const toneLabel = primTropTone ? " · Tone " + primTropTone : "";
@@ -8641,6 +8655,22 @@ function OrdinaryBeginning({ liturgicalData, open, setOpen, readerMode, collapsi
 // Clickable version badge in the header. Expands inline to show release notes.
 
 const RELEASE_NOTES = [
+  {
+    version: "v0.64.0",
+    date: "December 2026",
+    summary: "January begins: the Circumcision of the Lord and St. Basil the Great",
+    items: [
+      "1 January is in the tool: the Circumcision of the Lord together with St. Basil the Great, " +
+        "captured from the Menaion as the one service the book prints for both.",
+      "The tool now understands a feast of the Lord that shares its day with a saint. At the Hours the " +
+        "troparion of the feast comes first and St. Basil's at Glory, with the kontakia by turns; at " +
+        "the Liturgy the troparia and kontakia of both, two prokeimena, two Epistles and two Gospels, " +
+        "as The Order of Divine Services, vol. III, appoints.",
+      "At the vigil, Vespers gives the troparion of St. Basil twice and that of the feast once.",
+      "Still owed for 1 January: the year it falls on a Sunday, and the readings the book adds on a " +
+        "Monday, Tuesday or Saturday.",
+    ],
+  },
   {
     version: "v0.63.0",
     date: "December 2026",
