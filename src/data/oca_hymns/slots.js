@@ -23,6 +23,17 @@ const at = (doc, slots) => Object.fromEntries(Object.entries(slots).map(([k, v])
   [k, Array.isArray(v) ? { doc, head: v[0], replaces: v[1] } : { doc, head: v }]));
 
 export const OCA_SLOTS = {
+  // Monday 4 January 2027: the Synaxis of the Seventy in the forefeast of Theophany (01-04.c0).
+  '01-04': at('2027-0104-texts-tt', {
+    troparion: 'Tone 3 Troparion (Apostles)', kontakion: 'Tone 2 Kontakion (Apostles)',
+    feast_troparion: 'Tone 4 Troparion (Forefeast)', feast_kontakion: 'Tone 4 Kontakion (Forefeast)',
+  }),
+  // Sunday 3 January 2027, the Sunday before Theophany: the Prophet Malachi in the forefeast
+  // (01-03.c0). The OCA text has a kontakion of the prophet and no hymn of the Martyr Gordius.
+  '01-03': at('2027-0103-texts-tt', {
+    kontakion: 'Tone 4 Kontakion (Prophet Malachi)',
+    feast_troparion: 'Tone 4 Troparion (Forefeast)', feast_kontakion: 'Tone 4 Kontakion (Forefeast)',
+  }),
   // Saturday 2 January 2027: St. Seraphim of Sarov in the forefeast of Theophany (01-02.c0).
   '01-02': at('2027-0102-texts-tt', {
     troparion: 'Tone 4 Troparion (St. Seraphim)', kontakion: 'Tone 2 Kontakion (St. Seraphim)',

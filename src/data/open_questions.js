@@ -464,6 +464,20 @@ export default [
     resolution: 'RULED BY BILL, 25 Dec 2026 (he approved the three recommendations put to him): (1) on a weekday Eve the Hours and the Typica are not assembled; a notice says the Royal Hours are served and the tool does not hold them. (2) The Liturgy is not assembled either; a notice says the Liturgy of St. Basil is joined to the Great Vespers of the feast. (3) The vol. III orders may carry a Saturday order of their own and an order with no Hours. Built in v0.60.10: orders.js `notServed` and `day: saturday`; ods3-1224-mon-fri and ods3-1224-sat entered. STILL OWED, not open: the Liturgy of a Saturday Eve (its Beatitudes are drawn from the canon odes), ods3-1224-sun (waits on 12-18B, Q-0019), and the Vesperal Liturgy itself.',
   },
   {
+    id: 'Q-0027', source: 'menaion', subject: 'combination',
+    title: 'A double commemoration on a Sunday in a forefeast: the second saint, and where the stichera of the forefeast come from',
+    path: '01-03.c0.vespers.lic', status: 'open', opened: '2026-12-26',
+    question: '3 January (01-03.pdf) is a double commemoration in the forefeast of Theophany: three stichera of the Prophet Malachi and three of the Martyr Gordius at Lord I have cried, and none of the forefeast there. When it falls on a Sunday (2027), should the tool (1) set the second saint aside, as the note at the head of ODS ch. 1 section 1F1 says, and (2) take the three stichera of the forefeast from the Vespers Aposticha, with the Litiya then taken from the Matins Aposticha, as the OCA text of 2027 does? ODS does not say where the three "of the feast" come from when the page prints none at Lord I have cried.',
+    printed: '01-03.pdf p1: "6 Stichera: 3 of the holy prophet, in Tone VIII" and "3 Stichera of the holy martyr, in Tone VIII"; the forefeast has stichera at the Vespers Aposticha (Tone VI) and the Matins Aposticha (Tone II) only. The page prints a troparion of the martyr and none of the prophet, a kontakion of each.',
+    consulted: {
+      fekula: 'ODS 2nd ed. ch. 1, section 1F1 (p. 24): the hymns of the second saint of a double commemoration on a Sunday in a forefeast are "set aside" (its footnote: the Typicon is silent); a simple service sings four of the Octoechos, three of the feast and three of the first saint; the Litiya takes the stichera of the feast from the Vespers Aposticha, and at Glory, Both now a sticheron from the Matins Aposticha. ODS vol. III has no entry for 3 January.',
+      oca: 'The OCA text for Sunday 3 January 2027: four of the Resurrection, three "for the Forefeast, from the Aposticha" (Tone 6) and three of the Prophet Malachi; at the Litiya four "for the Forefeast, from the Matins Aposticha" (Tone 2); troparia and kontakia of the Resurrection, the forefeast and the Prophet Malachi; no hymn of the Martyr Gordius anywhere. It is the record of that day in that year.',
+      web: 'Not searched.',
+    },
+    provisional: 'The tool sings four of the Resurrection and the three and three the page prints, takes the Litiya from the Vespers Aposticha (section 1F1), and keeps the troparion and kontakion of the Martyr Gordius. Four known differences in the comparisons (01-03 lic stichera, litiya stichera and troparia at Vespers; 01-03 order at the Liturgy). Not settled by taking the OCA text.',
+    impact: 'Great Vespers and the Liturgy whenever a double commemoration falls on a Sunday in a forefeast or afterfeast: which stichera at Lord I have cried and at the Litiya, and whether the second saint is heard.',
+  },
+  {
     id: 'Q-0026', source: 'menaion', subject: 'hymn_selection',
     title: '2 January, St. Seraphim in the forefeast: the forefeast hymns at "Both now" differ between 01-02.pdf and the OCA text',
     path: '01-02.c0.great_vespers.lic_closer', status: 'open', opened: '2026-12-26',
