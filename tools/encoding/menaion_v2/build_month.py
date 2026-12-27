@@ -17,6 +17,7 @@ NAMES = {'01': 'january', '02': 'february', '03': 'march', '04': 'april', '05': 
 DATES = {
     '01': {
     '01-01': ['d_01_01'],
+    '01-02': ['d_01_02', 'd_01_02A'],
     },
     # OVERLAP DATES, encoded for the V1/V2 comparison (menaion_v2_wirein_spec.md 5).
     '09': {

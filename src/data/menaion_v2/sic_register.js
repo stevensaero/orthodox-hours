@@ -5,6 +5,25 @@
 // sic still byte-matches the stored text at its locus, so silently correcting one
 // is a hard failure rather than an invisible improvement.
 export default [
+  // ── 01-02 and 01-02A (26 Dec 2026). Each confirmed with pdftotext -layout.
+  { path: '01-02.c0.little_vespers.lic_closer', file: '01-02.pdf', locus: 'p1 Little Vespers LIC Theotokion',
+    verbatim: 'those that asketh grace', note: '"asketh" (singular) with "those".' },
+  { path: '01-02.c0.great_vespers.lic[2]', file: '01-02.pdf', locus: 'p3 LIC (forefeast) 3',
+    verbatim: 'hast lain bare', note: '"lain bare" for "laid bare"; 01-02A.pdf prints the same.' },
+  { path: '01-02.c1.great_vespers.lic[2]', file: '01-02A.pdf', locus: 'p1 LIC (forefeast) 3',
+    verbatim: 'hast lain bare', note: '"lain bare" for "laid bare"; 01-02.pdf prints the same.' },
+  { path: '01-02.c0.matins.sessional_polyeleos[1]', file: '01-02.pdf', locus: 'p10 Polyeleos sessional, of the forefeast',
+    verbatim: 'He wishes to', note: '"wishes" among the "-eth" forms; 01-02A.pdf prints "wisheth".' },
+  { path: '01-02.c0.matins.canons[0].odes.5.items[0]', file: '01-02.pdf', locus: 'p15 Ode 5 troparion 1',
+    verbatim: '\u2018\u2018Repent ye', note: 'Two single opening quotation marks for one double; the quotation closes with a double.' },
+  { path: '01-02.c1.matins.canons[1].odes.1.irmos', file: '01-02A.pdf', locus: 'p8 Ode 1 irmos',
+    verbatim: 'drowned pharaoh', note: '"pharaoh" without its capital.' },
+  { path: '01-02.c1.matins.canons[0].odes.8.items[3]', file: '01-02A.pdf', locus: 'p14 Ode 8 troparion 4',
+    verbatim: 'time, hast shone forth', note: 'The subject "Thou" is missing; 01-02.pdf prints "Thou hast shone forth".' },
+  { path: '01-02.c1.matins.canons[0].odes.9.items[0]', file: '01-02A.pdf', locus: 'p15 Ode 9 troparion 1',
+    verbatim: 'Who touch all the mountains', note: '"touch" for "touchest"; 01-02.pdf prints "touchest".' },
+  { path: '01-02.c1.matins.praises[2]', file: '01-02A.pdf', locus: 'p17 Praises 3',
+    verbatim: 'wherein thou was laid', note: '"thou was" for "thou wast".' },
   // ── 01-01, the Circumcision and St. Basil (26 Dec 2026). Each confirmed with pdftotext -layout.
   { path: '01-01.c0.matins.god_is_lord_rubric', file: '01-01.pdf', locus: 'p8 God is the Lord rubric',
     verbatim: 'God, is the Lord', note: 'A stray comma after "God".' },

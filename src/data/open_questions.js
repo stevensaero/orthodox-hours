@@ -464,6 +464,20 @@ export default [
     resolution: 'RULED BY BILL, 25 Dec 2026 (he approved the three recommendations put to him): (1) on a weekday Eve the Hours and the Typica are not assembled; a notice says the Royal Hours are served and the tool does not hold them. (2) The Liturgy is not assembled either; a notice says the Liturgy of St. Basil is joined to the Great Vespers of the feast. (3) The vol. III orders may carry a Saturday order of their own and an order with no Hours. Built in v0.60.10: orders.js `notServed` and `day: saturday`; ods3-1224-mon-fri and ods3-1224-sat entered. STILL OWED, not open: the Liturgy of a Saturday Eve (its Beatitudes are drawn from the canon odes), ods3-1224-sun (waits on 12-18B, Q-0019), and the Vesperal Liturgy itself.',
   },
   {
+    id: 'Q-0026', source: 'menaion', subject: 'hymn_selection',
+    title: '2 January, St. Seraphim in the forefeast: the forefeast hymns at "Both now" differ between 01-02.pdf and the OCA text',
+    path: '01-02.c0.great_vespers.lic_closer', status: 'open', opened: '2026-12-26',
+    question: 'At Great Vespers of St. Seraphim of Sarov (01-02.pdf) the Menaion prints, at Both now: at Lord I have cried a doxasticon of the forefeast in Tone VIII; at the Litiya a Theotokion in Tone V; at the Aposticha a doxasticon of the forefeast in Tone I. The OCA text for Saturday 2 January 2027 gives a hymn of the forefeast at all three, in Tone 6, Tone 8 (by Anatolius) and Tone 3. Which does an OCA parish sing, and does the difference hold in every year or only when 2 January is the Saturday before Theophany?',
+    printed: '01-02.pdf p4: "Both now ..., Doxasticon of the forefeast, in Tone VIII"; p6: "Both now ..., Theotokion, in Tone V"; p7: "Both now ..., Doxasticon of the forefeast, in Tone I". 01-02A.pdf prints the same two doxastica of the forefeast.',
+    consulted: {
+      fekula: 'ODS vol. III has no entry for 2 January. The general rule for a vigil in a forefeast (2G2) was not re-read for this point.',
+      oca: 'The OCA text for 2 January 2027 heads its three hymns "for the Forefeast" in Tone 6, Tone 8 (by Anatolius) and Tone 3. It is the record of that day in that year, a Saturday before Theophany.',
+      web: 'Not searched.',
+    },
+    provisional: 'Stored and rendered as the Menaion prints. Three known differences in the Vespers comparison (01-02 lic, litiya and aposticha Both now). Not settled by taking the OCA text.',
+    impact: 'The hymn at Both now in three places of Great Vespers on the eve of 2 January.',
+  },
+  {
     id: 'Q-0025', source: 'menaion', subject: 'printed_text',
     title: 'The forefeast stichera at the Aposticha of 20 December: Tone III in 12-20.pdf, Tone II in 12-20A.pdf and the OCA',
     path: '12-20.c0.vespers.aposticha[0]', status: 'open', opened: '2026-12-25',
