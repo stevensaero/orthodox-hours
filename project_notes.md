@@ -1,5 +1,5 @@
 # Orthodox Hours Tool — Project Notes
-**Tool version: v0.64.2** | **Tone Trainer: v0.26.0** | Last synced: December 26, 2026
+**Tool version: v0.64.3** | **Tone Trainer: v0.26.0** | Last synced: December 26, 2026
 
 **`bulletin_layout_spec.md` (repo root) is the reference for the layout engine.**
 How line counts are computed, how columns and pages are packed, how the budget
@@ -42,6 +42,23 @@ matcher's pool; capture the Paschal-season OCA texts (none on hand); put its ser
 through the SAME Prefer-OCA overlay; key the by-day comparison from Pascha; give its
 viewer the toggle and badge.
 
+### v0.64.3 — Q-0027 RULED AND BUILT: two saints on a Sunday in a forefeast (26 Dec 2026)
+
+- **Ruling (Bill, "Go" to the three points of the v0.64.2 report):** 01-03 stays `simple`;
+  01-04 stays `six_stichera`; the recommended rule for Q-0027 is adopted.
+- **The rule** (encoding_rule_v2.md 1.10): on a Sunday in a forefeast or afterfeast the second
+  saint of a double commemoration is set aside (ODS ch. 1 1F1, p. 24); with no stichera of the
+  feast printed at Lord I have cried, the three of the feast come from the Vespers Aposticha and
+  the Litiya takes the Matins Aposticha.
+- **Built** as a Sunday VIEW, like the dated view: `sundayService(c)` in `adapter.js`, given by
+  `servicesOn` when `dow === 0`. The Vespers resolver reads `c.set_aside` (stichera, Litiya);
+  `entrancePlan` returns `setAside`, and the entrance resolver leaves no gap where the set-aside
+  saint's troparion stood. No data changed.
+- **Measured:** the tool now agrees with the OCA text of Sunday 3 Jan 2027 at Vespers and at the
+  Liturgy; the four KNOWN rows of v0.64.2 are removed; Q-0027 is answered. Mount cases: the Sunday
+  (Hours, Vespers, Liturgy) and Monday 3 Jan 2028 (the service whole).
+- NOT built: Matins. The second saint's canon is still stored and the reading view shows it.
+
 ### v0.64.2 — 01-03 (Prophet Malachi, Martyr Gordius) and 01-04 (the Seventy, St. Theoctistus) (26 Dec 2026)
 
 - **01-03** is `01-03.c0`, `forefeast` / `theophany`, **`simple`** by the waterfall step 6: a DOUBLE
@@ -55,8 +72,7 @@ viewer the toggle and badge.
   apostles have the kontakion after Ode VI and the exapostilarion). 2G1. A full canon at
   Compline; its Ode VII heading is printed with doubled letters. The apostles' troparion is in
   one wording at Vespers and Matins and another at Liturgy; each site kept.
-  BILL HAS NOT RULED on 01-04's rank word: it is two saints' 3 + 3 like 01-03, ranked higher on
-  the Beatitudes rubric. Raised in the session report.
+  Raised with Bill and left as it is ("Go", 26 Dec 2026).
 - No vol. III entry for 3 or 4 January, and none for a "Sunday before Theophany" on 2 to 4
   January. The St. Sergius set has no such file either. The OCA text of Sunday 3 Jan 2027
   appoints "Sunday Before" readings (2 Tim 4:5-8; Mark 1:1-8): a lectionary matter, not built.
@@ -69,8 +85,7 @@ viewer the toggle and badge.
   Matins Aposticha, and has no hymn of Gordius. ODS ch. 1 1F1 (p. 24) sets the second saint of
   a double commemoration aside on a Sunday in a forefeast and sings three "of the feast", but
   does not say where from when the page prints none at Lord I have cried. The tool renders the
-  page (4 + 3 + 3, Litiya from the Vespers Aposticha, Gordius kept). A RULE is proposed to Bill;
-  nothing is built.
+  page (4 + 3 + 3, Litiya from the Vespers Aposticha, Gordius kept). RULED AND BUILT in v0.64.3.
 - **NEXT:** 01-05 (the Eve; vol. III mon-fri / sat / sun), 01-06, 01-07; then the reading-only
   mechanism and its four files (rule 1.9).
 

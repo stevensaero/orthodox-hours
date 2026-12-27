@@ -8656,6 +8656,19 @@ function OrdinaryBeginning({ liturgicalData, open, setOpen, readerMode, collapsi
 
 const RELEASE_NOTES = [
   {
+    version: "v0.64.3",
+    date: "December 2026",
+    summary: "Two saints on a Sunday in a forefeast: the second is set aside",
+    items: [
+      "When a day with two saints falls on a Sunday in a forefeast or afterfeast, the second saint is " +
+        "set aside, as Fekula directs (ch. 1, section 1F1). Sunday 3 January 2027 is the first such day: " +
+        "the Prophet Malachi is kept and the Martyr Gordius set aside.",
+      "On such a Sunday the three stichera of the forefeast at \"Lord, I have cried\" come from the " +
+        "Vespers Aposticha, and the Litiya takes those of the Matins Aposticha.",
+      "On any other day of the week the service is whole, as before.",
+    ],
+  },
+  {
     version: "v0.64.2",
     date: "December 2026",
     summary: "3 and 4 January in the forefeast of Theophany",
