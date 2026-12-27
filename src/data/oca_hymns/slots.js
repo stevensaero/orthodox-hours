@@ -23,6 +23,11 @@ const at = (doc, slots) => Object.fromEntries(Object.entries(slots).map(([k, v])
   [k, Array.isArray(v) ? { doc, head: v[0], replaces: v[1] } : { doc, head: v }]));
 
 export const OCA_SLOTS = {
+  // Friday 1 January 2027: the Circumcision of the Lord and St. Basil the Great (01-01, a feast
+  // day carrying a saint): the day's own slots are St. Basil's, the feast's the Circumcision's.
+  '01-01': at('2027-0101-texts-tt', {
+    troparion: 'Tone 1 Troparion (St. Basil)', kontakion: 'Tone 4 Kontakion (St. Basil)',
+    feast_troparion: 'Tone 1 Troparion (Circumcision)', feast_kontakion: 'Tone 3 Kontakion (Feast)' }),
   '09-06': at('2026-0906-texts-tt', {
     troparion: 'Tone 4 Troparion (Archangel Michael)', kontakion: 'Tone 2 Kontakion (Archangel Michael)' }),
   '09-08': at('2026-0908-texts-tt', { troparion: 'Tone 4 Troparion', kontakion: 'Tone 4 Kontakion' }),

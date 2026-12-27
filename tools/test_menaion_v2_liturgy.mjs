@@ -63,13 +63,18 @@ const kindOf = (slot, own) => { const [who, what] = slot.split('_'); return (wha
 const seq = (els) => els.filter((e) => /^lit-tk-\d+-/.test(e.id)).map((e) => ({ slot: e.id.replace(/^lit-tk-\d+-/, '').replace(/-\d+$/, ''), e })).filter((x) => !SKIP.test(x.slot));
 
 // ── 1. the OCA answer key ────────────────────────────────────────────────────
-const data = {}; for (const mm of ['09', '10', '11', '12']) data[mm] = await loadMenaionV2Month(mm);
+const data = {}; for (const mm of ['09', '10', '11', '12', '01']) data[mm] = await loadMenaionV2Month(mm);
 let checked = 0; const unmatched = [];
 for (const [key, slots] of Object.entries(OCA_SLOTS)) {
   const day = data[key.slice(0, 2)]?.[key]; if (!day) continue;
-  // What is served on the day in 2026: a movable Sunday first (12-26A on 27 December).
-  const dow26 = new Date(Date.UTC(2026, Number(key.slice(0, 2)) - 1, Number(key.slice(3, 5)))).getUTCDay();
-  const svc = servicesOn(data[key.slice(0, 2)], key, dow26)[0]; const c = svc.c; const own = c.kind === 'feast';
+  // What is served on the day in the year of its OCA text (the document's name opens with the
+  // year): a movable Sunday first (12-26A on 27 December 2026).
+  const docYear = Number(String(Object.values(slots)[0].doc).slice(0, 4));
+  const dow26 = new Date(Date.UTC(docYear, Number(key.slice(0, 2)) - 1, Number(key.slice(3, 5)))).getUTCDay();
+  // A feast that owns its page (12-25): every hymn is the feast's, on both sides. A feast day
+  // carrying a saint (01-01) is not: the OCA's hymns of the feast are those its slots name.
+  const svc = servicesOn(data[key.slice(0, 2)], key, dow26)[0]; const c = svc.c; const own = c.kind === 'feast' && !c.carries_saint;
+  const feastHeads = c.carries_saint ? [slots.feast_troparion?.head, slots.feast_kontakion?.head].filter(Boolean) : [];
   const doc = await loadOcaDoc(Object.values(slots)[0].doc);
   const oca = ocaTexts(doc).filter((t) => /Divine Liturgy|^Entrance Verse$|^\(?After the Entrance\)?$/i.test(t.section ?? '')   // a feast's own Liturgy text heads the entrance hymns "Entrance Verse" (12-25); a text of Vespers and Liturgy together heads them "(After the Entrance)" (12-26)
     && /^(Troparion|Kontakion)$/.test(t.label ?? '') && !/or this/i.test(t.head)
@@ -77,8 +82,8 @@ for (const [key, slots] of Object.entries(OCA_SLOTS)) {
     && !/\((of the day|for the departed)\b/i.test(t.head)
     // "As many as have been baptized" stands under the kontakion's heading in the OCA's text of a feast; it is the Trisagion's place, not an entrance hymn.
     && !/^As many as have been baptized/i.test(t.text ?? ''))
-    .map((t) => ({ kind: (t.label === 'Troparion' ? 'T' : 'K') + ':' + (/Resurrection/i.test(t.subject ?? '') ? 'res' : /^(Fore|After)?feast$/i.test(t.subject ?? '') ? 'feast' : 'saint'), tone: t.tone, head: t.head }));
-  const ld = ldFor(key, c);
+    .map((t) => ({ kind: (t.label === 'Troparion' ? 'T' : 'K') + ':' + (/Resurrection/i.test(t.subject ?? '') ? 'res' : /^(Fore|After)?feast$/i.test(t.subject ?? '') || feastHeads.includes(t.head) ? 'feast' : 'saint'), tone: t.tone, head: t.head }));
+  const ld = ldFor(key, c, docYear);
   for (const preferOca of [true, false]) {
     // The vol. III order of the date is given as the tool gives it (hours-tool.jsx, v2Entrance).
     const plan = entrancePlan(c, svc.path, { oca: preferOca ? await ocaFor(data[svc.path.slice(0, 2)][svc.path.slice(0, 5)]) : null, general, order: ods3OrderFor(svc.path, ld.dow, key), companion: svc.companion });

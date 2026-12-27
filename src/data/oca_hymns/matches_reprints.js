@@ -6,6 +6,7 @@ export const OCA_MATE_REPRINTS = {
   m0237970d397c66: ["m04f42b67a53721"],
   m02f486327a2699: ["m05cbd25117de7d"],
   m051bdd0323dde2: ["m178b3ee84adeea"],
+  m07053ee0651286: ["m024c0e6ca1386c"],
   m0a0d8e2866686b: ["m17248c78c501cd","m19af3d0362278e"],
   m0a660de5d33bdc: ["m0f723dd4f62ff3"],
   m0aeef38f8265fe: ["m010e9e4fff9a7a"],
@@ -25,5 +26,6 @@ export const OCA_MATE_REPRINTS = {
   m1b28c8c6be9493: ["m11db9bf04eeed8"],
   m1d3633cc053c61: ["m0e80a8cb163bcc"],
   m1da0dbb07b08bb: ["m043039aa963a24"],
+  m1e7f8a1a9211ac: ["m11bbe84d34478b"],
   m1fedb7744c4c1e: ["m14fabb89a7227c"],
 };
