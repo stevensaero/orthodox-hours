@@ -336,6 +336,14 @@ export const ODS3_ORDERS = {
     service: '12-25.c0', day: 'any', pages: [95, 98], rank: null,
     notServed: { vespers: 'festal_vespers' },
   },
+  // 6 January, Theophany (01-06.pdf), any day. As at the Nativity, ONLY its Vespers is marked:
+  // the Vespers of the feast (thirteen lessons with their troparia, Epistle, Gospel, the Great
+  // Blessing of Waters; joined to the Liturgy of St. Basil on a weekday) is not assembled, and
+  // the tool says so. The Hours and the Liturgy are given by the general rule (owed as an order).
+  'ods3-0106-any': {
+    service: '01-06.c0', day: 'any', pages: [133, 136], rank: null,
+    notServed: { vespers: 'festal_vespers' },
+  },
   // Saturday: the ordinary Hours and a morning Liturgy of St. John Chrysostom. The Liturgy is
   // NOT entered: its Beatitudes are drawn from Odes III and VI of the canon of the forefeast,
   // which the page does not print as Beatitudes, and the tool does not yet draw them (owed;
