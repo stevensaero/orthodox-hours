@@ -1,5 +1,5 @@
 # Orthodox Hours Tool — Project Notes
-**Tool version: v0.64.6** | **Tone Trainer: v0.26.0** | Last synced: December 26, 2026
+**Tool version: v0.65.0** | **Tone Trainer: v0.26.0** | Last synced: December 26, 2026
 
 **`bulletin_layout_spec.md` (repo root) is the reference for the layout engine.**
 How line counts are computed, how columns and pages are packed, how the budget
@@ -41,6 +41,24 @@ branches in `hours-tool.jsx`). In short: add the recaptured Pentecostarion to th
 matcher's pool; capture the Paschal-season OCA texts (none on hand); put its services
 through the SAME Prefer-OCA overlay; key the by-day comparison from Pascha; give its
 viewer the toggle and badge.
+
+### v0.65.0 — FILES FOR THE READING VIEW ONLY: the mechanism, and 01-01A the Akathist (27 Dec 2026)
+
+- **Plan approved by Bill (27 Dec 2026)**, with "one line each" for the Akathist's salutations.
+- **Mechanism (encoding_rule_v2.md 1.9, rewritten):** an entry of **`kind: 'office'`** (null
+  name, rank and section), its whole text in the part **`office`**, a list per printed
+  division. `servicesOf` / `servicesOn` never give it; `allServicesOf` does. New label
+  **`psalm`** (a psalm printed in full; kept out of the OCA matcher with `dialogue`). The
+  Hours, Vespers and Liturgy gates skip an `office` entry. The viewer heads it "for reading".
+  One concept only: the kind IS the flag (no separate `reading_only` field).
+- **01-01A** is `01-01.c1`: 12 pages, 471 lines, every line accounted. 199 items: 27 stanzas
+  (13 kontakia, 12 ikoi, Ikos I and Kontakion I printed again), 171 salutations each its own
+  line, the rubric of the repeat; then 3 prayers (`dialogue`). 27 recurrence rows (the repeat).
+  The map finds its boundaries from the printed headings and the word "Rejoice,".
+- **Checked:** the viewer shows it at `#01-01.c1.office`; the Hours tool on 1 January does not.
+- **OWED:** 01-05A and 12-24A (the Royal Hours: psalms in full, stichera, prokeimena, three
+  lessons an Hour, the Typica), 12-25A (Great Compline shortened); then the not-served notices
+  on the two Eves should say where the Royal Hours can be read.
 
 ### v0.64.6 — 01-07, the Synaxis of the Forerunner (27 Dec 2026)
 

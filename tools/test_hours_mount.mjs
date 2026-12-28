@@ -228,6 +228,8 @@ const CASES = [
   ['2030-01-05', '3rd_hour', ['At one time the River Jordan', 'In the streams of the Jordan'], ['not yet encoded', 'O Christ, Who in Thy compassion'], { prefer_oca: '0' }],
   ['2031-01-05', '6th_hour', ['At one time the River Jordan', 'In the streams of the Jordan'], ['not yet encoded'], { prefer_oca: '0' }],
   ['2031-01-04', 'vespers', ['Let us hymn', 'O earth, and ye that are above the earth', 'Behold! the King', 'Make ready, O River Jordan'], ['not yet encoded', 'Having truly desired the glory of the fathers'], { prefer_oca: '0' }],   // Saturday evening before a Sunday Eve: the Venerable Syncletica set aside (rule 1.10; ods3-0105-sun)
+  // 01-01A, the Akathist to St. Basil, is for the reading view only (v0.65.0): the Hours tool never offers or shows it.
+  ['2027-01-01', '3rd_hour', ['O come, let us worship'], ['AKATHIST', 'namesake of regal authority'], { prefer_oca: '0' }],
   // 3 and 4 January 2027 (v0.64.2). Sunday 3 January: the Prophet Malachi and the Martyr Gordius in the forefeast.
   // Q-0027 (ruled 26 Dec 2026): on a Sunday in a forefeast the second saint of a double commemoration is set aside.
   ['2027-01-03', '3rd_hour', ['O come, let us worship', 'Make ready, O Zebulon'], ['not yet encoded', 'In his suffering, O Lord'], { prefer_oca: '0' }],

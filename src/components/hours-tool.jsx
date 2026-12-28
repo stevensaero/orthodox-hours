@@ -8663,6 +8663,18 @@ function OrdinaryBeginning({ liturgicalData, open, setOpen, readerMode, collapsi
 
 const RELEASE_NOTES = [
   {
+    version: "v0.65.0",
+    date: "December 2026",
+    summary: "Texts for reading: the Akathist to St. Basil the Great",
+    items: [
+      "The Menaion viewer can now hold a text that is not one of the services this tool assembles. The " +
+        "first is the Akathist to St. Basil the Great, under 1 January: thirteen kontakia and twelve ikoi, " +
+        "each \"Rejoice\" on a line of its own, and the three prayers.",
+      "Such a text is marked \"for reading\" in the viewer and is never offered as a service of the day.",
+      "Still to come the same way: the Royal Hours of Theophany and of the Nativity, and Great Compline.",
+    ],
+  },
+  {
     version: "v0.64.6",
     date: "December 2026",
     summary: "7 January, the Synaxis of the Forerunner",
