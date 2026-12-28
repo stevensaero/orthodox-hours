@@ -16,7 +16,7 @@ NAMES = {'01': 'january', '02': 'february', '03': 'march', '04': 'april', '05': 
 # file is a further commemoration of the SAME date (spec 4), never its own key.
 DATES = {
     '01': {
-    '01-01': ['d_01_01'],
+    '01-01': ['d_01_01', 'd_01_01A'],
     '01-02': ['d_01_02', 'd_01_02A'], '01-03': ['d_01_03'], '01-04': ['d_01_04'], '01-05': ['d_01_05'], '01-06': ['d_01_06'], '01-07': ['d_01_07'],
     },
     # OVERLAP DATES, encoded for the V1/V2 comparison (menaion_v2_wirein_spec.md 5).

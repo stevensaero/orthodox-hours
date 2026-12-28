@@ -12,7 +12,9 @@ const JANUARY = {
    "c0.little_vespers",
    "c0.great_vespers",
    "c0.matins",
-   "c0.liturgy"
+   "c0.liturgy",
+   "c1.identity",
+   "c1.office"
   ],
   "commemorations": [
    {
@@ -2659,6 +2661,1882 @@ const JANUARY = {
        "saint": "Basil the Great",
        "sourceLabel": "Communion Verse of the saint",
        "label_inline": true
+      }
+     ]
+    }
+   },
+   {
+    "kind": "office",
+    "name": null,
+    "title": {
+     "text": "AKATHIST HYMN TO OUR FATHER AMONG THE SAINTS BASIL THE GREAT, ARCHBISHOP OF CAESAREA IN CAPPADOCIA",
+     "tier": 1,
+     "src": {
+      "file": "01-01A.pdf",
+      "locus": "p1 title"
+     },
+     "sourceLabel": "THE 1st DAY OF THE MONTH OF JANUARY"
+    },
+    "rank": null,
+    "fekula_section": null,
+    "oca_primary": false,
+    "source_file": "01-01A.pdf",
+    "note": "THE AKATHIST TO ST. BASIL THE GREAT: a file for the reading view only (encoding_rule_v2.md 1.9; ruled by Bill, 26 and 27 Dec 2026). It is none of the tool's services: no rank, no Fekula section, and the Hours tool never offers it. Thirteen kontakia and twelve ikoi in print order, each salutation (\"Rejoice, ...\") stored as a line of its own; after Kontakion XIII the rubric \"This Kontakion is chanted thrice; whereupon Ikos I and Kontakion I are repeated\", and Ikos I and Kontakion I printed again; then three prayers to the hierarch, stored with the label `dialogue`.",
+    "office": {
+     "order": [
+      "akathist",
+      "prayers"
+     ],
+     "akathist": [
+      {
+       "text": "O chosen and supremely radiant beacon of the whole world, most wise teacher of the Church of Christ, first to write the rules of monasticism, O great Basil, fervent and faithful servant of the most holy Trinity, pray to the Lord for us who praise thee in faith, and who cry out to thee with compunction:",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p1 KONTAKION I (5)"
+       },
+       "label": "plain",
+       "sourceLabel": "KONTAKION I"
+      },
+      {
+       "text": "Rejoice, O great Basil, beacon of the whole world!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p1 KONTAKION I, salutation at line 10"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "O holy hierarch Basil, the Creator of the angels showed thee forth on earth as an equal to the angels who hath shown us the angelic path which leadeth to heaven through setting forth monastic rules by which we are instructed daily, rendering thanks therefore unto God, the Creator of all. And with compunction we cry out to thee thus:",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p1 IKOS I (11)"
+       },
+       "label": "plain",
+       "sourceLabel": "IKOS I"
+      },
+      {
+       "text": "Rejoice, O Basil, namesake of regal authority!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p1 IKOS I, salutation at line 17"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, renowned patriarch of monastics!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p1 IKOS I, salutation at line 18"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, most wondrous preserver of purity and chastity!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p1 IKOS I, salutation at line 19"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, true lover of the life of solitude!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p1 IKOS I, salutation at line 20"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, shepherd who didst receive from God Himself the authority to tend the reason-endowed sheep!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p1 IKOS I, salutation at line 21"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, thou who didst drive away from His flock the ravening wolves of heresy!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p1 IKOS I, salutation at line 23"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, lamp which dispelleth the gloomy darkness of idolatry!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p1 IKOS I, salutation at line 25"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, brilliant lightning flash which illumineth all the world with gladness!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p1 IKOS I, salutation at line 26"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, zealous teacher of the truth of the Gospel!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p1 IKOS I, salutation at line 28"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, courageous up-rooter of the most pernicious delusion of Arius!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p1 IKOS I, salutation at line 29"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, faithful and renowned guide along the path of salvation!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p1 IKOS I, salutation at line 30"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, ready defender of all that call upon thee for protection!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p1 IKOS I, salutation at line 31"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, O great Basil, beacon of the ecumene!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p1 IKOS I, salutation at line 32"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "The Orthodox people of Caesarea, perceiving thee to be a fervent defender of the Holy Trinity, elevated thee to the hierarchal throne; and though at first thou wast unwilling and forbade it, taking thy seat thereupon thou didst thunder forth divine teachings, preaching the three-Sunned, indivisible light of the Godhead. Wherefore, illumined by thy divinely inspired teachings, and worshipping the most holy Trinity, we chant with compunction: Alleluia!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p1 KONTAKION II (33)"
+       },
+       "label": "plain",
+       "sourceLabel": "KONTAKION II"
+      },
+      {
+       "text": "With fiery mind and tongue thou didst utterly consume the pernicious arrogance of the heretics who fought against God, and illumining the faithful with the light of the threefold Sun, thou hast taught us to praise the one God in three Hypostases. And praising Him with our lips of clay, we cry out to thee:",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p2 IKOS II (41)"
+       },
+       "label": "plain",
+       "sourceLabel": "IKOS II"
+      },
+      {
+       "text": "Rejoice, harp and cithara, which sweetly soundeth forth the praise of the Trinity!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p2 IKOS II, salutation at line 46"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, cape of gold and purple which magnificently adorns the Church!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p2 IKOS II, salutation at line 48"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, book filled to overflowing with the doctrines of theology!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p2 IKOS II, salutation at line 49"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, unfathomable abyss of orthodox doctrines!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p2 IKOS II, salutation at line 50"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, incense kindled by the fire of the Holy Spirit!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p2 IKOS II, salutation at line 51"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, thou who hast filled the whole world with the sweet fragrance of Christ.",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p2 IKOS II, salutation at line 52"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, thou who hast driven away the stench of idolatrous sacrifices by the power of the Spirit of God!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p2 IKOS II, salutation at line 54"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, thou who didst call idolatrous people to the true God!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p2 IKOS II, salutation at line 56"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, thou who hast skillfully plumbed the depths of Orthodox law!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p2 IKOS II, salutation at line 57"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, most wise and skillful uprooter of the fables of heretics!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p2 IKOS II, salutation at line 58"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, abyss which hath drowned the impious Arius and those of like mind with him in the depths of Hades!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p2 IKOS II, salutation at line 59"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, height which hath clearly revealed the light of the three-fold Sun to the world!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p2 IKOS II, salutation at line 61"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, O great Basil, beacon of the ecumene!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p2 IKOS II, salutation at line 63"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "The power of the Most High showed thee to be an invincible warrior, O holy hierarch Basil, who mightily and manfully contended against the apostate Julian and his wicked idolaters, whose evil pagan doctrine thou didst cut to pieces with the sword of the Faith, commanding us to chant to the Holy Trinity in the unity of the Godhead: Alleluia!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p2 KONTAKION III (64)"
+       },
+       "label": "plain",
+       "sourceLabel": "KONTAKION III"
+      },
+      {
+       "text": "Possessed of the divinely radiant splendor of theology, O most blessed father Basil, thou didst dispel the dark cloud of the impiety of Julian the apostate; and, instructed by thee, we cry aloud saying:",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p2 IKOS III (70)"
+       },
+       "label": "plain",
+       "sourceLabel": "IKOS III"
+      },
+      {
+       "text": "Rejoice, thou who art another Moses, freeing us from the slavery of idolatry!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p2 IKOS III, salutation at line 74"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, pillar of fire which sheddeth light upon the night of idolatry!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p2 IKOS III, salutation at line 76"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, clear light which illumines the way to the promised land!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p2 IKOS III, salutation at line 77"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, wellspring which doth refresh thirst with the heavenly waters of the monastic life!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p3 IKOS III, salutation at line 79"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, nurturer, feeding the faithful with the food of the Word of God!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p3 IKOS III, salutation at line 81"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, for thou hast guided to chastity those who offer up in sacrifice the fruits of bitter desire!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p3 IKOS III, salutation at line 82"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, for thou hast guided all to the safe harbor of Orthodoxy",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p3 IKOS III, salutation at line 84"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, for by the Cross of Christ thou hast sweetened the labors of strict abstinence!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p3 IKOS III, salutation at line 85"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, for thou didst teach us to follow after Him Whom the serpent prefigured in the desert!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p3 IKOS III, salutation at line 87"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, for thou steadfastly commanded all to hold to the tablets of the commandments of Christ!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p3 IKOS III, salutation at line 89"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, mighty and invincible leader of the new Israel!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p3 IKOS III, salutation at line 91"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, thou who utterly vanquished the enemies who ever rise up against God!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p3 IKOS III, salutation at line 92"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, O great Basil, beacon of the ecumene!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p3 IKOS III, salutation at line 94"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "By the power of the divine Spirit thou didst dispel the tempest of the impious Emperor Valens, possessed by the impiety of Arius, and by the power of thy prayer didst assuage his savage assault upon the Orthodox, thereby returning the church which had been seized by the heretics, back to the faithful. Wherefore thou didst cry aloud to the Holy Trinity with the ineffable joy of the Orthodox: Alleluia!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p3 KONTAKION IV (95)"
+       },
+       "label": "plain",
+       "sourceLabel": "KONTAKION IV"
+      },
+      {
+       "text": "O Basil, holy hierarch of Christ, when the heretical assemblage heard thy di-vinely inspired teachings concerning the most holy Trinity, immeasurably cut to the heart, they spake iniquity and unrighteousness against thee; the just man; but manfully struggling on behalf of the Holy Trinity, like an invincible warrior, undaunted by their calumnies, thou didst mock their mindless babbling, and proclaim aloud the super-substantial Trinity, the Unity in three Hypostases. Wherefore praising Him, we cry out to thee:",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p3 IKOS IV (102)"
+       },
+       "label": "plain",
+       "sourceLabel": "IKOS IV"
+      },
+      {
+       "text": "Rejoice, O Basil, teacher given to the Holy Church by God!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p3 IKOS IV, salutation at line 110"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, O Basil, instructor of those seeking God!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p3 IKOS IV, salutation at line 111"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, holy and fore-chosen hierarch of God!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p3 IKOS IV, salutation at line 112"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, protector of the doctrines of God!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p3 IKOS IV, salutation at line 113"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, for thou didst teach in thy theology that the Son is co-beginningless with the Father!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p3 IKOS IV, salutation at line 114"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, for thou didst make clear for the faithful the pre-eternal Light which hath shone forth from pre-eternal Light!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p3 IKOS IV, salutation at line 116"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, for thou didst say that the Savior of all mankind is God incarnate!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p4 IKOS IV, salutation at line 119"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, for thou didst confess the same Lord Jesus to be the Creator of all the ages!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p4 IKOS IV, salutation at line 120"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, for with material fire thou didst punish Valens, the false hater of Christ, like Arius, the blasphemer of the Son of God!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p4 IKOS IV, salutation at line 122"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, for with the sling of thy words thou didst bring down the impious Arius!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p4 IKOS IV, salutation at line 124"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, vigilant champion of Orthodoxy and most exalted intellect!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p4 IKOS IV, salutation at line 126"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, most sweet teacher of the manifestations of Christ!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p4 IKOS IV, salutation at line 127"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, O great Basil, beacon of the ecumene!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p4 IKOS IV, salutation at line 128"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Thou hast been shown to be a divinely guided star of the spiritual East, O Basil, holy hierarch of Christ, dispelling with the most brilliant rays of theology the fetid gloom of heretical teaching and godless blasphemy against our Lord Jesus, and revealing the same Son of God as consubstantial, equal in honor and co-enthroned with the Father and the Spirit. To Him, as true God and perfect man, we ever chant: Alleluia!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p4 KONTAKION V (129)"
+       },
+       "label": "plain",
+       "sourceLabel": "KONTAKION V"
+      },
+      {
+       "text": "Thy reason-endowed flock, seeing the quickly accomplished destruction of the wicked and Christ-hating emperors which had been foretold by thee, were gladdened with inexpressible joy and chanted hymnody of thanksgiving to the Lord in three Hypostases Who had brought peace again to His Church through thy holy and fervent supplications. And commending ourselves thereto, we cry out to thee:",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p4 IKOS V (136)"
+       },
+       "label": "plain",
+       "sourceLabel": "IKOS V"
+      },
+      {
+       "text": "Rejoice, O Basil, pillar of fire touching the heights of heaven!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p4 IKOS V, salutation at line 143"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, eagle borne aloft on its pinions to gaze upon the light of the Trinity!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p4 IKOS V, salutation at line 144"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, for thou dost bear aloft the fledglings of this earthly nest to the light of the Trinity!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p4 IKOS V, salutation at line 146"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, for thou dost foretell outer darkness for those blinded by heresy!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p4 IKOS V, salutation at line 148"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, winged eagle traversing the whole world by thy doctrines!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p4 IKOS V, salutation at line 149"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, thou who utterly destroyed the false faith of the dark ravens!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p4 IKOS V, salutation at line 150"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, wellspring of the living waters of the Spirit Paraclete!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p4 IKOS V, salutation at line 151"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, thou who pourest forth a stream of teaching upon all the ends of the earth!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p4 IKOS V, salutation at line 152"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, melodious nightingale who doth gladden the hearts of the faithful!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p4 IKOS V, salutation at line 154"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, sweet-voiced thrush glorifying God with unceasing song!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p4 IKOS V, salutation at line 155"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, river of Paradise issuing forth from Eden!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p4 IKOS V, salutation at line 156"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, torrent of sweet teachings by which all the earth is watered!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p4 IKOS V, salutation at line 157"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, O great Basil, beacon of the ecumene!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p4 IKOS V, salutation at line 158"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Thou wast shown to be a divinely eloquent preacher with a divinely inspired tongue sweeter than honey, O Basil, holy hierarch of Christ, at a time when there was great turmoil in the Orthodox Church; for, like a trumpet-voiced trumpet, thou didst thunder forth the salvation of our God to all the ends of the earth, maintaining and preserving the holy Orthodox faith unadulterated and inviolate. Therein do thou also preserve us who chant unto God: Alleluia!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p5 KONTAKION VI (160)"
+       },
+       "label": "plain",
+       "sourceLabel": "KONTAKION VI"
+      },
+      {
+       "text": "O Basil, holy hierarch of Christ, shining forth like a radiant sun upon those abiding within the darkness of false belief and dreadful error, thou wast chosen by the Lord Christ, the Effulgence of the essence of the Father, to illumine the earth with the teaching of thy radiant words, wherefore, through thee many have been united in oneness of mind in the Orthodox Faith, and standing immovably therein, with one heart they chant with us to thee:",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p5 IKOS VI (167)"
+       },
+       "label": "plain",
+       "sourceLabel": "IKOS VI"
+      },
+      {
+       "text": "Rejoice, divinely splendid ray of the mystic Light!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p5 IKOS VI, salutation at line 174"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, golden trumpet of the Truth of the Gospel!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p5 IKOS VI, salutation at line 175"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, lamp of the Church enlightening the world with thy teaching!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p5 IKOS VI, salutation at line 176"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, proclamation filling all the world with divinely inspired words!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p5 IKOS VI, salutation at line 177"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, organ of the most holy Spirit, playing hymns of salvation for us!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p5 IKOS VI, salutation at line 178"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, wellspring filling the ecumene with sweet music!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p5 IKOS VI, salutation at line 179"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, orator of sweet eloquence expounding the mysteries of heaven!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p5 IKOS VI, salutation at line 180"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, theologian who understood the truth that the Hypostases of God are three in number!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p5 IKOS VI, salutation at line 181"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, establisher of monastic rules and habitations!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p5 IKOS VI, salutation at line 183"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, most exalted ruler of the see of Caesarea!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p5 IKOS VI, salutation at line 184"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, divinely planted olive tree sprouting forth virtuous sons of the Church!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p5 IKOS VI, salutation at line 185"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, vine bearing divinely wise teachers and defenders of Orthodoxy!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p5 IKOS VI, salutation at line 187"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, O great Basil, beacon of the ecumene!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p5 IKOS VI, salutation at line 188"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Christ the Lord, the supreme High Priest, desiring to invest thee with hierarchal authority, first adorned thee with the gifts of the Holy Spirit as with precious stones; whereupon crushing the false myths of the heretics, thou didst shepherd the flock entrusted to thee in the life-bearing pastures of holiness and righteousness, teaching them to chant unto the one God in Trinity: Alleluia!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p5 KONTAKION VII (189)"
+       },
+       "label": "plain",
+       "sourceLabel": "KONTAKION VII"
+      },
+      {
+       "text": "O holy hierarch Basil, we praise thee as a new Aaron, yet not arrayed and adorned in the vesture of the Old Testament, resplendent with the twelve precious stones, but with that of Christ, wrought with angelic confession instead of the array of twelve stones; and therein thou didst perform the angelic divine Mysteries. And we, weaving hymns with precious pearls, cry out today:",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p6 IKOS VII (196)"
+       },
+       "label": "plain",
+       "sourceLabel": "IKOS VII"
+      },
+      {
+       "text": "Rejoice, sardis of the true Faith, shining with heavenly brilliance!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p6 IKOS VII, salutation at line 202"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, never fading emerald ever verdant with good works!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p6 IKOS VII, salutation at line 203"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, ruby resplendent with zeal for man’s salvation!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p6 IKOS VII, salutation at line 204"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, sapphire who remaining on earth, hath been lifted up in heart to heaven!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p6 IKOS VII, salutation at line 205"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, agate utterly annulling the poison of heretical doctrine!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p6 IKOS VII, salutation at line 207"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, hyacinth turning the hearts of the contentious to unity and concord!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p6 IKOS VII, salutation at line 208"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, amethyst possessing ever wakeful vigilance in the service of God!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p6 IKOS VII, salutation at line 210"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, chrysolite raising eyes and hearts up to heaven!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p6 IKOS VII, salutation at line 211"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, onyx turning to repentance those weighted down with sins!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p6 IKOS VII, salutation at line 212"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, diamond which meekly and manfully endured persecutions!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p6 IKOS VII, salutation at line 213"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, pearl more costly and precious than all other pearls!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p6 IKOS VII, salutation at line 214"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, most holy hierarch of the High Priest of heaven!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p6 IKOS VII, salutation at line 215"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, O great Basil, beacon of the ecumene!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p6 IKOS VII, salutation at line 216"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "The holy Ephraim saw in thee strange and most glorious things, O holy Basil, hierarch of Christ. For he perceived thee aflame with the seraphic fire of the mercy of God, which reached to the heights of heaven. Deem us, thy children, also worthy, O most honorable father, of unceasingly burning with the virtue of the mercy of God, of never being quenched, and of ever chanting unto God in the fervor of our hearts: Alleluia!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p6 KONTAKION VIII (217)"
+       },
+       "label": "plain",
+       "sourceLabel": "KONTAKION VIII"
+      },
+      {
+       "text": "Thou wast filled to overflowing with the light of the threefold Sun, O venerable father Basil, in so far as thy lips were fiery, thy words like lightning, thy voice like thunder, thy teaching ever bedewing the faithful like a gentle rain, and strengthening their hearts; bedew also our hearts, which have been desiccated by our sins, that we may chastely cry out to thee:",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p6 IKOS VIII (224)"
+       },
+       "label": "plain",
+       "sourceLabel": "IKOS VIII"
+      },
+      {
+       "text": "Rejoice, O Basil, burning with the seraphic fire of the mercy of God!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p6 IKOS VIII, salutation at line 230"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, Wise revealer of the mysteries of heaven to the Holy Church!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p6 IKOS VIII, salutation at line 231"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, O Basil, flame consuming pernicious heresies!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p6 IKOS VIII, salutation at line 232"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, thou who shamed the accursed pride of arrogant Eunomius!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p7 IKOS VIII, salutation at line 234"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, courageous denouncer of the shameful heresy of Nestorius!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p7 IKOS VIII, salutation at line 235"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, earnest defender of the honor of the most pure Mother of God!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p7 IKOS VIII, salutation at line 236"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, thou who commanded all creation to rejoice and be glad in her!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p7 IKOS VIII, salutation at line 237"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, supplicant for victories of the faithful Orthodox over infidel barbarians!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p7 IKOS VIII, salutation at line 238"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, thou who blamelessly offered up un-bloody sacrifices to God!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p7 IKOS VIII, salutation at line 240"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, thou who taught other priests to offer them up!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p7 IKOS VIII, salutation at line 241"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, thou who honored the martyrs with panegyric discourses!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p7 IKOS VIII, salutation at line 242"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, intercessor, beseeching that together with them, we also may stand before the throne of God!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p7 IKOS VIII, salutation at line 243"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, O great Basil, beacon of the ecumene!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p7 IKOS VIII, salutation at line 245"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "The multitude of demonic hosts cannot withstand thine insuperable power, O venerable father; for by the power of thy prayer thou didst wrest from the jaws of Hades the youth who had fallen therein through signing a pernicious document; for after repenting forty days, thou didst tear asunder the document which thou didst receive, and didst reconcile and unite the youth to his Creator, and teaching him to chant in compunction of heart: Alleluia!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p7 KONTAKION IX (246)"
+       },
+       "label": "plain",
+       "sourceLabel": "KONTAKION IX"
+      },
+      {
+       "text": "The vain-minded heretical orators, beholding the most glorious wonder wrought upon the youth, were seized with great fear; and beholding this, they united themselves to the noetic unity of the Orthodox Church and raising hymns of thanksgiving with thee unto the one God in Trinity, with one voice they cried out in compunction to thee, the exorcist whom the demons feared:",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p7 IKOS IX (253)"
+       },
+       "label": "plain",
+       "sourceLabel": "IKOS IX"
+      },
+      {
+       "text": "Rejoice, O Basil, annihilator of the cruel serpent by thy dreadful thunder!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p7 IKOS IX, salutation at line 259"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, planter of the Tree of the Cross in his prideful heart!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p7 IKOS IX, salutation at line 260"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, dispeller of the power of demons as though smoke!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p7 IKOS IX, salutation at line 261"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, thou who before all tore asunder the scroll which fell from above!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p7 IKOS IX, salutation at line 262"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, thou who returned the lost son to God the Father!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p7 IKOS IX, salutation at line 263"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, thou who by the Body and Blood of the Son of God satisfied him!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p7 IKOS IX, salutation at line 264"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, thou who filled all the faithful with ineffable joy!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p7 IKOS IX, salutation at line 265"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, thou who led the lost sheep to the meadows of paradise!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p7 IKOS IX, salutation at line 266"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, for the angelic hosts in the heavens rejoice over him!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p7 IKOS IX, salutation at line 267"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, for the weaknesses of the serpent of Hades have been mocked and put to shame!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p7 IKOS IX, salutation at line 268"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, fervent lover of souls ransomed by the precious Blood of Christ!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p7 IKOS IX, salutation at line 270"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, intercessor, beseeching that we too may be numbered among the choirs of the saints!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p7 IKOS IX, salutation at line 271"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, O great Basil, beacon of the ecumene!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p7 IKOS IX, salutation at line 273"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "The Creator, desiring to save His creation, led forth many from the darkness of unbelief into the light of Orthodoxy by thee; for even when sick and approaching thy blessed repose, thou didst enlighten with holy baptism the Jewish physician and his wife and children, teaching them how to fittingly chant with a pure heart unto the Holy Trinity: Alleluia!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p8 KONTAKION X (275)"
+       },
+       "label": "plain",
+       "sourceLabel": "KONTAKION X"
+      },
+      {
+       "text": "O Basil, holy hierarch of Christ, thou art a rampart and firm bulwark of the Church of the faithful, for the assault of the impious ones was unable to move thee; since thou wast founded on the immovable rock of the confession of Christ, from which, as from solid stone, their evil darts were deflected, turning back upon them. Truly, the Orthodox Faith was glorified and strengthened by thy wondrous works, for at the end of thy temporal life, thou didst enlighten a Jew with holy baptism, and now having departed to the mansions of heaven, look down and supplicate on behalf of us who cry out to thee such things as these:",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p8 IKOS X (281)"
+       },
+       "label": "plain",
+       "sourceLabel": "IKOS X"
+      },
+      {
+       "text": "Rejoice, most wondrous adornment of the see of Caesarea!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p8 IKOS X, salutation at line 291"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, thou who by thy governance didst wisely legislate its organization!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p8 IKOS X, salutation at line 292"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, thou who emitted a heavenly light in the presence of the unbelieving Jew!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p8 IKOS X, salutation at line 293"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, thou who, near death, became the cause of his salvation!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p8 IKOS X, salutation at line 295"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, great wonder-worker even at the time of thy repose!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p8 IKOS X, salutation at line 296"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, thou who prevented him from dying in the unbelief of the Jews!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p8 IKOS X, salutation at line 297"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, dread dispeller of demonic hordes!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p8 IKOS X, salutation at line 298"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, brave conqueror of their evil attacks and assaults!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p8 IKOS X, salutation at line 299"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, thou who dispelled all tribulations and grief from all!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p8 IKOS X, salutation at line 300"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, bestower of ready help to all who call upon thee!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p8 IKOS X, salutation at line 301"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, nurturer of orphans and ready intercessor for those in need!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p8 IKOS X, salutation at line 302"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, visitation and help of those who suffer from the passions!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p8 IKOS X, salutation at line 303"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, O great Basil, beacon of the ecumene!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p8 IKOS X, salutation at line 304"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "It is not possible to offer up hymns worthy of thee, O all-wondrous Basil; for looking down from the heavens upon us, thou dost earnestly entreat that we be deemed worthy of divine grace, and since thou art crowned with a never-fading wreath by the most merciful right hand of Christ God, the Chief Shep-herd, thou dost hymn Him as true God in the company of the angelic hosts chanting: Alleluia!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p8 KONTAKION XI (305)"
+       },
+       "label": "plain",
+       "sourceLabel": "KONTAKION XI"
+      },
+      {
+       "text": "O Basil, radiant lamp and great favorite of Christ, light of godly intelligence illumining the hearts of the faithful; shining with a multitude of virtues, thou hast entered into the holy of holies of heaven, and as a true hierarch and faithful servant of God, taken thy place before the Holy Trinity, where do thou be mindful of us who cry out to thee:",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p9 IKOS XI (313)"
+       },
+       "label": "plain",
+       "sourceLabel": "IKOS XI"
+      },
+      {
+       "text": "Rejoice, unfading splendor of noetic brilliance!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p9 IKOS XI, salutation at line 319"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, thou who hast illumined earthly kings with the radiance of thy divinely inspired words!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p9 IKOS XI, salutation at line 320"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, morning star which hath arisen in the lands of the East!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p9 IKOS XI, salutation at line 322"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, thou who hast reached even unto the West in thine effulgence!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p9 IKOS XI, salutation at line 323"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, lightning flash enlightening the north and the coasts of the sea!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p9 IKOS XI, salutation at line 324"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, luminous pearl adorning the world with the wondrous deeds of thy life!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p9 IKOS XI, salutation at line 325"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, living fount refreshing those who are in the burning heat of sins!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p9 IKOS XI, salutation at line 327"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, helmsman and pilot for those sailing upon the sea of life!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p9 IKOS XI, salutation at line 328"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, lily which blossomed forth from the good earth of holy parents!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p9 IKOS XI, salutation at line 329"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, thou who perfumes the world permeated with the stench of unbelief!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p9 IKOS XI, salutation at line 330"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, fragrant rose abiding in the garden of Paradise!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p9 IKOS XI, salutation at line 332"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, intercessor, ever pray unto God on behalf of thy beloved flock!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p9 IKOS XI, salutation at line 333"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, O great Basil, beacon of the ecumene!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p9 IKOS XI, salutation at line 334"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "The grace of the Godhead, which is One in Three, blessed thy struggles, pangs and labors, O holy hierarch Basil, with the vision of ineffable glory and inexpressibly beautiful goodness; for He deemed thee worthy to abide with the saints and to reign with them everlastingly. Do thou be mindful of us who glorify thy holy repose and chant unto God: Alleluia!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p9 KONTAKION XII (335)"
+       },
+       "label": "plain",
+       "sourceLabel": "KONTAKION XII"
+      },
+      {
+       "text": "All of the angelic choirs praise thee in hymns, and the company of saints celebrate with thee O father, for living angelically on earth, thou didst amaze the ends of the earth with the greatness of thy labors, and on earth the assemblies of the faithful ever bless thee, for thy much-healing relics cure divers ailments and heal diseases. Wherefore, rejoicing, we cry out to thee such things as these:",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p9 IKOS XII (341)"
+       },
+       "label": "plain",
+       "sourceLabel": "IKOS XII"
+      },
+      {
+       "text": "Rejoice, royal priesthood, all-praised and most blessed Basil!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p9 IKOS XII, salutation at line 348"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, pure and honored habitation of the super-essential Trinity!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p9 IKOS XII, salutation at line 349"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, converser with angels, honored with the patriarchs!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p9 IKOS XII, salutation at line 350"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, equal to the prophets and apostles in thy labors and struggles!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p9 IKOS XII, salutation at line 351"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, sharer of the throne of holy hierarchs and chief among monks!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p10 IKOS XII, salutation at line 353"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, model for monastics, and boast and glory of virgins!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p10 IKOS XII, salutation at line 354"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, dweller in the mansions of heaven with all the saints!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p10 IKOS XII, salutation at line 355"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, our vigilant protector from the deceitful assaults of Hades!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p10 IKOS XII, salutation at line 356"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, O great Basil, crowned in the heavens with a teacher’s wreath!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p10 IKOS XII, salutation at line 357"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, fervent mediator given to all the Orthodox by God!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p10 IKOS XII, salutation at line 358"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, ready helper of all, especially in times of battle!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p10 IKOS XII, salutation at line 359"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, faithful preserver of us all amid every tribulation and sorrow!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p10 IKOS XII, salutation at line 360"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, O great Basil, beacon of the ecumene!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p10 IKOS XII, salutation at line 361"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "O Basil, most holy and exceedingly great hierarch of Christ, comfort of the sorrowful and seeker of the lost! Accept from us this present supplication, and bear it before the throne of the most holy Trinity, that, by thy holy prayers, we may become heirs of the kingdom of heaven, and, with thee and all the saints, may be deemed worthy to chant unto God: Alleluia, alleluia, alleluia! (Thrice)",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p10 KONTAKION XIII (362)"
+       },
+       "label": "plain",
+       "sourceLabel": "KONTAKION XIII"
+      },
+      {
+       "text": "This Kontakion is chanted thrice; whereupon Ikos I and Kontakion I are repeated.",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p10 Rubric: this Kontakion thrice; Ikos I and Kontakion I repeated"
+       },
+       "label": "rubric"
+      },
+      {
+       "text": "O holy hierarch Basil, the Creator of the angels showed thee forth on earth as an equal to the angels who hath shown us the angelic path which leadeth to heaven through setting forth monastic rules by which we are instructed daily, rendering thanks therefore unto God, the Creator of all. And with compunction we cry out to thee thus:",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p10 IKOS I (369)"
+       },
+       "label": "plain",
+       "sourceLabel": "IKOS I"
+      },
+      {
+       "text": "Rejoice, O Basil, namesake of regal authority!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p10 IKOS I, salutation at line 375"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, renowned patriarch of monastics!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p10 IKOS I, salutation at line 376"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, most wondrous preserver of purity and chastity!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p10 IKOS I, salutation at line 377"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, true lover of the life of solitude!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p10 IKOS I, salutation at line 378"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, shepherd who didst receive from God Himself the authority to tend the reason-endowed sheep!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p10 IKOS I, salutation at line 379"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, thou who didst drive away from His flock the ravening wolves of heresy!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p10 IKOS I, salutation at line 381"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, lamp which dispelleth the gloomy darkness of idolatry!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p10 IKOS I, salutation at line 383"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, brilliant lightning flash which illumineth all the world with gladness!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p10 IKOS I, salutation at line 384"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, zealous teacher of the truth of the Gospel!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p10 IKOS I, salutation at line 386"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, courageous up-rooter of the most pernicious delusion of Arius!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p10 IKOS I, salutation at line 387"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, faithful and renowned guide along the path of salvation!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p10 IKOS I, salutation at line 388"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, ready defender of all that call upon thee for protection!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p10 IKOS I, salutation at line 389"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "Rejoice, O great Basil, beacon of the ecumene!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p10 IKOS I, salutation at line 390"
+       },
+       "label": "refrain"
+      },
+      {
+       "text": "O chosen and supremely radiant beacon of the whole world, most wise teacher of the Church of Christ, first to write the rules of monasticism, O great Basil, fervent and faithful servant of the most holy Trinity, pray to the Lord for us who praise thee in faith, and who cry out to thee with compunction:",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p11 KONTAKION I (392)"
+       },
+       "label": "plain",
+       "sourceLabel": "KONTAKION I"
+      },
+      {
+       "text": "Rejoice, O great Basil, beacon of the whole world!",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p11 KONTAKION I, salutation at line 397"
+       },
+       "label": "refrain"
+      }
+     ],
+     "prayers": [
+      {
+       "text": "O most blessed father Basil, divinely wise teacher of the whole world, who art great among hierarchs! Great were the struggles and labors which thou didst accomplish for the glory of the Holy Church! Thou wast a steadfast confessor and beacon of the Faith of Christ on earth, illumining the faithful with the light of the knowledge of God, burning up false doctrines, and proclaiming the word of the truth of salvation to the whole world. And now, as thou possessest great boldness before the Holy Trinity in the heavens, help us who fall down before thee in humility, that we may firmly and unalterably preserve the holy Orthodox Faith until the end of our lives; keep us from lack of faith, doubts and wavering in the Faith, that we be not deceived by the words of soul-destroying teachings which are hateful to God. O most glorious pastor of the Church of Christ, by thine intercession enkindle within us the spirit of that holy zeal wherewith thou wast aflame, for Christ hath ordained us to be pastors, that we may with all diligence enlighten and confirm in the right Faith the reason-endowed flock of Christ. Entreat thou the King of kings, that He grant unto them that have authority over us length of days, health and prosperity in all things. O merciful and holy hierarch, ask thou of the Father of lights every gift which is right needful for all: for children, good upbringing in the fear of God; for the young, chastity; for the elderly and infirm, strengthening; for the sorrowful, consolation; for the sick, healing; for them that are in error, admonition and correction; for the oppressed, help; for orphans and widows, protection; for the tempted, grace-filled aid; and for our fathers and brethren who have departed this transitory life, blessed repose. Yea, O saint of God, look down with mercy from the mansions of heaven upon us, the lowly, who are tempest-tossed by many temptations and dangers, and lift up to the heights of heaven them that have been cast down to earth. O supremely good father, bestow upon us thine arch-pastoral and holy blessing, that, under the protection thereof, during this new year and all throughout the rest of our life, we may live in peace, repentance and obedience to the Holy Orthodox Church, diligently following the commandments of Christ and fighting the good fight of the Faith; and may thus attain unto the kingdom of heaven, where do thou count us worthy, with thee and all the saints, to hymn and glorify the holy, consubstantial and indivisible Trinity, unto the ages of ages. Amen.",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p11-p12 PRAYER I."
+       },
+       "label": "dialogue",
+       "sourceLabel": "PRAYER I."
+      },
+      {
+       "text": "O great and most holy hierarch, most glorious father Basil, teacher of the universal Church, most diligent champion of the glory of the most holy Trinity, forechosen confessor of the Mother of God and her immaculate virginity, most splendid model of purity, humility and patience! Behold, I, who am greatly sinful and unworthy to look upon the heights of heaven, do humbly entreat thee, O most wise teacher of the Church of Christ: teach me to lead my life in God-fearing manner, that I may never wander onto the path which is contrary to the commandments of God or go astray. By thy greatly powerful intercession keep and deliver me from the temptations of the world and the wiles of the devil, as thou didst deliver the young man therefrom who had apostatized from our sweet Savior and had fallen under the authority of Satan. Grant me strength of soul, that I may become a diligent emulator of thy lofty virtues; render me steadfast and unshakable in the right Faith; strengthen me who am timid in endurance and trust in the Lord; enkindle within my heart true love for Christ, that I may desire the good things of heaven above all else and may delight in them. Ask of the Lord that I be given sincere contrition for my sins, that I may spend the remaining time of my life in peace, repentance and the fulfillment of the commandments of Christ. And when the hour of mine end draweth nigh, do thou then, O supremely good father, together with the most blessed Virgin Mary, make haste to mine aid: defend me from the wicked assaults of the enemy, and vouchsafe me to be an heir to the mansions of paradise, that, with thee and all the saints, I may stand before the throne of the unapproachable majesty of God, and may glorify and hymn the life-bestowing, consubstantial and indivisible Trinity, always and for endless ages. Amen.",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p12 PRAYER II."
+       },
+       "label": "dialogue",
+       "sourceLabel": "PRAYER II."
+      },
+      {
+       "text": "O great and most glorious holy hierarch of Christ, divinely wise teacher of the whole universal Church, steadfast confessor and champion of Orthodoxy, most blessed father Basil! Look down from the heights of heaven upon us who humbly fall down before thee, and entreat the Lord Who ruleth over all, Whose faithful servant thou wast on earth, that He grant us a steadfast and immutable preservation of the true Faith, obedience to the Holy Church, correction of our life, ready help in all our needs, tribulations and temptations, patience and fortitude. Grant us thy holy blessing, that, overshadowed thereby, we may live all our days in peace and repentance, in a manner pleasing unto God, and, together with thee and all the saints, may be accounted worthy to hymn and glorify the Trinity, the Origin of life: the Father, and the Son, and the Holy Spirit, in the kingdom of heaven, unto the ages of ages. Amen.",
+       "tier": 1,
+       "src": {
+        "file": "01-01A.pdf",
+        "locus": "p12 PRAYER III."
+       },
+       "label": "dialogue",
+       "sourceLabel": "PRAYER III."
       }
      ]
     }

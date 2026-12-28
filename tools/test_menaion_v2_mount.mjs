@@ -149,6 +149,11 @@ await visit('https://example.org/orthodox-hours/octoechos-v2#tone2.troparion', '
 await visit('https://example.org/orthodox-hours/menaion-v2?comm=01-06&date=2027-01-06', '01-06: the Great Blessing of Waters', null, { wait: 900, preferOca: false,
   must: ['The Great Blessing of Waters', 'The voice of the Lord, which is upon the waters', 'Priest/Deacon', 'That these waters may be sanctified',
     'Great art Thou, O Lord, and marvelous are Thy works', 'O ye faithful, let us hymn the magnitude', 'Wisdom, upright! Let us hear the Holy Gospel', 'At Compline'] });
+// 01-01A (27 Dec 2026): a file for the reading view only (rule 1.9), the Akathist to St. Basil. The viewer shows it,
+// says it is for reading, and gives each salutation a line of its own; the prayers follow.
+await visit('https://example.org/orthodox-hours/menaion-v2?comm=01-01&date=2027-01-01#01-01.c1.office', '01-01A: the Akathist, for reading', null, { wait: 900, preferOca: false,
+  must: ['AKATHIST HYMN TO OUR FATHER AMONG THE SAINTS BASIL THE GREAT', 'this text is not one of the services the Hours tool assembles',
+    'KONTAKION I', 'IKOS XII', 'Rejoice, O Basil, namesake of regal authority!', 'Rejoice, renowned patriarch of monastics!', 'This Kontakion is chanted thrice', 'PRAYER III.'] });
 // No year given: the calendar year stands in.
 { const now = new Date().getFullYear() === 2026;
   await visit('https://example.org/orthodox-hours/menaion-v2?comm=11-15', '11-15, no year given', null, { wait: 400,
