@@ -38,6 +38,11 @@ export const MONTHS = ['01','02','03','04','05','06','07','08','09','10','11','1
 // Menaion content (§5.4); only its rubric is stored.
 export const COMMEMORATION_KINDS = [
   'saint', 'forefeast', 'feast', 'afterfeast', 'apodosis',
+  // A FILE FOR THE READING VIEW ONLY (encoding_rule_v2.md 1.9; ruled by Bill 26 and 27 Dec
+  // 2026): an Akathist (01-01A), the Royal Hours (01-05A, 12-24A), Great Compline (12-25A). It
+  // is none of the tool's services: no rank, no Fekula section, a null name; its text is the
+  // part `office`. `servicesOf` and `servicesOn` never give it; `allServicesOf` does.
+  'office',
 ];
 
 // ── Rank (§9) ────────────────────────────────────────────────────────────────
@@ -59,6 +64,9 @@ export const SERVICES = [
   // the Vespers of the feast and Great Compline. A part of its own, for the reading view; no
   // service of the tool uses it.
   'blessing_of_waters',
+  // The whole text of an entry of kind `office` (1.9), in print order, divided at the file's
+  // own headings.
+  'office',
 ];
 
 // ── Canon odes (§5.6) ────────────────────────────────────────────────────────
@@ -90,6 +98,9 @@ export const LABELS = [
   // "Deacon:", "Choir:", "People:"), or a prayer printed in it. The speaker, where one is
   // printed, is the node's inline `sourceLabel`. Stored as printed; never matched or pointed.
   'dialogue',
+  // Attested 27 Dec 2026, 01-05A.pdf: a psalm, or a portion of one, printed in full in an office.
+  // Stored as printed; never matched or pointed.
+  'psalm',
 ];
 
 // ── Typed closers (§5.8) ─────────────────────────────────────────────────────
@@ -222,7 +233,7 @@ export const SOURCE_FILES = [...AUGUST_DATES, ...SEPTEMBER_DATES, ...OCTOBER_DAT
 // page of a claimed file must be cited by at least one locus. Written by
 // tools/encoding/menaion_v2/build_month.py from the PDFs themselves.
 export const DAILY_PAGE_COUNTS = {
-  '01-01.pdf': 24, '01-02.pdf': 27, '01-02A.pdf': 19, '01-03.pdf': 21, '01-04.pdf': 22, '01-05.pdf': 19, '01-06.pdf': 36, '01-07.pdf': 20,
+  '01-01.pdf': 24, '01-01A.pdf': 12, '01-02.pdf': 27, '01-02A.pdf': 19, '01-03.pdf': 21, '01-04.pdf': 22, '01-05.pdf': 19, '01-06.pdf': 36, '01-07.pdf': 20,
   '09-05.pdf': 9, '09-05A.pdf': 19, '09-06.pdf': 15, '09-07.pdf': 15, '09-08.pdf': 20, '09-08A.pdf': 16, '09-27.pdf': 6, '10-04.pdf': 8, '10-04A.pdf': 6,
   '11-14.pdf': 14, '11-14A.pdf': 16, '11-15.pdf': 10,
   '11-16.pdf': 16, '11-17.pdf': 10, '11-18.pdf': 11, '11-19.pdf': 10,
@@ -439,7 +450,7 @@ export const FIELD_KINDS = [
 // `great_vespers`. A date-level claim could not distinguish c0's Great Vespers
 // from c1's, which is the entire point of the commemoration axis (§5.2).
 export const CLAIMABLE = ['identity', ...SERVICES];
-export const CLAIM_RE = /^c(\d+)\.(identity|little_vespers|great_vespers|vespers|compline|matins|liturgy|blessing_of_waters)$/;
+export const CLAIM_RE = /^c(\d+)\.(identity|little_vespers|great_vespers|vespers|compline|matins|liturgy|blessing_of_waters|office)$/;
 
 // ── Canon contract (§7.6) ────────────────────────────────────────────────────
 // One shape. Per ode: `irmos` (full text node OR incipit_ref device) plus a
@@ -798,6 +809,11 @@ export const DAILY_KEYS = {
     ['gospel', 'reading', 'Gospel of the rite'],
     ['rite', 'labeled_items', 'The rite after the Gospel, in print order: the litany, the prayers, the troparion, the sticheron, Psalm 33; rubrics and speakers as printed'],
   ],
+  office: [   // an entry of kind `office` (1.9): each key one printed division, a list in print order
+    ['rubric', 'rubric', 'Opening rubric of the office'],
+    ['akathist', 'labeled_items', 'An Akathist in print order: each kontakion, each ikos, each salutation on its own line, and the rubric of the repeat (01-01A)'],
+    ['prayers', 'labeled_items', 'The prayers printed after an Akathist (01-01A)'],
+  ],
   compline: [   // 11-27: a second saint's canon appointed at Compline, with stichera after it
     ['stichera_glory', 'text', 'Glory after the stichera at Compline, where it has a hymn of its own (12-30)'],
     // 12-25: GREAT COMPLINE of the Nativity (the vigil): troparion, kontakion, Litiya, Aposticha.
@@ -912,7 +928,7 @@ const DAILY_ROWS = [
     label: 'Rubric printed between the title and the first service ("Be it known", 11-15)' },
   ...['vespers', 'great_vespers', 'little_vespers'].flatMap(sv => DAILY_KEYS.vespers_like.map(([k, kind, label]) =>
     ({ path: `<c>.${sv}.${k}`, kind, service: sv, required: false, tag: 'month-specific', label }))),
-  ...['matins', 'liturgy', 'compline', 'blessing_of_waters'].flatMap(sv => DAILY_KEYS[sv].map(([k, kind, label]) =>
+  ...['matins', 'liturgy', 'compline', 'blessing_of_waters', 'office'].flatMap(sv => DAILY_KEYS[sv].map(([k, kind, label]) =>
     ({ path: `<c>.${sv}.${k}`, kind, service: sv, required: false, tag: 'month-specific', label }))),
 ];
 FIELD_MANIFEST.push(...DAILY_ROWS);

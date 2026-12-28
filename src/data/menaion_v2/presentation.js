@@ -27,7 +27,7 @@ import { SERVICES, DAILY_KEYS } from './schema_menaion_v2.js';
 // `order` array in the data (§5.1), never from here.
 export const SERVICE_ORDER = [
   'identity', 'little_vespers', 'great_vespers', 'vespers', 'blessing_of_waters', 'compline',
-  'matins', 'liturgy',
+  'matins', 'liturgy', 'office',
 ];
 
 export const SERVICE_HEADINGS = {
@@ -36,6 +36,7 @@ export const SERVICE_HEADINGS = {
   great_vespers:  'At Great Vespers',
   vespers:        'At Vespers',
   blessing_of_waters: 'The Great Blessing of Waters',
+  office:         'For reading',
   compline:       'At Compline',
   matins:         'At Matins',
   liturgy:        'At Liturgy',
@@ -146,7 +147,7 @@ R['<c>.preface_rubric'] = { heading: 'Preface rubric', order: 2 };
 R['<c>.appendix'] = { heading: 'Appendix (printed after the last service)', order: 98 };
 for (const sv of ['vespers', 'great_vespers', 'little_vespers'])
   DAILY_KEYS.vespers_like.forEach(([k, , label], i) => { R[`<c>.${sv}.${k}`] = { heading: label, order: 30 + i }; });
-for (const sv of ['matins', 'liturgy', 'compline', 'blessing_of_waters'])
+for (const sv of ['matins', 'liturgy', 'compline', 'blessing_of_waters', 'office'])
   DAILY_KEYS[sv].forEach(([k, , label], i) => { R[`<c>.${sv}.${k}`] = { heading: label, order: 30 + i }; });
 
 R['shared']  = { heading: 'Menaion-wide tables', order: 1 };

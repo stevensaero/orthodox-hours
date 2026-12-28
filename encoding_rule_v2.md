@@ -476,13 +476,25 @@ Circumcision and St. Basil the Great), the entry is `kind: 'feast'` with `feast_
 - Two prokeimena, Epistles, Alleluias and Gospels go in `prokeimena`, `epistles`,
   `alleluias`, `gospels`; a reading's locus says "for the feast" or "for the saint".
 
-### 1.9 FILES CAPTURED FOR THE READING VIEW ONLY (ruled by Bill, 26 Dec 2026)
+### 1.9 FILES CAPTURED FOR THE READING VIEW ONLY (ruled by Bill, 26 and 27 Dec 2026)
 
 A file that is none of the tool's services (an Akathist: 01-01A; the Royal Hours: 01-05A,
-12-24A) is CAPTURED, every line, and shown in the Menaion reading view; it is NOT wired into
-the Hours tool. This REPLACES the ruling of 24 Dec 2026 that left 12-24A and 12-25A out:
-they are to be captured the same way. **Owed, none built yet:** the mechanism (a service
-kept out of `servicesOf` and `servicesOn`) and the four files.
+12-24A; Great Compline shortened: 12-25A) is CAPTURED, every line, and shown in the Menaion
+reading view; it is NOT wired into the Hours tool. This REPLACES the ruling of 24 Dec 2026
+that left 12-24A and 12-25A out.
+
+- **The entry** has `kind: 'office'`, `name: null`, `rank: null`, `fekula_section: null`, and
+  stands on its printed date after the day's services.
+- **Its text** is the one part `office`, in print order, divided at the file's own headings;
+  each division is a list. Hymns, verses, prokeimena and lessons are stored as anywhere else
+  (so a hymn can still be matched to an OCA text and pointed). A line a speaker says, and a
+  prayer, has the label `dialogue` (1.11); a psalm printed in full has the label **`psalm`**.
+  Neither is matched or pointed. In an Akathist each salutation ("Rejoice, ...") is a line of
+  its own (label `refrain`).
+- **The tool:** `servicesOf` and `servicesOn` never give an `office` entry, so the Hours tool,
+  the bulletin and the OCA comparisons never see it; `allServicesOf` gives it to the gates and
+  the reading view. The gates that resolve services skip it.
+- **Built:** the mechanism and 01-01A (v0.65.0). **Owed:** 01-05A, 12-24A, 12-25A.
 
 ### 1.10 A DOUBLE COMMEMORATION ON A SUNDAY IN A FOREFEAST OR AFTERFEAST (Q-0027, ruled by Bill, 26 Dec 2026)
 

@@ -383,7 +383,8 @@ export function RCommemoration({ entry, path }) {
           {typeof entry.title === 'string' ? entry.title : (entry.title?.text ?? '')}
         </div>
         <div style={{ fontFamily: SERIF, fontSize: "0.78rem", color: C.inkLight, marginBottom: "8px" }}>
-          {entry.kind ?? ''}{entry.rank ? ` · ${String(entry.rank).replace(/_/g, ' ')}` : ''}
+          {/* A file for the reading view only (rule 1.9): an Akathist, the Royal Hours. */}
+          {entry.kind === 'office' ? 'for reading: this text is not one of the services the Hours tool assembles' : (entry.kind ?? '')}{entry.rank ? ` · ${String(entry.rank).replace(/_/g, ' ')}` : ''}
           {entry.fekula_section ? ` · Fekula §${entry.fekula_section}` : ''}
           {/* A movable Sunday printed in the Menaion (Q-0019): stored under the date the book prints it. */}
           {entry.movable ? ` · a movable service: served on the ${['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][entry.movable.weekday]} that falls from ${entry.movable.from} to ${entry.movable.to}, and on no other day` : ''}

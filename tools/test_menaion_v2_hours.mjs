@@ -23,6 +23,7 @@ for (const mo of Object.keys(MONTH_LOADERS).sort()) {
   for (const key of Object.keys(M).filter((k) => /^\d\d-\d\d$/.test(k)).sort()) {
     const oca = await ocaFor(M[key]);   // the matched OCA texts of the day's own hymns (hymn by hymn, no date)
     for (const { c: stored, index, path } of allServicesOf(M[key], key)) {
+      if (stored.kind === 'office') continue;   // an entry of kind `office` is for the reading view only (rule 1.9): it is no service
       const c = datedService(stored, stored.movable?.from);   // a movable Sunday as it stands on the first day of its window
       void index;
       services++;

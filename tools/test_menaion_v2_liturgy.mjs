@@ -109,7 +109,7 @@ for (const [key, slots] of Object.entries(OCA_SLOTS)) {
 
 // ── 2. Beatitudes: every rubric reads, and the count agrees ──────────────────
 let rubrics = 0;
-for (const mm of Object.keys(data)) for (const key of Object.keys(data[mm]).sort()) for (const svc of allServicesOf(data[mm][key], key)) {
+for (const mm of Object.keys(data)) for (const key of Object.keys(data[mm]).sort()) for (const svc of allServicesOf(data[mm][key], key).filter((x) => x.c.kind !== 'office')) {
   const plan = entrancePlan(svc.c, svc.path, { general }); const b = plan.beatitudes;
   if (!b.rubric) { if (b.items.length) fail(`${svc.path}: Beatitude troparia with no rubric`); continue; }
   rubrics++;

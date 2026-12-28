@@ -89,7 +89,9 @@ export function allServicesOf(day, key) {
   return list.sort((a, b) => (b.c.oca_primary ? 1 : 0) - (a.c.oca_primary ? 1 : 0) || a.index - b.index);
 }
 export function servicesOf(day, key) {
-  return allServicesOf(day, key).filter((s) => !s.c.movable);
+  // An entry of kind `office` is a file for the reading view only (encoding_rule_v2.md 1.9): an
+  // Akathist, the Royal Hours. It is never one of the day's services.
+  return allServicesOf(day, key).filter((s) => !s.c.movable && s.c.kind !== 'office');
 }
 // A MOVABLE SUNDAY THE PAGE DIVIDES BY DATE (12-18B: the Sunday before the Nativity is one
 // thing on 18 or 19 December, another from the 20th to the 23rd, another on the 24th). The

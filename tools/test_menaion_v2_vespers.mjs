@@ -288,7 +288,7 @@ for (const key of Object.keys(OCA_SLOTS).sort()) {
       // The evening this day's Vespers is sung on in 2026, and its tone: what a reader of the tool sees this year.
       const ms = Date.UTC(2026, Number(mm) - 1, Number(key.slice(3))); const eve2026 = (new Date(ms).getUTCDay() + 6) % 7; const tone2026 = toneOf(ms);
       const printedIds = stemOf[key] ? new Set(ocaTexts(await loadOcaDoc(stemOf[key])).map((t) => t.id)) : null;
-      for (const svc of allServicesOf(M[key], key)) for (let eveDow = 0; eveDow < 7; eveDow++) for (let tone = 1; tone <= 8; tone++) {
+      for (const svc of allServicesOf(M[key], key).filter((x) => x.c.kind !== 'office')) for (let eveDow = 0; eveDow < 7; eveDow++) for (let tone = 1; tone <= 8; tone++) {
         const base = { c: svc.c, base: svc.path, eveDow, tone, octo };
         const plain = itemsOf(base), over = itemsOf({ ...base, oca });
         if (plain.length !== over.length) { fail(`${svc.path} eve ${eveDow} tone ${tone}: Prefer OCA changed HOW MANY hymns there are (${plain.length} -> ${over.length})`); continue; }

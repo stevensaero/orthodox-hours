@@ -312,7 +312,7 @@ function checkEntry(entry, path, claimed, ctx) {
   if (!('name' in entry)) err(path, `needs a hand-entered 'name' for the dismissal (null on a feast)`);
   // ... and on an apodosis whose page keeps no saint (12-31: the saint of the day is
   // transferred "because of the Apodosis").
-  else if (entry.name === null) { if (!['feast', 'apodosis'].includes(entry.kind)) err(path, `'name' is null but the service is neither a feast nor an apodosis`); }
+  else if (entry.name === null) { if (!['feast', 'apodosis', 'office'].includes(entry.kind)) err(path, `'name' is null but the service is neither a feast nor an apodosis nor an office for reading`); }
   else if (typeof entry.name !== 'string' || !/^(the|our) /.test(entry.name) || /[.;:]$/.test(entry.name) || entry.name === entry.name.toUpperCase())
     err(path, `'name' must read after "and of": begin "the ..." or "our ...", sentence case, no closing stop`);
   if (entry.general_fallback) {

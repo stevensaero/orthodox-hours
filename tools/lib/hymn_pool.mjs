@@ -25,7 +25,10 @@ function walk(root, base, book, out, tone0 = null) {
     }
     if (!v || typeof v !== 'object') return;
     const key = path.slice(path.lastIndexOf('.') + 1);
-    if (typeof v.text === 'string' && v.text.length >= MIN_LEN && !NOT_A_HYMN.test(key) && !VERSES.test(path) && v.label !== 'rubric' && ![].concat(v.label ?? []).includes('dialogue')) {   // `dialogue`: a line or prayer of a rite (01-06), never matched
+    // An Akathist (01-01A, a file for the reading view: rule 1.9) is no hymn of any service text:
+    // its stanzas and salutations are never matched.
+    if (/\.office\.(akathist|prayers)(\[|$)/.test(path)) return;
+    if (typeof v.text === 'string' && v.text.length >= MIN_LEN && !NOT_A_HYMN.test(key) && !VERSES.test(path) && v.label !== 'rubric' && ![].concat(v.label ?? []).some((l) => l === 'dialogue' || l === 'psalm')) {   // `dialogue`: a line or prayer of a rite (01-06), never matched
       out.push({ book, path, text: v.text, tone: v.tone ?? tone ?? null, melody: v.spec_mel ?? null });
     }
     for (const [k, x] of Object.entries(v)) if (k !== 'src' && x && typeof x === 'object') rec(x, `${path}.${k}`, v.tone ?? tone);
