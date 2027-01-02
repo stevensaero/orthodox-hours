@@ -8663,6 +8663,19 @@ function OrdinaryBeginning({ liturgicalData, open, setOpen, readerMode, collapsi
 
 const RELEASE_NOTES = [
   {
+    version: "v0.66.0",
+    date: "January 2027",
+    summary: "Tone Trainer: point a hymn by clicking its syllables",
+    items: [
+      "On the Tone Trainer's Director vs. Machine page, click a syllable to mark it. The brackets in the " +
+        "text, the shape of the tune and the sound change at once.",
+      "Both rows now light up note by note as they are sung.",
+      "A hymn with no marks starts from the machine's own, in red. They turn black as you confirm them.",
+      "Split words: change where a word divides, such as Mot-her or Moth-er.",
+      "Hyphenated words such as Life-giving are sung whole; only the first part was sung before.",
+    ],
+  },
+  {
     version: "v0.65.0",
     date: "December 2026",
     summary: "Texts for reading: the Akathist to St. Basil the Great",

@@ -446,3 +446,44 @@ export const PH_DEFS = {
     },
   },
 };
+
+// ── PHRASE ROTATION ─────────────────────────────────────────────────────────────
+// ROT_DEFS: keyed by tone number. Each entry is either:
+//   - an array: simple cycle (e.g. Tone 1, 3)
+//   - a function (i, total) => phrase: for tones with non-uniform rotation
+//
+// Tone 2 rule (Drillock & Ealy tutorial p.1):
+//   "The first phrase (A) is only used for the first textual line of the sticheron.
+//    Phrases B, C, and D are then sung in rotation."
+//   9-line example: A B C D B C D B Final
+//   i=0 → A; i≥1 → BCD cycle: ["B","C","D"][(i-1) % 3]
+//
+// CONTRACT for rotation functions: the caller (phraseForLine / blockLinePhrase)
+// always handles the Final case before invoking the function, so rotation
+// functions only ever receive non-final line indices. Do not add Final handling
+// inside a rotation function — it would be dead code.
+export const ROT_DEFS = {
+  1: ["A", "B", "C", "D"],
+  2: (i, _total) => i === 0 ? "A" : ["B","C","D"][(i - 1) % 3],
+  3: ["A", "B"],
+  // Tone 4 rule (Drillock & Ealy Common Chant tutorial):
+  //   "The first three phrases, A, B, and C are used only once, at the
+  //    beginning of a sticheron, then D, E, and F are sung in rotation up
+  //    to the last line of the text for the Final Phrase."
+  //   9-line example: A B C D E F D E Final
+  4: (i, _total) => i === 0 ? "A" : i === 1 ? "B" : i === 2 ? "C" : ["D","E","F"][(i - 3) % 3],
+  // Tone 5 rule (Drillock & Ealy Common Chant tutorial, Bill-verified):
+  //   "The sticheron melody for Tone 5 consists of three phrases (A, B, C,)
+  //    which are sung in rotation up to the last line of the sticheron,
+  //    which has its own independent phrase."
+  //   8-line example: A B C A B C A Final — a plain cycle, so the simple
+  //   array form suffices (Final handled by the caller, per the CONTRACT).
+  5: ["A", "B", "C"],
+};
+// phraseForLine: accepts active rotation (array OR function) as third argument.
+// Last line is always Final.
+export const phraseForLine = (i, total, rot) => {
+  if (i === total - 1) return "Final";
+  if (typeof rot === "function") return rot(i, total);
+  return rot[i % rot.length];
+};

@@ -12,8 +12,9 @@ import JSZip from "jszip";
 import { AVAILABLE_TONES } from "../lib/available-tones.js";
 import { TONE_HEADING, ROMAN, parseToneLabel, runText, runUnderline } from "../lib/docx-text.js";
 import { flatten, anchorIndex, distribute, pointLine } from "../lib/pointing.js";
-import { PH_DEFS } from "../lib/phrase-defs.js";
-import { STOP, lookupWord, syllabifyWithSource, wordFromDisplay, parseBracketWord, syllabifyWithDirectorMark } from "../lib/syllabify.js";
+import { PH_DEFS, ROT_DEFS } from "../lib/phrase-defs.js";
+import { wordFromDisplay, syllabifyWithDirectorMarks } from "../lib/syllabify.js";
+import { parseTruthLines, autoEncodeLines, writeLine, toggleMark, splitWord, draftMachineMarks, carryDrafts } from "../lib/director-marks.js";
 
 // TONE_TRAINER_VERSION drives the clickable badge itself (see the render
 // call near "Common Chant · Trainer" below) AND the ?v= cache-busting
@@ -27,12 +28,30 @@ import { STOP, lookupWord, syllabifyWithSource, wordFromDisplay, parseBracketWor
 // AND add the new entry to TRAINER_RELEASE_NOTES — bumping only the array,
 // as happened for v0.25.31 through v0.25.35, silently leaves the actual
 // displayed badge and cache-busting queries on the old version.
-export const TONE_TRAINER_VERSION = "v0.26.0";
+export const TONE_TRAINER_VERSION = "v0.27.0";
 
 // Release notes for the trainer's clickable version badge's EXPANDED detail
 // panel (mirrors hours-tool). Newest entry first. The badge itself reads
 // TONE_TRAINER_VERSION (above) — keep both updated together on every bump.
 const TRAINER_RELEASE_NOTES = [
+  {
+    version: "v0.27.0",
+    date: "January 2027",
+    summary: "Director vs. Machine: sing-along highlight, pointing by click, red and black marks, word splitting",
+    items: [
+      "feat: both rows of Director vs. Machine are drawn as sung (chip height = pitch, width = length) and light note by note, slurs included, for Play and for each row's own ▶. The chips come from phraseStrip(), which the sung view uses too.",
+      "feat: click a syllable on the director's row to mark it, and its mark again to take it off. The brackets in the text box, the chips, the sound and the scores all follow at once. A word may carry several marks: [sac]ri[fi]cial.",
+      "feat: the page opens on plain text. A line with no marks takes the machine's own, in red. One click on a red mark confirms it (black); marking another syllable of the same word replaces it; a bracket typed in the text box is black. A red mark sings exactly as the machine sings: Tone 4 Phrase C's cadence and Phrase E's slur still come only from a director's mark.",
+      "feat: 'Split words' divides a word at other places, or joins it: Mot-her, Moth-er. The split is kept in the text as a dot (moth·er), works in plain text too, and follows the word through the hymn.",
+      "fix: a hyphenated word kept only its first part (Life-giving was shown and sung as Life). Every part is now syllabified.",
+      "fix: syllables keep the letters as typed; the word list's capitals no longer show through (The, MAY, Thee).",
+      "fix: where one syllable carries a whole figure (no mark in the line, or the cadence on the last syllable) the chips and the printed score now show every note that is sounded, not only the first.",
+      "fix: Stop clears the tenor highlight.",
+      "arch: src/lib/director-marks.js holds the reading and writing of marks and the one machine accenter. There were two copies of it, and the machine row missed the Tone 3 Final's first anchor. ROT_DEFS and phraseForLine moved to phrase-defs.js.",
+      "test: tools/test_director_marks.mjs, in npm run gate: every click on two hymns in every active tone.",
+      "open: Tone 1 Phrase D, cadence of 7 or more syllables: the next-to-last syllable is neither drawn nor sung. Waiting on Bill's reading of the score.",
+    ],
+  },
   {
     version: "v0.26.0",
     date: "July 2026",
@@ -1632,47 +1651,7 @@ const DO_OPTIONS = [
 ];
 
 // ── PHRASE DEFINITIONS — extracted to src/lib/phrase-defs.js (imported at top) ─
-// Per-tone phrase rotation. Tones 1 and 2 use the standard 4-phrase rotation;
-// Tone 3 uses only A and B (no C or D). Add entries here as tones are added.
-// ROT_DEFS: keyed by tone number. Each entry is either:
-//   - an array: simple cycle (e.g. Tone 1, 3)
-//   - a function (i, total) => phrase: for tones with non-uniform rotation
-//
-// Tone 2 rule (Drillock & Ealy tutorial p.1):
-//   "The first phrase (A) is only used for the first textual line of the sticheron.
-//    Phrases B, C, and D are then sung in rotation."
-//   9-line example: A B C D B C D B Final
-//   i=0 → A; i≥1 → BCD cycle: ["B","C","D"][(i-1) % 3]
-//
-// CONTRACT for rotation functions: the caller (phraseForLine / blockLinePhrase)
-// always handles the Final case before invoking the function, so rotation
-// functions only ever receive non-final line indices. Do not add Final handling
-// inside a rotation function — it would be dead code.
-const ROT_DEFS = {
-  1: ["A", "B", "C", "D"],
-  2: (i, _total) => i === 0 ? "A" : ["B","C","D"][(i - 1) % 3],
-  3: ["A", "B"],
-  // Tone 4 rule (Drillock & Ealy Common Chant tutorial):
-  //   "The first three phrases, A, B, and C are used only once, at the
-  //    beginning of a sticheron, then D, E, and F are sung in rotation up
-  //    to the last line of the text for the Final Phrase."
-  //   9-line example: A B C D E F D E Final
-  4: (i, _total) => i === 0 ? "A" : i === 1 ? "B" : i === 2 ? "C" : ["D","E","F"][(i - 3) % 3],
-  // Tone 5 rule (Drillock & Ealy Common Chant tutorial, Bill-verified):
-  //   "The sticheron melody for Tone 5 consists of three phrases (A, B, C,)
-  //    which are sung in rotation up to the last line of the sticheron,
-  //    which has its own independent phrase."
-  //   8-line example: A B C A B C A Final — a plain cycle, so the simple
-  //   array form suffices (Final handled by the caller, per the CONTRACT).
-  5: ["A", "B", "C"],
-};
-// phraseForLine: accepts active rotation (array OR function) as third argument.
-// Last line is always Final.
-const phraseForLine = (i, total, rot) => {
-  if (i === total - 1) return "Final";
-  if (typeof rot === "function") return rot(i, total);
-  return rot[i % rot.length];
-};
+// The phrase rotations (ROT_DEFS, phraseForLine) are there too.
 const PNAME = { A: "Phrase A", B: "Phrase B", C: "Phrase C", D: "Phrase D", E: "Phrase E", F: "Phrase F", Final: "Final Phrase" };
 
 // ── PITCH HEIGHT (sung display) ───────────────────────────────────────────────
@@ -2033,22 +2012,6 @@ function presetToLines(toneNum) {
   }));
 }
 
-// Reconstruct bracketed text from a pointed line (words array with accent flags).
-// Accented syllables are wrapped in [brackets]; words joined with spaces.
-// Used to show the encoding under each director/machine verse in compare mode.
-function lineToBracketedText(line) {
-  if (!line?.words) return "";
-  return line.words.map(w => {
-    const accentIdx = w.sylls.findIndex(s => s.accent);
-    if (accentIdx < 0) return w.display || w.sylls.map(s => s.text).join("");
-    const display = w.display || w.sylls.map(s => s.text).join("");
-    const accentText = w.sylls[accentIdx].text;
-    const idx = display.toLowerCase().indexOf(accentText.toLowerCase());
-    if (idx < 0) return display;
-    return display.slice(0, idx) + "[" + display.slice(idx, idx + accentText.length) + "]" + display.slice(idx + accentText.length);
-  }).join(" ");
-}
-
 // Reconstruct plain bracketed text from a preset so the text field shows
 // the example and the director pointing action runs on it in truth mode.
 // Each word's accented syllable is wrapped in [brackets] per the director format.
@@ -2176,7 +2139,8 @@ function blockLinePhrase(i, n, rot) {
 function encodeRuns(runs) {
   let out = "";
   for (const r of runs) {
-    out += r.underline ? `[${r.text}]` : r.text;
+    // one bracket per word: a mark never spans a space
+    out += r.underline ? r.text.replace(/\S+/g, "[$&]") : r.text;
   }
   return out.replace(/\s+/g, " ").trim();
 }
@@ -3263,195 +3227,6 @@ function parseBracketedText(rawText) {
   return { hasBrackets: /\[[A-Za-z''-]+\]/.test(rawText) };
 }
 
-// Map a bracket character span within `core` to a syllable index using
-// vowel-nucleus overlap (SYLLABIFIER_SPEC §7 algorithm).
-// Returns the syllable index that contains the first underlined vowel nucleus,
-// or -1 if no match (caller should fallback to overlap count).
-// ── BRACKET-PARSE LAYER — extracted to src/lib/syllabify.js (imported at top) ──
-
-// Parse a [accent]-marked text block into the same [{phrase, words}] structure
-// that analyze() produces, but with brackets as accent authority (TRUTH mode).
-//
-// Input format:
-//   "[Lord], I call upon Thee, [hear] me! | [Hear] me, O Lord! | ... // [Hear] [me], O Lord!"
-//   Lines separated by newlines. Trailing " |" marks ordinary line ends.
-//   "//" is the OCA penultimate marker; the line containing it is penultimate,
-//   the NEXT line (or the text after // on the same line) is the Final.
-//
-// Phrase rotation is rebuilt from the line structure (same as analyze()).
-function parseTruthLines(rawText, lexicon, rot) {
-  // Split into lines. Detect | and // markers BEFORE stripping — they carry
-  // barline metadata for the score renderer.
-  const rawLinesWithMarkers = rawText
-    .split("\n")
-    .map((l) => l.trim())
-    .filter(Boolean);
-
-  // Annotate each raw line with its barline type before stripping markers.
-  const annotated = rawLinesWithMarkers.map((l) => {
-    const isPenultimate = /\/\//.test(l);
-    const clean = l.replace(/\/\//, "").replace(/\s*\|\s*$/, "").trim();
-    return { clean, isPenultimate };
-  }).filter(({ clean }) => clean.length > 0);
-
-  if (!annotated.length) return [];
-  const total = annotated.length;
-
-  return annotated.map(({ clean: ln, isPenultimate }, i) => {
-    const isLast = i === total - 1;
-    const barlineAfter = isLast ? "final" : isPenultimate ? "penultimate" : "single";
-    const phrase = phraseForLine(i, total, rot || ROT_DEFS[1]);
-    // Tokenize on whitespace; each token may contain [bracket] marks.
-    const tokens = ln.split(/\s+/).filter(Boolean);
-    const words = tokens
-      .map((tok) => {
-        const { cleanWord, accentIdx, bracketType, sylls: rawSylls } = parseBracketWord(tok, lexicon);
-        if (!cleanWord) return null;
-
-        // Syllabify the clean word for chip display.
-        // For mid-word brackets, parseBracketWord already derived the syllable split
-        // directly from the bracket boundaries — use that authoritatively.
-        // For whole-word brackets and unbracketed words, use the lexicon/rule engine.
-        const displaySylls = (bracketType === "mid" && rawSylls && rawSylls.length > 0)
-          ? rawSylls
-          : syllabifyWithSource(
-              cleanWord.replace(/[^A-Za-z''-]/g, "") || cleanWord,
-              lexicon
-            ).sylls;
-
-        // Build syllable objects.
-        // If bracket present: accentIdx (from bracket) is authoritative.
-        // If no bracket: no accent (non-bracketed words in TRUTH mode are unaccented).
-        const mappedSylls = displaySylls
-          .map((t, si) => {
-            const cleanT = t.replace(/[^A-Za-z''-]/g, "");
-            if (!cleanT) return null;
-            let accent = false;
-            if (bracketType !== "none") {
-              // Bracket is authoritative.
-              if (bracketType === "whole") {
-                // Whole-word: use lexicon stressIdx (passed through accentIdx)
-                accent = si === accentIdx;
-              } else {
-                // Mid-word: bracket span → syllable index from parseBracketWord
-                accent = si === accentIdx;
-              }
-            }
-            // In TRUTH mode, non-bracketed words have no accent (silence = unaccented).
-            return { text: cleanT, accent, source: bracketType !== "none" ? "truth" : "auto" };
-          })
-          .filter(Boolean);
-
-        if (!mappedSylls.length) return null;
-        return { display: cleanWord, sylls: mappedSylls };
-      })
-      .filter(Boolean);
-
-    return { phrase, words, barlineAfter };
-  });
-}
-
-// Strip accents from a line set and re-encode with the auto-accenter (lexicon+heuristic).
-// activePH: the active tone's phrase definition table (PH_DEFS[activeTone]).
-// Returns a parallel [{phrase, words}] array — the "machine" version for comparison.
-function autoEncodeLines(truthLines, lexicon, activePH) {
-  // NOTE: autoAccentLine is a component-scoped arrow function (it closes over
-  // nothing from the component, but is defined inside it for co-location).
-  // autoEncodeLines is a module-level pure function so we replicate the logic
-  // inline here to avoid a dependency on the component scope.
-  //
-  // Phrase-structural accent engine (mirrors autoAccentLine inside the component):
-  const applyPhraseAccent = (words, phrase) => {
-    const flat = [];
-    words.forEach((w, wi) => {
-      w.sylls.forEach((s, si) => {
-        flat.push({ text: s.text, stressed: s.accent, single: w.sylls.length === 1, wi, si });
-      });
-    });
-    if (!flat.length) return words;
-    const lastIdx = flat.length - 1;
-    // Same STOP filter as autoAccentLine — function words are never anchor candidates.
-    // Guard: s.single ensures we only filter monosyllabic words. A syllable whose text
-    // happens to spell a STOP word but belongs to a polysyllabic word (e.g. "in" from
-    // "incense", "or" from "glory") must NOT be filtered — it is a syllable fragment,
-    // not a function word.
-    const sIdxs = flat
-      .map((s, i) => (s.stressed && !(s.single && STOP.has(s.text.toLowerCase())) ? i : -1))
-      .filter((i) => i >= 0);
-    let anchorIdx = lastIdx;
-    if (sIdxs.length > 0) {
-      let c = sIdxs[sIdxs.length - 1];
-      if (c === lastIdx && flat[lastIdx].single && sIdxs.length >= 2)
-        c = sIdxs[sIdxs.length - 2];
-      anchorIdx = c;
-    }
-    let intonIdx = -1;
-    // Use activePH to determine if this phrase has intonation — tone-agnostic.
-    if (activePH && activePH[phrase] && activePH[phrase].inton && sIdxs.length > 0) {
-      const first = sIdxs[0];
-      if (first !== anchorIdx) intonIdx = first;
-    }
-    // ── Tone 1 Phrase D: mark primary anchor (first stressed) for two-accent path ──
-    let phraseD1PrimaryIdxAE = -1;
-    if (activePH && activePH[phrase]?.cadDurs?.twoAccent && sIdxs.length >= 2) {
-      const c = sIdxs[0];
-      if (c !== anchorIdx) phraseD1PrimaryIdxAE = c;
-    }
-    const accentSet = new Set([anchorIdx]);
-    if (intonIdx >= 0) accentSet.add(intonIdx);
-    if (phraseD1PrimaryIdxAE >= 0) accentSet.add(phraseD1PrimaryIdxAE);
-    let fi = 0;
-    return words.map((w) => ({
-      ...w,
-      sylls: w.sylls.map((s) => ({ ...s, accent: accentSet.has(fi++) })),
-    }));
-  };
-
-  return truthLines.map((line) => {
-    const rawWords = line.words.map((w) => {
-      // Re-use the truth syllable boundaries — same word shape as the director.
-      // Only re-apply stress marks via the lexicon (stressIdx); the syllable
-      // text and count come from w.sylls which were already correctly split
-      // by parseTruthLines (using director bracket boundaries for mid-word cases,
-      // or the lexicon for whole-word/unbracketed words).
-      // This ensures machine and director always operate on the same word shape
-      // even for words missing from the lexicon.
-      const display = w.display.replace(/[\[\]]/g, "");
-      const entry = lookupWord(display.replace(/[^A-Za-z''-]/g, ""), lexicon);
-      // Map lexicon stress to the director's syllable array by text match, not
-      // numeric index. The director split may differ in length from the lexicon
-      // split (e.g. Resur[rec]tion → 3 sylls vs lexicon's ['Res','ur','rec','tion']).
-      // Applying stressIdx=2 blindly to a 3-syll array gives 'tion' not 'rec'.
-      // Instead: find which director syllable contains the lexicon's stressed text.
-      let stressIdx = 0;
-      if (entry) {
-        const lexStressedText = (entry.sylls[entry.stressIdx] || "").toLowerCase();
-        const match = w.sylls.findIndex(s => s.text.toLowerCase() === lexStressedText);
-        if (match >= 0) {
-          stressIdx = match;
-        } else {
-          // Fallback: find director syll with most character overlap with stressed lex syll
-          let best = 0, bestScore = -1;
-          w.sylls.forEach((s, i) => {
-            const score = [...lexStressedText].filter(c => s.text.toLowerCase().includes(c)).length;
-            if (score > bestScore) { bestScore = score; best = i; }
-          });
-          stressIdx = best;
-        }
-      }
-      const mappedSylls = w.sylls.map((s, i) => ({
-        text: s.text,
-        accent: i === stressIdx,
-        source: entry ? (entry.src === "residue" ? "residue" : "table") : "rule",
-      }));
-      return { display, sylls: mappedSylls };
-    }).filter(Boolean);
-    // Apply phrase-structural engine to the machine column.
-    const words = applyPhraseAccent(rawWords, line.phrase);
-    return { phrase: line.phrase, words };
-  });
-}
-
 // Build a per-line, per-syllable comparison between truth and machine encodings.
 // Returns { lines: [...], anchorMatchCount, totalLines, syllMatchCount, totalSylls }
 // Each line entry: { truthRoles, machineRoles, truthAnchor, machineAnchor, anchorMatch,
@@ -3473,7 +3248,7 @@ function buildComparison(truthLines, machineLines, phDefs, activeTone) {
     // Flatten syllables from each.
     const flatSylls = (words) => {
       const out = [];
-      words.forEach((w) => w.sylls.forEach((s) => out.push({ text: s.text, accent: s.accent, source: s.source })));
+      words.forEach((w) => w.sylls.forEach((s) => out.push({ text: s.text, accent: s.accent, source: s.source, draft: s.draft })));
       return out;
     };
     const tFlat = flatSylls(tLine.words);
@@ -3559,6 +3334,7 @@ function buildComparison(truthLines, machineLines, phDefs, activeTone) {
       const syl = {
         text: ts?.text || ms?.text || "?",
         truthAccent: ts?.accent ?? false,
+        truthDraft: !!ts?.draft,   // the machine's mark, not yet confirmed by the director
         machineAccent: ms?.accent ?? false,
         machineSource: ms?.source || null,
         agree,
@@ -3671,7 +3447,8 @@ if (import.meta.env?.DEV) {
 // soprano-over-alto / tenor-over-bass overlays stay correct). Overflow scrolls
 // horizontally; soft edge fades cue that there's more, and the active chip is
 // auto-centered during playback (activeKey changes per step → scroll-to).
-function PhraseScroller({ children, activeKey }) {
+// syncKey/onSync: strips sharing a key report their scrolling so they can move together.
+function PhraseScroller({ children, activeKey, syncKey, onSync }) {
   const ref = useRef(null);
   const [fade, setFade] = useState({ left: false, right: false });
 
@@ -3707,21 +3484,116 @@ function PhraseScroller({ children, activeKey }) {
 
   return (
     <div style={{ position: "relative" }}>
-      <div ref={ref} onScroll={update}
+      <div ref={ref} data-compare-line={syncKey}
+           onScroll={(e) => { update(); if (syncKey != null) onSync(e); }}
            style={{ overflowX: "auto", overflowY: "hidden", paddingBottom: 12,
-                    scrollbarWidth: "thin", scrollbarColor: "#d2cdbf transparent" }}>
+                    scrollbarWidth: "thin", scrollbarColor: "#d2cdbf transparent",
+                    // edges fade where there is more to scroll to, on any background
+                    maskImage: fade.left || fade.right
+                      ? `linear-gradient(to right, ${fade.left ? "transparent" : "#000"}, #000 22px, #000 calc(100% - 22px), ${fade.right ? "transparent" : "#000"})`
+                      : undefined }}>
         <div style={{ display: "inline-flex", flexDirection: "column" }}>
           {children}
         </div>
       </div>
-      {fade.left && (
-        <div style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: 22, pointerEvents: "none",
-                      background: "linear-gradient(to right, rgba(255,255,255,.92), rgba(255,255,255,0))" }} />
+    </div>
+  );
+}
+
+// ─── BRACKETED TEXT ───────────────────────────────────────────────────────────
+// Pointing text with its brackets coloured: red where the machine wrote the mark and
+// the director has not confirmed it, black where the mark is the director's.
+const DRAFT_RED = "#c62014";
+function BracketText({ text, drafts }) {
+  const red = new Set(drafts);
+  const out = [];
+  let from = 0;
+  for (const m of text.matchAll(/\[[^\]\n]*\]/g)) {
+    const style = { color: red.has(m.index) ? DRAFT_RED : "#000" };
+    out.push(text.slice(from, m.index),
+             <span key={m.index} style={style}>[</span>, m[0].slice(1, -1),
+             <span key={`${m.index}c`} style={style}>]</span>);
+    from = m.index + m[0].length;
+  }
+  out.push(text.slice(from));
+  return <>{out}</>;
+}
+
+// The pointing text box. A textarea cannot colour its own text, so while there are
+// drafts to show, the same text is drawn behind it and its own letters are made
+// transparent. With no drafts it is a plain textarea.
+function PointingTextBox({ value, drafts, onChange, placeholder, borderColor }) {
+  const box = useRef(null), back = useRef(null);
+  const coloured = drafts.length > 0;
+  const sync = () => {
+    if (!back.current || !box.current) return;
+    back.current.scrollTop = box.current.scrollTop;
+    back.current.style.width = `${box.current.clientWidth}px`;   // same wrapping, scrollbar or not
+    back.current.style.height = `${box.current.clientHeight}px`;
+  };
+  useEffect(() => {
+    sync();
+    if (!box.current || typeof ResizeObserver === "undefined") return;
+    const ro = new ResizeObserver(sync);
+    ro.observe(box.current);
+    return () => ro.disconnect();
+  }, [coloured, value]);
+  const type = {
+    boxSizing: "border-box", margin: 0, padding: 8, letterSpacing: "normal",
+    fontFamily: "ui-monospace, Menlo, Consolas, monospace", fontSize: "0.88rem", lineHeight: 1.6,
+    whiteSpace: "pre-wrap", overflowWrap: "break-word",
+  };
+  return (
+    <div style={{ position: "relative", background: "rgba(255,255,255,.5)", borderRadius: 6 }}>
+      {coloured && (
+        <div ref={back} aria-hidden="true"
+             style={{ ...type, position: "absolute", top: 1, left: 1, overflow: "hidden", color: "#2a2118", pointerEvents: "none" }}>
+          <BracketText text={value + "\n"} drafts={drafts} />
+        </div>
       )}
-      {fade.right && (
-        <div style={{ position: "absolute", right: 0, top: 0, bottom: 0, width: 22, pointerEvents: "none",
-                      background: "linear-gradient(to left, rgba(255,255,255,.92), rgba(255,255,255,0))" }} />
-      )}
+      <textarea ref={box} value={value} onChange={onChange} onScroll={sync} rows={5} placeholder={placeholder}
+        spellCheck={false}
+        style={{ ...type, display: "block", position: "relative", width: "100%", resize: "vertical",
+                 border: `1px solid ${borderColor}`, borderRadius: 6, background: "transparent",
+                 color: coloured ? "transparent" : "#2a2118", caretColor: "#2a2118" }} />
+    </div>
+  );
+}
+
+// ─── WORD SPLITTER ────────────────────────────────────────────────────────────
+// A word's letters with a place to click between each two: a click divides the word
+// there, or joins it again.
+function WordSplitter({ word, onDivide, onClose }) {
+  const letters = word.sylls.flatMap((s) => [...s.text].filter((ch) => /[A-Za-z]/.test(ch)));
+  let n = 0;
+  const cuts = word.sylls.slice(0, -1).map((s) => (n += [...s.text].filter((ch) => /[A-Za-z]/.test(ch)).length));
+  const toggle = (k) => onDivide(cuts.includes(k) ? cuts.filter((x) => x !== k) : [...cuts, k].sort((a, b) => a - b));
+  return (
+    <div style={{ display: "flex", alignItems: "center", gap: "0.7rem", flexWrap: "wrap",
+                  margin: "0.1rem 0.6rem 0.45rem", padding: "0.4rem 0.7rem", borderRadius: 5,
+                  background: "#fff", border: "1px solid #d6c79f", fontFamily: "Georgia, serif" }}>
+      <span style={{ display: "inline-flex", alignItems: "center", fontSize: "1.25rem", color: "#1c1008" }}>
+        {letters.map((ch, i) => (
+          <React.Fragment key={i}>
+            {i > 0 && (
+              <button data-cut={i} onClick={() => toggle(i)}
+                aria-label={`${cuts.includes(i) ? "Join" : "Divide"} after ${letters.slice(0, i).join("")}`}
+                title={cuts.includes(i) ? "Join here" : "Divide here"}
+                style={{ width: 18, height: 32, padding: 0, border: "none", background: "transparent", cursor: "pointer",
+                         display: "inline-flex", alignItems: "center", justifyContent: "center" }}>
+                <span style={{ width: cuts.includes(i) ? 3 : 1, height: cuts.includes(i) ? 26 : 12, borderRadius: 2,
+                               background: cuts.includes(i) ? "#7a2418" : "#cdbf9c" }} />
+              </button>
+            )}
+            <span>{ch}</span>
+          </React.Fragment>
+        ))}
+      </span>
+      <span style={{ flex: 1, fontSize: "0.72rem", color: "#6b5942", fontStyle: "italic" }}>
+        Click between two letters to divide or join. Every “{word.sylls.map((s) => s.text).join("")}” in the hymn follows.
+      </span>
+      <button onClick={onClose} style={{ border: "none", background: "transparent", color: "#8B6914", cursor: "pointer",
+                                         fontFamily: "Georgia, serif", fontSize: "0.75rem" }}>Done</button>
     </div>
   );
 }
@@ -3802,7 +3674,13 @@ export default function ToneTrainer() {
     return () => { mq.removeEventListener ? mq.removeEventListener("change", on) : mq.removeListener(on); };
   }, []);
   const [bpm, setBpm] = useState(80); // half note = 1 beat per tutorial
-  const [text, setText] = useState("");
+  const [text, setTextState] = useState("");
+  // Offsets in `text` of the brackets the machine wrote and the director has not yet
+  // confirmed (see lib/director-marks.js). Shown red; a director's own are black.
+  const [drafts, setDrafts] = useState([]);
+  const setText = (next, nextDrafts = []) => { setTextState(next); setDrafts(nextDrafts); };
+  const [splitMode, setSplitMode] = useState(false);      // compare page: a click divides words instead of marking
+  const [splitTarget, setSplitTarget] = useState(null);   // { li, wi } — the word whose letters are open
   const [lines, setLines] = useState([]);
   const [playingLine, setPlayingLine] = useState(null);
   const [playingWhich, setPlayingWhich] = useState(null); // "truth"|"machine" while a line plays
@@ -4575,8 +4453,9 @@ export default function ToneTrainer() {
   // per syllable — used by the chip render layer for duration-based chip widths.
   // Mirrors lineToNotes() duration logic exactly but emits role objects not audio notes.
   // For melisma syllables (multi-pitch), emits one entry per pitch with its own dur.
+  // `syl` is the syllable each entry belongs to, counted along the line.
   const lineToRolesWithDuration = (line) => {
-    const roles = pointLine(line, PH, activeTone);
+    const roles = pointLine(line, PH, activeTone).map((r, syl) => ({ ...r, syl }));
     const H = 60 / bpm;
     const Q = H / 2;
     const W = H * 2;
@@ -4695,7 +4574,8 @@ export default function ToneTrainer() {
       roles.forEach(r => {
         if (r.role === "cad") return;
         const d = Q;
-        result.push({ ...r, dur: d, durKey: durKey(d) });
+        // a compressed prep carries several pitches on its one syllable
+        r.pitches.forEach(p => result.push({ ...r, pitches: [p], dur: d / r.pitches.length, durKey: durKey(d / r.pitches.length), melisma: r.pitches.length > 1 }));
       });
       const cadRoles = roles.filter(r => r.role === "cad");
       if (cadCount === 1) {
@@ -4894,6 +4774,11 @@ export default function ToneTrainer() {
       // For preslur with two pitches, emit one entry per pitch — mark melisma for grouping
       if (r.role === "preslur" && r.pitches.length > 1) {
         r.pitches.forEach(p => result.push({ ...r, pitches: [p], dur: H/2, durKey: "Q", melisma: true }));
+      } else if (r.pitches.length > 1) {
+        // One syllable carrying a whole figure: a note for each pitch, as
+        // lineToNotes() sounds it.
+        const pd = d / r.pitches.length;
+        r.pitches.forEach(p => result.push({ ...r, pitches: [p], dur: pd, durKey: durKey(pd), melisma: true }));
       } else {
         result.push({ ...r, dur: d, durKey: durKey(d) });
       }
@@ -5101,7 +4986,7 @@ export default function ToneTrainer() {
     isPlayAllRef.current = false;
     stop();
     setPlayingLine(null);
-    setPlayingAltoIdx(null); setPlayingBassIdx(null);
+    setPlayingAltoIdx(null); setPlayingBassIdx(null); setPlayingTenorIdx(null);
     setPlayingWhich(null);
   };
 
@@ -5127,143 +5012,72 @@ export default function ToneTrainer() {
     playPitch();
   }, [doHz]);
 
-  // ── PHRASE-STRUCTURAL AUTO ACCENT ENGINE (v0.5.1) ──────────────────────────
-  // Takes a words array already syllabified by wordFromDisplay (lexicon has done
-  // its job), and the phrase type. Reads the existing `accent` flag as a STRESS
-  // CANDIDATE signal (is this syllable naturally stressed?), then applies the
-  // tutorial's phrase structural rules to mark exactly the right 1-2 syllables:
-  //
-  //   Anchor    (all phrases)    : last internally stressed syllable
-  //                                (with the existing monosyllable-final backup)
-  //   Intonation (Phrases A + C) : first stressed syllable
-  //
-  // Everything else gets accent = false.
-  // Accuracy ceiling = lexicon quality. Logic is phrase-structural, not word-level.
-  const autoAccentLine = (words, phrase) => {
-    // Build flat syllable list, reading accent as "stressed" candidate.
-    const flat = [];
-    words.forEach((w, wi) => {
-      w.sylls.forEach((s, si) => {
-        flat.push({ text: s.text, stressed: s.accent, single: w.sylls.length === 1, wi, si });
-      });
-    });
-    if (!flat.length) return words;
-
-    const lastIdx = flat.length - 1;
-    // Filter STOP-list words from anchor candidates. The lexicon marks function
-    // words (the, from, or, as, this, he, our, etc.) as stressed, which causes
-    // the backup rule to land on them. The STOP list is defined by grammatical
-    // function — not test fixtures — so it is the correct filter here.
-    // Note: "me" and "thee" are NOT in STOP and remain valid anchor candidates.
-    // Guard: s.single ensures we only filter monosyllabic words. A syllable whose
-    // text happens to spell a STOP word but belongs to a polysyllabic word (e.g.
-    // "in" from "incense", "or" from "glory", "as" from "Pascha") must NOT be
-    // filtered — it is a syllable fragment, not a function word.
-    const stressedIdxs = flat
-      .map((s, i) => (s.stressed && !(s.single && STOP.has(s.text.toLowerCase())) ? i : -1))
-      .filter((i) => i >= 0);
-
-    // ── Anchor: last internally stressed syllable ──────────────────────────
-    let anchorIdx = lastIdx; // fallback: use last syllable if nothing is stressed
-    if (stressedIdxs.length > 0) {
-      let c = stressedIdxs[stressedIdxs.length - 1];
-      // Last-internal backup: final stressed monosyllable → step back one.
-      if (c === lastIdx && flat[lastIdx].single && stressedIdxs.length >= 2) {
-        c = stressedIdxs[stressedIdxs.length - 2];
-      }
-      anchorIdx = c;
-    }
-
-    // ── Intonation: first stressed syllable (only for phrases where inton:true) ──
-    let intonIdx = -1;
-    if (PH[phrase] && PH[phrase].inton && stressedIdxs.length > 0) {
-      const first = stressedIdxs[0];
-      // Don't double-mark: if only one stressed syllable in the phrase it serves
-      // as the anchor; no separate intonation mark.
-      if (first !== anchorIdx) intonIdx = first;
-    }
-
-    // ── Tone 1 Phrase D: two-accent cadence (primary anchor + secondary accent) ──
-    // Primary anchor (ti) = first stressed syllable → drives cadence boundary.
-    // Secondary accent (re) = last internal stressed syllable (already anchorIdx).
-    // Both must be in accentSet so pointLine() sees two marks and uses two-accent path.
-    let phraseD1PrimaryIdx = -1;
-    if (activeTone === 1 && phrase === "D" && stressedIdxs.length >= 2) {
-      const c = stressedIdxs[0]; // first stressed syllable = primary anchor
-      if (c !== anchorIdx) phraseD1PrimaryIdx = c;
-    }
-
-    // ── Tone 3 Final Phrase: two-anchor cadence (first anchor + second anchor) ──
-    // The two-part cadence requires two internal accent marks (31/31 corpus instances).
-    // Mark the second-to-last stressed syllable as the first cadence anchor.
-    let firstAnchorIdx = -1;
-    if (activeTone === 3 && phrase === "Final" && stressedIdxs.length >= 2) {
-      let c = stressedIdxs[stressedIdxs.length - 2];
-      // Apply the same monosyllable backup: if this candidate is the very last syllable
-      // and a standalone monosyllable, step back once more.
-      if (c === lastIdx && flat[lastIdx].single && stressedIdxs.length >= 3) {
-        c = stressedIdxs[stressedIdxs.length - 3];
-      }
-      if (c !== anchorIdx) firstAnchorIdx = c;
-    }
-
-    // ── Rebuild words: accent = true only at anchor + intonation + first Final anchor ──
-    const accentSet = new Set([anchorIdx]);
-    if (intonIdx >= 0) accentSet.add(intonIdx);
-    if (firstAnchorIdx >= 0) accentSet.add(firstAnchorIdx);
-    if (phraseD1PrimaryIdx >= 0) accentSet.add(phraseD1PrimaryIdx);
-
-    let fi = 0;
-    return words.map((w) => ({
-      ...w,
-      sylls: w.sylls.map((s) => ({ ...s, accent: accentSet.has(fi++) })),
-    }));
-  };
-
-  // analyzeText(txt) — shared pointing logic used by both the Point button
-  // and the try example button. Takes text explicitly so it works regardless
-  // of React state update timing (setText is async; this is synchronous).
-  const analyzeText = (txt) => {
+  // analyzeText(txt, marks, asDirector) — the one pointing path: Point Verses, the
+  // example, and every click on the compare page. Takes its text explicitly because
+  // setText is async. Plain text is pointed by the machine alone; asDirector keeps
+  // the director's side even when the last mark has been clicked off.
+  const analyzeText = (txt, marks = [], asDirector = false) => {
     if (!txt.trim()) { setLines([]); return []; }
-    const { hasBrackets } = parseBracketedText(txt);
-    const activeRot = ROT_DEFS[activeTone] || ROT_DEFS[1];
-    if (hasBrackets) {
-      // TRUTH MODE: brackets are authoritative over the lexicon.
-      const tLines = parseTruthLines(txt, lexicon, activeRot);
-      if (!tLines.length) { setLines([]); return []; }
-      const mLines = autoEncodeLines(tLines, lexicon, PH);
-      const cmp = buildComparison(tLines, mLines, PH, activeTone);
-      setLines(tLines);
-      setMachineLines(mLines);
-      setCompareData(cmp);
-      setHasTruth(true);
-      if (!compareMode) setCompareMode(false);
-      setSingView("director");
-      setSingWhich("truth");
-      return tLines;
-    } else {
-      // AUTO MODE: syllabify via lexicon, then apply phrase-structural accent engine.
-      const raw = txt.split("\n").map((s) => s.trim()).filter(Boolean);
-      const next = raw.map((ln, i) => {
-        const phrase = phraseForLine(i, raw.length, activeRot);
-        const rawWords = ln.split(/\s+/)
-          .filter((w) => /[A-Za-z]/.test(w))
-          .map((w) => wordFromDisplay(w, lexicon))
-          .filter(Boolean);
-        const words = autoAccentLine(rawWords, phrase);
-        return { phrase, words };
-      });
-      setLines(next);
-      setHasTruth(false);
+    const tLines = parseTruthLines(txt, lexicon, ROT_DEFS[activeTone] || ROT_DEFS[1], marks);
+    if (!tLines.length) { setLines([]); return []; }
+    const mLines = autoEncodeLines(tLines, lexicon, PH, activeTone);
+    const truth = asDirector || parseBracketedText(txt).hasBrackets;
+    setHasTruth(truth);
+    setSplitTarget(null);
+    if (!asDirector) setSingWhich("truth");
+    if (!truth) {
+      setLines(mLines);
       setCompareData(null);
       setMachineLines(null);
       setCompareMode(false);
       setSingView("director");
-      return next;
+      return mLines;
     }
+    setLines(tLines);
+    setMachineLines(mLines);
+    setCompareData(buildComparison(tLines, mLines, PH, activeTone));
+    setSingView("director");
+    return tLines;
   };
 
-  const analyze = () => analyzeText(text);
+  // ── COMPARE PAGE: pointing by click ───────────────────────────────────────
+  // Every edit goes through the text, which is then pointed again, so the text box,
+  // the chips, the sound and the scores cannot disagree.
+  const pointEdited = (edited) => {
+    setText(edited.text, edited.drafts);
+    analyzeText(edited.text, edited.drafts, true);
+  };
+  // False when the text box has been typed in since the chips were drawn.
+  const chipsMatchText = () => {
+    const shape = (ls) => JSON.stringify(ls.map((l) => l.words.map((w) => w.sylls.map((s) => s.text))));
+    return shape(parseTruthLines(text, lexicon, ROT_DEFS[activeTone], drafts)) === shape(lines);
+  };
+  const editFromChip = (edit) => {
+    if (playingLine !== null) stopAll();
+    pointEdited(chipsMatchText() ? edit() : { text, drafts });
+  };
+  const clickSyllable = (li, wi, si) => {
+    if (splitMode) {
+      if (playingLine !== null) stopAll();
+      setSplitTarget((t) => (t && t.li === li && t.wi === wi ? null : { li, wi }));
+      return;
+    }
+    editFromChip(() => toggleMark(text, drafts, lexicon, li, wi, si));
+  };
+  const divideWord = (li, wi, cuts) => {
+    editFromChip(() => splitWord(text, drafts, lexicon, li, wi, cuts));
+    setSplitTarget({ li, wi });
+  };
+  // Opening the page: a line with no marks takes the machine's, in red.
+  const toggleCompare = () => {
+    if (compareMode) { setCompareMode(false); return; }
+    if (playingLine !== null) stopAll();
+    pointEdited(draftMachineMarks(text, drafts, lexicon, PH, activeTone));
+    setSingWhich("truth");
+    setCompareMode(true);
+  };
+
+  const analyze = () => analyzeText(text, drafts);
 
   // ── docx ingest handlers ──────────────────────────────────────────────────
   const onDocxFile = async (file) => {
@@ -5369,7 +5183,7 @@ export default function ToneTrainer() {
     }
 
     // Step 3: for each word, derive syllables and accent from underline span.
-    // Delegates to syllabifyWithDirectorMark — same logic as the bracket path.
+    // Delegates to syllabifyWithDirectorMarks — same logic as the bracket path.
     const words = wordTokens.map(({ display, core, coreStart, ulSlice }) => {
       const coreUl = ulSlice.slice(coreStart, coreStart + core.length);
       const anyUnderlined = coreUl.some(Boolean);
@@ -5381,16 +5195,20 @@ export default function ToneTrainer() {
         return { display, sylls: wordObj.sylls.map(s => ({ ...s, accent: false })) };
       }
 
-      // Derive markStart/markEnd from underline flags, then delegate.
-      const markStart = coreUl.indexOf(true);
-      const markEnd   = coreUl.lastIndexOf(true);
-      const { sylls, accentIdx } = syllabifyWithDirectorMark(core, markStart, markEnd, lexicon);
+      // Each underlined stretch of the word is one mark.
+      const spans = [];
+      coreUl.forEach((on, k) => {
+        if (!on) return;
+        if (k > 0 && coreUl[k - 1]) spans[spans.length - 1][1] = k;
+        else spans.push([k, k]);
+      });
+      const { sylls, accents } = syllabifyWithDirectorMarks(core, spans, lexicon);
 
       return {
         display,
         sylls: sylls.map((t, si) => ({
           text: typeof t === "string" ? t : t.text,
-          accent: si === accentIdx,
+          accent: accents.includes(si),
           source: "truth",
         })),
       };
@@ -5415,7 +5233,7 @@ export default function ToneTrainer() {
     setText(encoded);
     setLines(next);
     // The block's OCA-underline accents ARE truth — set hasTruth and build comparison.
-    const mLines = autoEncodeLines(next, lexicon, blockPH);
+    const mLines = autoEncodeLines(next, lexicon, blockPH, block.tone);
     const cmp = buildComparison(next, mLines, blockPH, block.tone);
     setMachineLines(mLines);
     setCompareData(cmp);
@@ -5455,6 +5273,430 @@ export default function ToneTrainer() {
     preslur: "rgba(180,137,43,.22)",  // slightly stronger amber — two-note pickup before prep
   };
   const roleColor = { recite: "#283a5c", inton: "#283a5c", prep: "#8a6a14", cad: "#7a2418", cad1: "#9a3c2c", preslur: "#8a6a14" };
+
+  // ── PHRASE STRIP ───────────────────────────────────────────────────────────
+  // One line as sung: a chip per note (height = pitch, width = length) over and
+  // under the syllables, lit note by note while it sounds. The sung view and both
+  // rows of the compare page are drawn here. The compare page also passes:
+  //   sounding  whether THIS row is the one playing
+  //   syncKey   strips with the same key scroll together
+  //   colW      least width per syllable, so the two rows stand column over column
+  //   labelOf   syl → { style, mark } for the syllable's text
+  //   onSyll    syl → click
+  const phraseStrip = (line, li, { sounding = playingLine === li, syncKey, colW, labelOf, onSyll } = {}) => {
+    const rolesWD = lineToRolesWithDuration(line);
+    const bassRolesWD = (() => {
+      const rules = BASS_RULES[activeTone]?.[line.phrase];
+      if (!rules) return null;
+      return deriveBassRolesWD(rolesWD, rules, activeTone, line.phrase);
+    })();
+    const sopranoAvailable = SOPRANO_TONES.has(activeTone);
+    const tenorAvailable   = TENOR_TONES.has(activeTone);
+    const showAlto       = voicePart === "alto" || voicePart === "alto-bass" || voicePart === "satb";
+    const showBass       = (voicePart === "bass" || voicePart === "alto-bass" || voicePart === "satb") && bassRolesWD;
+    const showSoprano    = sopranoAvailable && voicePart === "soprano";
+    const showSopranoTab = sopranoAvailable && voicePart === "satb";
+    const showTenor      = tenorAvailable && voicePart === "tenor";
+    const showTenorGhost = tenorAvailable && voicePart === "satb";
+
+    // Soprano rolesWD — same structure as alto, alto pitches retained.
+    const sopranoRolesWD = (showSoprano || showSopranoTab) ? rolesWD : null;
+
+    // Bass height map — unified bass+tenor map; bass pitches always deeper than tenor.
+    const bassHeightMap = bassRolesWD ? (() => {
+      const pr = BASS_RULES[activeTone]?.[line.phrase];
+      const map = {};
+      bassRolesWD.forEach(r => { map[r.pitches[0]] = globalChipH(null, r.pitches[0], pr, freq_bass); });
+      return map;
+    })() : null;
+
+    // Tenor rolesWD — derived from rolesWD via TENOR_RULES, mirrors bassRolesWD pattern.
+    const tenorRolesWD = (() => {
+      if (!showTenor && !showTenorGhost) return null;
+      const trules = TENOR_RULES[activeTone]?.[line.phrase];
+      if (!trules) return null;
+      // Shared pitch-map + melisma-hold collapse; tag phraseRules for chip height/audio.
+      return deriveTenorRolesWD(rolesWD, trules, activeTone, line.phrase).map(r => ({ ...r, phraseRules: trules }));
+    })();
+
+    // Tenor height map — unified bass+tenor map; tenor pitches always shallower than bass.
+    const tenorHeightMap = tenorRolesWD ? (() => {
+      const pr = TENOR_RULES[activeTone]?.[line.phrase];
+      const map = {};
+      tenorRolesWD.forEach(r => { map[r.pitches[0]] = globalChipH(null, r.pitches[0], pr, freq_tenor); });
+      return map;
+    })() : null;
+
+    // Role colors matching roleBg/roleColor
+    const chipBg = { recite:"rgba(40,58,92,.06)", inton:"rgba(40,120,60,.10)", prep:"rgba(180,137,43,.16)", cad:"rgba(122,36,24,.10)", cad1:"rgba(122,36,24,.05)", preslur:"rgba(180,137,43,.22)" };
+    const chipBorderColor = { recite:"rgba(40,58,92,.18)", inton:"rgba(40,120,60,.30)", prep:"rgba(180,137,43,.35)", cad:"rgba(122,36,24,.30)", cad1:"rgba(122,36,24,.20)", preslur:"rgba(180,137,43,.35)" };
+    const chipStripe = { recite:"rgba(40,58,92,.25)", inton:"rgba(40,120,60,.40)", prep:"rgba(180,137,43,.40)", cad:"rgba(122,36,24,.35)", cad1:"rgba(122,36,24,.25)", preslur:"rgba(180,137,43,.40)" };
+    const solColor = "rgba(40,58,92,0.45)";
+    const melismaBarColor = "#ddd0b8";
+    const pageColor = "transparent"; // ink text sits on page bg naturally
+
+    // Build chip entries — one per role entry (melisma = one per pitch)
+    // chipW: width always derived from durKey — no role-based override.
+    // CHIP_W_RECITE removed (was an artifact of reciting tone always being Q;
+    // Tone 1 Final Phrase accented reciting tone is now H, and future tones
+    // may differ further. durKey is the single source of truth for chip width).
+    const chipW = (r) => {
+      // A collapsed (held) tenor note covers a multi-note alto melisma. Its chip must be
+      // as wide as that melisma group — the sum of the underlying alto chip widths plus the
+      // intra-melisma gaps, i.e. exactly the alto group's totalW — so the held chip lines up
+      // across the melisma in every SATB row and the tenor ghost registers over the bass.
+      // Without this it renders at the nominal whole/dotted-whole width (90/120px) and is too
+      // narrow for the 2- or 3-note span. Only collapsed tenor entries carry spanCount≥2.
+      if (r.spanCount >= 2 && r.spanStart != null) {
+        let total = 0;
+        for (let k = r.spanStart; k < r.spanStart + r.spanCount; k++) {
+          total += CHIP_W[rolesWD[k]?.durKey] ?? CHIP_W.Q;
+        }
+        return total + (r.spanCount - 1) * CHIP_MELISMA_GAP;
+      }
+      return CHIP_W[r.durKey] ?? CHIP_W.Q;
+    };
+
+    const renderChip = (r, i, isBass, isSoprano = false, isGhostSoprano = false, isTenor = false, isGhostTenor = false) => {
+      const role = r.role === "preslur" ? "prep" : r.role;
+      const h = isBass ? (bassHeightMap?.[r.pitches[0]] ?? H_VOICE_MIN)
+              : (isTenor || isGhostTenor) ? (tenorHeightMap?.[r.pitches[0]] ?? H_VOICE_MIN)
+              : (isSoprano || isGhostSoprano) ? chipH_soprano(r.pitches[0])
+              : chipH(r.pitches[0]);
+      const w = chipW(r);
+      const isAnchor = r.anchor || (r.role === "cad" && i === 0);
+      const bg = chipBg[role] ?? chipBg.recite;
+      const isDownward = isBass || isTenor || isGhostTenor;
+      const isActive = sounding && (
+        isBass ? playingBassIdx === i
+        : (isTenor || isGhostTenor) ? playingTenorIdx === i
+        : playingAltoIdx === i
+      );
+      const borderC = isActive ? "#7a2418"
+        : (chipBorderColor[role] ?? chipBorderColor.recite);
+      const borderW = isActive ? "2px" : "1px";
+      const stripe = chipStripe[role] ?? chipStripe.recite;
+      const sol = (isSoprano || isGhostSoprano) ? (SOPRANO_MAP[r.pitches[0]] ?? r.pitches[0]) : r.pitches[0];
+
+      // Ghost soprano: transparent body, stripe crown, solfège label
+      if (isGhostSoprano) {
+        return (
+          <div key={i} data-active={isActive ? "true" : undefined} style={{
+            position: "relative", display: "inline-block", flexShrink: 0,
+            width: w, height: h,
+            background: isActive ? "rgba(40,58,92,.18)" : "transparent",
+            border: isActive ? "2px solid #7a2418" : `1px solid ${chipBorderColor[role] ?? chipBorderColor.recite}`,
+            borderRadius: 6,
+            overflow: "hidden",
+            opacity: isActive ? 1 : 0.5,
+          }}>
+            <div style={{
+              position: "absolute", left: 0, right: 0, top: 0,
+              height: 8, background: stripe,
+              borderRadius: "5px 5px 0 0",
+            }} />
+            <div style={{
+              position: "absolute", left: 0, right: 0, textAlign: "center",
+              top: 9, fontSize: 9, color: solColor, fontStyle: "italic",
+              fontFamily: "Georgia, serif",
+            }}>{sol}</div>
+          </div>
+        );
+      }
+
+      // Ghost tenor: transparent body, stripe at bottom, solfège label
+      if (isGhostTenor) {
+        return (
+          <div key={i} data-active={isActive ? "true" : undefined} style={{
+            position: "relative", display: "inline-block", flexShrink: 0,
+            width: w, height: h,
+            background: isActive ? "rgba(122,36,24,.18)" : "transparent",
+            border: isActive ? "2px solid #7a2418" : `1px solid ${chipBorderColor[role] ?? chipBorderColor.recite}`,
+            borderRadius: 6,
+            overflow: "hidden",
+            opacity: isActive ? 1 : 0.5,
+          }}>
+            <div style={{
+              position: "absolute", left: 0, right: 0, bottom: 0,
+              height: 8, background: stripe,
+              borderRadius: "0 0 5px 5px",
+            }} />
+            <div style={{
+              position: "absolute", left: 0, right: 0, textAlign: "center",
+              bottom: 9, fontSize: 9, color: solColor, fontStyle: "italic",
+              fontFamily: "Georgia, serif",
+            }}>{sol}</div>
+          </div>
+        );
+      }
+
+      return (
+        <div key={i} data-active={isActive ? "true" : undefined} style={{
+          position: "relative", display: "inline-block", flexShrink: 0,
+          width: w, height: h,
+          background: isActive ? (isDownward ? "rgba(122,36,24,.22)" : "rgba(40,58,92,.18)") : bg,
+          border: `${borderW} solid ${borderC}`,
+          borderRadius: 6,
+          overflow: "hidden",
+          transition: "background 0.05s",
+        }}>
+          {/* Role stripe bar */}
+          <div style={{
+            position: "absolute", left: 0, right: 0,
+            ...(isDownward ? { bottom: 0 } : { top: 0 }),
+            height: 8, background: stripe,
+            borderRadius: isDownward ? "0 0 5px 5px" : "5px 5px 0 0",
+          }} />
+          {/* Solfège label — always shown so each singer can read their note */}
+          <div style={{
+            position: "absolute", left: 0, right: 0, textAlign: "center",
+            ...(isDownward ? { bottom: 9 } : { top: 9 }),
+            fontSize: 9, color: solColor, fontStyle: "italic",
+            fontFamily: "Georgia, serif",
+          }}>{sol}</div>
+        </div>
+      );
+    };
+
+    // Build syllable text labels with melisma bar
+    const renderTextLabel = (r, w, isAnchor, isMelisma, dispText) => {
+      const own = labelOf?.(r.syl);
+      return (
+      <div key={r.syl} onClick={onSyll && (() => onSyll(r.syl))} data-syll={onSyll ? r.syl : undefined} title={own?.title} style={{
+        cursor: onSyll ? "pointer" : undefined,
+        width: Math.max(w, colW?.[r.syl] ?? 0), flexShrink: 0, textAlign: "center", position: "relative",
+        display: "flex", alignItems: "center", justifyContent: "center",
+        lineHeight: 1.4, whiteSpace: "nowrap",
+      }}>
+        {isMelisma && (
+          <div style={{
+            position: "absolute", top: "50%", left: 0, width: "100%",
+            height: 5, background: melismaBarColor, borderRadius: 2,
+            transform: "translateY(-50%)", zIndex: 0, pointerEvents: "none",
+          }} />
+        )}
+        <span style={{
+          position: "relative", zIndex: 2,
+          fontSize: "0.85rem", fontFamily: "Georgia, serif",
+          fontWeight: isAnchor ? 600 : 400,
+          color: ink,
+          background: isMelisma ? "white" : "transparent",
+          padding: isMelisma ? "0 3px" : 0,
+          ...own?.style,
+        }}>{own?.mark}{dispText != null ? dispText : r.text}</span>
+      </div>
+      );
+    };
+
+    // A row of chips, one group per syllable (a melisma's notes stand close together).
+    const chipRow = (groups, draw) => groups.map((grp, gi) => (
+      <div key={gi} onClick={onSyll && (() => onSyll(grp.syl))} style={{
+        display: "inline-flex", gap: CHIP_MELISMA_GAP, alignItems: "inherit", justifyContent: "center",
+        flexShrink: 0, minWidth: colW?.[grp.syl], cursor: onSyll ? "pointer" : undefined,
+      }}>
+        {grp.entries.map(({ r, i }) => draw(r, i))}
+      </div>
+    ));
+
+    // Group rolesWD by original syllable (melisma entries share same text)
+    // We need to group consecutive entries with same text for the text label
+    const dispArr = rolesDisplayText(line.words, rolesWD); // display text per note (punctuation re-attached)
+    const groupedAlto = [];
+    rolesWD.forEach((r, i) => {
+      if (r.melisma && groupedAlto.length > 0 && groupedAlto[groupedAlto.length-1].syl === r.syl) {
+        groupedAlto[groupedAlto.length-1].entries.push({ r, i });
+      } else {
+        groupedAlto.push({ syl: r.syl, text: r.text, disp: dispArr[i], entries: [{ r, i }] });
+      }
+    });
+
+
+    return (
+      <PhraseScroller syncKey={syncKey} onSync={syncCompareScroll}
+                      activeKey={sounding ? `${playingAltoIdx}|${playingBassIdx}|${playingTenorIdx}` : null}>
+        {/* Soprano chips — above text, same layout as alto but soprano heights/labels */}
+        {showSoprano && (
+          <div style={{ display: "flex", flexWrap: "nowrap", gap: CHIP_GAP, alignItems: "flex-end", marginBottom: 6 }}>
+            {chipRow(groupedAlto, (r, i) => renderChip(r, i, false, true))}
+          </div>
+        )}
+
+        {/* Alto chips — above text. In alto+bass mode, soprano chips render at same
+            baseline behind alto chips (soprano sets container height, alto overlays). */}
+        {showAlto && (() => {
+          const altoRow = (
+            <div style={{ display: "flex", flexWrap: "nowrap", gap: CHIP_GAP, alignItems: "flex-end" }}>
+              {chipRow(groupedAlto, (r, i) => renderChip(r, i, false))}
+            </div>
+          );
+
+          if (!showSopranoTab) return <div style={{ marginBottom: 6 }}>{altoRow}</div>;
+
+          // Soprano row — full chips rendered behind alto, same widths/gaps, same baseline.
+          // Soprano chips are always taller so their tops peek above alto naturally.
+          // 50% opacity so soprano reads as a secondary layer behind the alto.
+          const sopranoRow = (
+            <div style={{ display: "flex", flexWrap: "nowrap", gap: CHIP_GAP, alignItems: "flex-end",
+                          position: "absolute", bottom: 0, left: 0, opacity: 0.5 }}>
+              {chipRow(groupedAlto, (r, i) => renderChip(r, i, false, false, true))}
+            </div>
+          );
+
+          // Container height driven by soprano (tallest chips).
+          // Alto row overlays absolutely at the bottom, always on top via zIndex.
+          const maxSopH = Math.max(...groupedAlto.flatMap(grp =>
+            grp.entries.map(({r}) => chipH_soprano(r.pitches[0]))
+          ));
+          return (
+            <div style={{ position: "relative", height: maxSopH, marginBottom: 6 }}>
+              {sopranoRow}
+              <div style={{ position: "absolute", bottom: 0, left: 0, zIndex: 1 }}>
+                {altoRow}
+              </div>
+            </div>
+          );
+        })()}
+
+        {/* Text baseline — shared syllable labels with melisma bars */}
+        <div style={{ display: "flex", flexWrap: "nowrap", gap: CHIP_GAP, alignItems: "center", marginBottom: showBass ? 6 : 0 }}>
+          {groupedAlto.map((grp, gi) => {
+            const isMel = grp.entries.length > 1;
+            const totalW = grp.entries.reduce((s, {r}) => s + chipW(r), 0) + (isMel ? CHIP_MELISMA_GAP * (grp.entries.length-1) : 0);
+            const isAnchor = grp.entries.some(({r}) => r.anchor);
+            return renderTextLabel(grp.entries[0].r, totalW, isAnchor, isMel, grp.disp);
+          })}
+        </div>
+
+        {/* Standalone tenor chips — below text, same layout as bass */}
+        {showTenor && tenorRolesWD && (() => {
+          const groupedTenor = [];
+          tenorRolesWD.forEach((r, i) => {
+            // eligible: melisma===true OR a collapsed run (spanCount>1) — same fix as
+            // score-print.html's drawMelismaSlurs (§24). A collapsed entry correctly
+            // carries melisma:false (it genuinely is one note now), but it still needs
+            // to stay visually grouped (tight CHIP_MELISMA_GAP) with an adjacent note or
+            // adjacent collapsed group under the same syllable, not spaced apart at the
+            // wider inter-syllable CHIP_GAP as if it were a different word entirely.
+            const eligible = r.melisma === true || (r.spanCount != null && r.spanCount > 1);
+            if (eligible && groupedTenor.length > 0 && groupedTenor[groupedTenor.length-1].syl === r.syl) {
+              groupedTenor[groupedTenor.length-1].entries.push({ r, i });
+            } else {
+              groupedTenor.push({ syl: r.syl, entries: [{ r, i }] });
+            }
+          });
+          return (
+            <div style={{ display: "flex", flexWrap: "nowrap", gap: CHIP_GAP, alignItems: "flex-start" }}>
+              {chipRow(groupedTenor, (r, i) => renderChip(r, i, false, false, false, true, false))}
+            </div>
+          );
+        })()}
+
+        {/* Bass chips — below text, melisma groups tightly spaced */}
+        {/* In SATB mode, tenor ghosts over bass at 50% opacity, flex-start aligned */}
+        {showBass && (() => {
+          const groupedBass = [];
+          bassRolesWD.forEach((r, i) => {
+            // eligible: melisma===true OR a collapsed run (spanCount>1) — see the
+            // matching comment on groupedTenor above and drawMelismaSlurs (§24).
+            const eligible = r.melisma === true || (r.spanCount != null && r.spanCount > 1);
+            if (eligible && groupedBass.length > 0 && groupedBass[groupedBass.length-1].syl === r.syl) {
+              groupedBass[groupedBass.length-1].entries.push({ r, i });
+            } else {
+              groupedBass.push({ syl: r.syl, entries: [{ r, i }] });
+            }
+          });
+
+          // Build groupedTenor for ghost overlay in SATB
+          const groupedTenorGhost = showTenorGhost && tenorRolesWD ? (() => {
+            const g = [];
+            tenorRolesWD.forEach((r, i) => {
+              // eligible: same fix as groupedTenor/groupedBass above and
+              // drawMelismaSlurs (§24) — melisma===true OR spanCount>1.
+              const eligible = r.melisma === true || (r.spanCount != null && r.spanCount > 1);
+              if (eligible && g.length > 0 && g[g.length-1].syl === r.syl) {
+                g[g.length-1].entries.push({ r, i });
+              } else {
+                g.push({ syl: r.syl, entries: [{ r, i }] });
+              }
+            });
+            return g;
+          })() : null;
+
+          const bassRow = (
+            <div style={{ display: "flex", flexWrap: "nowrap", gap: CHIP_GAP, alignItems: "flex-start" }}>
+              {chipRow(groupedBass, (r, i) => renderChip(r, i, true))}
+            </div>
+          );
+
+          if (!groupedTenorGhost) return bassRow;
+
+          // Mirror of soprano-over-alto pattern, inverted for below-text voices.
+          // Container height = tallest bass chip (bass defines the depth).
+          // Tenor ghost anchors at top:0 — shorter chips stay near text baseline.
+          // Bass row anchors at top:0 behind tenor — taller chips hang further below.
+          // Alto sits above text; tenor sits just below text; bass sinks below tenor.
+          const maxBassH = Math.max(
+            ...groupedBass.flatMap(grp => grp.entries.map(({r}) => bassHeightMap?.[r.pitches[0]] ?? H_VOICE_MIN))
+          );
+          const tenorGhostRow = (
+            <div style={{ display: "flex", flexWrap: "nowrap", gap: CHIP_GAP, alignItems: "flex-start",
+                          position: "absolute", top: 0, left: 0, opacity: 0.5, zIndex: 1 }}>
+              {chipRow(groupedTenorGhost, (r, i) => renderChip(r, i, false, false, false, false, true))}
+            </div>
+          );
+          return (
+            <div style={{ position: "relative", height: maxBassH }}>
+              {/* Bass behind — taller chips sink further below text */}
+              <div style={{ position: "absolute", top: 0, left: 0 }}>
+                {bassRow}
+              </div>
+              {/* Tenor ghost on top — shorter chips stay near text baseline */}
+              {tenorGhostRow}
+            </div>
+          );
+        })()}
+      </PhraseScroller>
+    );
+  };
+
+  // Compare page: a syllable's text, marked and coloured for its row.
+  const compareLabel = (s, which) => {
+    if (!s) return null;
+    const accent = which === "truth" ? s.truthAccent : s.machineAccent;
+    const draft = which === "truth" && s.truthDraft;
+    const unsure = which === "machine" && showAccentSource && { residue: "?", rule: "~" }[s.machineSource];
+    return {
+      title: unsure ? (unsure === "?" ? "unconfirmed best-guess" : "rule fallback")
+        : which === "truth" ? (accent ? (draft ? "The machine's mark. Click to confirm" : "Click to take the mark off") : "Click to mark") : undefined,
+      style: {
+        fontWeight: accent ? 700 : 400,
+        color: draft ? DRAFT_RED : accent ? "#000" : "#7d6f59",
+        padding: "0 4px", borderRadius: 4,
+        background: s.agree ? "transparent" : "#f6dcc8",
+      },
+      mark: <>
+        {accent && <span style={{ position: "absolute", top: "-0.55em", left: "50%", transform: "translateX(-50%)" }}>´</span>}
+        {unsure && <span style={{ position: "absolute", top: "1.15em", left: "50%", transform: "translateX(-50%)", fontSize: "0.6rem", color: "#8a6a14" }}>{unsure}</span>}
+      </>,
+    };
+  };
+
+  // Compare page: the width each syllable needs so both rows line up, from the wider
+  // of its two renderings and the length of its text.
+  const compareWidths = (pair) => {
+    const need = [];
+    pair.filter(Boolean).forEach((line) => {
+      const notes = [];
+      lineToRolesWithDuration(line).forEach((r) => {
+        (notes[r.syl] ??= { text: r.text, widths: [] }).widths.push(CHIP_W[r.durKey] ?? CHIP_W.Q);
+      });
+      notes.forEach(({ text, widths }, syl) => {
+        const chips = widths.reduce((a, b) => a + b, 0) + CHIP_MELISMA_GAP * (widths.length - 1);
+        need[syl] = Math.max(need[syl] ?? 0, chips, text.length * 8 + 12);
+      });
+    });
+    return need;
+  };
 
   // Global tone-wide height maps for bass and tenor.
   // Computed once across all phrases so chip heights are consistent across
@@ -6100,26 +6342,24 @@ export default function ToneTrainer() {
               See tone_trainer_tone5_analysis.md in the repo for full detail.
             </div>
           )}
-          <textarea value={text} onChange={(e) => { setText(e.target.value); setHasTruth(parseBracketedText(e.target.value).hasBrackets); }} rows={5}
-            placeholder={"Machine Pointing (plain text):\nCome, let us also go to meet Christ with divine songs!\n\nDirector Pointing (with [accent] marks):\n[Lord], I call up[on] Thee, [hear] me! |\n[Hear] me, O Lord!"}
-            style={{ width: "100%", fontFamily: "ui-monospace, Menlo, Consolas, monospace", fontSize: "0.88rem",
-                     lineHeight: 1.6, border: `1px solid ${hasTruth ? "rgba(90,122,60,.6)" : "#d6c79f"}`,
-                     borderRadius: 6, padding: "8px", resize: "vertical",
-                     background: "rgba(255,255,255,.5)" }} />
+          <PointingTextBox value={text} drafts={drafts}
+            onChange={(e) => { setText(e.target.value, carryDrafts(text, e.target.value, drafts)); setHasTruth(parseBracketedText(e.target.value).hasBrackets); }}
+            borderColor={hasTruth ? "rgba(90,122,60,.6)" : "#d6c79f"}
+            placeholder={"Machine Pointing (plain text):\nCome, let us also go to meet Christ with divine songs!\n\nDirector Pointing (with [accent] marks):\n[Lord], I call up[on] Thee, [hear] me! |\n[Hear] me, O Lord!"} />
           <div style={{ marginTop: "0.45rem", display: "flex", alignItems: "center", gap: "0.6rem" }}>
             <span style={{ flex: 1, fontSize: "0.75rem", color: "#9A8A70", fontStyle: "italic" }}>
-              {(hasTruth || compareData) && <>Director Pointing mode — [accent] brackets override the machine. | = line end · // = penultimate line.</>}
+              {(hasTruth || compareData) && <>Director Pointing mode — [accent] brackets override the machine. | = line end · // = penultimate line.{drafts.length > 0 && <> <span style={{ color: DRAFT_RED }}>[ ]</span> = the machine's, not yet confirmed.</>}</>}
             </span>
-            {compareData && (
+            {hasPointed && (
               <button
-                onClick={() => setCompareMode(v => !v)}
+                onClick={toggleCompare}
                 style={{ flexShrink: 0, fontSize: "0.72rem",
                          background: compareMode ? "rgba(90,122,60,.12)" : "transparent",
                          border: `1px solid ${compareMode ? "rgba(90,122,60,.45)" : "#d6c79f"}`,
                          color: compareMode ? "#3a6020" : "#9A8A70",
                          borderRadius: 3, padding: "1px 8px", cursor: "pointer",
                          fontFamily: "Georgia, serif", whiteSpace: "nowrap" }}
-                title="Show or hide the Director vs. Machine comparison harness">
+                title="Point the hymn by clicking its syllables, beside the machine's own pointing">
                 {compareMode ? "Director vs. Machine ✓" : "Director vs. Machine"}
               </button>
             )}
@@ -6444,6 +6684,11 @@ export default function ToneTrainer() {
               syllable: {compareData.syllMatchCount}/{compareData.totalSylls}
               {" "}({Math.round(compareData.syllMatchCount / Math.max(1, compareData.totalSylls) * 100)}%)
             </span>
+            {drafts.length > 0 && (
+              <span style={{ fontSize: "0.78rem", color: DRAFT_RED }}>
+                {drafts.length} machine {drafts.length === 1 ? "mark" : "marks"} to confirm
+              </span>
+            )}
             <span style={{ flex: 1 }} />
             {/* JSON export — top right */}
             <button
@@ -6466,6 +6711,7 @@ export default function ToneTrainer() {
                       const out = {
                         text: s.text,
                         truthAccent: s.truthAccent,
+                        truthDraft: s.truthDraft,
                         machineAccent: s.machineAccent,
                         agree: s.agree,
                         isAnchor: s.isAnchor,
@@ -6503,6 +6749,18 @@ export default function ToneTrainer() {
                 </button>
               ))}
             </div>
+            {/* What a click on the director's row does */}
+            <div style={{ display: "inline-flex", border: "1px solid #d6c79f", borderRadius: 5, overflow: "hidden" }}>
+              {[[false, "Mark accents", "Click a syllable to mark it, confirm it, or take its mark off"],
+                [true, "Split words", "Click a word to change where it divides"]].map(([on, label, tip]) => (
+                <button key={label} title={tip} onClick={() => { setSplitMode(on); setSplitTarget(null); }}
+                  style={{ border: "none", background: splitMode === on ? "rgba(90,122,60,.16)" : "transparent",
+                           color: splitMode === on ? "#3a6020" : "#9A8A70", padding: "4px 11px", cursor: "pointer",
+                           fontFamily: "Georgia, serif", fontSize: "0.75rem", letterSpacing: "0.04em" }}>
+                  {label}
+                </button>
+              ))}
+            </div>
             <span style={{ flex: 1 }} />
             {/* show source ⓘ — moved here from controls bar */}
             <div style={{ position: "relative", display: "inline-flex", alignItems: "center" }}>
@@ -6530,6 +6788,10 @@ export default function ToneTrainer() {
           <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
             {compareData.lines.map((cl, li) => {
               const isPlaying = playingLine === li;
+              // syllable of the line → [word, syllable of the word]
+              const wordAt = lines[li] ? lines[li].words.flatMap((w, wi) => w.sylls.map((_, si) => [wi, si])) : [];
+              const colW = compareWidths([lines[li], machineLines?.[li]]);
+              const openWord = splitTarget?.li === li ? lines[li]?.words[splitTarget.wi] : null;
               return (
               <div key={li} id={`compare-block-${li}`} style={{ borderRadius: 5, overflow: "hidden",
                                      background: isPlaying ? "rgba(255,250,238,.95)" : "transparent",
@@ -6555,52 +6817,26 @@ export default function ToneTrainer() {
                 {["truth", "machine"].map((which) => {
                   // rowSinging follows playingWhich (set by playLineAs) not the global toggle
                   const rowSinging = isPlaying && playingWhich === which;
+                  const rowLine = which === "truth" ? lines[li] : machineLines?.[li];
+                  if (!rowLine) return null;
                   return (
                   <div key={which} style={{ background: rowSinging ? "rgba(255,236,180,.55)"
                                               : which === "truth" ? "rgba(255,255,255,.6)" : "rgba(245,245,245,.6)",
                                             borderTop: "1px solid rgba(0,0,0,.05)" }}>
                     {/* Chips + play button row */}
                     <div style={{ display: "flex", alignItems: "center", padding: "0.35rem 0.6rem" }}>
-                    <span style={{ fontSize: "0.6rem", color: "#9A8A70", minWidth: "3.2em",
+                    <span style={{ fontSize: "0.6rem", color: "#9A8A70", width: "4.6em",
                                    flexShrink: 0, fontStyle: "italic" }}>
                       {which === "truth" ? "director" : "machine"}
                     </span>
-                    {/* Inner chips container — scrolls horizontally (synced with the
-                        paired row) instead of wrapping, mirroring the main phrase view */}
-                    <div data-compare-line={li} onScroll={syncCompareScroll}
-                         style={{ flex: 1, minWidth: 0, display: "flex", flexWrap: "nowrap", gap: "2px 2px",
-                                  alignItems: "flex-end", overflowX: "auto", overflowY: "hidden",
-                                  paddingBottom: 6, scrollbarWidth: "thin", scrollbarColor: "#d2cdbf transparent" }}>
-                    {cl.syllables.map((s, si) => {
-                      const accent = which === "truth" ? s.truthAccent : s.machineAccent;
-                      const disagree = !s.agree;
-                      const isAnchorThis = which === "truth" ? s.isAnchor : s.isMachineAnchor;
-                      // Source indicator — only on machine row, only when showAccentSource on.
-                      const NOSRC = ["table","archaic","truth","reconciled","count-only","auto"];
-                      const mSrc = s.machineSource;
-                      const mSrcChar = (which === "machine" && mSrc && !NOSRC.includes(mSrc))
-                        ? (mSrc === "residue" ? "?" : "~") : null;
-                      return (
-                        <span key={si}
-                          style={{ display: "inline-flex", flexDirection: "column", alignItems: "center",
-                                   padding: "2px 5px 1px", borderRadius: 5, minWidth: "1.8em",
-                                   background: disagree ? "rgba(200,100,40,.12)" : "rgba(40,58,92,.05)",
-                                   border: isAnchorThis ? "1px solid #7a2418" : disagree ? "1px solid rgba(200,100,40,.4)" : "1px solid transparent" }}>
-                          <span style={{ fontSize: "1rem", fontWeight: accent ? 600 : 400, position: "relative", color: accent ? "#1c1008" : "#9A8A70" }}>
-                            {accent && <span style={{ position: "absolute", top: "-0.5em", left: "50%", transform: "translateX(-50%)", color: "#7a2418", fontSize: "0.9em" }}>´</span>}
-                            {s.text}
-                          </span>
-                          {/* Uniform-height indicator row — always present */}
-                          <span style={{ fontSize: "0.6rem", lineHeight: 1, marginTop: "1px",
-                                         color: mSrcChar === "?" ? "#8a6a14" : "#9A8A70",
-                                         visibility: (showAccentSource && mSrcChar) ? "visible" : "hidden" }}
-                                title={mSrcChar === "?" ? "unconfirmed best-guess" : "rule fallback"}>
-                            {mSrcChar || " "}
-                          </span>
-                        </span>
-                      );
-                    })}
-                    </div>{/* end inner chips container */}
+                    {/* The line as sung. The two rows scroll together and stand column over column. */}
+                    <div style={{ flex: 1, minWidth: 0 }}>
+                      {phraseStrip(rowLine, li, {
+                        sounding: rowSinging, syncKey: li, colW,
+                        labelOf: (si) => compareLabel(cl.syllables[si], which),
+                        onSyll: which === "truth" ? (si) => clickSyllable(li, ...wordAt[si]) : undefined,
+                      })}
+                    </div>
                     {/* Per-row play button — outside the chips container, anchored right */}
                     <button
                       disabled={playingLine !== null && !rowSinging}
@@ -6618,19 +6854,22 @@ export default function ToneTrainer() {
                     </div>{/* end chips row */}
                     {/* Bracketed encoding text — shows how this verse was pointed */}
                     {(() => {
-                      const srcLine = which === "truth" ? lines[li] : machineLines?.[li];
-                      const bt = lineToBracketedText(srcLine);
-                      if (!bt) return null;
+                      const row = writeLine(rowLine);
+                      if (!row.text) return null;
                       return (
                         <div style={{
                           padding: "0.15rem 0.6rem 0.35rem",
-                          paddingLeft: "calc(0.6rem + 3.2em + 4px)",
+                          paddingLeft: "calc(0.6rem + 2.76rem)",
                           fontFamily: "monospace", fontSize: "0.72rem",
                           color: "#9A8A70", letterSpacing: "0.01em",
                           lineHeight: 1.4,
-                        }}>{bt}</div>
+                        }}><BracketText text={row.text} drafts={row.drafts} /></div>
                       );
                     })()}
+                    {which === "truth" && openWord && (
+                      <WordSplitter word={openWord} onDivide={(cuts) => divideWord(li, splitTarget.wi, cuts)}
+                                    onClose={() => setSplitTarget(null)} />
+                    )}
                   </div>
                   );
                 })}
@@ -6640,225 +6879,14 @@ export default function ToneTrainer() {
           </div>
 
           <div style={{ marginTop: "0.5rem", fontSize: "0.72rem", color: "#6b5942", fontStyle: "italic" }}>
-            Amber chips = syllable-level disagreement. Boxed chip = cadence anchor. "Sing all" plays per the Sing director / machine toggle. Each row has its own ▶ to play that version directly. "Show source" reveals ? / ~ on machine chips.
+            Click a syllable on the director's row to mark it; click its mark again to take it off. A <span style={{ color: DRAFT_RED }}>red</span> mark is the machine's: one click confirms it, and marking another syllable of the same word replaces it. Amber = the two rows disagree on the syllable. “Split words” changes where a word divides. Each row has its own ▶; Play sings whichever row the Sing toggle names.
           </div>
         </div>
       )}
 
       {/* legend + sung display — hidden in comparison mode */}
       {!(compareMode && compareData) && (singView === "machine" && machineLines ? machineLines : lines).map((line, li) => {
-        const rolesWD = lineToRolesWithDuration(line);
-        const bassRolesWD = (() => {
-          const rules = BASS_RULES[activeTone]?.[line.phrase];
-          if (!rules) return null;
-          return deriveBassRolesWD(rolesWD, rules, activeTone, line.phrase);
-        })();
         const isFin = line.phrase === "Final";
-        const sopranoAvailable = SOPRANO_TONES.has(activeTone);
-        const tenorAvailable   = TENOR_TONES.has(activeTone);
-        const showAlto       = voicePart === "alto" || voicePart === "alto-bass" || voicePart === "satb";
-        const showBass       = (voicePart === "bass" || voicePart === "alto-bass" || voicePart === "satb") && bassRolesWD;
-        const showSoprano    = sopranoAvailable && voicePart === "soprano";
-        const showSopranoTab = sopranoAvailable && voicePart === "satb";
-        const showTenor      = tenorAvailable && voicePart === "tenor";
-        const showTenorGhost = tenorAvailable && voicePart === "satb";
-
-        // Soprano rolesWD — same structure as alto, alto pitches retained.
-        const sopranoRolesWD = (showSoprano || showSopranoTab) ? rolesWD : null;
-
-        // Bass height map — unified bass+tenor map; bass pitches always deeper than tenor.
-        const bassHeightMap = bassRolesWD ? (() => {
-          const pr = BASS_RULES[activeTone]?.[line.phrase];
-          const map = {};
-          bassRolesWD.forEach(r => { map[r.pitches[0]] = globalChipH(null, r.pitches[0], pr, freq_bass); });
-          return map;
-        })() : null;
-
-        // Tenor rolesWD — derived from rolesWD via TENOR_RULES, mirrors bassRolesWD pattern.
-        const tenorRolesWD = (() => {
-          if (!showTenor && !showTenorGhost) return null;
-          const trules = TENOR_RULES[activeTone]?.[line.phrase];
-          if (!trules) return null;
-          // Shared pitch-map + melisma-hold collapse; tag phraseRules for chip height/audio.
-          return deriveTenorRolesWD(rolesWD, trules, activeTone, line.phrase).map(r => ({ ...r, phraseRules: trules }));
-        })();
-
-        // Tenor height map — unified bass+tenor map; tenor pitches always shallower than bass.
-        const tenorHeightMap = tenorRolesWD ? (() => {
-          const pr = TENOR_RULES[activeTone]?.[line.phrase];
-          const map = {};
-          tenorRolesWD.forEach(r => { map[r.pitches[0]] = globalChipH(null, r.pitches[0], pr, freq_tenor); });
-          return map;
-        })() : null;
-
-        // Role colors matching roleBg/roleColor
-        const chipBg = { recite:"rgba(40,58,92,.06)", inton:"rgba(40,120,60,.10)", prep:"rgba(180,137,43,.16)", cad:"rgba(122,36,24,.10)", cad1:"rgba(122,36,24,.05)", preslur:"rgba(180,137,43,.22)" };
-        const chipBorderColor = { recite:"rgba(40,58,92,.18)", inton:"rgba(40,120,60,.30)", prep:"rgba(180,137,43,.35)", cad:"rgba(122,36,24,.30)", cad1:"rgba(122,36,24,.20)", preslur:"rgba(180,137,43,.35)" };
-        const chipStripe = { recite:"rgba(40,58,92,.25)", inton:"rgba(40,120,60,.40)", prep:"rgba(180,137,43,.40)", cad:"rgba(122,36,24,.35)", cad1:"rgba(122,36,24,.25)", preslur:"rgba(180,137,43,.40)" };
-        const solColor = "rgba(40,58,92,0.45)";
-        const melismaBarColor = "#ddd0b8";
-        const pageColor = "transparent"; // ink text sits on page bg naturally
-
-        // Build chip entries — one per role entry (melisma = one per pitch)
-        // chipW: width always derived from durKey — no role-based override.
-        // CHIP_W_RECITE removed (was an artifact of reciting tone always being Q;
-        // Tone 1 Final Phrase accented reciting tone is now H, and future tones
-        // may differ further. durKey is the single source of truth for chip width).
-        const chipW = (r) => {
-          // A collapsed (held) tenor note covers a multi-note alto melisma. Its chip must be
-          // as wide as that melisma group — the sum of the underlying alto chip widths plus the
-          // intra-melisma gaps, i.e. exactly the alto group's totalW — so the held chip lines up
-          // across the melisma in every SATB row and the tenor ghost registers over the bass.
-          // Without this it renders at the nominal whole/dotted-whole width (90/120px) and is too
-          // narrow for the 2- or 3-note span. Only collapsed tenor entries carry spanCount≥2.
-          if (r.spanCount >= 2 && r.spanStart != null) {
-            let total = 0;
-            for (let k = r.spanStart; k < r.spanStart + r.spanCount; k++) {
-              total += CHIP_W[rolesWD[k]?.durKey] ?? CHIP_W.Q;
-            }
-            return total + (r.spanCount - 1) * CHIP_MELISMA_GAP;
-          }
-          return CHIP_W[r.durKey] ?? CHIP_W.Q;
-        };
-
-        const renderChip = (r, i, isBass, isSoprano = false, isGhostSoprano = false, isTenor = false, isGhostTenor = false) => {
-          const role = r.role === "preslur" ? "prep" : r.role;
-          const h = isBass ? (bassHeightMap?.[r.pitches[0]] ?? H_VOICE_MIN)
-                  : (isTenor || isGhostTenor) ? (tenorHeightMap?.[r.pitches[0]] ?? H_VOICE_MIN)
-                  : (isSoprano || isGhostSoprano) ? chipH_soprano(r.pitches[0])
-                  : chipH(r.pitches[0]);
-          const w = chipW(r);
-          const isAnchor = r.anchor || (r.role === "cad" && i === 0);
-          const bg = chipBg[role] ?? chipBg.recite;
-          const isDownward = isBass || isTenor || isGhostTenor;
-          const isActive = playingLine === li && (
-            isBass ? playingBassIdx === i
-            : (isTenor || isGhostTenor) ? playingTenorIdx === i
-            : playingAltoIdx === i
-          );
-          const borderC = isActive ? "#7a2418"
-            : (chipBorderColor[role] ?? chipBorderColor.recite);
-          const borderW = isActive ? "2px" : "1px";
-          const stripe = chipStripe[role] ?? chipStripe.recite;
-          const sol = (isSoprano || isGhostSoprano) ? (SOPRANO_MAP[r.pitches[0]] ?? r.pitches[0]) : r.pitches[0];
-
-          // Ghost soprano: transparent body, stripe crown, solfège label
-          if (isGhostSoprano) {
-            return (
-              <div key={i} data-active={isActive ? "true" : undefined} style={{
-                position: "relative", display: "inline-block", flexShrink: 0,
-                width: w, height: h,
-                background: isActive ? "rgba(40,58,92,.18)" : "transparent",
-                border: isActive ? "2px solid #7a2418" : `1px solid ${chipBorderColor[role] ?? chipBorderColor.recite}`,
-                borderRadius: 6,
-                overflow: "hidden",
-                opacity: isActive ? 1 : 0.5,
-              }}>
-                <div style={{
-                  position: "absolute", left: 0, right: 0, top: 0,
-                  height: 8, background: stripe,
-                  borderRadius: "5px 5px 0 0",
-                }} />
-                <div style={{
-                  position: "absolute", left: 0, right: 0, textAlign: "center",
-                  top: 9, fontSize: 9, color: solColor, fontStyle: "italic",
-                  fontFamily: "Georgia, serif",
-                }}>{sol}</div>
-              </div>
-            );
-          }
-
-          // Ghost tenor: transparent body, stripe at bottom, solfège label
-          if (isGhostTenor) {
-            return (
-              <div key={i} data-active={isActive ? "true" : undefined} style={{
-                position: "relative", display: "inline-block", flexShrink: 0,
-                width: w, height: h,
-                background: isActive ? "rgba(122,36,24,.18)" : "transparent",
-                border: isActive ? "2px solid #7a2418" : `1px solid ${chipBorderColor[role] ?? chipBorderColor.recite}`,
-                borderRadius: 6,
-                overflow: "hidden",
-                opacity: isActive ? 1 : 0.5,
-              }}>
-                <div style={{
-                  position: "absolute", left: 0, right: 0, bottom: 0,
-                  height: 8, background: stripe,
-                  borderRadius: "0 0 5px 5px",
-                }} />
-                <div style={{
-                  position: "absolute", left: 0, right: 0, textAlign: "center",
-                  bottom: 9, fontSize: 9, color: solColor, fontStyle: "italic",
-                  fontFamily: "Georgia, serif",
-                }}>{sol}</div>
-              </div>
-            );
-          }
-
-          return (
-            <div key={i} data-active={isActive ? "true" : undefined} style={{
-              position: "relative", display: "inline-block", flexShrink: 0,
-              width: w, height: h,
-              background: isActive ? (isDownward ? "rgba(122,36,24,.22)" : "rgba(40,58,92,.18)") : bg,
-              border: `${borderW} solid ${borderC}`,
-              borderRadius: 6,
-              overflow: "hidden",
-              transition: "background 0.05s",
-            }}>
-              {/* Role stripe bar */}
-              <div style={{
-                position: "absolute", left: 0, right: 0,
-                ...(isDownward ? { bottom: 0 } : { top: 0 }),
-                height: 8, background: stripe,
-                borderRadius: isDownward ? "0 0 5px 5px" : "5px 5px 0 0",
-              }} />
-              {/* Solfège label — always shown so each singer can read their note */}
-              <div style={{
-                position: "absolute", left: 0, right: 0, textAlign: "center",
-                ...(isDownward ? { bottom: 9 } : { top: 9 }),
-                fontSize: 9, color: solColor, fontStyle: "italic",
-                fontFamily: "Georgia, serif",
-              }}>{sol}</div>
-            </div>
-          );
-        };
-
-        // Build syllable text labels with melisma bar
-        const renderTextLabel = (r, w, isAnchor, isMelisma, dispText) => (
-          <div style={{
-            width: w, flexShrink: 0, textAlign: "center", position: "relative",
-            display: "flex", alignItems: "center", justifyContent: "center",
-            lineHeight: 1.4, whiteSpace: "nowrap",
-          }}>
-            {isMelisma && (
-              <div style={{
-                position: "absolute", top: "50%", left: 0, width: "100%",
-                height: 5, background: melismaBarColor, borderRadius: 2,
-                transform: "translateY(-50%)", zIndex: 0, pointerEvents: "none",
-              }} />
-            )}
-            <span style={{
-              position: "relative", zIndex: 2,
-              fontSize: "0.85rem", fontFamily: "Georgia, serif",
-              fontWeight: isAnchor ? 600 : 400,
-              color: ink,
-              background: isMelisma ? "white" : "transparent",
-              padding: isMelisma ? "0 3px" : 0,
-            }}>{dispText != null ? dispText : r.text}</span>
-          </div>
-        );
-
-        // Group rolesWD by original syllable (melisma entries share same text)
-        // We need to group consecutive entries with same text for the text label
-        const dispArr = rolesDisplayText(line.words, rolesWD); // display text per note (punctuation re-attached)
-        const groupedAlto = [];
-        rolesWD.forEach((r, i) => {
-          if (r.melisma && groupedAlto.length > 0 && groupedAlto[groupedAlto.length-1].text === r.text) {
-            groupedAlto[groupedAlto.length-1].entries.push({ r, i });
-          } else {
-            groupedAlto.push({ text: r.text, disp: dispArr[i], entries: [{ r, i }] });
-          }
-        });
-
         return (
           <div key={li} id={`phrase-block-${li}`} style={{
             background: "rgba(255,255,255,.5)",
@@ -6883,209 +6911,7 @@ export default function ToneTrainer() {
               </button>
             </div>
 
-            <PhraseScroller activeKey={playingLine === li ? `${playingAltoIdx}|${playingBassIdx}|${playingTenorIdx}` : null}>
-            {/* Soprano chips — above text, same layout as alto but soprano heights/labels */}
-            {showSoprano && (
-              <div style={{ display: "flex", flexWrap: "nowrap", gap: CHIP_GAP, alignItems: "flex-end", marginBottom: 6 }}>
-                {groupedAlto.map((grp, gi) => {
-                  if (grp.entries.length === 1) {
-                    const {r, i} = grp.entries[0];
-                    return renderChip(r, i, false, true);
-                  }
-                  return (
-                    <div key={gi} style={{ display: "inline-flex", gap: CHIP_MELISMA_GAP, alignItems: "flex-end" }}>
-                      {grp.entries.map(({r, i}) => renderChip(r, i, false, true))}
-                    </div>
-                  );
-                })}
-              </div>
-            )}
-
-            {/* Alto chips — above text. In alto+bass mode, soprano chips render at same
-                baseline behind alto chips (soprano sets container height, alto overlays). */}
-            {showAlto && (() => {
-              const altoRow = (
-                <div style={{ display: "flex", flexWrap: "nowrap", gap: CHIP_GAP, alignItems: "flex-end" }}>
-                  {groupedAlto.map((grp, gi) => {
-                    const entries = grp.entries;
-                    if (entries.length === 1) {
-                      return <React.Fragment key={gi}>{renderChip(entries[0].r, entries[0].i, false)}</React.Fragment>;
-                    }
-                    return (
-                      <div key={gi} style={{ display: "inline-flex", gap: CHIP_MELISMA_GAP, alignItems: "flex-end" }}>
-                        {entries.map(({r, i}) => renderChip(r, i, false))}
-                      </div>
-                    );
-                  })}
-                </div>
-              );
-
-              if (!showSopranoTab) return <div style={{ marginBottom: 6 }}>{altoRow}</div>;
-
-              // Soprano row — full chips rendered behind alto, same widths/gaps, same baseline.
-              // Soprano chips are always taller so their tops peek above alto naturally.
-              // 50% opacity so soprano reads as a secondary layer behind the alto.
-              const sopranoRow = (
-                <div style={{ display: "flex", flexWrap: "nowrap", gap: CHIP_GAP, alignItems: "flex-end",
-                              position: "absolute", bottom: 0, left: 0, opacity: 0.5 }}>
-                  {groupedAlto.map((grp, gi) => {
-                    const entries = grp.entries;
-                    if (entries.length === 1) {
-                      return <React.Fragment key={gi}>{renderChip(entries[0].r, entries[0].i, false, false, true)}</React.Fragment>;
-                    }
-                    return (
-                      <div key={gi} style={{ display: "inline-flex", gap: CHIP_MELISMA_GAP, alignItems: "flex-end" }}>
-                        {entries.map(({r, i}) => renderChip(r, i, false, false, true))}
-                      </div>
-                    );
-                  })}
-                </div>
-              );
-
-              // Container height driven by soprano (tallest chips).
-              // Alto row overlays absolutely at the bottom, always on top via zIndex.
-              const maxSopH = Math.max(...groupedAlto.flatMap(grp =>
-                grp.entries.map(({r}) => chipH_soprano(r.pitches[0]))
-              ));
-              return (
-                <div style={{ position: "relative", height: maxSopH, marginBottom: 6 }}>
-                  {sopranoRow}
-                  <div style={{ position: "absolute", bottom: 0, left: 0, zIndex: 1 }}>
-                    {altoRow}
-                  </div>
-                </div>
-              );
-            })()}
-
-            {/* Text baseline — shared syllable labels with melisma bars */}
-            <div style={{ display: "flex", flexWrap: "nowrap", gap: CHIP_GAP, alignItems: "center", marginBottom: showBass ? 6 : 0 }}>
-              {groupedAlto.map((grp, gi) => {
-                const isMel = grp.entries.length > 1;
-                const totalW = grp.entries.reduce((s, {r}) => s + chipW(r), 0) + (isMel ? CHIP_MELISMA_GAP * (grp.entries.length-1) : 0);
-                const isAnchor = grp.entries.some(({r}) => r.anchor);
-                return renderTextLabel(grp.entries[0].r, totalW, isAnchor, isMel, grp.disp);
-              })}
-            </div>
-
-            {/* Standalone tenor chips — below text, same layout as bass */}
-            {showTenor && tenorRolesWD && (() => {
-              const groupedTenor = [];
-              tenorRolesWD.forEach((r, i) => {
-                // eligible: melisma===true OR a collapsed run (spanCount>1) — same fix as
-                // score-print.html's drawMelismaSlurs (§24). A collapsed entry correctly
-                // carries melisma:false (it genuinely is one note now), but it still needs
-                // to stay visually grouped (tight CHIP_MELISMA_GAP) with an adjacent note or
-                // adjacent collapsed group under the same syllable, not spaced apart at the
-                // wider inter-syllable CHIP_GAP as if it were a different word entirely.
-                const eligible = r.melisma === true || (r.spanCount != null && r.spanCount > 1);
-                if (eligible && groupedTenor.length > 0 && groupedTenor[groupedTenor.length-1].text === r.text) {
-                  groupedTenor[groupedTenor.length-1].entries.push({ r, i });
-                } else {
-                  groupedTenor.push({ text: r.text, entries: [{ r, i }] });
-                }
-              });
-              return (
-                <div style={{ display: "flex", flexWrap: "nowrap", gap: CHIP_GAP, alignItems: "flex-start" }}>
-                  {groupedTenor.map((grp, gi) => {
-                    if (grp.entries.length === 1) {
-                      const {r, i} = grp.entries[0];
-                      return renderChip(r, i, false, false, false, true, false);
-                    }
-                    return (
-                      <div key={gi} style={{ display: "inline-flex", gap: CHIP_MELISMA_GAP, alignItems: "flex-start" }}>
-                        {grp.entries.map(({r, i}) => renderChip(r, i, false, false, false, true, false))}
-                      </div>
-                    );
-                  })}
-                </div>
-              );
-            })()}
-
-            {/* Bass chips — below text, melisma groups tightly spaced */}
-            {/* In SATB mode, tenor ghosts over bass at 50% opacity, flex-start aligned */}
-            {showBass && (() => {
-              const groupedBass = [];
-              bassRolesWD.forEach((r, i) => {
-                // eligible: melisma===true OR a collapsed run (spanCount>1) — see the
-                // matching comment on groupedTenor above and drawMelismaSlurs (§24).
-                const eligible = r.melisma === true || (r.spanCount != null && r.spanCount > 1);
-                if (eligible && groupedBass.length > 0 && groupedBass[groupedBass.length-1].text === r.text) {
-                  groupedBass[groupedBass.length-1].entries.push({ r, i });
-                } else {
-                  groupedBass.push({ text: r.text, entries: [{ r, i }] });
-                }
-              });
-
-              // Build groupedTenor for ghost overlay in SATB
-              const groupedTenorGhost = showTenorGhost && tenorRolesWD ? (() => {
-                const g = [];
-                tenorRolesWD.forEach((r, i) => {
-                  // eligible: same fix as groupedTenor/groupedBass above and
-                  // drawMelismaSlurs (§24) — melisma===true OR spanCount>1.
-                  const eligible = r.melisma === true || (r.spanCount != null && r.spanCount > 1);
-                  if (eligible && g.length > 0 && g[g.length-1].text === r.text) {
-                    g[g.length-1].entries.push({ r, i });
-                  } else {
-                    g.push({ text: r.text, entries: [{ r, i }] });
-                  }
-                });
-                return g;
-              })() : null;
-
-              const bassRow = (
-                <div style={{ display: "flex", flexWrap: "nowrap", gap: CHIP_GAP, alignItems: "flex-start" }}>
-                  {groupedBass.map((grp, gi) => {
-                    if (grp.entries.length === 1) {
-                      const {r, i} = grp.entries[0];
-                      return renderChip(r, i, true);
-                    }
-                    return (
-                      <div key={gi} style={{ display: "inline-flex", gap: CHIP_MELISMA_GAP, alignItems: "flex-start" }}>
-                        {grp.entries.map(({r, i}) => renderChip(r, i, true))}
-                      </div>
-                    );
-                  })}
-                </div>
-              );
-
-              if (!groupedTenorGhost) return bassRow;
-
-              // Mirror of soprano-over-alto pattern, inverted for below-text voices.
-              // Container height = tallest bass chip (bass defines the depth).
-              // Tenor ghost anchors at top:0 — shorter chips stay near text baseline.
-              // Bass row anchors at top:0 behind tenor — taller chips hang further below.
-              // Alto sits above text; tenor sits just below text; bass sinks below tenor.
-              const maxBassH = Math.max(
-                ...groupedBass.flatMap(grp => grp.entries.map(({r}) => bassHeightMap?.[r.pitches[0]] ?? H_VOICE_MIN))
-              );
-              const tenorGhostRow = (
-                <div style={{ display: "flex", flexWrap: "nowrap", gap: CHIP_GAP, alignItems: "flex-start",
-                              position: "absolute", top: 0, left: 0, opacity: 0.5, zIndex: 1 }}>
-                  {groupedTenorGhost.map((grp, gi) => {
-                    if (grp.entries.length === 1) {
-                      const {r, i} = grp.entries[0];
-                      return renderChip(r, i, false, false, false, false, true);
-                    }
-                    return (
-                      <div key={gi} style={{ display: "inline-flex", gap: CHIP_MELISMA_GAP, alignItems: "flex-start" }}>
-                        {grp.entries.map(({r, i}) => renderChip(r, i, false, false, false, false, true))}
-                      </div>
-                    );
-                  })}
-                </div>
-              );
-              return (
-                <div style={{ position: "relative", height: maxBassH }}>
-                  {/* Bass behind — taller chips sink further below text */}
-                  <div style={{ position: "absolute", top: 0, left: 0 }}>
-                    {bassRow}
-                  </div>
-                  {/* Tenor ghost on top — shorter chips stay near text baseline */}
-                  {tenorGhostRow}
-                </div>
-              );
-            })()}
-            </PhraseScroller>
+            {phraseStrip(line, li)}
 
           </div>
         );

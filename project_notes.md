@@ -1,5 +1,5 @@
 # Orthodox Hours Tool — Project Notes
-**Tool version: v0.65.0** | **Tone Trainer: v0.26.0** | Last synced: December 26, 2026
+**Tool version: v0.66.0** | **Tone Trainer: v0.27.0** | Last synced: January 2, 2027
 
 **`bulletin_layout_spec.md` (repo root) is the reference for the layout engine.**
 How line counts are computed, how columns and pages are packed, how the budget
@@ -41,6 +41,26 @@ branches in `hours-tool.jsx`). In short: add the recaptured Pentecostarion to th
 matcher's pool; capture the Paschal-season OCA texts (none on hand); put its services
 through the SAME Prefer-OCA overlay; key the by-day comparison from Pascha; give its
 viewer the toggle and badge.
+
+### v0.66.0 / Tone Trainer v0.27.0 — POINTING BY CLICK (2 Jan 2027)
+
+- **Asked for by Bill:** the sing-along highlight and click-to-mark on Director vs. Machine,
+  in every active tone; red for the machine's marks, black once the director confirms or types
+  them; an easy way to change where a word divides.
+- **The text box is the one record.** Every click rewrites the text, which is then pointed
+  again. `src/lib/director-marks.js` reads and writes it; its header has the grammar
+  (`[syll]`, several to a word; `moth·er` for a split). Red marks ("drafts") are held beside
+  the text as offsets and are never stored in it: text copied out carries them as plain brackets.
+- **A draft sings as the machine sings.** `source` is "truth" only for a confirmed mark, so
+  Tone 4 C's cadence and E's slur wait for the director, as ruled before.
+- **Checked against the old code** on 14,489 lines of hymn text in each of the five tones:
+  the notes sung are unchanged wherever the pointing is the same, and the notes drawn now
+  match the notes sung on every line. The machine row's pointing of Tone 3 Finals changed (it
+  now uses the same accenter as Point Verses).
+- **OWED (Bill's reading of the score):** Tone 1 Phrase D with a cadence of 7 or more
+  syllables drops its next-to-last syllable, in the sound and on the page.
+- **Seen, not changed:** the lexicon divides "mother" as Mot-her. `tools/snapshot_comparison.mjs`
+  still carries its own old copies of the parser and accenter.
 
 ### v0.65.0 — FILES FOR THE READING VIEW ONLY: the mechanism, and 01-01A the Akathist (27 Dec 2026)
 

@@ -2,12 +2,12 @@
   "Re[deem]er.": {
     "desc": "mid: prefix+suffix",
     "bracket": [
-      "re",
+      "Re",
       "deem•",
       "er"
     ],
     "underline": [
-      "re",
+      "Re",
       "deem•",
       "er"
     ],
@@ -42,11 +42,11 @@
   "[ang]els": {
     "desc": "mid: suffix only (no prefix)",
     "bracket": [
-      "An•",
+      "an•",
       "gels"
     ],
     "underline": [
-      "An•",
+      "an•",
       "gels"
     ],
     "match": true
@@ -94,10 +94,10 @@
   "[Hear]": {
     "desc": "whole word no punct",
     "bracket": [
-      "hear•"
+      "Hear•"
     ],
     "underline": [
-      "hear•"
+      "Hear•"
     ],
     "match": true
   },
@@ -116,11 +116,11 @@
   "[pow]er//": {
     "desc": "mid: suffix only",
     "bracket": [
-      "Po•",
+      "po•",
       "wer"
     ],
     "underline": [
-      "Po•",
+      "po•",
       "wer"
     ],
     "match": true
